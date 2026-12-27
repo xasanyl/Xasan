@@ -40,7 +40,7 @@ h1{font:700 25px/1.15 var(--serif);overflow-wrap:anywhere}
 input,select{width:100%;padding:11px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
 /* yoʻl koʻrsatkichi: ichma-ich boʻlimlar strelka shaklida */
 #crumbs{display:flex;flex-wrap:wrap;row-gap:6px;margin-top:12px;padding-left:7px}
-#crumbs button{flex:none;border:0;border-radius:0;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;padding:8px 18px 8px 22px;margin-left:-7px;font:700 13px var(--serif);color:#27324a;background:var(--c);
+#crumbs button{flex:none;border:0;border-radius:0;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;padding:8px 18px 8px 22px;margin-left:-7px;font:700 13px var(--serif);color:var(--ink);background:var(--c);
   clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
 #crumbs button:first-child{padding-left:14px;border-radius:10px 0 0 10px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
 #crumbs button:last-child{background:var(--ac);color:#fff}
@@ -53,18 +53,24 @@ main{max-width:760px;margin:auto;padding:4px 16px}
 h2{font:italic 400 15px var(--serif);color:var(--mut);margin:18px 0 8px;display:flex;align-items:center;gap:10px}
 h2::after{content:"";flex:1;border-top:1px solid var(--line)}
 .folders{display:flex;flex-direction:column;gap:10px}
-.folder{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:6px 14px 14px 6px;cursor:pointer;overflow:hidden;min-height:68px}
-.spine{width:50px;flex:none;display:grid;place-items:center;color:#27324a;font:700 17px var(--serif);box-shadow:inset -5px 0 0 #0000000d}
-.folder .info{padding:12px 14px;align-self:center}
-.folder .info b{font:700 17px/1.25 var(--serif)}
-.count{align-self:center;flex:none;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin-right:12px;color:var(--mut)}
-.folder .more{align-self:center;margin:0 4px 0 -8px}
+/* ===== boʻlim (papka) kartochkalari: fayl kartochkalari bilan bir uslubda ===== */
+.folder{--t:#3b79d8;display:flex;align-items:center;gap:13px;min-height:78px;padding:12px;cursor:pointer;border-radius:16px;
+  border:1px solid color-mix(in srgb,var(--t) 24%,var(--card));background:linear-gradient(105deg,color-mix(in srgb,var(--t) 13%,var(--card)),var(--card) 68%);transition:transform .15s,box-shadow .15s}
+.folder:hover{box-shadow:0 6px 16px color-mix(in srgb,var(--t) 22%,transparent)}
+.folder:active{transform:scale(.97);background:color-mix(in srgb,var(--t) 16%,var(--card))}
+.dir{position:relative;flex:none;width:48px;height:40px;margin-top:7px;border-radius:0 9px 10px 10px;background:var(--t);color:#fff;display:grid;place-items:center;font:800 14px var(--serif);box-shadow:0 4px 10px color-mix(in srgb,var(--t) 35%,transparent);transition:transform .2s}
+.dir::before{content:"";position:absolute;left:0;bottom:100%;width:22px;height:8px;border-radius:7px 9px 0 0;background:color-mix(in srgb,var(--t) 78%,#000)}
+.dir::after{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:#ffffff73}
+.folder:hover .dir,.folder:active .dir{transform:rotate(-6deg) scale(1.06)}
+.folder .info b{font:700 17px/1.3 var(--serif);color:color-mix(in srgb,var(--t) 42%,var(--ink))}
+.count{flex:none;font-size:12px;font-weight:600;border-radius:99px;padding:4px 11px;color:color-mix(in srgb,var(--t,#64748b) 55%,var(--ink));background:color-mix(in srgb,var(--t,#64748b) 14%,var(--card))}
+.folder .more{margin:0 -4px 0 -8px}
 .item{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:13px 2px;cursor:pointer}
 .tag{flex:none;width:46px;text-align:center;font-size:10px;font-weight:700;letter-spacing:.04em;border:1.5px solid var(--green);color:var(--green);border-radius:4px;padding:3px 0;transform:rotate(-3deg)}
 .tag.pdf{border-color:var(--red);color:var(--red)}
 .tag.html{border-color:var(--ac);color:var(--ac)}
 [data-theme=dark] .tag{border-color:var(--mut);color:var(--ink)}
-.item:active,.folder:active{background:var(--acbg)}
+.item:active{background:var(--acbg)}
 .info{flex:1;min-width:0}
 .info b{display:block;font-weight:600;font-size:15px;overflow-wrap:anywhere;line-height:1.35}
 .info small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
@@ -184,7 +190,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const size=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 /* papka rangi boʻlimdagi eng yuqori papkaga qarab tanlanadi, ichki papkalar ham shu rangda boʻladi */
-function color(d){const c=chain(d.id),tops=children(c[0].id).filter(isDir).sort(order);return 'var(--s'+(Math.max(0,tops.indexOf(c[1]))%4+1)+')'}
+function color(d){const c=chain(d.id),tops=children(c[0].id).filter(isDir).sort(order);return ['#3b79d8','#2a9d6f','#e0584b','#c98a14','#8a63d2','#168c9c'][Math.max(0,tops.indexOf(c[1]))%6]}
 
 /* ---------- papkalar ---------- */
 const isDir=x=>x.type==='folder';
@@ -285,8 +291,8 @@ async function withData(d,fn){try{progress('Ochilmoqda…');const full=await loa
 
 function moreBtn(x){const m=el('button','more','⋮');m.setAttribute('aria-label','Amallar');m.onclick=e=>{e.stopPropagation();actions(x)};return m}
 function folderTile(d,n){
-  const t=el('div','folder'),sp=el('span','spine',String(n+1).padStart(2,'0')),inf=el('div','info'),count=children(d.id).length;
-  sp.style.background=color(d);inf.append(el('b','',d.title));
+  const t=el('div','folder'),sp=el('span','dir',String(n+1).padStart(2,'0')),inf=el('div','info'),count=children(d.id).length;
+  t.style.setProperty('--t',color(d));inf.append(el('b','',d.title));
   t.append(sp,inf,el('span','count',count?count+' ta':'boʻsh'));
   if(gh)t.append(moreBtn(d));t.onclick=()=>go(d.id);return t;
 }
@@ -302,7 +308,7 @@ function render(){
   document.title=settings.name;$('title').textContent=deep?byId(dir).title:settings.name;
   $('up').hidden=!deep;$('add').hidden=!(gh&&lib);$('q').hidden=!lib;
   $('crumbs').hidden=!deep||!!q;
-  $('crumbs').replaceChildren(...chain(dir).map((c,n)=>{const b=el('button','',c.title);b.style.setProperty('--c','var(--s'+(n%4+1)+')');b.style.setProperty('--i',n);b.onclick=()=>go(c.id);return b}));
+  $('crumbs').replaceChildren(...chain(dir).map((c,n)=>{const b=el('button','',c.title);b.style.setProperty('--c','color-mix(in srgb,'+(n?color(c):'var(--ac)')+' 28%,var(--card))');b.style.setProperty('--i',n);b.onclick=()=>go(c.id);return b}));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   $('flinks').replaceChildren(...(tab==='social'?[]:links()));
   $('list').replaceChildren(...(tab==='social'?socialView():tab==='account'?accountView():libraryView(q)));

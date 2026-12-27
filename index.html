@@ -38,9 +38,16 @@ h1{font:700 25px/1.15 var(--serif);overflow-wrap:anywhere}
 .sign{font:italic 14px var(--serif);color:var(--ac);margin-top:3px}
 .rule{border-top:3px solid var(--s1);border-bottom:1px solid var(--line);height:6px;margin:12px 0}
 input,select{width:100%;padding:11px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
-#crumbs{display:flex;gap:4px;overflow-x:auto;align-items:center;margin-top:10px;color:var(--mut);font-size:13px}
-#crumbs button{border:0;background:none;padding:2px 0;white-space:nowrap;color:var(--mut);border-radius:0;text-decoration:underline;text-underline-offset:3px}
-#crumbs button:last-child{color:var(--ink);font-weight:700;text-decoration:none}
+/* yoʻl koʻrsatkichi: ichma-ich boʻlimlar strelka shaklida */
+#crumbs{display:flex;flex-wrap:wrap;row-gap:6px;margin-top:12px;padding-left:7px}
+#crumbs button{flex:none;border:0;border-radius:0;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;padding:8px 18px 8px 22px;margin-left:-7px;font:700 13px var(--serif);color:#27324a;background:var(--c);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
+#crumbs button:first-child{padding-left:14px;border-radius:10px 0 0 10px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+#crumbs button:last-child{background:var(--ac);color:#fff}
+[data-theme=dark] #crumbs button:last-child{color:#12151d}
+#crumbs button:active{filter:brightness(.93)}
+#crumbs.enter button{animation:slide .3s ease-out backwards;animation-delay:calc(var(--i)*60ms)}
+@keyframes slide{from{opacity:0;transform:translateX(-12px)}}
 
 main{max-width:760px;margin:auto;padding:4px 16px}
 h2{font:italic 400 15px var(--serif);color:var(--mut);margin:18px 0 8px;display:flex;align-items:center;gap:10px}
@@ -295,15 +302,14 @@ function render(){
   document.title=settings.name;$('title').textContent=deep?byId(dir).title:settings.name;
   $('up').hidden=!deep;$('add').hidden=!(gh&&lib);$('q').hidden=!lib;
   $('crumbs').hidden=!deep||!!q;
-  $('crumbs').replaceChildren(...chain(dir).flatMap((c,n)=>{const b=el('button','',c.title);b.onclick=()=>go(c.id);return n?[el('span','','›'),b]:[b]}));
-  $('crumbs').scrollLeft=9999;
+  $('crumbs').replaceChildren(...chain(dir).map((c,n)=>{const b=el('button','',c.title);b.style.setProperty('--c','var(--s'+(n%4+1)+')');b.style.setProperty('--i',n);b.onclick=()=>go(c.id);return b}));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   $('flinks').replaceChildren(...(tab==='social'?[]:links()));
   $('list').replaceChildren(...(tab==='social'?socialView():tab==='account'?accountView():libraryView(q)));
   /* animatsiya faqat boshqa boʻlimga oʻtilganda takrorlanadi */
   const key=tab+'/'+dir+'/'+items.length,list=$('list');
   list.querySelectorAll('.folder,.item.file').forEach((n,i)=>n.style.setProperty('--i',Math.min(i,10)));
-  if(key!==shown){shown=key;list.classList.remove('enter');void list.offsetWidth;list.classList.add('enter');clearTimeout(list.t);list.t=setTimeout(()=>list.classList.remove('enter'),1100)}
+  if(key!==shown){shown=key;$('crumbs').classList.remove('enter');void $('crumbs').offsetWidth;$('crumbs').classList.add('enter');list.classList.remove('enter');void list.offsetWidth;list.classList.add('enter');clearTimeout(list.t);list.t=setTimeout(()=>{list.classList.remove('enter');$('crumbs').classList.remove('enter')},1100)}
 }
 function libraryView(q){
   const pool=q?items.filter(x=>x.title.toLowerCase().includes(q)):children(dir);

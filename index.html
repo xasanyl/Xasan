@@ -109,6 +109,21 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;st
 #pages pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.55 monospace}
 a.wide{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .sheet a.wide{margin:0;padding:10px 14px;flex:none}
+/* ===== fayl kartochkalari: har turning oʻz rangi ===== */
+.item.file{--t:#64748b;border:1px solid color-mix(in srgb,var(--t) 24%,var(--card));border-radius:16px;padding:12px;margin-bottom:10px;
+  background:linear-gradient(105deg,color-mix(in srgb,var(--t) 13%,var(--card)),var(--card) 68%);transition:transform .15s,box-shadow .15s}
+.item.file.k-html{--t:#3b79d8}.item.file.k-pdf{--t:#e0584b}.item.file.k-image{--t:#2a9d6f}.item.file.k-video,.item.file.k-audio{--t:#8a63d2}.item.file.k-office{--t:#168c9c}.item.file.k-text{--t:#c98a14}
+.item.file:hover{box-shadow:0 6px 16px color-mix(in srgb,var(--t) 22%,transparent)}
+.item.file:active{transform:scale(.97);background:color-mix(in srgb,var(--t) 16%,var(--card))}
+.doc{position:relative;flex:none;width:44px;height:52px;border-radius:9px 15px 9px 9px;background:var(--t);color:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:10px;font-weight:800;letter-spacing:.03em;box-shadow:0 4px 10px color-mix(in srgb,var(--t) 35%,transparent);transition:transform .2s}
+.doc::before{content:"";position:absolute;top:0;right:0;width:14px;height:14px;background:#ffffff73;border-radius:0 13px 0 8px}
+.doc::after{content:"";position:absolute;left:9px;right:14px;top:14px;height:12px;background:repeating-linear-gradient(#ffffffb3 0 2px,transparent 2px 5px)}
+.item.file:hover .doc,.item.file:active .doc{transform:rotate(-6deg) scale(1.06)}
+.item.file .info b{font:700 16px/1.35 var(--serif);color:color-mix(in srgb,var(--t) 42%,var(--ink))}
+/* boʻlim ochilganda kartochkalar birin-ketin chiqadi */
+.enter .folder,.enter .item.file{animation:rise .38s cubic-bezier(.2,.8,.3,1.2) backwards;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0ms!important;transition:none!important}#busy i{animation-duration:1.6s!important}}
 </style>
 </head>
 <body>
@@ -269,10 +284,11 @@ function folderTile(d,n){
   if(gh)t.append(moreBtn(d));t.onclick=()=>go(d.id);return t;
 }
 function fileRow(d,showPath){
-  const i=el('div','item'),inf=el('div','info');
+  const i=el('div','item file k-'+kind(d.type)),inf=el('div','info');
   inf.append(el('b','',d.title),el('small','',showPath?pathName(parentOf(d)):size(d.size||0)));
-  i.append(el('span','tag '+d.type,d.type.slice(0,5).toUpperCase()),inf);if(gh)i.append(moreBtn(d));i.onclick=()=>withData(d,openDoc);return i;
+  i.append(el('span','doc',d.type.slice(0,4).toUpperCase()),inf);if(gh)i.append(moreBtn(d));i.onclick=()=>withData(d,openDoc);return i;
 }
+let shown='';
 function render(){
   if(!byId(dir))dir=isLib()?tab:'huquq';
   const lib=isLib(),q=lib?$('q').value.trim().toLowerCase():'',deep=lib&&dir!==tab;
@@ -284,6 +300,10 @@ function render(){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   $('flinks').replaceChildren(...(tab==='social'?[]:links()));
   $('list').replaceChildren(...(tab==='social'?socialView():tab==='account'?accountView():libraryView(q)));
+  /* animatsiya faqat boshqa boʻlimga oʻtilganda takrorlanadi */
+  const key=tab+'/'+dir+'/'+items.length,list=$('list');
+  list.querySelectorAll('.folder,.item.file').forEach((n,i)=>n.style.setProperty('--i',Math.min(i,10)));
+  if(key!==shown){shown=key;list.classList.remove('enter');void list.offsetWidth;list.classList.add('enter');clearTimeout(list.t);list.t=setTimeout(()=>list.classList.remove('enter'),1100)}
 }
 function libraryView(q){
   const pool=q?items.filter(x=>x.title.toLowerCase().includes(q)):children(dir);

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ochilmoqda…</title></head>
+<body><p>Yuklanmoqda…</p>
+<script>
+/* HTML qoʻllanmani brauzerda toʻliq sahifa qilib ochadi, masshtabni oʻzgartirishga ruxsat beradi */
+(async()=>{
+  const f=new URLSearchParams(location.search).get('f')||'';
+  try{
+    if(!/^docs\/[A-Za-z0-9_-]+\.html$/.test(f))throw 0;
+    const r=await fetch(f);if(!r.ok)throw 0;
+    const d=new DOMParser().parseFromString(await r.text(),'text/html'),m=d.querySelector('meta[name="viewport"]');
+    if(m)m.setAttribute('content','width=device-width,initial-scale=1,minimum-scale=0.25,maximum-scale=10,user-scalable=yes');
+    document.open();document.write('<!DOCTYPE html>'+d.documentElement.outerHTML);document.close();
+  }catch(e){document.body.textContent='Fayl ochilmadi. Yangi yuklangan boʻlsa, bir necha daqiqadan keyin qayta urinib koʻring.'}
+})();
+</script>
+</body></html>

@@ -137,6 +137,9 @@ a.wide{display:block;text-decoration:none;color:var(--ink);border:1px solid var(
 .enter .folder,.enter .item.file{animation:rise .38s cubic-bezier(.2,.8,.3,1.2) backwards;animation-delay:calc(var(--i,0)*55ms)}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0ms!important;transition:none!important}#busy i{animation-duration:1.6s!important}}
+.lock{text-align:center;padding:28px 18px}
+.lock svg{width:44px;height:44px;margin:0 auto 10px;fill:none;stroke:var(--ac);stroke-width:1.6;stroke-linecap:round}
+.lock .main{margin-top:14px;padding:12px 26px}
 </style>
 </head>
 <body>
@@ -154,10 +157,12 @@ a.wide{display:block;text-decoration:none;color:var(--ink);border:1px solid var(
   <button data-tab="huquq"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg>Huquq</button>
   <button data-tab="fanlar"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.500-5-2-9-1.500V18c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500V4.500c-4-.5-7 0-9 1.500zM12 6v13.500"/></svg>Fanlar</button>
   <button data-tab="social"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="6" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="M8.300 10.900l7.400-3.800M8.300 13.100l7.400 3.800"/></svg>Tarmoqlar</button>
+  <button data-tab="private"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Shaxsiy</button>
   <button data-tab="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.500 4-6 8-6s7 1.500 8 6"/></svg>Akkaunt</button>
 </nav>
 <button id="add" class="main" hidden>＋ Qoʻshish</button>
 <input type="file" id="pick" multiple hidden>
+<input type="file" id="ppick" multiple hidden>
 <input type="file" id="swap" hidden>
 
 <section class="screen" id="view" hidden>
@@ -212,7 +217,7 @@ const pathName=id=>chain(id).map(x=>x.title).join(' / ');
 const state=extra=>({f:dir,tab,...extra});
 function go(id){if(id===dir)return;dir=id;history.pushState(state({up:1}),'');$('q').value='';render();scrollTo(0,0)}
 function showTab(t){const root=isSection(t)?t:dir;if(t===tab&&root===dir)return;tab=t;dir=root;history.pushState(state(),'');$('q').value='';render();scrollTo(0,0)}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{showTab(b.dataset.tab);if(b.dataset.tab==='private'&&!vault)enterPrivate()});
 $('up').onclick=()=>{if(history.state&&history.state.up&&history.state.f===dir)history.back();else go(parentOf(byId(dir)))};
 
 /* ---------- GitHub (faqat egasi) ---------- */
@@ -247,7 +252,7 @@ async function loadSettings(){
     settings={...DEFAULTS,...data}}catch(e){}
 }
 async function removeFile(path){
-  try{const f=(await(await api('/contents/docs')).json()).find(x=>x.path===path);
+  try{const f=(await(await api('/contents/'+path.split('/')[0])).json()).find(x=>x.path===path);
     if(f)await api('/contents/'+path,{method:'DELETE',body:JSON.stringify({message:'Eski fayl oʻchirildi',sha:f.sha})})}catch(e){}
 }
 /* id mavjud boʻlsa almashtiradi, boʻlmasa yangi yozuv qoʻshadi */
@@ -306,14 +311,15 @@ function render(){
   if(!byId(dir))dir=isLib()?tab:'huquq';
   const lib=isLib(),q=lib?$('q').value.trim().toLowerCase():'',deep=lib&&dir!==tab;
   document.title=settings.name;$('title').textContent=deep?byId(dir).title:settings.name;
-  $('up').hidden=!deep;$('add').hidden=!(gh&&lib);$('q').hidden=!lib;
+  if(tab!=='private')vault=null;
+  $('up').hidden=!deep;$('add').hidden=!(gh&&(lib||tab==='private'&&vault));$('q').hidden=!lib;
   $('crumbs').hidden=!deep||!!q;
   $('crumbs').replaceChildren(...chain(dir).map((c,n)=>{const b=el('button','',c.title);b.style.setProperty('--c','color-mix(in srgb,'+(n?color(c):'var(--ac)')+' 28%,var(--card))');b.style.setProperty('--i',n);b.onclick=()=>go(c.id);return b}));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   $('flinks').replaceChildren(...(tab==='social'?[]:links()));
-  $('list').replaceChildren(...(tab==='social'?socialView():tab==='account'?accountView():libraryView(q)));
+  $('list').replaceChildren(...(tab==='social'?socialView():tab==='account'?accountView():tab==='private'?privateView():libraryView(q)));
   /* animatsiya faqat boshqa boʻlimga oʻtilganda takrorlanadi */
-  const key=tab+'/'+dir+'/'+items.length,list=$('list');
+  const key=tab+'/'+dir+'/'+items.length+'/'+(vault?vault.files.length:'-'),list=$('list');
   list.querySelectorAll('.folder,.item.file').forEach((n,i)=>n.style.setProperty('--i',Math.min(i,10)));
   if(key!==shown){shown=key;$('crumbs').classList.remove('enter');void $('crumbs').offsetWidth;$('crumbs').classList.add('enter');list.classList.remove('enter');void list.offsetWidth;list.classList.add('enter');clearTimeout(list.t);list.t=setTimeout(()=>{list.classList.remove('enter');$('crumbs').classList.remove('enter')},1100)}
 }
@@ -357,13 +363,139 @@ function socialForm(i){
   sheet(nodes);
 }
 
+/* ---------- shaxsiy fayllar (parol bilan shifrlanadi) ----------
+   Sayt ochiq boʻlgani uchun fayllar va ularning nomlari GitHubʼga faqat shifrlangan holda yuboriladi (AES-GCM).
+   Kalit paroldan PBKDF2 orqali olinadi; parol hech qayerda saqlanmaydi. */
+let vault=null;
+const ITER=600000,MINPASS=8;
+const bytes64=s=>Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+async function derive(pass,salt,iter){
+  const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass.normalize()),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes64(salt),iterations:iter,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function seal(key,data){const iv=rnd(12),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data)),out=new Uint8Array(12+ct.length);out.set(iv);out.set(ct,12);return out}
+const unseal=(key,u)=>crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},key,u.subarray(12));
+async function readBox(){
+  if(gh){try{const j=await(await api('/contents/vault.json')).json();return{sha:j.sha,box:JSON.parse(dec(j.content))}}catch(e){if(e.status===404)return null;throw e}}
+  const r=await fetch('vault.json',{cache:'no-store'});if(r.status===404)return null;if(!r.ok)throw new Error(r.status);return{box:await r.json()};
+}
+async function openBox(box,pass){
+  const key=await derive(pass,box.salt,box.iter);
+  let plain;try{plain=await unseal(key,bytes64(box.box))}catch(e){throw new Error('Parol notoʻgʻri')}
+  return{key,salt:box.salt,iter:box.iter,files:JSON.parse(new TextDecoder().decode(plain)).files};
+}
+async function writeBox(v,files,sha){
+  const data=await seal(v.key,new TextEncoder().encode(JSON.stringify({files})));
+  const box={v:1,salt:v.salt,iter:v.iter,box:await to64(new Blob([data]))};
+  await api('/contents/vault.json',{method:'PUT',body:JSON.stringify({message:'Shaxsiy boʻlim yangilandi',sha,content:await to64(new Blob([JSON.stringify(box)]))})});
+}
+async function newVault(pass){const salt=await to64(new Blob([rnd(16)]));return{key:await derive(pass,salt,ITER),salt,iter:ITER,files:[]}}
+async function putSecret(key,data){
+  const path='shaxsiy/'+uid()+uid()+'.bin';
+  await api('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'Shaxsiy boʻlim yangilandi',content:await to64(new Blob([await seal(key,data)]))})});
+  return path;
+}
+async function getSecret(key,path){
+  const r=gh?await api('/contents/'+path,{headers:{Accept:'application/vnd.github.raw+json'}}):await ok(fetch(path));
+  return unseal(key,new Uint8Array(await r.arrayBuffer()));
+}
+/* roʻyxatni eng yangi holatidan oʻzgartirish */
+async function changePrivate(v,fn){
+  const cur=await readBox();
+  if(!cur||cur.box.salt!==v.salt)throw new Error('Parol boshqa joyda almashtirilgan. Boʻlimga qayta kiring.');
+  const files=fn(JSON.parse(new TextDecoder().decode(await unseal(v.key,bytes64(cur.box.box)))).files);
+  await writeBox(v,files,cur.sha);v.files=files;render();
+}
+function passInput(hint){const i=el('input');i.type='password';i.placeholder=hint;i.autocomplete='off';return i}
+function checkNew(a,b){if(a.value.length<MINPASS){toast('Parol kamida '+MINPASS+' ta belgidan iborat boʻlsin');return false}if(a.value!==b.value){toast('Parollar bir xil emas');return false}return true}
+async function enterPrivate(){
+  try{
+    const cur=await readBox();if(tab!=='private'||vault)return;
+    if(!cur){if(gh)createForm();return}
+    const p=passInput('Parol');
+    const enter=async()=>{progress('Tekshirilmoqda…');try{const v=await openBox(cur.box,p.value);closeSheet();if(tab==='private'){vault=v;render()}}catch(e){toast(e.message)}$('busy').hidden=true};
+    p.onkeydown=e=>{if(e.key==='Enter')enter()};
+    sheet([el('b','','Shaxsiy boʻlim paroli'),p,btn('Kirish',enter,'main')]);p.focus();
+  }catch(e){toast('Boʻlimni ochib boʻlmadi. Internetni tekshiring.')}
+}
+function createForm(){
+  const a=passInput('Yangi parol (kamida '+MINPASS+' ta belgi)'),b=passInput('Parolni takrorlang');
+  sheet([el('b','','Shaxsiy boʻlimga parol qoʻying'),el('small','','Parolni yodda saqlang: unutilsa, fayllarni hech kim ocha olmaydi.'),a,b,btn('Saqlash',()=>{
+    if(!checkNew(a,b))return;const pass=a.value;closeSheet();
+    run(async()=>{if(await readBox())throw new Error('Parol allaqachon qoʻyilgan');const v=await newVault(pass);await writeBox(v,[]);if(tab==='private'){vault=v;render()}},'Parol qoʻyildi')},'main')]);
+}
+/* yangi parolda hamma fayl qaytadan shifrlanadi; oxirigacha yetmasa, eski parol oʻz kuchida qoladi */
+function changePassForm(){
+  if(!gh)return;
+  const o=passInput('Hozirgi parol'),a=passInput('Yangi parol (kamida '+MINPASS+' ta belgi)'),b=passInput('Yangi parolni takrorlang');
+  sheet([el('b','','Shaxsiy boʻlim parolini almashtirish'),o,a,b,btn('Almashtirish',()=>{
+    if(!checkNew(a,b))return;const oldPass=o.value,pass=a.value;closeSheet();
+    run(async()=>{
+      const cur=await readBox();if(!cur)throw new Error('Hali parol qoʻyilmagan. «Shaxsiy» boʻlimiga kiring.');
+      const was=await openBox(cur.box,oldPass),v=await newVault(pass),files=[];
+      for(const [n,f] of was.files.entries()){progress('Qayta shifrlanmoqda '+(n+1)+'/'+was.files.length);files.push({...f,file:await putSecret(v.key,await getSecret(was.key,f.file))})}
+      const now=await readBox();if(now.sha!==cur.sha)throw new Error('Roʻyxat shu orada oʻzgardi, qayta urinib koʻring');
+      await writeBox(v,files,now.sha);v.files=files;vault=tab==='private'?v:null;render();
+      for(const f of was.files)await removeFile(f.file);
+    },'Parol almashtirildi')},'main')]);
+}
+function resetForm(){
+  if(!gh)return;
+  sheet([el('b','','Parol unutilgan boʻlsa'),el('div','','Shaxsiy fayllarning hammasi oʻchadi, keyin yangi parol qoʻyasiz. Buni ortga qaytarib boʻlmaydi.'),
+    btn('Ha, hammasini oʻchirish',()=>{closeSheet();run(async()=>{
+      const cur=await readBox();if(cur)await api('/contents/vault.json',{method:'DELETE',body:JSON.stringify({message:'Shaxsiy boʻlim tozalandi',sha:cur.sha})});
+      let list=[];try{list=await(await api('/contents/shaxsiy')).json()}catch(e){if(e.status!==404)throw e}
+      for(const f of list)await removeFile(f.path);
+      vault=null;render()},'Tozalandi. «Shaxsiy» boʻlimiga kirib yangi parol qoʻying.')},'danger'),btn('Bekor qilish',closeSheet)]);
+}
+function privateView(){
+  const out=[el('h2','','Shaxsiy fayllar')];
+  if(!vault){
+    const c=el('div','card lock');const icon=el('div');icon.innerHTML=document.querySelector('nav [data-tab="private"] svg').outerHTML;
+    c.append(icon,el('b','','Boʻlim qulflangan'),el('small','','Fayllarni koʻrish uchun parol kerak.'),el('div'),btn('Parolni kiritish',async()=>{if(!(await readBox().catch(()=>0))&&!gh)return toast('Shaxsiy boʻlim hali sozlanmagan');enterPrivate()},'main'));
+    return[...out,c];
+  }
+  if(!vault.files.length)out.push(el('div','empty',gh?'Boʻlim boʻsh. «＋ Qoʻshish» orqali fayl joylang.':'Hozircha fayl yoʻq.'));
+  [...vault.files].sort(order).forEach(f=>{
+    const row=el('div','item file k-'+kind(f.type)),inf=el('div','info');
+    inf.append(el('b','',f.title),el('small','',size(f.size)));row.append(el('span','doc',f.type.slice(0,4).toUpperCase()),inf);
+    if(gh){const m=el('button','more','⋮');m.onclick=e=>{e.stopPropagation();privateActions(f)};row.append(m)}
+    row.onclick=()=>openPrivate(f);out.push(row)});
+  out.push(btn('Boʻlimni qulflash',()=>{vault=null;render()},'wide'));
+  return out;
+}
+async function openPrivate(f){
+  const v=vault;progress('Ochilmoqda…');
+  try{const plain=await getSecret(v.key,f.file);if(vault===v)openDoc({title:f.title,type:f.type,priv:true,data:isText(f)?new TextDecoder().decode(plain):plain})}
+  catch(e){toast('Ochilmadi. Yangi yuklangan boʻlsa, bir necha daqiqadan keyin urinib koʻring.')}
+  $('busy').hidden=true;
+}
+function privateActions(f){
+  const v=vault;
+  sheet([el('b','',f.title),
+    btn('Nomini oʻzgartirish',()=>ask('Yangi nom',f.title,title=>run(()=>changePrivate(v,l=>l.map(x=>x.id===f.id?{...x,title}:x)),'Saqlandi'))),
+    btn('Oʻchirish',()=>sheet([el('b','','«'+f.title+'» oʻchirilsinmi?'),btn('Ha, oʻchirilsin',()=>{closeSheet();run(async()=>{await changePrivate(v,l=>l.filter(x=>x.id!==f.id));await removeFile(f.file)},'Oʻchirildi')},'danger'),btn('Bekor qilish',closeSheet)]),'danger')]);
+}
+$('ppick').onchange=e=>{const picked=[...e.target.files],v=vault;e.target.value='';if(!v)return toast('Boʻlim qulflandi, parolni qayta kiriting');
+  run(async()=>{for(const [n,f] of picked.entries()){
+    progress('Shifrlab yuklanmoqda '+(n+1)+'/'+picked.length+': '+f.name);if(f.size>25*1048576)throw new Error('Fayl 25 MB dan katta');
+    const file=await putSecret(v.key,await f.arrayBuffer());
+    await changePrivate(v,l=>[...l,{id:uid(),title:f.name.replace(/\.[a-z0-9]{1,8}$/i,''),type:ext(f.name),size:f.size,file}])}},picked.length+' ta fayl yuklandi')};
+/* ilova 5 daqiqadan uzoq yopib turilsa, boʻlim qulflanadi */
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();return}
+  if(vault&&Date.now()-hiddenAt>3e5){vault=null;if(cur&&cur.priv&&!$('view').hidden){closeView();history.back()}closeSheet();render()}});
+
 /* ---------- akkaunt ---------- */
 function accountView(){
   const dark=document.documentElement.dataset.theme==='dark',card=el('div','card');
   card.append(el('b','',gh?'Egasi rejimi':'Mehmon'),el('small','',gh?'Qoʻshish, tahrirlash va oʻchirish yoqilgan · '+gh.repo:'Qoʻllanmalarni oʻqishingiz mumkin.'));
   const out=[el('h2','','Akkaunt'),card];
   if(gh)out.push(btn('Ilova nomini oʻzgartirish',()=>ask('Ilova nomi',settings.name,name=>run(async()=>{await changeSettings(s=>(s.name=name,s));await renameManifest(name)},'Nomi oʻzgartirildi')),'wide'),
-    btn('Ijtimoiy tarmoq havolalari',()=>showTab('social'),'wide'));
+    btn('Ijtimoiy tarmoq havolalari',()=>showTab('social'),'wide'),
+    btn('Shaxsiy boʻlim parolini almashtirish',changePassForm,'wide'),
+    btn('Shaxsiy parolni unutdim',resetForm,'wide'));
   out.push(btn(dark?'Yorugʻ rejim':'Tungi rejim',()=>{setTheme(dark?'light':'dark');render()},'wide'));
   out.push(gh?btn('Chiqish (kalitni shu telefondan oʻchirish)',()=>{try{localStorage.removeItem('qm-owner')}catch(e){}gh=null;refresh()},'wide danger'):btn('Egasi uchun kirish',loginForm,'wide'));
   return out;
@@ -381,7 +513,7 @@ function ask(label,value,done){
   const i=el('input');i.value=value;const save=()=>{const v=i.value.trim();if(v){closeSheet();done(v)}};
   i.onkeydown=e=>{if(e.key==='Enter')save()};sheet([el('b','',label),i,btn('Saqlash',save,'main')]);i.focus();i.select();
 }
-$('add').onclick=()=>{const here=dir;sheet([el('b','',pathName(here)),
+$('add').onclick=()=>{if(tab==='private')return $('ppick').click();const here=dir;sheet([el('b','',pathName(here)),
   btn('Yangi papka',()=>ask('Papka nomi','',title=>run(()=>changeManifest(l=>[...l,{id:uid(),type:'folder',title,parent:here}],'Yangi papka'),'Papka yaratildi'))),
   btn('Fayl yuklash (istalgan turdagi)',()=>{closeSheet();$('pick').click()})])};
 $('pick').onchange=e=>{const files=[...e.target.files],here=dir;e.target.value='';run(async()=>{
@@ -430,7 +562,7 @@ const fileName=d=>d.title.replace(/[\\/:*?"<>|]+/g,' ').trim()+'.'+d.type;
 function openDoc(d){
   cur=d;zoom=1;$('view').hidden=false;$('vtitle').textContent=d.title;history.pushState(state({v:1}),'');
   const k=kind(d.type),h=k==='html',box=$('pages');$('frame').hidden=!h;box.hidden=h;box.replaceChildren();box.scrollTop=0;
-  $('vedit').hidden=!(isText(d)&&gh);$('zin').hidden=$('zout').hidden=!['html','pdf','image','text'].includes(k);
+  $('vedit').hidden=!(isText(d)&&gh&&!d.priv);$('zin').hidden=$('zout').hidden=!['html','pdf','image','text'].includes(k);
   if(h)return showHtml(d.data);if(k==='pdf')return showPdf(d);
   if(k==='text')return box.append(el('pre','',d.data));
   if(k==='image'||k==='video'||k==='audio'){const m=el(k==='image'?'img':k);blobUrl=URL.createObjectURL(fileBlob(d));m.src=blobUrl;m.alt=d.title;if(k!=='image')m.controls=true;if(k!=='audio')m.style.width='100%';return box.append(m)}
@@ -438,9 +570,10 @@ function openDoc(d){
 }
 /* tashqi vositalar: brauzer, boshqa ilova, yuklab olish */
 function openOptions(d){
-  const k=kind(d.type),abs=new URL(d.file,location.href).href,out=[];
+  const k=kind(d.type),abs=new URL(d.file||'',location.href).href,out=[];
   const a=(t,href)=>{const x=el('a','wide',t);x.href=href;x.target='_blank';x.rel='noopener';x.onclick=()=>setTimeout(closeSheet);return x};
-  if(k==='office')out.push(a('Onlayn koʻrish (Microsoft Office)','https://view.officeapps.live.com/op/view.aspx?src='+encodeURIComponent(abs)));
+  if(d.priv){}
+  else if(k==='office')out.push(a('Onlayn koʻrish (Microsoft Office)','https://view.officeapps.live.com/op/view.aspx?src='+encodeURIComponent(abs)));
   else if(k!=='other')out.push(a('Brauzerda ochish',k==='html'?'ochish.html?f='+encodeURIComponent(d.file):d.file));
   const file=new File([fileBlob(d)],fileName(d),{type:fileBlob(d).type});
   if(navigator.canShare&&navigator.canShare({files:[file]}))out.push(btn('Boshqa ilovada ochish yoki yuborish',()=>{closeSheet();navigator.share({files:[file]}).catch(e=>{if(e.name!=='AbortError'){download(d);}})},'wide'));
@@ -448,7 +581,7 @@ function openOptions(d){
   return out;
 }
 function download(d){const x=el('a');x.href=URL.createObjectURL(fileBlob(d));x.download=fileName(d);document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(x.href),60000);toast('Yuklanmoqda. «Yuklamalar» papkasini tekshiring.')}
-$('vopen').onclick=()=>sheet([el('b','',cur.title),...openOptions(cur),...(gh?[el('small','','Yangi yuklangan fayl brauzerda bir necha daqiqadan keyin ochiladi.')]:[])]);
+$('vopen').onclick=()=>sheet([el('b','',cur.title),...openOptions(cur),...(gh&&!cur.priv?[el('small','','Yangi yuklangan fayl brauzerda bir necha daqiqadan keyin ochiladi.')]:[])]);
 function applyZoom(){const doc=$('frame').contentDocument;if(doc&&doc.documentElement)doc.documentElement.style.zoom=zoom}
 function showHtml(src){
   const old=$('frame'),f=old.cloneNode();old.replaceWith(f);f.hidden=false;

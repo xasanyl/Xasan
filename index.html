@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Qoʻllanmalarim</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" id="fav" href="icon-192.png">
+<link rel="apple-touch-icon" id="touch" href="icon-192.png">
 <meta name="theme-color" content="#fcfdff">
 <style>
 /* ===== RANGLAR: dizaynni oʻzgartirish uchun shu yerdan boshlang ===== */
@@ -36,6 +38,15 @@ header{max-width:760px;margin:auto;padding:calc(16px + env(safe-area-inset-top))
 .name{flex:1;min-width:0}
 h1{font:700 25px/1.15 var(--serif);overflow-wrap:anywhere}
 .sign{font:italic 14px var(--serif);color:var(--ac);margin-top:3px}
+/* profil rasmi: sayt belgisi ham shu rasm */
+.avatar{position:relative;flex:none;width:54px;height:54px;padding:2px;border-radius:50%;border:2px solid var(--s1)}
+.avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.avatar.own::after{content:"✎";position:absolute;right:-4px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--ac);color:#fff;font:11px/20px system-ui;text-align:center}
+.bigface{width:min(240px,66vw);aspect-ratio:1;margin:6px auto;border-radius:50%;object-fit:cover;border:3px solid var(--s1)}
+.crop{position:relative;margin:0 auto;border-radius:18px;overflow:hidden;background:#000;touch-action:none;cursor:grab}
+.crop canvas{display:block}
+.crop::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 200px #0008;pointer-events:none}
+.sbody input[type=range]{padding:0;border:0;background:none;accent-color:var(--ac)}
 .rule{border-top:3px solid var(--s1);border-bottom:1px solid var(--line);height:6px;margin:12px 0}
 input,select{width:100%;padding:11px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
 /* yoʻl koʻrsatkichi: ichma-ich boʻlimlar strelka shaklida */
@@ -100,6 +111,24 @@ textarea{flex:1;width:100%;border:0;padding:10px;background:var(--card);font:13p
 .sbody input{padding:15px 18px;background:var(--card);border-radius:16px;font-size:17px}
 .sbody>button{padding:14px 18px;border-radius:16px}
 .sbody>small{color:var(--mut);line-height:1.5;text-align:center}
+/* ===== harfli parol: butun ekranli klaviatura ===== */
+.sheet:not([hidden])~#toast{top:calc(76px + env(safe-area-inset-top));bottom:auto}
+.sheet.typing{display:flex;flex-direction:column}
+.sheet.typing #sbox{flex:1 0 auto;display:flex;flex-direction:column}
+.sheet.typing .sbody{flex:1;width:100%;max-width:560px;padding:16px 16px 0}
+.typing .pinicon{width:58px;height:58px}
+.typing .pinicon svg{width:28px;height:28px}
+.field{display:flex;align-items:center;gap:8px;min-height:58px;padding:6px 6px 6px 18px;border:2px solid var(--ac);border-radius:16px;background:var(--card)}
+.field span{flex:1;min-width:0;font:700 22px/1.3 monospace;letter-spacing:.08em;overflow-wrap:anywhere}
+.field span.ph{font:15px system-ui;letter-spacing:0;color:var(--mut)}
+.sheet .field button{flex:none;border:0;background:none;color:var(--ac);font-weight:600;font-size:14px;padding:8px 10px}
+.kb{margin:auto -16px 0;padding:10px 4px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;background:var(--acbg);border-radius:20px 20px 0 0}
+.keyrow{display:flex;gap:5px;justify-content:center}
+.sheet .kb button{flex:1 1 0;min-width:0;max-width:54px;height:50px;padding:0;justify-content:center;border-radius:10px;font:500 21px system-ui,sans-serif;box-shadow:0 1px 2px #0002;user-select:none;touch-action:manipulation}
+.sheet .kb button:active{transform:scale(.92);background:var(--s1)}
+.sheet .kb button.fn{flex-grow:1.5;max-width:76px;font-size:16px;font-weight:700}
+.sheet .kb button.space{flex-grow:5;max-width:none;font-size:14px;color:var(--mut)}
+.sheet .kb button.on,.sheet .kb button.okkey{background:var(--ac);border-color:var(--ac);color:#fff}
 /* ===== raqamli parol sahifasi ===== */
 .pinicon{width:74px;height:74px;margin:4px auto 0;border-radius:50%;background:var(--acbg);display:grid;place-items:center}
 .pinicon svg{width:36px;height:36px;fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round}
@@ -165,6 +194,7 @@ a.wide{display:block;text-decoration:none;color:var(--ink);border:1px solid var(
 <body>
 <header>
   <div class="row"><button class="ib" id="up" aria-label="Orqaga" hidden>←</button>
+    <button class="avatar" id="avatar" aria-label="Profil rasmi"><img alt=""></button>
     <div class="name"><h1 id="title">Qoʻllanmalarim</h1><div class="sign">© Xasan Yoʻlchiyev</div></div>
     <button class="ib" id="reload" aria-label="Yangilash">↻</button></div>
   <div class="rule"></div>
@@ -184,6 +214,7 @@ a.wide{display:block;text-decoration:none;color:var(--ink);border:1px solid var(
 <input type="file" id="pick" multiple hidden>
 <input type="file" id="ppick" multiple hidden>
 <input type="file" id="swap" hidden>
+<input type="file" id="avpick" accept="image/*" hidden>
 
 <section class="screen" id="view" hidden>
   <div class="bar"><button id="back">←</button><span id="vtitle"></span><button id="zout">−</button><button id="zin">＋</button><button id="vedit">✎</button><button id="vopen" class="main">Ochish ↗</button></div>
@@ -298,7 +329,7 @@ async function refresh(manual){
   try{
     await loadSettings();
     items=gh?(await readManifest()).list:await(await ok(fetch('docs.json',{cache:'no-store'}))).json();
-    render();if(manual)toast('Yangilandi');
+    render();syncFace();if(manual)toast('Yangilandi');
     if(!gh)precache();
   }catch(e){
     if(gh){const t=gh;gh=null;await refresh();gh=t;render();toast('Egasi rejimi: '+e.message);return}
@@ -331,6 +362,7 @@ function render(){
   if(!byId(dir))dir=isLib()?tab:'huquq';
   const lib=isLib(),q=lib?$('q').value.trim().toLowerCase():'',deep=lib&&dir!==tab;
   document.title=settings.name;$('title').textContent=deep?byId(dir).title:settings.name;
+  showFace();
   if(tab!=='private')vault=null;
   $('up').hidden=!deep;$('add').hidden=!(gh&&(lib||tab==='private'&&vault));$('q').hidden=!lib;
   $('crumbs').hidden=!deep||!!q;
@@ -427,25 +459,56 @@ async function changePrivate(v,fn){
   const files=fn(JSON.parse(new TextDecoder().decode(await unseal(v.key,bytes64(cur.box.box)))).files);
   await writeBox(v,files,cur.sha);v.files=files;render();
 }
-/* parol sahifasi: asosan raqamli klaviatura, xohlasa harfli parol ham kiritish mumkin */
+/* parol sahifasi: raqamli yoki harfli, ikkalasi ham toʻliq ekranli klaviatura bilan */
+let padMode='num';
 function askPass(title,hint,done){
-  let val='';
-  const icon=el('div','pinicon'),dots=el('div','dots'),pad=el('div','pad'),note=el('small','',hint);
+  let val='',shown=false,shift=0,sym=false;
+  const icon=el('div','pinicon'),note=el('small','',hint),field=el('div'),keys=el('div'),swap=btn('',()=>{padMode=padMode==='num'?'abc':'num';val='';shift=0;sym=false;build()},'plain');
   icon.innerHTML=document.querySelector('nav [data-tab="private"] svg').outerHTML;
-  const draw=()=>{dots.replaceChildren(...(val?[...val].map(()=>el('i')):[el('span','','Raqamlarni kiriting')]));dots.title=val.length+' ta raqam'};
+  const draw=()=>{
+    if(padMode==='num'){field.className='dots';field.replaceChildren(...(val?[...val].map(()=>el('i')):[el('span','','Raqamlarni kiriting')]));field.title=val.length+' ta raqam';return}
+    const text=el('span',val?'':'ph',val?(shown?val:'•'.repeat(val.length)):'Parolni yozing');
+    const eye=btn(shown?'Yashirish':'Koʻrsatish',()=>{shown=!shown;draw()});eye.type='button';
+    field.className='field';field.title='';field.replaceChildren(text,eye);
+  };
   const send=()=>{if(!val)return toast('Parolni kiriting');const v=val;val='';draw();done(v)};
-  const press=k=>{if(k==='⌫')val=val.slice(0,-1);else if(k==='✓')return send();else if(val.length<32)val+=k;draw()};
-  for(const k of ['1','2','3','4','5','6','7','8','9','⌫','0','✓']){const b=el('button',k==='✓'?'okkey':'',k);b.type='button';b.setAttribute('aria-label',k==='⌫'?'Oʻchirish':k==='✓'?'Tasdiqlash':k);b.onclick=()=>press(k);pad.append(b)}
-  const letters=btn('Harfli parol kiritish',()=>{
-    const i=el('input');i.type='password';i.placeholder='Parol';i.autocomplete='off';
-    const ok=()=>{if(!i.value)return toast('Parolni kiriting');const v=i.value;i.value='';done(v)};
-    i.onkeydown=e=>{if(e.key==='Enter')ok()};sheet([el('b','',title),el('small','',hint),i,btn('Davom etish',ok,'main')]);i.focus()},'plain');
-  draw();sheet([el('b','',title),icon,note,dots,pad,letters]);
-  pad.press=press;
+  const add=ch=>{if(val.length<(padMode==='num'?32:64))val+=ch;draw()};
+  const back=()=>{val=val.slice(0,-1);draw()};
+  const key=(label,fn,cls,name)=>{const b=el('button',cls||'',label);b.type='button';if(name)b.setAttribute('aria-label',name);b.onclick=fn;return b};
+  const row=list=>{const r=el('div','keyrow');r.append(...list);return r};
+  const chars=list=>[...list].map(ch=>{const c=shift&&!sym?ch.toUpperCase():ch;return key(c,()=>{add(c);if(shift===1){shift=0;letters()}})});
+  const del=()=>key('⌫',back,'fn','Oʻchirish');
+  /* ⇧ bir marta bosilsa bitta katta harf, ikki marta bosilsa doimiy katta harf */
+  function letters(){
+    const up=key(shift===2?'⇪':'⇧',()=>{shift=(shift+1)%3;letters()},'fn'+(shift?' on':''),'Katta harf');
+    const last=[key(sym?'ABC':'#+=',()=>{sym=!sym;shift=0;letters()},'fn')];
+    if(sym)last.push(...chars('\\|~`'));
+    last.push(key('boʻsh joy',()=>add(' '),'space'),key('✓',send,'fn okkey','Tasdiqlash'));
+    keys.replaceChildren(...(sym
+      ?[row(chars('1234567890')),row(chars('!@#$%^&*()')),row(chars('-_=+[]{};:')),row([...chars('\'",.<>/?'),del()]),row(last)]
+      :[row(chars('1234567890')),row(chars('qwertyuiop')),row(chars('asdfghjkl')),row([up,...chars('zxcvbnm'),del()]),row(last)]));
+  }
+  function digits(){
+    keys.replaceChildren(...['1','2','3','4','5','6','7','8','9','⌫','0','✓'].map(k=>
+      key(k,()=>k==='⌫'?back():k==='✓'?send():add(k),k==='✓'?'okkey':'',k==='⌫'?'Oʻchirish':k==='✓'?'Tasdiqlash':k)));
+  }
+  function build(){
+    const num=padMode==='num';
+    swap.textContent=num?'Harfli parol kiritish':'Raqamli klaviaturaga qaytish';
+    keys.className=num?'pad keys':'kb keys';
+    sheet(num?[el('b','',title),icon,note,field,keys,swap]:[el('b','',title),icon,note,field,swap,keys]);
+    $('sheet').classList.toggle('typing',!num);
+    draw();num?digits():letters();
+  }
+  /* kompyuter klaviaturasidan yozish */
+  keys.typed=e=>{
+    if(e.key==='Backspace')back();else if(e.key==='Enter'){e.preventDefault();send()}
+    else if(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&(padMode==='abc'||/\d/.test(e.key))){e.preventDefault();add(e.key)}
+  };
+  build();
 }
-addEventListener('keydown',e=>{const pad=$('sheet').hidden?null:$('sbox').querySelector('.pad');if(!pad)return;
-  if(/^\d$/.test(e.key))pad.press(e.key);else if(e.key==='Backspace')pad.press('⌫');else if(e.key==='Enter'){e.preventDefault();pad.press('✓')}});
-const NEWHINT='Kamida '+MINPASS+' ta raqam. 12 ta va undan koʻpi ancha ishonchli. Tugʻilgan sana yoki telefon raqamini qoʻymang.';
+addEventListener('keydown',e=>{const keys=$('sheet').hidden?null:$('sbox').querySelector('.keys');if(keys)keys.typed(e)});
+const NEWHINT='Kamida '+MINPASS+' ta raqam yoki harf. 12 ta va undan koʻpi ancha ishonchli. Tugʻilgan sana yoki telefon raqamini qoʻymang.';
 /* yangi parolni ikki marta soʻraydi */
 function askNew(done){
   askPass('Yangi parol',NEWHINT,a=>{
@@ -529,12 +592,76 @@ let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();return}
   if(vault&&Date.now()-hiddenAt>3e5){vault=null;if(cur&&cur.priv&&!$('view').hidden){closeView();history.back()}closeSheet();render()}});
 
+/* ---------- profil rasmi (sayt belgisi ham shu) ---------- */
+let myFace='',myStamp='';
+const faceSrc=(n=192)=>myFace&&myStamp===settings.avatar?myFace:'icon-'+n+'.png'+(settings.avatar?'?v='+settings.avatar:'');
+function showFace(){
+  const src=faceSrc(),img=$('avatar').firstElementChild;
+  if(img.getAttribute('src')!==src){img.src=src;$('fav').href=src;$('touch').href=src}
+  $('avatar').classList.toggle('own',!!gh);
+}
+/* egasi yangi rasmni sayt yangilanishini kutmasdan koʻradi */
+async function syncFace(){
+  const stamp=settings.avatar;if(!gh||!stamp||myStamp===stamp)return;
+  try{const b=await(await api('/contents/icon-512.png',{headers:{Accept:'application/vnd.github.raw+json'}})).blob();
+    myFace=URL.createObjectURL(new Blob([b],{type:'image/png'}));myStamp=stamp;showFace();const p=$('avatar').firstElementChild;p.src=myFace}catch(e){}
+}
+function profile(){
+  const img=el('img','bigface');img.src=faceSrc(512);img.alt=settings.name;
+  const nodes=[el('b','',gh?'Profil rasmi':settings.name),img];
+  if(gh)nodes.push(btn('Rasm tanlash',()=>$('avpick').click(),'main'),el('small','','Bu rasm hammaga koʻrinadi va sayt belgisi ham boʻladi.'));
+  if($('sheet').hidden){history.pushState(state({sh:1}),'');faceOpen=true}
+  sheet(nodes);
+}
+$('avatar').onclick=profile;
+$('avpick').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  const img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{URL.revokeObjectURL(url);cropPage(img)};
+  img.onerror=()=>{URL.revokeObjectURL(url);toast('Bu rasm ochilmadi. Boshqasini tanlang.')};
+  img.src=url};
+/* doira ichiga moslash: surish va kattalashtirish */
+function cropPage(img){
+  const S=Math.min(300,innerWidth-40),dpr=Math.min(devicePixelRatio||1,3),c=el('canvas'),box=el('div','crop'),range=el('input');
+  c.width=c.height=S*dpr;c.style.width=c.style.height=S+'px';box.style.width=box.style.height=S+'px';box.append(c);
+  range.type='range';range.min=1;range.max=4;range.step=.01;range.value=1;range.setAttribute('aria-label','Kattalashtirish');
+  const base=Math.max(S/img.naturalWidth,S/img.naturalHeight);
+  let z=1,x=(S-img.naturalWidth*base)/2,y=(S-img.naturalHeight*base)/2;
+  const paint=(canvas,side)=>{const g=canvas.getContext('2d'),k=side/S;g.fillStyle='#fff';g.fillRect(0,0,side,side);g.imageSmoothingQuality='high';
+    g.drawImage(img,x*k,y*k,img.naturalWidth*base*z*k,img.naturalHeight*base*z*k)};
+  const draw=()=>{x=Math.min(0,Math.max(S-img.naturalWidth*base*z,x));y=Math.min(0,Math.max(S-img.naturalHeight*base*z,y));paint(c,c.width)};
+  let last=null;
+  box.onpointerdown=e=>{last=[e.clientX,e.clientY];box.setPointerCapture(e.pointerId)};
+  box.onpointermove=e=>{if(!last)return;x+=e.clientX-last[0];y+=e.clientY-last[1];last=[e.clientX,e.clientY];draw()};
+  box.onpointerup=box.onpointercancel=()=>last=null;
+  range.oninput=()=>{const n=+range.value,k=n/z;x=S/2-(S/2-x)*k;y=S/2-(S/2-y)*k;z=n;draw()};
+  const shot=side=>new Promise(ok=>{const o=el('canvas');o.width=o.height=side;paint(o,side);o.toBlob(ok,'image/png')});
+  sheet([el('b','','Rasmni moslang'),box,range,el('small','','Barmoq bilan suring, chiziq bilan kattalashtiring.'),
+    btn('Saqlash',async()=>{if(busy)return toast('Avvalgi amal tugashini kuting');
+      const big=await shot(512),small=await shot(192);closeSheet();run(()=>saveFace(big,small),'Rasm saqlandi')},'main')]);
+  draw();
+}
+async function putFile(path,blob,message){
+  let sha;try{sha=(await(await api('/contents/'+path)).json()).sha}catch(e){if(e.status!==404)throw e}
+  await api('/contents/'+path,{method:'PUT',body:JSON.stringify({message,sha,content:await to64(blob)})});
+}
+async function saveFace(big,small){
+  const stamp=Date.now().toString(36);
+  await putFile('icon-512.png',big,'Profil rasmi yangilandi');
+  await putFile('icon-192.png',small,'Profil rasmi yangilandi');
+  const j=await(await api('/contents/manifest.webmanifest')).json(),m=JSON.parse(dec(j.content));
+  const icon=(n,purpose)=>({src:'icon-'+n+'.png?v='+stamp,sizes:n+'x'+n,type:'image/png',purpose});
+  m.icons=[icon(192,'any'),icon(512,'any'),icon(512,'maskable')];
+  await api('/contents/manifest.webmanifest',{method:'PUT',body:JSON.stringify({message:'Sayt belgisi yangilandi',sha:j.sha,content:await to64(new Blob([JSON.stringify(m,null,1)]))})});
+  myFace=URL.createObjectURL(big);myStamp=stamp;
+  await changeSettings(st=>(st.avatar=stamp,st));
+}
+
 /* ---------- akkaunt ---------- */
 function accountView(){
   const dark=document.documentElement.dataset.theme==='dark',card=el('div','card');
   card.append(el('b','',gh?'Egasi rejimi':'Mehmon'),el('small','',gh?'Qoʻshish, tahrirlash va oʻchirish yoqilgan · '+gh.repo:'Qoʻllanmalarni oʻqishingiz mumkin.'));
   const out=[el('h2','','Akkaunt'),card];
-  if(gh)out.push(btn('Ilova nomini oʻzgartirish',()=>ask('Ilova nomi',settings.name,name=>run(async()=>{await changeSettings(s=>(s.name=name,s));await renameManifest(name)},'Nomi oʻzgartirildi')),'wide'),
+  if(gh)out.push(btn('Profil rasmi va sayt belgisi',profile,'wide'),btn('Ilova nomini oʻzgartirish',()=>ask('Ilova nomi',settings.name,name=>run(async()=>{await changeSettings(s=>(s.name=name,s));await renameManifest(name)},'Nomi oʻzgartirildi')),'wide'),
     btn('Ijtimoiy tarmoq havolalari',()=>showTab('social'),'wide'),
     btn('Shaxsiy boʻlim parolini almashtirish',changePassForm,'wide'),
     btn('Shaxsiy parolni unutdim',resetForm,'wide'));
@@ -552,9 +679,12 @@ function sheet(nodes){
   const head=el('div','shead'),back=el('button','','←'),body=el('div','sbody');
   back.setAttribute('aria-label','Orqaga');back.onclick=closeSheet;
   head.append(back,el('b','',titled?first.textContent:''));body.append(...(titled?rest:nodes));
-  $('sbox').replaceChildren(head,body);$('sheet').hidden=false;$('sheet').scrollTop=0;
+  $('sbox').replaceChildren(head,body);$('sheet').classList.remove('typing');$('sheet').hidden=false;$('sheet').scrollTop=0;
 }
-const closeSheet=()=>{$('sheet').hidden=true;$('sbox').replaceChildren()};
+/* faceOpen: profil sahifasi tarixga alohida yozilgan, telefonning «orqaga» tugmasi saytdan chiqarib yubormasligi uchun */
+let faceOpen=false;
+const closeSheet=()=>{const own=faceOpen;faceOpen=false;$('sheet').hidden=true;$('sheet').classList.remove('typing');$('sbox').replaceChildren();
+  if(own&&history.state&&history.state.sh)history.back()};
 $('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
 function btn(t,fn,cls){const b=el('button',cls||'',t);b.onclick=fn;return b}
 function ask(label,value,done){
@@ -679,7 +809,7 @@ $('zin').onclick=()=>setZoom(1.25);$('zout').onclick=()=>setZoom(.8);
 function closeView(){$('view').hidden=true;$('frame').removeAttribute('srcdoc');obs&&obs.disconnect();pdf&&pdf.loadingTask.destroy();pdf=null;$('pages').replaceChildren();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}}
 $('back').onclick=()=>{closeView();if(history.state&&history.state.v)history.back()};
 addEventListener('popstate',e=>{
-  if(!$('sheet').hidden){closeSheet();history.pushState(state(),'');return}
+  if(!$('sheet').hidden){const own=faceOpen;faceOpen=false;closeSheet();if(!own)history.pushState(state(),'');return}
   if(!$('view').hidden){closeView();return}
   if(!$('editor').hidden){history.pushState(state({e:1}),'');$('eclose').click();return}
   const p=e.state||{},f=p.f||'huquq',t=p.tab||'huquq';if(f!==dir||t!==tab){dir=f;tab=t;render()}

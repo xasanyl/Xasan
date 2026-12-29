@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Qoʻllanmalarim</title>
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" id="fav" href="icon-192.png">
 <link rel="apple-touch-icon" id="touch" href="icon-192.png">
 <meta name="theme-color" content="#fcfdff">
@@ -284,6 +286,17 @@ input:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in s
 .sfoot small{color:#ffffffa8;text-align:center;line-height:1.5}
 #story.held .sbars,#story.held .stop,#story.held .sfoot{opacity:0;transition:opacity .2s}
 #story:not([hidden])~#toast{top:calc(84px + env(safe-area-inset-top));bottom:auto}
+/* bosh ekranga qoʻshish */
+.install{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:12px;border-radius:18px;border:1px solid color-mix(in srgb,#10b981 40%,var(--card));background:linear-gradient(105deg,color-mix(in srgb,#10b981 18%,var(--card)),var(--card) 75%)}
+.install img{flex:none;width:46px;height:46px;border-radius:13px;object-fit:cover}
+.install div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.install small{color:var(--mut);font-size:12px;line-height:1.35}
+.install .main{flex:none;padding:10px 13px;font-weight:600}
+.install .x{flex:none;width:28px;height:28px;padding:0;border:0;background:none;color:var(--mut)}
+.steps{display:flex;flex-direction:column;gap:10px}
+.steps p{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);line-height:1.45}
+.steps i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font:700 14px system-ui}
+.steps .appicon{width:84px;height:84px;margin:4px auto;border-radius:22px;object-fit:cover}
 </style>
 </head>
 <body>
@@ -467,6 +480,7 @@ function render(){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   $('flinks').replaceChildren(...(tab==='social'?[]:links()));
   $('list').replaceChildren(...(tab==='social'?socialView():tab==='account'?accountView():tab==='private'?privateView():libraryView(q)));
+  if(lib&&!deep&&!q&&!installed()&&!installDismissed())$('list').prepend(installBanner());
   /* animatsiya faqat boshqa boʻlimga oʻtilganda takrorlanadi */
   const key=tab+'/'+dir+'/'+items.length+'/'+(vault?vault.files.length:'-'),list=$('list');
   list.querySelectorAll('.folder,.item.file').forEach((n,i)=>n.style.setProperty('--i',Math.min(i,10)));
@@ -957,8 +971,44 @@ function limitForm(){
     el('small','','Har bir video '+STORY_MB+' MB gacha. Chegarani kamaytirsangiz, borlari oʻchmaydi.')]);
 }
 
+/* ---------- bosh ekranga qoʻshish (hamma uchun) ---------- */
+let installer=null;
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e});
+addEventListener('appinstalled',()=>{installer=null;hideInstall();toast('Bosh ekranga qoʻshildi')});
+function hideInstall(){try{localStorage.setItem('qm-noinstall','1')}catch(e){}render()}
+const installDismissed=()=>{try{return!!localStorage.getItem('qm-noinstall')}catch(e){return false}};
+/* brauzer oʻz oynasini bera olsa shu ochiladi, boʻlmasa qoʻlda qoʻshish yoʻli koʻrsatiladi */
+async function install(){
+  if(!installer)return installHelp();
+  const p=installer;installer=null;p.prompt();
+  try{await p.userChoice}catch(e){}
+}
+function installHelp(){
+  const ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+  const inApp=/Instagram|FBAN|FBAV|FB_IAB|Telegram|; wv\)/i.test(ua),mobile=ios||/Android/i.test(ua);
+  const steps=ios?['Pastdagi (yoki yuqoridagi) «Ulashish» (Share) tugmasini bosing','«Bosh ekranga qoʻshish» (Add to Home Screen) ni tanlang','«Qoʻshish» (Add) ni bosing']
+    :mobile?['Chrome brauzerida yuqori oʻngdagi ⋮ tugmasini bosing','«Bosh ekranga qoʻshish» yoki «Ilovani oʻrnatish» ni tanlang','«Oʻrnatish» ni bosib tasdiqlang']
+    :['Manzil qatorining oʻng tomonidagi oʻrnatish belgisini bosing yoki brauzer menyusini oching','«Ilovani oʻrnatish» ni tanlang'];
+  if(inApp)steps.unshift('Avval havolani nusxalab, '+(ios?'Safari':'Chrome')+' brauzerida oching');
+  const icon=el('img','appicon');icon.src=faceSrc(192);icon.alt='';
+  const box=el('div','steps');box.append(icon,...steps.map((t,i)=>{const p=el('p');p.append(el('i','',String(i+1)),el('span','',t));return p}));
+  const nodes=[el('b','','Bosh ekranga qoʻshish'),box];
+  if(inApp)nodes.push(btn('Havolani nusxalash',async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);toast('Havola nusxalandi')}catch(e){toast(location.href)}},'main'));
+  nodes.push(el('small','','Avval qoʻshgan boʻlsangiz, uni telefondagi ilovalar roʻyxatidan qidiring.'));
+  /* bosh sahifadan ochilganda ham «orqaga» tugmasi faqat shu oynani yopsin */
+  if($('sheet').hidden){history.pushState(state({sh:1}),'');faceOpen=true}
+  sheet(nodes);
+}
+function installBanner(){
+  const box=el('div','install'),img=el('img'),text=el('div'),x=btn('✕',hideInstall,'x');img.src=faceSrc(192);img.alt='';x.setAttribute('aria-label','Yopish');
+  text.append(el('b','','Bosh ekranga qoʻshing'),el('small','','Ilova kabi bir bosishda ochiladi'));
+  box.append(img,text,btn('Qoʻshish',install,'main'),x);return box;
+}
+
 /* ---------- akkaunt ---------- */
 const ICONS={
+  phone:'M7 3h10v18H7zM12 8v7M8.500 11.500h7',
   film:'M4 5h16v14H4zM10 9l5 3-5 3z',
   photo:'M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',
   pen:'M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4',
@@ -976,6 +1026,7 @@ function accountView(){
   const dark=document.documentElement.dataset.theme==='dark',card=el('div','card hero');
   card.append(el('b','',gh?'Egasi rejimi':'Mehmon'),el('small','',gh?'Qoʻshish, tahrirlash va oʻchirish yoqilgan · '+gh.repo:'Qoʻllanmalarni oʻqishingiz mumkin.'));
   const rows=[];
+  if(!installed())rows.push(acc('phone','#10b981','Bosh ekranga qoʻshish',install));
   if(gh)rows.push(acc('film','#f97316','Video chegarasi',limitForm,el('em','',storyMax()+' ta')),
     acc('photo','#ec4899','Profil rasmi va sayt belgisi',profile),
     acc('pen','#3b82f6','Ilova nomini oʻzgartirish',()=>ask('Ilova nomi',settings.name,name=>run(async()=>{await changeSettings(s=>(s.name=name,s));await renameManifest(name)},'Nomi oʻzgartirildi'))),

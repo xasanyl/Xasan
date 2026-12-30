@@ -19,5 +19,35 @@
   }
  ],
  "avatar": "my867ewd",
- "storyMax": 10
+ "storyMax": 10,
+ "nav": [
+  {
+   "id": "huquq",
+   "label": "Huquq",
+   "icon": {
+    "t": "text",
+    "v": "📜"
+   }
+  },
+  {
+   "id": "fanlar",
+   "label": "Fanlar",
+   "icon": null
+  },
+  {
+   "id": "social",
+   "label": "Tarmoqlar",
+   "icon": null
+  },
+  {
+   "id": "private",
+   "label": "Shaxsiy",
+   "icon": null
+  },
+  {
+   "id": "account",
+   "label": "Akkaunt",
+   "icon": null
+  }
+ ]
 }

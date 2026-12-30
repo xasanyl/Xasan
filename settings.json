@@ -37,7 +37,10 @@
   {
    "id": "social",
    "label": "Tarmoqlar",
-   "icon": null
+   "icon": {
+    "t": "text",
+    "v": "📱"
+   }
   },
   {
    "id": "private",

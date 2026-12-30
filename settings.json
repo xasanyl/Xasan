@@ -53,7 +53,10 @@
   {
    "id": "account",
    "label": "Akkaunt",
-   "icon": null
+   "icon": {
+    "t": "text",
+    "v": "👤"
+   }
   }
  ]
 }

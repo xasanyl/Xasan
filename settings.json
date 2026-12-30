@@ -38,8 +38,8 @@
    "id": "social",
    "label": "Tarmoqlar",
    "icon": {
-    "t": "tb",
-    "v": "language"
+    "t": "text",
+    "v": "🌐"
    }
   },
   {

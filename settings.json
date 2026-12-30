@@ -32,7 +32,10 @@
   {
    "id": "fanlar",
    "label": "Fanlar",
-   "icon": null
+   "icon": {
+    "t": "text",
+    "v": "📚"
+   }
   },
   {
    "id": "social",

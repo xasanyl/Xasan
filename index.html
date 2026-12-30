@@ -18,7 +18,8 @@
   --ink:#27324a;     /* asosiy matn */
   --mut:#7a859b;     /* kichik yozuv */
   --line:#e7ecf5;    /* chiziqlar */
-  --ac:#3b79d8;      /* asosiy rang: tugma va ism */
+  --ac:#2f6cc4;      /* asosiy rang: tugma va ism */
+  --btn:#2f6cc4;     /* toʻldirilgan tugma */
   --acbg:#edf4ff;
   --red:#cf4f43; --green:#27855f;
   /* javondagi papkalar ranglari */
@@ -26,14 +27,14 @@
   --serif:Georgia,'Noto Serif',serif;
 }
 /* tungi rejim: toza qora fon, tiniq va yorqin ranglar */
-[data-theme=dark]{--bg:#000;--card:#111318;--ink:#f5f7fc;--mut:#9aa3b6;--line:#252936;--ac:#5b9aff;--acbg:#0e1c38;--red:#ff6b63;--green:#34d399;
+[data-theme=dark]{--bg:#000;--card:#111318;--ink:#f5f7fc;--mut:#9aa3b6;--line:#252936;--ac:#74a9f5;--btn:#2b63b8;--acbg:#111b2c;--red:#ff6b63;--green:#34d399;
   --s1:#3b82f6;--s2:#10b981;--s3:#f43f5e;--s4:#f59e0b;color-scheme:dark}
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:170px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px}
-button.main{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+button.main{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}
 svg{display:block;flex:none}
 
 header{max-width:760px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 0}
@@ -50,7 +51,7 @@ h1{font:700 25px/1.15 var(--serif);overflow-wrap:anywhere}
 .crop canvas{display:block}
 .crop::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 200px #0008;pointer-events:none}
 .sbody input[type=range]{padding:0;border:0;background:none;accent-color:var(--ac)}
-.rule{border-top:3px solid var(--s1);border-bottom:1px solid var(--line);height:6px;margin:12px 0}
+.rule{border-top:1px solid var(--line);margin:14px 0 12px}
 input,select{width:100%;padding:11px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
 /* yoʻl koʻrsatkichi: ichma-ich boʻlimlar strelka shaklida */
 #crumbs{display:flex;flex-wrap:wrap;row-gap:6px;margin-top:12px;padding-left:7px}
@@ -69,13 +70,11 @@ h2::after{content:"";flex:1;border-top:1px solid var(--line)}
 .folders{display:flex;flex-direction:column;gap:10px}
 /* ===== boʻlim (papka) kartochkalari: fayl kartochkalari bilan bir uslubda ===== */
 .folder{--t:#3b79d8;display:flex;align-items:center;gap:13px;min-height:78px;padding:12px;cursor:pointer;border-radius:16px;
-  border:1px solid color-mix(in srgb,var(--t) 24%,var(--card));background:linear-gradient(105deg,color-mix(in srgb,var(--t) 13%,var(--card)),var(--card) 68%);transition:transform .15s,box-shadow .15s}
-.folder:hover{box-shadow:0 6px 16px color-mix(in srgb,var(--t) 22%,transparent)}
-.folder:active{transform:scale(.97);background:color-mix(in srgb,var(--t) 16%,var(--card))}
-.dir{position:relative;flex:none;width:48px;height:40px;margin-top:7px;border-radius:0 9px 10px 10px;background:var(--t);color:#fff;display:grid;place-items:center;font:800 14px var(--serif);box-shadow:0 4px 10px color-mix(in srgb,var(--t) 35%,transparent);transition:transform .2s}
+  border:1px solid var(--line);background:var(--card);transition:transform .15s}
+.folder:active{transform:scale(.98);background:var(--acbg)}
+.dir{position:relative;flex:none;width:48px;height:40px;margin-top:7px;border-radius:0 9px 10px 10px;background:var(--t);color:#fff;display:grid;place-items:center;font:800 14px var(--serif)}
 .dir::before{content:"";position:absolute;left:0;bottom:100%;width:22px;height:8px;border-radius:7px 9px 0 0;background:color-mix(in srgb,var(--t) 78%,#000)}
 .dir::after{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:#ffffff73}
-.folder:hover .dir,.folder:active .dir{transform:rotate(-6deg) scale(1.06)}
 .folder .info b{font:700 17px/1.3 var(--serif);color:color-mix(in srgb,var(--t) 42%,var(--ink))}
 .count{flex:none;font-size:12px;font-weight:600;border-radius:99px;padding:4px 11px;color:color-mix(in srgb,var(--t,#64748b) 55%,var(--ink));background:color-mix(in srgb,var(--t,#64748b) 14%,var(--card))}
 .folder .more{margin:0 -4px 0 -8px}
@@ -131,7 +130,7 @@ textarea{flex:1;width:100%;border:0;padding:10px;background:var(--card);font:13p
 .sheet .kb button:active{transform:scale(.92);background:var(--s1)}
 .sheet .kb button.fn{flex-grow:1.5;max-width:76px;font-size:16px;font-weight:700}
 .sheet .kb button.space{flex-grow:5;max-width:none;font-size:14px;color:var(--mut)}
-.sheet .kb button.on,.sheet .kb button.okkey{background:var(--ac);border-color:var(--ac);color:#fff}
+.sheet .kb button.on,.sheet .kb button.okkey{background:var(--btn);border-color:var(--btn);color:#fff}
 /* ===== raqamli parol sahifasi ===== */
 .pinicon{width:74px;height:74px;margin:4px auto 0;border-radius:50%;background:var(--acbg);display:grid;place-items:center}
 .pinicon svg{width:36px;height:36px;fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round}
@@ -142,7 +141,7 @@ textarea{flex:1;width:100%;border:0;padding:10px;background:var(--card);font:13p
 .pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px 22px;justify-content:center}
 .sheet .pad button{width:72px;height:72px;border-radius:50%;justify-content:center;font:700 26px var(--serif);background:var(--card);user-select:none;touch-action:manipulation;transition:transform .1s,background .1s}
 .sheet .pad button:active{transform:scale(.9);background:var(--acbg)}
-.sheet .pad button.okkey{background:var(--ac);border-color:var(--ac);color:#fff}
+.sheet .pad button.okkey{background:var(--btn);border-color:var(--btn);color:#fff}
 .sheet .plain{border:0;background:none;color:var(--ac);justify-content:center;font-weight:600}
 .sheet button{text-align:left;display:flex;gap:10px;align-items:center;flex:none}
 .sheet button.main{justify-content:center}
@@ -175,97 +174,71 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;st
 a.wide{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .sheet a.wide{margin:0;padding:10px 14px;flex:none}
 /* ===== fayl kartochkalari: har turning oʻz rangi ===== */
-.item.file{--t:#64748b;border:1px solid color-mix(in srgb,var(--t) 24%,var(--card));border-radius:16px;padding:12px;margin-bottom:10px;
-  background:linear-gradient(105deg,color-mix(in srgb,var(--t) 13%,var(--card)),var(--card) 68%);transition:transform .15s,box-shadow .15s}
+.item.file{--t:#64748b;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;background:var(--card);transition:transform .15s}
 .item.file.k-html{--t:#3b79d8}.item.file.k-pdf{--t:#e0584b}.item.file.k-image{--t:#2a9d6f}.item.file.k-video,.item.file.k-audio{--t:#8a63d2}.item.file.k-office{--t:#168c9c}.item.file.k-text{--t:#c98a14}
-.item.file:hover{box-shadow:0 6px 16px color-mix(in srgb,var(--t) 22%,transparent)}
-.item.file:active{transform:scale(.97);background:color-mix(in srgb,var(--t) 16%,var(--card))}
-.doc{position:relative;flex:none;width:44px;height:52px;border-radius:9px 15px 9px 9px;background:var(--t);color:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:10px;font-weight:800;letter-spacing:.03em;box-shadow:0 4px 10px color-mix(in srgb,var(--t) 35%,transparent);transition:transform .2s}
+.item.file:active{transform:scale(.98);background:var(--acbg)}
+.doc{position:relative;flex:none;width:44px;height:52px;border-radius:9px 15px 9px 9px;background:var(--t);color:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:10px;font-weight:800;letter-spacing:.03em}
 .doc::before{content:"";position:absolute;top:0;right:0;width:14px;height:14px;background:#ffffff73;border-radius:0 13px 0 8px}
 .doc::after{content:"";position:absolute;left:9px;right:14px;top:14px;height:12px;background:repeating-linear-gradient(#ffffffb3 0 2px,transparent 2px 5px)}
-.item.file:hover .doc,.item.file:active .doc{transform:rotate(-6deg) scale(1.06)}
 .item.file .info b{font:700 16px/1.35 var(--serif);color:color-mix(in srgb,var(--t) 42%,var(--ink))}
 /* boʻlim ochilganda kartochkalar birin-ketin chiqadi */
-.enter .folder,.enter .item.file{animation:rise .38s cubic-bezier(.2,.8,.3,1.2) backwards;animation-delay:calc(var(--i,0)*55ms)}
-@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.enter .folder,.enter .item.file{animation:rise .22s ease-out backwards;animation-delay:calc(var(--i,0)*30ms)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0ms!important;transition:none!important}#busy i{animation-duration:1.6s!important}}
 .lock{text-align:center;padding:28px 18px}
 .lock svg{width:44px;height:44px;margin:0 auto 10px;fill:none;stroke:var(--ac);stroke-width:1.6;stroke-linecap:round}
 .lock .main{margin-top:14px;padding:12px 26px}
-/* ===== zamonaviy tugmalar, yorqin ranglar va harakatlar ===== */
-:root{--grad:linear-gradient(135deg,#2563eb,#7c3aed)}
-body{transition:background-color .3s,color .3s}
-button{transition:transform .15s,box-shadow .2s,background-color .2s}
-button:active{transform:scale(.95)}
-button.main,.sheet .pad button.okkey,.sheet .kb button.okkey{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 18px #6050f055}
-#add{animation:glow 2.6s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 6px 26px #7c3aedaa}}
-.rule{height:3px;border:0;border-radius:3px;background:linear-gradient(90deg,#3b82f6,#8b5cf6,#ec4899,#f59e0b)}
-.ib:not(.avatar){border-color:var(--line);color:var(--ac)}
-.social{border:0;background:var(--grad);color:#fff}
-/* pastki menyu: har boʻlimning oʻz rangi */
-nav{background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-nav [data-tab=huquq]{--n:#3b82f6}nav [data-tab=fanlar]{--n:#10b981}nav [data-tab=social]{--n:#ec4899}nav [data-tab=private]{--n:#f59e0b}nav [data-tab=account]{--n:#8b5cf6}
-nav button{gap:2px;padding:4px 0}
-nav svg{box-sizing:content-box;padding:5px 13px;border-radius:99px;stroke:var(--n);stroke-width:2;transition:transform .15s}
-nav button:active{transform:none}
-nav button:active svg{transform:scale(.8)}
-nav button.on{background:none;color:color-mix(in srgb,var(--n) 75%,var(--ink))}
-nav button.on svg{stroke:#fff;background:linear-gradient(135deg,var(--n),color-mix(in srgb,var(--n) 55%,#4c1d95));box-shadow:0 4px 16px color-mix(in srgb,var(--n) 60%,transparent);animation:bounce .5s cubic-bezier(.3,1.6,.5,1)}
-@keyframes bounce{0%{transform:scale(.6) translateY(6px)}60%{transform:scale(1.12) translateY(-3px)}}
-#add{bottom:calc(86px + env(safe-area-inset-bottom))}
-#busy,#toast{bottom:calc(152px + env(safe-area-inset-bottom))}
-/* akkaunt tugmalari */
-.card.hero{border:0;background:var(--grad);color:#fff;box-shadow:0 10px 26px #5b4be655}
-.card.hero small{color:#e4e6ff}
-.acc{--n:#3b82f6;display:flex;align-items:center;gap:13px;width:100%;margin-bottom:10px;padding:11px 12px;text-align:left;border-radius:18px;font-weight:600;
-  border-color:color-mix(in srgb,var(--n) 30%,var(--card));background:linear-gradient(105deg,color-mix(in srgb,var(--n) 15%,var(--card)),var(--card) 70%)}
-.acc:active{box-shadow:0 0 0 3px color-mix(in srgb,var(--n) 40%,transparent)}
-.acc i{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--n),color-mix(in srgb,var(--n) 55%,#312e81));box-shadow:0 4px 12px color-mix(in srgb,var(--n) 45%,transparent);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
-.acc i svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.acc:hover i,.acc:active i{transform:rotate(-8deg) scale(1.1)}
+/* ===== tugmalar, menyu va akkaunt: sokin, gradientsiz ===== */
+body{transition:background-color .25s,color .25s}
+button{transition:transform .12s,background-color .15s}
+button:active{transform:scale(.97)}
+nav button{font-weight:500}
+nav button.on{background:none;color:var(--ac);font-weight:700}
+nav button.on svg{stroke-width:2.1}
+.acc{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:8px;padding:14px;text-align:left;border-radius:14px}
+.acc i{flex:none;color:var(--mut)}
+.acc i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .acc span{flex:1;min-width:0}
-.acc em{flex:none;font:600 17px system-ui;color:var(--n)}
-.acc .sw{flex:none;position:relative;width:46px;height:27px;border-radius:99px;background:var(--line)}
-.acc .sw::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0004;transition:left .25s}
-.acc .sw.on{background:var(--grad)}
-.acc .sw.on::after{left:22px}
-.enter .acc{animation:rise .4s cubic-bezier(.2,.8,.3,1.2) backwards;animation-delay:calc(var(--i,0)*55ms)}
-/* tungi rejimda kartochkalar va tugmalar */
-[data-theme=dark] .folder,[data-theme=dark] .item.file,[data-theme=dark] .acc{border-color:color-mix(in srgb,var(--t,var(--n)) 45%,#000);background:linear-gradient(105deg,color-mix(in srgb,var(--t,var(--n)) 24%,var(--card)),var(--card) 72%)}
-[data-theme=dark] .sheet .pad button:not(.okkey){background:#15171e;border-color:#2b3040}
-[data-theme=dark] .kb{background:#0b0d12;border-top:1px solid var(--line)}
-[data-theme=dark] .sheet .kb button:not(.okkey,.on){background:#1d202a;border-color:#2b3040}
-[data-theme=dark] .sheet .kb button.on{background:#2563eb}
-input:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 30%,transparent)}
-/* tarmoqlar roʻyxati va oynadagi tanlov tugmalari ham rangli */
-.item.net,#list>.wide,.sheet .sbody>.wide,.sheet .sbody>button:not(.main,.plain){--n:#3b82f6;border:1px solid color-mix(in srgb,var(--n) 35%,var(--card));border-radius:16px;background:linear-gradient(105deg,color-mix(in srgb,var(--n) 16%,var(--card)),var(--card) 72%)}
-.item.net{margin-bottom:10px;padding:13px 14px}
-.item.net:nth-of-type(4n+2),.sheet .sbody>button:nth-child(4n+2),.sheet .sbody>a.wide:nth-child(4n+2){--n:#10b981}
-.item.net:nth-of-type(4n+3),.sheet .sbody>button:nth-child(4n+3),.sheet .sbody>a.wide:nth-child(4n+3){--n:#ec4899}
-.item.net:nth-of-type(4n),.sheet .sbody>button:nth-child(4n),.sheet .sbody>a.wide:nth-child(4n){--n:#f59e0b}
-.item.net .count{background:var(--n);color:#fff}
+.acc em{flex:none;font:400 16px system-ui;color:var(--mut)}
+.acc.danger,.acc.danger i{color:var(--red)}
+.acc .sw{flex:none;position:relative;width:44px;height:26px;border-radius:99px;background:var(--line)}
+.acc .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .2s}
+.acc .sw.on{background:var(--btn)}
+.acc .sw.on::after{left:21px}
+[data-theme=dark] .sheet .pad button:not(.okkey){background:#15161a;border-color:#2a2c33}
+[data-theme=dark] .kb{background:#0b0c0e;border-top:1px solid var(--line)}
+[data-theme=dark] .sheet .kb button:not(.okkey,.on){background:#1c1e23;border-color:#2a2c33}
+[data-theme=dark] .sheet .kb button.on{background:var(--btn)}
+input:focus{outline:0;border-color:var(--ac)}
+/* havolalar: har birining oʻz belgisi */
+.brand{flex:none;display:grid;place-items:center;color:var(--ink)}
+.brand svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.social{display:inline-flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 15px 8px 12px;font:600 14px system-ui}
+.social.big{display:flex;justify-content:center;padding:15px;margin-bottom:8px;border-radius:14px;font-size:16px}
+.item.net{margin-bottom:8px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+
 /* ===== Instagram uslubidagi videolar ===== */
+/* video boʻlsa, profil atrofida halqa: koʻrilmagani Instagram rangida */
 .avatar::before,.ring::before{content:"";position:absolute;inset:1px;border-radius:50%;background:var(--line)}
-.avatar.has::before{inset:0;background:#8b91a0}
-.avatar.new::before,.hl.new .ring::before{inset:-1px;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#d62976,#feda75);animation:spin 5s linear infinite}
+.avatar.has::before{inset:0;background:#8b8f98}
+.avatar.new::before,.hl.new .ring::before{inset:0;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#d62976,#feda75)}
 .avatar img,.ring img{border:2px solid var(--bg);background:var(--card)}
-.plus{display:none;position:absolute;right:-5px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:#0a84ff;color:#fff;border:2px solid var(--bg);font:700 17px/17px system-ui;text-align:center;font-style:normal}
-.avatar.own .plus{display:block}
 .hlbar{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px;margin-bottom:4px;scrollbar-width:none}
 .hlbar .hl{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;padding:0;border:0;background:none;font-size:12px;color:var(--mut)}
 .ring{position:relative;display:block;width:68px;height:68px;padding:3px}
 .hl:not(.new) .ring::before{background:#8b91a0}
-.hl.add .ring::before{background:var(--line)}
+.hl.add .ring::before{display:none}
+.hl.add .ring{display:grid;place-items:center;padding:0;border:1.5px dashed var(--mut);border-radius:50%;color:var(--ink)}
+.hl.add .ring svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.hl.add.full{opacity:.5}
 .ring img{position:relative;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
-.hl .plus{display:block;right:0;bottom:0}
 .nums{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .sheet .nums button{justify-content:center;height:54px;font-weight:700;font-size:19px}
-.sheet .nums button.on{background:var(--grad);color:#fff;border-color:transparent}
+.sheet .nums button.on{background:var(--btn);color:#fff;border-color:transparent}
 #story{position:fixed;inset:0;z-index:22;display:flex;flex-direction:column;background:#000;color:#fff;animation:storyin .25s ease-out}
 @keyframes storyin{from{opacity:0;transform:scale(.92)}}
 #story button{background:#ffffff1f;border:0;color:#fff;border-radius:99px}
-#story button.main{background:var(--grad)}
+#story button.main{background:var(--btn)}
 .sbars{display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 10px 0}
 .sbars i{flex:1;height:3px;border-radius:3px;background:#ffffff47;overflow:hidden}
 .sbars b{display:block;height:100%;width:0;background:#fff}
@@ -286,7 +259,7 @@ input:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in s
 #story.held .sbars,#story.held .stop,#story.held .sfoot{opacity:0;transition:opacity .2s}
 #story:not([hidden])~#toast{top:calc(84px + env(safe-area-inset-top));bottom:auto}
 /* bosh ekranga qoʻshish */
-.install{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:12px;border-radius:18px;border:1px solid color-mix(in srgb,#10b981 40%,var(--card));background:linear-gradient(105deg,color-mix(in srgb,#10b981 18%,var(--card)),var(--card) 75%)}
+.install{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
 .install img{flex:none;width:46px;height:46px;border-radius:13px;object-fit:cover}
 .install div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .install small{color:var(--mut);font-size:12px;line-height:1.35}
@@ -294,25 +267,15 @@ input:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in s
 .install .x{flex:none;width:28px;height:28px;padding:0;border:0;background:none;color:var(--mut)}
 .steps{display:flex;flex-direction:column;gap:10px}
 .steps p{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);line-height:1.45}
-.steps i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font:700 14px system-ui}
+.steps i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink);font:600 14px system-ui}
 .steps .appicon{width:84px;height:84px;margin:4px auto;border-radius:22px;object-fit:cover}
-/* ===== yangilash va video qoʻshish tugmalari ===== */
-.ib#reload{flex:none;width:44px;height:44px;border:0;background:var(--grad);color:#fff;box-shadow:0 6px 16px #6050f055;position:relative}
-#reload svg{position:absolute;left:11px;top:11px;width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s,transform .35s cubic-bezier(.3,1.7,.5,1)}
-#reload .c{opacity:0;transform:scale(.3)}
+/* ===== yangilash: faqat belgi ===== */
+.ib#reload{flex:none;position:relative;width:44px;height:44px;border:0;background:none;color:var(--ink)}
+#reload svg{position:absolute;left:10px;top:10px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s}
+#reload .c{opacity:0;color:var(--green)}
 #reload.loading .r{animation:spin .8s linear infinite}
-#reload.done{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 6px 16px #10b98155}
 #reload.done .r{opacity:0}
-#reload.done .c{opacity:1;transform:none}
-.avatar .plus{width:26px;height:26px;right:-7px;bottom:-5px;background:var(--grad);font:700 20px/20px system-ui;box-shadow:0 2px 8px #6050f080}
-.avatar .plus::after{content:"";position:absolute;inset:-9px}
-.hlbar .hl.add{color:var(--ink);font-weight:600}
-.hl.add .ring::before{inset:0;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#d62976,#feda75);animation:spin 6s linear infinite}
-.hl.add .ring svg{position:relative;width:100%;height:100%;padding:17px;box-sizing:border-box;border-radius:50%;background:var(--grad);border:3px solid var(--bg);fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
-.hl.add:active .ring svg{transform:rotate(90deg)}
-.hl.add.full{color:var(--mut)}
-.hl.add.full .ring::before{background:var(--line);animation:none}
-.hl.add.full .ring svg{background:var(--card);stroke:var(--mut)}
+#reload.done .c{opacity:1}
 
 /* ===== qurilmaga moslashish ===== */
 h1{font-size:clamp(20px,6.4vw,25px)}
@@ -337,22 +300,22 @@ h1{font-size:clamp(20px,6.4vw,25px)}
 @media (orientation:landscape) and (max-height:500px){
   header{padding-top:calc(8px + env(safe-area-inset-top))}
   .avatar{width:44px;height:44px}h1{font-size:20px}.sign{font-size:12px;margin-top:0}
-  nav{gap:2px}nav button{font-size:11px;gap:0}nav svg{width:19px;height:19px;padding:4px 12px}
+  nav{gap:2px}nav button{font-size:11px;gap:0}nav svg{width:20px;height:20px}
   .pad{grid-template-columns:repeat(3,58px);gap:8px 16px}.sheet .pad button{width:58px;height:58px;font-size:22px}
   .sheet .kb button{height:38px}
 }
 /* video oynasi keng ekranda oʻrtada, telefon enida turadi */
 #story>*{width:100%;max-width:520px;margin-left:auto;margin-right:auto}
 /* sichqoncha bilan ishlaganda */
-@media (hover:hover){.folder:hover,.item:hover,.acc:hover,.hl:hover{filter:brightness(1.12)}#reload:hover{filter:brightness(1.1)}}
+@media (hover:hover){.folder:hover,.item:hover,.acc:hover,.social:hover{border-color:var(--mut)}}
 </style>
 </head>
 <body>
 <header>
   <div class="row"><button class="ib" id="up" aria-label="Orqaga" hidden>←</button>
-    <button class="avatar" id="avatar" aria-label="Profil rasmi va videolar"><img alt=""><i class="plus">+</i></button>
+    <button class="avatar" id="avatar" aria-label="Profil"><img alt=""></button>
     <div class="name"><h1 id="title">Qoʻllanmalarim</h1><div class="sign">© Xasan Yoʻlchiyev</div></div>
-    <button class="ib" id="reload" aria-label="Yangilash" title="Yangilash"><svg class="r" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.300-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.300 4L20 15M20 20v-5h-5"/></svg><svg class="c" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button></div>
+    <button class="ib" id="reload" aria-label="Yangilash" title="Yangilash"><svg class="r" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg><svg class="c" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></svg></button></div>
   <div class="rule"></div>
   <input id="q" placeholder="Barcha fayllardan qidirish…">
   <div id="crumbs"></div>
@@ -360,11 +323,11 @@ h1{font-size:clamp(20px,6.4vw,25px)}
 <main id="list"></main>
 <footer><div class="links" id="flinks"></div>© 2026 Xasan Yoʻlchiyev. Barcha huquqlar himoyalangan.</footer>
 <nav aria-label="Boʻlimlar">
-  <button data-tab="huquq"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg>Huquq</button>
-  <button data-tab="fanlar"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.500-5-2-9-1.500V18c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500V4.500c-4-.5-7 0-9 1.500zM12 6v13.500"/></svg>Fanlar</button>
-  <button data-tab="social"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="6" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="M8.300 10.900l7.400-3.800M8.300 13.100l7.400 3.800"/></svg>Tarmoqlar</button>
-  <button data-tab="private"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Shaxsiy</button>
-  <button data-tab="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.500 4-6 8-6s7 1.500 8 6"/></svg>Akkaunt</button>
+  <button data-tab="huquq"><svg viewBox="0 0 24 24"><path d="M7 20l10 0"/><path d="M6 6l6 -1l6 1"/><path d="M12 3l0 17"/><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"/></svg>Huquq</button>
+  <button data-tab="fanlar"><svg viewBox="0 0 24 24"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg>Fanlar</button>
+  <button data-tab="social"><svg viewBox="0 0 24 24"><path d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/></svg>Tarmoqlar</button>
+  <button data-tab="private"><svg viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg>Shaxsiy</button>
+  <button data-tab="account"><svg viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg>Akkaunt</button>
 </nav>
 <button id="add" class="main" hidden>＋ Qoʻshish</button>
 <input type="file" id="pick" multiple hidden>
@@ -394,6 +357,37 @@ h1{font-size:clamp(20px,6.4vw,25px)}
 <script src="pdf.worker.js"></script>
 <script src="pdf.js"></script>
 <script>
+/* ikonkalar: Tabler Icons (tabler.io/icons), MIT litsenziyasi, © Paweł Kuna */
+const TB={
+  'camera':'<path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2"/><path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/>',
+  'pencil':'<path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/>',
+  'link':'<path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/>',
+  'key':'<path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0"/><path d="M15 9h.01"/>',
+  'help-circle':'<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 16v.01"/><path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/>',
+  'moon':'<path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/>',
+  'logout':'<path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"/><path d="M9 12h12l-3 -3"/><path d="M18 15l3 -3"/>',
+  'login':'<path d="M15 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"/><path d="M21 12h-13l3 -3"/><path d="M11 15l-3 -3"/>',
+  'movie':'<path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M8 4l0 16"/><path d="M16 4l0 16"/><path d="M4 8l4 0"/><path d="M4 16l4 0"/><path d="M4 12l16 0"/><path d="M16 8l4 0"/><path d="M16 16l4 0"/>',
+  'device-mobile-plus':'<path d="M12.5 21h-4.5a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v7"/><path d="M16 19h6"/><path d="M19 16v6"/><path d="M11 4h2"/><path d="M12 17v.01"/>',
+  'plus':'<path d="M12 5l0 14"/><path d="M5 12l14 0"/>',
+  'x':'<path d="M18 6l-12 12"/><path d="M6 6l12 12"/>',
+  'volume':'<path d="M15 8a5 5 0 0 1 0 8"/><path d="M17.7 5a9 9 0 0 1 0 14"/><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/>',
+  'volume-off':'<path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464"/><path d="M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615"/><path d="M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664"/><path d="M3 3l18 18"/>',
+  'chevron-right':'<path d="M9 6l6 6l-6 6"/>',
+  'world':'<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/>',
+  'mail':'<path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10"/><path d="M3 7l9 6l9 -6"/>',
+  'phone':'<path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/>',
+  'brand-telegram':'<path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/>',
+  'brand-instagram':'<path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/><path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0"/><path d="M17 7v.01"/>',
+  'brand-youtube':'<path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8"/><path d="M10 9l5 3l-5 3l0 -6"/>',
+  'brand-facebook':'<path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3"/>',
+  'brand-tiktok':'<path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917"/>',
+  'brand-x':'<path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>',
+  'brand-whatsapp':'<path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/>',
+  'brand-github':'<path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/>',
+  'brand-linkedin':'<path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/>',
+};
+const icon=n=>'<svg viewBox="0 0 24 24">'+TB[n]+'</svg>';
 const $=id=>document.getElementById(id);
 const DEFAULTS={name:'Qoʻllanmalarim',socials:[{name:'Telegram',url:''},{name:'Instagram',url:''},{name:'YouTube',url:''},{name:'Facebook',url:''}]};
 let items=[],dir='huquq',tab='huquq',gh=null,busy=false,settings=DEFAULTS;
@@ -554,7 +548,15 @@ function normalize(name,url){
   if(/^\+?\d[\d ()-]{6,}$/.test(u))return'tel:'+u.replace(/[^\d+]/g,'');
   return /^[a-z][a-z0-9+-]*:/i.test(u)?'':'https://'+u;
 }
-function link(x){const a=el('a','social',x.name);a.href=x.url;a.target='_blank';a.rel='noopener';return a}
+const BRANDS=[['telegram',/t\.me|telegram/i,'#229ed9'],['instagram',/insta/i,'#e1306c'],['youtube',/youtu/i,'#e62117'],['facebook',/facebook|fb\.(com|me|watch)/i,'#1877f2'],
+  ['tiktok',/tiktok/i,''],['x',/twitter|\/\/(www\.)?x\.com/i,''],['whatsapp',/whatsapp|wa\.me/i,'#25a95a'],['github',/github/i,''],['linkedin',/linkedin/i,'#0a66c2']];
+/* belgi avval havolaga, havola boʻsh boʻlsa nomiga qarab tanlanadi */
+function brand(x){
+  const u=x.url||'',hit=BRANDS.find(b=>b[1].test(u))||(!u&&BRANDS.find(b=>b[1].test(x.name)));
+  const i=el('i','brand');i.innerHTML=icon(hit?'brand-'+hit[0]:/^mailto:/i.test(u)?'mail':/^tel:/i.test(u)?'phone':'world');
+  if(hit&&hit[2])i.style.color=hit[2];return i;
+}
+function link(x){const a=el('a','social');a.href=x.url;a.target='_blank';a.rel='noopener';a.append(brand(x),el('span','',x.name));return a}
 const links=()=>settings.socials.filter(x=>safe(x.url)).map(link);
 function socialView(){
   const out=[el('h2','','Ijtimoiy tarmoqlar')];
@@ -562,7 +564,7 @@ function socialView(){
     if(!ready.length)return[...out,el('div','empty','Havolalar hali qoʻshilmagan.')];
     return[...out,...ready.map(x=>{const a=link(x);a.classList.add('big');return a})]}
   settings.socials.forEach((x,i)=>{const row=el('div','item net'),inf=el('div','info');
-    inf.append(el('b','',x.name),el('small','',x.url||'Havola qoʻyish uchun bosing'));row.append(inf,el('span','count',x.url?'✓':'＋'));row.onclick=()=>socialForm(i);out.push(row)});
+    inf.append(el('b','',x.name),el('small','',x.url||'Havola qoʻyish uchun bosing'));row.append(brand(x),inf,el('span','count',x.url?'✓':'＋'));row.onclick=()=>socialForm(i);out.push(row)});
   const more=el('button','wide','＋ Boshqa tarmoq qoʻshish');more.style.marginTop='14px';more.onclick=()=>socialForm(-1);out.push(more);
   return out;
 }
@@ -903,8 +905,7 @@ $('spick').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
 };
 
 /* --- koʻrish oynasi --- */
-const SPEAKER='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg>';
-const MUTED='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5"/></svg>';
+const SPEAKER=icon('volume'),MUTED=icon('volume-off');
 let player=null;
 function stopPlayer(){if(!player)return;cancelAnimationFrame(player.raf);const v=player.video;if(v){v.onerror=v.onended=v.onwaiting=v.onplaying=null;v.pause();v.removeAttribute('src');v.load()}player=null}
 function closeStory(fromBack){
@@ -914,7 +915,7 @@ function closeStory(fromBack){
 }
 function openStage(){if($('story').hidden){history.pushState(state({st:1}),'');$('story').hidden=false}}
 function topBar(label,sound){
-  const top=el('div','stop'),img=el('img'),who=el('div','who'),x=el('button','','✕');img.src=faceSrc();img.alt='';
+  const top=el('div','stop'),img=el('img'),who=el('div','who'),x=el('button');x.innerHTML=icon('x');img.src=faceSrc();img.alt='';
   who.append(el('b','',settings.name),el('small','',label));x.setAttribute('aria-label','Yopish');x.onclick=()=>closeStory();
   top.append(img,who);
   if(sound){const m=el('button');m.setAttribute('aria-label','Ovoz');m.innerHTML=soundOff?MUTED:SPEAKER;
@@ -1007,9 +1008,7 @@ addEventListener('keydown',e=>{
   else if(player&&player.i!=null&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))showStory(player.i+(e.key==='ArrowRight'?1:-1));
 });
 $('avatar').onclick=e=>{
-  if(gh&&e.target.classList.contains('plus'))return addStory();
   if(stories.length){const fresh=stories.findIndex(x=>!seen.has(x.id));return openStories(Math.max(0,fresh))}
-  if(gh)return addStory();
   profile();
 };
 /* akkaunt boʻlimidagi doirachalar */
@@ -1017,7 +1016,7 @@ function storyBar(){
   const bar=el('div','hlbar');
   const circle=(cls,src,label,fn)=>{const b=btn('',fn,'hl '+cls),ring=el('span','ring'),img=el('img');img.src=src;img.alt='';ring.append(img);b.append(ring,el('span','',label));bar.append(b);return ring};
   if(gh){const full=stories.length>=storyMax(),b=btn('',addStory,'hl add'+(full?' full':'')),ring=el('span','ring');
-    ring.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';b.append(ring,el('span','',full?'Toʻldi':'Yangi video'));bar.append(b)}
+    ring.innerHTML=icon('plus');b.append(ring,el('span','',full?'Toʻldi':'Yangi video'));bar.append(b)}
   stories.forEach((s,i)=>circle(seen.has(s.id)?'':'new',s.thumb,new Date(s.created).toLocaleDateString('ru-RU').slice(0,5),()=>openStories(i)));
   return bar;
 }
@@ -1064,36 +1063,25 @@ function installBanner(){
 }
 
 /* ---------- akkaunt ---------- */
-const ICONS={
-  phone:'M7 3h10v18H7zM12 8v7M8.500 11.500h7',
-  film:'M4 5h16v14H4zM10 9l5 3-5 3z',
-  photo:'M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',
-  pen:'M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4',
-  link:'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
-  key:'M8 19.500a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9zM11.500 11.500L20 3M16 7l3 3',
-  help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .800-1 1.700M12 17v.100',
-  moon:'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z',
-  out:'M10 4H5v16h5M15 8l4 4-4 4M19 12H9',
-  in:'M14 4h5v16h-5M10 8l4 4-4 4M14 12H4'};
-function acc(icon,color,label,fn,tail){
-  const b=btn('',fn,'acc'),i=el('i'),end=tail||el('em','','›');b.style.setProperty('--n',color);
-  i.innerHTML='<svg viewBox="0 0 24 24"><path d="'+ICONS[icon]+'"/></svg>';b.append(i,el('span','',label),end);return b;
+function acc(name,label,fn,tail){
+  const b=btn('',fn,'acc'+(name==='logout'?' danger':'')),i=el('i'),end=tail||el('em','','›');
+  i.innerHTML=icon(name);b.append(i,el('span','',label),end);return b;
 }
 function accountView(){
-  const dark=document.documentElement.dataset.theme==='dark',card=el('div','card hero');
+  const dark=document.documentElement.dataset.theme==='dark',card=el('div','card');
   card.append(el('b','',gh?'Egasi rejimi':'Mehmon'),el('small','',gh?'Qoʻshish, tahrirlash va oʻchirish yoqilgan · '+gh.repo:'Qoʻllanmalarni oʻqishingiz mumkin.'));
   const rows=[];
-  if(!installed())rows.push(acc('phone','#10b981','Bosh ekranga qoʻshish',install));
-  if(gh)rows.push(acc('film','#f97316','Video chegarasi',limitForm,el('em','',storyMax()+' ta')),
-    acc('photo','#ec4899','Profil rasmi va sayt belgisi',profile),
-    acc('pen','#3b82f6','Ilova nomini oʻzgartirish',()=>ask('Ilova nomi',settings.name,name=>run(async()=>{await changeSettings(s=>(s.name=name,s));await renameManifest(name)},'Nomi oʻzgartirildi'))),
-    acc('link','#10b981','Ijtimoiy tarmoq havolalari',()=>showTab('social')),
-    acc('key','#f59e0b','Shaxsiy boʻlim parolini almashtirish',changePassForm),
-    acc('help','#f43f5e','Shaxsiy parolni unutdim',resetForm));
-  rows.push(acc('moon','#8b5cf6','Tungi rejim',()=>{setTheme(dark?'light':'dark');render()},el('span','sw'+(dark?' on':''))));
+  if(!installed())rows.push(acc('device-mobile-plus','Bosh ekranga qoʻshish',install));
+  if(gh)rows.push(acc('movie','Video chegarasi',limitForm,el('em','',storyMax()+' ta')),
+    acc('camera','Profil rasmi va sayt belgisi',profile),
+    acc('pencil','Ilova nomini oʻzgartirish',()=>ask('Ilova nomi',settings.name,name=>run(async()=>{await changeSettings(s=>(s.name=name,s));await renameManifest(name)},'Nomi oʻzgartirildi'))),
+    acc('link','Ijtimoiy tarmoq havolalari',()=>showTab('social')),
+    acc('key','Shaxsiy boʻlim parolini almashtirish',changePassForm),
+    acc('help-circle','Shaxsiy parolni unutdim',resetForm));
+  rows.push(acc('moon','Tungi rejim',()=>{setTheme(dark?'light':'dark');render()},el('span','sw'+(dark?' on':''))));
   rows.at(-1).setAttribute('aria-pressed',dark);
-  rows.push(gh?acc('out','#f43f5e','Chiqish (kalitni shu telefondan oʻchirish)',()=>{try{localStorage.removeItem('qm-owner')}catch(e){}gh=null;refresh()})
-    :acc('in','#3b82f6','Egasi uchun kirish',loginForm));
+  rows.push(gh?acc('logout','Chiqish (kalitni shu telefondan oʻchirish)',()=>{try{localStorage.removeItem('qm-owner')}catch(e){}gh=null;refresh()})
+    :acc('login','Egasi uchun kirish',loginForm));
   rows.forEach((r,i)=>r.style.setProperty('--i',i));
   const videos=gh||stories.length?[el('h2','',gh?'Videolar · '+stories.length+'/'+storyMax():'Videolar'),storyBar()]:[];
   return [el('h2','','Akkaunt'),card,...videos,...rows];

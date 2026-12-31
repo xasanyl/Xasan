@@ -216,9 +216,7 @@ nav button.on .ni svg{stroke-width:2.1}
 .acc .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .2s}
 .acc .sw.on{background:var(--btn)}
 .acc .sw.on::after{left:21px}
-[data-theme=dark] .sheet .pad button:not(.okkey){background:#15161a;border-color:#2a2c33}
 [data-theme=dark] .kb{background:#0b0c0e;border-top:1px solid var(--line)}
-[data-theme=dark] .sheet .kb button:not(.okkey,.on){background:#1c1e23;border-color:#2a2c33}
 [data-theme=dark] .sheet .kb button.on{background:var(--btn)}
 input:focus{outline:0;border-color:var(--ac)}
 /* havolalar: har birining oʻz belgisi */
@@ -319,6 +317,80 @@ h1{font-size:clamp(20px,6.4vw,25px)}
 #story>*{width:100%;max-width:520px;margin-left:auto;margin-right:auto}
 /* sichqoncha bilan ishlaganda */
 @media (hover:hover){.folder:hover,.item:hover,.acc:hover,.social:hover{border-color:var(--mut)}}
+
+/* ===== Liquid Glass (suyuq shisha) ===== */
+:root{--spring:cubic-bezier(.3,1.35,.45,1);
+  --wall:radial-gradient(75% 45% at 0% 0%,rgba(84,138,235,.26),transparent 70%),radial-gradient(65% 40% at 100% 40%,rgba(60,180,176,.20),transparent 70%),radial-gradient(85% 45% at 15% 100%,rgba(146,120,224,.20),transparent 70%);
+  --g:rgba(255,255,255,.56);--gline:rgba(255,255,255,.85);
+  --gs:inset 1.5px 1.5px 1px -1px #fff,inset -1.5px -1.5px 1px -1px #fff,inset 0 0 14px rgba(255,255,255,.45),0 0 0 .5px rgba(40,60,100,.10),0 6px 18px rgba(40,60,100,.10);
+  --gfloat:inset 1.5px 1.5px 1px -1px #fff,inset -1.5px -1.5px 1px -1px #fff,inset 0 0 16px rgba(255,255,255,.4),0 0 0 .5px rgba(40,60,100,.14),0 10px 30px rgba(30,45,80,.18);
+  --gbar:rgba(255,255,255,.42);--lens:rgba(255,255,255,.62)}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,0.044,0.149,0.284,0.428,0.565,0.687,0.789,0.871,0.933,0.977,1.007,1.026,1.035,1.038,1.037,1.033,1.028,1.023,1.018,1.013,1.009,1.005,1.003,1.001,1,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,1,1)}}
+[data-theme=dark]{
+  --wall:radial-gradient(75% 45% at 0% 0%,rgba(59,130,246,.24),transparent 70%),radial-gradient(65% 40% at 100% 40%,rgba(20,184,166,.15),transparent 70%),radial-gradient(85% 45% at 15% 100%,rgba(139,92,246,.18),transparent 70%);
+  --g:rgba(255,255,255,.075);--gline:rgba(255,255,255,.07);
+  --gs:inset 1px 1px 1px -.5px rgba(255,255,255,.34),inset -1px -1px 1px -.5px rgba(255,255,255,.18),inset 0 0 14px rgba(255,255,255,.04),0 8px 22px rgba(0,0,0,.45);
+  --gfloat:inset 1px 1px 1px -.5px rgba(255,255,255,.45),inset -1px -1px 1px -.5px rgba(255,255,255,.22),inset 0 0 16px rgba(255,255,255,.06),0 12px 32px rgba(0,0,0,.6);
+  --gbar:rgba(34,37,47,.48);--lens:rgba(255,255,255,.14)}
+html{background:var(--bg)}
+body{background:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--wall);pointer-events:none}
+.sheet,.screen{background:var(--wall),var(--bg)}
+
+/* qatorlar va tugmalar: shisha koʻrinishi (orqani xiralashtirmaydi, shuning uchun qotmaydi) */
+button,.folder,.item.file,.item.net,.acc,.card,.install,.social,.social.big,.steps p,a.wide,input,select,.field,
+.sheet .pad button:not(.okkey),.sheet .kb button:not(.okkey,.on),.sheet .nums button:not(.on){background:var(--g);border-color:var(--gline);box-shadow:var(--gs)}
+.folder,.item.file,.acc,.card,.install{border-radius:22px}
+.item.net,.social.big,.steps p,.sbody>button,.sbody input{border-radius:20px}
+.item.file:active,.folder:active,.item.net:active,.acc:active{background:var(--lens)}
+input:focus{border-color:var(--ac)}
+button.main,.sheet button.main,.sheet .kb button.on,.sheet .kb button.okkey,.sheet .pad button.okkey,.sheet .nums button.on,#story button.main{
+  background:color-mix(in srgb,var(--btn) 84%,transparent);border-color:transparent;
+  box-shadow:inset 1.5px 1.5px 1px -1px #ffffffd9,inset -1.5px -1.5px 1px -1px #ffffff8c,inset 0 0 14px #ffffff3d,0 6px 18px color-mix(in srgb,var(--btn) 34%,transparent)}
+/* dumaloq tugmalar */
+.ib,.ib#reload,#up,.shead button,.sheet .shead button{background:var(--g);border:1px solid var(--gline);box-shadow:var(--gs);border-radius:50%}
+.more,.sheet .field button,.sheet .plain,.install .x,.hl,.hlbar .hl,.avatar,#crumbs button{box-shadow:none}
+.more,.sheet .plain,.install .x,.hlbar .hl,.avatar{background:none;border-color:transparent}
+.sheet .field button{background:none}
+.more{width:36px;height:36px;padding:0;border-radius:50%}
+.more:active{background:var(--lens);box-shadow:var(--gs)}
+.hl.add .ring{background:var(--g);box-shadow:var(--gs);border:1px solid var(--gline)}
+.count{background:color-mix(in srgb,var(--t,#64748b) 14%,transparent);box-shadow:inset 1px 1px 1px -.5px #ffffffb3,inset -1px -1px 1px -.5px #ffffff59}
+.shead,.bar{background:var(--gbar);border-color:var(--gline);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8)}
+#toast{background:color-mix(in srgb,var(--ink) 74%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);border-radius:99px;box-shadow:inset 1px 1px 1px -.5px #ffffff66,0 8px 24px #0004}
+#busy{background:var(--gbar);border-color:var(--gline);box-shadow:var(--gfloat);border-radius:22px;-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8)}
+.kb{background:var(--gbar)}
+[data-theme=dark] .kb{background:var(--gbar)}
+#story button{box-shadow:inset 1px 1px 1px -.5px #ffffff73,inset -1px -1px 1px -.5px #ffffff40}
+#story .stop button{box-shadow:none}
+/* haqiqiy shisha: suzib turadigan qismlar (liquid-glass dvigateli) */
+.lg{isolation:isolate}
+nav.lg,#add.lg{background:var(--gbar);box-shadow:var(--gfloat)}
+#add.lg{background:color-mix(in srgb,var(--btn) 74%,transparent);box-shadow:inset 1.5px 1.5px 1px -1px #ffffffe6,inset -1.5px -1.5px 1px -1px #ffffff99,inset 0 0 16px #ffffff47,0 10px 28px color-mix(in srgb,var(--btn) 40%,transparent)}
+/* suzuvchi pastki panel va ustida suriladigan linza */
+nav{left:0;right:0;margin:0 auto;bottom:calc(10px + env(safe-area-inset-bottom));width:min(calc(100% - 20px),600px);padding:5px;border:0;border-radius:36px;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}
+nav.wide-tabs{touch-action:pan-x;overflow-x:auto;overflow-y:hidden}
+nav button,nav button.on{background:none;box-shadow:none;border-radius:30px;position:relative;z-index:1;transition:color .2s}
+nav button:active{transform:none}
+nav button.under{color:var(--ac)}
+nav button .ni{transition:transform .45s var(--spring)}
+nav button.on .ni,nav button.under .ni{transform:scale(1.08)}
+.lens{position:absolute;left:0;top:0;width:0;height:0;border-radius:30px;background:var(--lens);pointer-events:none;
+  box-shadow:inset 1.5px 1.5px 1px -1px var(--gline),inset -1.5px -1.5px 1px -1px var(--gline),0 2px 10px rgba(20,30,60,.14)}
+nav.ready .lens{transition:translate .55s var(--spring),width .55s var(--spring),height .4s var(--spring),scale .3s var(--spring),background .25s}
+nav.press .lens{scale:1.07 1.12}
+nav.drag .lens{transition:scale .3s var(--spring),background .25s;scale:1.14 1.2;background:color-mix(in srgb,var(--lens) 55%,transparent)}
+/* bosilganda prujinadek */
+button,.folder,.item.file,.item.net,.acc,.social{transition:transform .55s var(--spring),background-color .2s}
+button:active{transform:scale(.94);transition-duration:.12s}
+.folder:active,.item.file:active,.item.net:active,.acc:active{transform:scale(.97);transition-duration:.12s}
+/* keng ekran va yotiq telefon: shisha panel chapda suzadi */
+@media (min-width:1024px),(orientation:landscape) and (max-height:500px){
+  body{padding-left:calc(104px + env(safe-area-inset-left))}
+  nav{left:calc(10px + env(safe-area-inset-left));right:auto;top:0;bottom:0;margin:auto 0;width:86px;height:max-content;max-height:calc(100% - 20px);padding:6px;gap:6px;overflow-x:hidden;overflow-y:auto;touch-action:pan-y}
+  nav button{padding:9px 2px}
+}
+@media (orientation:landscape) and (max-height:500px){nav{gap:0}nav button{padding:4px 2px}}
 </style>
 </head>
 <body>
@@ -359,6 +431,52 @@ h1{font-size:clamp(20px,6.4vw,25px)}
 <div id="toast" hidden></div>
 <div id="busy" role="status" hidden><i></i><span></span></div>
 
+<script>
+/* Liquid Glass dvigateli: orqadagi mazmunni chetlarida sindiradi (Chrome), boshqa brauzerlarda xiralik va yaltiroq hoshiya qoladi */
+const LiquidGlass=(function(){
+  const chromium=/Chrome\/\d/.test(navigator.userAgent),NS='http://www.w3.org/2000/svg';
+  let mode='strong',defs=null,n=0;const list=[];
+  function map(w,h,r,bevel){
+    const c=document.createElement('canvas');c.width=w;c.height=h;
+    const x=c.getContext('2d'),img=x.createImageData(w,h),d=img.data;
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+      const px=i+.5-w/2,py=j+.5-h/2,qx=Math.abs(px)-(w/2-r),qy=Math.abs(py)-(h/2-r);
+      const ox=Math.max(qx,0),oy=Math.max(qy,0),len=Math.hypot(ox,oy),dist=len+Math.min(Math.max(qx,qy),0)-r;
+      let nx=0,ny=0;
+      if(len>0){nx=ox/len*Math.sign(px);ny=oy/len*Math.sign(py)}else if(qx>qy)nx=Math.sign(px);else ny=Math.sign(py);
+      const e=Math.max(0,1-Math.max(0,-dist)/bevel),k=e*e,o=(j*w+i)*4;
+      d[o]=128-nx*k*127;d[o+1]=128-ny*k*127;d[o+2]=128;d[o+3]=255;
+    }
+    x.putImageData(img,0,0);return c.toDataURL();
+  }
+  function node(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e}
+  function paint(g){
+    const el=g.el,o=g.o,w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);
+    if(!w||!h)return;
+    let f;
+    if(mode==='strong'&&chromium){
+      if(!defs){const s=node('svg',{width:0,height:0,'aria-hidden':'true'});s.style.position='absolute';defs=node('defs',{});s.append(defs);document.body.append(s)}
+      if(g.w!==w||g.h!==h){
+        g.w=w;g.h=h;
+        const r=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,w/2,h/2);
+        const flt=node('filter',{id:g.id,x:0,y:0,width:w,height:h,filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
+        flt.append(node('feImage',{href:map(w,h,r,o.bevel),x:0,y:0,width:w,height:h,result:'m',preserveAspectRatio:'none'}),
+          node('feDisplacementMap',{in:'SourceGraphic',in2:'m',scale:o.strength,xChannelSelector:'R',yChannelSelector:'G'}));
+        if(g.flt)g.flt.remove();g.flt=flt;defs.append(flt);
+      }
+      f=`url(#${g.id}) blur(${o.blur/2}px) saturate(1.8)`;
+    }else f=`blur(${mode==='light'?10:o.blur*3}px) saturate(1.8)`;
+    el.style.backdropFilter=f;el.style.webkitBackdropFilter=f;
+  }
+  function apply(el,opts){
+    el.classList.add('lg');
+    const g={el,id:'lg-f'+(++n),o:Object.assign({bevel:18,strength:36,blur:4},opts)};list.push(g);
+    if(window.ResizeObserver)new ResizeObserver(()=>paint(g)).observe(el);
+    paint(g);return el;
+  }
+  return{apply,setMode(m){mode=m==='light'?'light':'strong';list.forEach(paint)},get mode(){return mode}};
+})();
+</script>
 <script src="pdf.worker.js"></script>
 <script src="pdf.js"></script>
 <script>
@@ -474,12 +592,43 @@ function buildNav(){
   const list=navList(),key=JSON.stringify(list);
   if(key===navKey)return;navKey=key;
   SECTIONS=list.filter(x=>x.id==='huquq'||x.id==='fanlar'||isCustom(x.id)).map(x=>({id:x.id,type:'folder',title:x.label}));
-  $('nav').replaceChildren(...list.map(x=>{const b=el('button'),i=navIcon(x);b.dataset.tab=x.id;if(i)b.append(i);else b.className='bare';b.append(el('span','',x.label));
+  $('nav').classList.remove('ready');$('nav').replaceChildren(lens,...list.map(x=>{const b=el('button'),i=navIcon(x);b.dataset.tab=x.id;if(i)b.append(i);else b.className='bare';b.append(el('span','',x.label));
     b.onclick=()=>{showTab(x.id);if(x.id==='private'&&!vault)enterPrivate()};return b}));
 }
-/* boʻlim koʻp boʻlsa panel suriladi: tanlangani koʻrinib tursin */
-function showActiveTab(){const b=$('nav').querySelector('.on');b&&b.scrollIntoView({block:'nearest',inline:'nearest'})}
+/* linza tanlangan tugma ostiga suriladi; boʻlim koʻp boʻlsa panel ham suriladi */
+const lens=el('i','lens');
+function moveLens(b){
+  b=b||$('nav').querySelector('button.on');if(!b)return;
+  Object.assign(lens.style,{width:b.offsetWidth+'px',height:b.offsetHeight+'px',translate:`${b.offsetLeft}px ${b.offsetTop}px`});
+}
+function showActiveTab(){
+  const n=$('nav'),b=n.querySelector('button.on');if(!b)return;
+  n.classList.toggle('wide-tabs',n.scrollWidth>n.clientWidth+1);
+  b.scrollIntoView({block:'nearest',inline:'nearest'});moveLens(b);
+  if(!n.classList.contains('ready'))requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('ready')));
+}
 addEventListener('resize',showActiveTab);
+new ResizeObserver(()=>moveLens()).observe($('nav'));
+/* panel ustida barmoqni surib boʻlim tanlash */
+let swipe=null,swiped=false;
+const under=x=>{const all=[...$('nav').querySelectorAll('button')];return all.find(b=>x<b.getBoundingClientRect().right)||all.at(-1)};
+$('nav').addEventListener('pointerdown',e=>{const n=$('nav');swipe={id:e.pointerId,x:e.clientX,drag:false};swiped=false;if(e.target.closest('button.on'))n.classList.add('press')});
+$('nav').addEventListener('pointermove',e=>{
+  const n=$('nav');if(!swipe||e.pointerId!==swipe.id||n.classList.contains('wide-tabs')||getComputedStyle(n).flexDirection!=='row')return;
+  if(!swipe.drag){if(Math.abs(e.clientX-swipe.x)<8)return;swipe.drag=true;n.setPointerCapture(e.pointerId);n.classList.add('drag')}
+  const w=lens.offsetWidth,x=Math.max(5,Math.min(e.clientX-n.getBoundingClientRect().left-w/2,n.clientWidth-w-5));
+  lens.style.translate=`${x}px ${n.querySelector('button').offsetTop}px`;
+  const at=under(e.clientX);n.querySelectorAll('button').forEach(b=>b.classList.toggle('under',b===at));
+});
+function endSwipe(e){
+  const n=$('nav');if(!swipe||e.pointerId!==swipe.id)return;
+  const was=swipe.drag;swipe=null;n.classList.remove('press','drag');n.querySelectorAll('.under').forEach(b=>b.classList.remove('under'));
+  if(!was)return;
+  if(e.type==='pointerup'){swiped=true;const b=under(e.clientX);b.onclick();setTimeout(()=>swiped=false,50)}
+  moveLens();
+}
+$('nav').addEventListener('pointerup',endSwipe);$('nav').addEventListener('pointercancel',endSwipe);
+$('nav').addEventListener('click',e=>{if(swiped){e.stopPropagation();e.preventDefault()}},true);
 const tabLabel=id=>navList().find(x=>x.id===id)?.label||'';
 const byId=id=>SECTIONS.find(x=>x.id===id)||items.find(x=>x.id===id);
 const parentOf=x=>isSection(x.id)?'':x.parent&&byId(x.parent)?x.parent:'huquq';
@@ -1201,6 +1350,8 @@ function accountView(){
     acc('link','Ijtimoiy tarmoq havolalari',()=>showTab('social')),
     acc('key','Shaxsiy boʻlim parolini almashtirish',changePassForm),
     acc('help-circle','Shaxsiy parolni unutdim',resetForm));
+  const soft=LiquidGlass.mode==='light';
+  rows.push(acc('bulb','Shisha effekti',()=>{setGlass(soft?'strong':'light');render()},el('em','',soft?'Yengil':'Kuchli')));
   rows.push(acc('moon','Tungi rejim',()=>{setTheme(dark?'light':'dark');render()},el('span','sw'+(dark?' on':''))));
   rows.at(-1).setAttribute('aria-pressed',dark);
   rows.push(gh?acc('logout','Chiqish (kalitni shu telefondan oʻchirish)',()=>{try{localStorage.removeItem('qm-owner')}catch(e){}gh=null;refresh()})
@@ -1272,6 +1423,7 @@ function actions(x){
   if(!isDir(x))list.push(btn('Yangi fayl bilan almashtirish',()=>{closeSheet();target=x;$('swap').click()}));
   list.push(btn('Oʻchirish',()=>remove(x),'danger'));sheet(list);
 }
+function setGlass(m){LiquidGlass.setMode(m);try{localStorage.setItem('qm-glass',m)}catch(e){}}
 function setTheme(t){document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#000000':'#fcfdff';try{localStorage.setItem('qm-mode',t)}catch(e){}}
 function loginForm(){
   const repo=el('input'),token=el('input');repo.placeholder='foydalanuvchi/repo';repo.value=defaultRepo();token.type='password';token.placeholder='GitHub kaliti (token)';
@@ -1398,6 +1550,9 @@ $('eclose').onclick=()=>dirty?sheet([el('b','','Saqlanmagan oʻzgarishlar bor'),
 /* ---------- ishga tushirish ---------- */
 let mode='light';try{mode=localStorage.getItem('qm-mode')||'light';gh=JSON.parse(localStorage.getItem('qm-owner'))}catch(e){}
 setTheme(mode);
+try{LiquidGlass.setMode(localStorage.getItem('qm-glass')||'strong')}catch(e){}
+LiquidGlass.apply($('nav'),{bevel:20,strength:44,blur:5});
+LiquidGlass.apply($('add'),{bevel:14,strength:30,blur:4});
 history.replaceState(state(),'');
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 refresh();

@@ -112,5 +112,11 @@
   "size": 45018,
   "title": "Vazirlar Mahkamasi qonuni qollanmasi",
   "parent": "mycjrqv03rfzx"
+ },
+ {
+  "id": "mycjtumevpptf",
+  "type": "folder",
+  "title": "Advokatura to'g'risidagi qonun",
+  "parent": "qonunlar"
  }
 ]

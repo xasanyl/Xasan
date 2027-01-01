@@ -82,5 +82,13 @@
   "type": "folder",
   "title": "Siyosiy partiyalar toʻgʻrisidagi qonun",
   "parent": "qonunlar"
+ },
+ {
+  "id": "mycjqi5g8gpyu",
+  "file": "docs/mycjqi5g8gpyu-mycjqi8o.html",
+  "type": "html",
+  "size": 24492,
+  "title": "siyosiy partiyalar qollanma",
+  "parent": "mycjq0huwhi7g"
  }
 ]

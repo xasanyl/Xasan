@@ -499,8 +499,6 @@ const LiquidGlass=(function(){
   return{apply,hush,setMode(m){mode=m==='light'?'light':'strong';list.forEach(paint)},get mode(){return mode}};
 })();
 </script>
-<script src="pdf.worker.js"></script>
-<script src="pdf.js"></script>
 <script>
 /* ikonkalar: Tabler Icons (tabler.io/icons), MIT litsenziyasi, © Paweł Kuna */
 const TB={
@@ -728,6 +726,7 @@ async function upload(id,blob,type,meta){
   if(blob.size>25*1048576)throw new Error('Fayl 25 MB dan katta');
   const file='docs/'+id+'-'+Date.now().toString(36)+'.'+type;
   await api('/contents/'+file,{method:'PUT',body:JSON.stringify({message:'Fayl yuklandi',content:await to64(blob)})});
+  await keepFile({file,type},blob);
   let old=null;
   await changeManifest(list=>{const d=list.find(x=>x.id===id);
     if(d){old=d.file;Object.assign(d,{file,type,size:blob.size})}else list.push({id,file,type,size:blob.size,...meta});return list},'Roʻyxat yangilandi');
@@ -747,7 +746,7 @@ async function refresh(manual){
     await loadSettings();
     items=gh?(await readManifest()).list:await(await ok(fetch('docs.json',{cache:'no-store'}))).json();
     render();syncFace();loadStories();if(manual)toast('Yangilandi');
-    if(!gh)precache();
+    precache();
     return true;
   }catch(e){
     if(gh){const t=gh;gh=null;await refresh();gh=t;render();toast('Egasi rejimi: '+e.message);return false}
@@ -755,14 +754,48 @@ async function refresh(manual){
     return false;
   }
 }
-/* internetsiz ham ochilishi uchun fayllarni oldindan saqlab qoʻyish */
-async function precache(){const files=items.filter(x=>!isDir(x));for(const d of files.filter(x=>x.size<5e6&&kind(x.type)!=='other')){try{await fetch(d.file)}catch(e){}}
-  navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage({keep:files.map(d=>new URL(d.file,location.href).href)})}
-async function load(d){
-  const r=gh?await api('/contents/'+d.file,{headers:{Accept:'application/vnd.github.raw+json'}}):await ok(fetch(d.file));
-  return{...d,data:isText(d)?await r.text():await r.arrayBuffer()};
+/* fayllar telefonda saqlanadi: har yuklanish yangi nom oladi, shuning uchun saqlangan nusxa eskirmaydi */
+const STORE='qm-v2';
+const fileUrl=d=>new URL(d.file,location.href).href;
+const fits=(d,b)=>!d.size||b.size===d.size;
+async function cached(d){try{const r=await(await caches.open(STORE)).match(fileUrl(d),{ignoreVary:true});if(r){const b=await r.blob();if(fits(d,b))return b}}catch(e){}return null}
+async function keepFile(d,blob){try{const type=(MIME[d.type]||'application/octet-stream')+(isText(d)?'; charset=utf-8':'');
+  await(await caches.open(STORE)).put(fileUrl(d),new Response(blob,{headers:{'Content-Type':type}}))}catch(e){}}
+async function getFile(d){
+  const hit=await cached(d);if(hit)return hit;
+  let blob=null,fail;
+  try{const r=await fetch(d.file);if(r.ok)blob=await r.blob()}catch(e){fail=e}
+  /* egasida: hali saytga chiqmagan yangi fayl toʻgʻridan-toʻgʻri GitHubʼdan olinadi */
+  if(gh&&(!blob||!fits(d,blob)))blob=await(await api('/contents/'+d.file,{headers:{Accept:'application/vnd.github.raw+json'}})).blob();
+  if(!blob)throw fail||new Error('Fayl topilmadi');
+  await keepFile(d,blob);return blob;
 }
-async function withData(d,fn){try{progress('Ochilmoqda…');const full=await load(d);fn(full)}catch(e){toast('Ochilmadi. Internetni tekshiring.')}$('busy').hidden=true}
+const pending=new Map();
+function fileData(d){let p=pending.get(d.file);if(!p){p=getFile(d).finally(()=>pending.delete(d.file));pending.set(d.file,p)}return p}
+/* fayllarni oldindan saqlab qoʻyish: bosilganda darrov va internetsiz ham ochiladi */
+async function precache(){const files=items.filter(x=>!isDir(x)&&x.file);
+  try{const c=await caches.open(STORE),keep=new Set(files.map(fileUrl)),base=new URL('docs/',location.href).href;
+    for(const r of await c.keys())if(r.url.startsWith(base)&&!keep.has(r.url))await c.delete(r)}catch(e){}
+  if(navigator.connection&&navigator.connection.saveData)return;
+  const queue=files.filter(d=>d.size<5e6&&kind(d.type)!=='other');
+  const work=async()=>{for(let d;d=queue.shift();)try{await fileData(d)}catch(e){}};
+  await Promise.all([work(),work(),work()]);
+  if(files.some(d=>d.type==='pdf'))loadPdfLib().catch(()=>{});
+}
+/* PDF oʻquvchi faqat kerak boʻlganda yuklanadi, sayt tezroq ochiladi */
+let pdfLib;
+function loadPdfLib(){return pdfLib||(pdfLib=new Promise((done,fail)=>{const x=el('script');x.src='pdf.js';
+  x.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.js';done()};
+  x.onerror=()=>{pdfLib=null;x.remove();fail(new Error('Internetni tekshiring'))};document.body.append(x)}))}
+async function load(d){const blob=await fileData(d);return{...d,data:isText(d)?await blob.text():await blob.arrayBuffer()}}
+let opening='';
+async function withData(d,fn){
+  if(opening===d.file)return;opening=d.file;
+  /* saqlangan fayl darrov ochiladi, «Ochilmoqda» faqat kutish boʻlsa chiqadi */
+  const wait=setTimeout(()=>progress('Ochilmoqda…'),200);
+  try{const full=await load(d);if(opening===d.file)fn(full)}catch(e){toast('Ochilmadi. Internetni tekshiring.')}
+  clearTimeout(wait);if(opening===d.file){opening='';$('busy').hidden=true}
+}
 
 function moreBtn(x){const m=el('button','more','⋮');m.setAttribute('aria-label','Amallar');m.onclick=e=>{e.stopPropagation();actions(x)};return m}
 function folderTile(d,n){
@@ -1524,11 +1557,12 @@ function showHtml(src){
     /* mundarijadagi #havolalar ilova ichida toʻgʻri ishlashi uchun */
     doc.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;e.preventDefault();
       const id=decodeURIComponent(a.getAttribute('href').slice(1));const t=id?(doc.getElementById(id)||doc.getElementsByName(id)[0]):doc.body;t&&t.scrollIntoView({behavior:'smooth'})})};
-  f.srcdoc=src;
+  /* tashqi shrift kechiksa ham sahifa darrov koʻrinadi */
+  f.srcdoc=src.replace(/<link\b[^>]*>/gi,t=>/rel=["']?stylesheet/i.test(t)&&/href=["']?https?:/i.test(t)&&!/\smedia=/i.test(t)?t.replace(/^<link/i,'<link media="print" onload="this.media=\'all\'"'):t);
 }
 async function showPdf(d){
   $('pages').textContent='Yuklanmoqda…';
-  try{const p=await pdfjsLib.getDocument({data:new Uint8Array(d.data.slice(0))}).promise;if(cur!==d||$('view').hidden){p.loadingTask.destroy();return}pdf=p;await drawPdf()}
+  try{await loadPdfLib();const p=await pdfjsLib.getDocument({data:new Uint8Array(d.data.slice(0))}).promise;if(cur!==d||$('view').hidden){p.loadingTask.destroy();return}pdf=p;await drawPdf()}
   catch(e){$('pages').textContent='PDF ochilmadi: '+e.message}
 }
 const pinchNow=()=>Math.min(2.5,Math.max(1,window.visualViewport?visualViewport.scale:1));

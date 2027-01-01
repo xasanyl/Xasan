@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Vazirlar Mahkamasi qonuni — qoʻllanma</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6fbff;--card:#fff;--ink:#1f2a3d;--mut:#5d6b82;--line:#dbe8f5;--pri:#1976c9;--soft:#e6f3ff;--gold:#c98a00;--goldbg:#fff4cc;--ok:#15803d;--okbg:#e5f8ec;--no:#c62828;--nobg:#ffeded}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+h1,h2,h3,.big,.num{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.25}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(160deg,#e3f2ff,#fff8e1);padding:32px 0 24px;border-bottom:1px solid var(--line)}
+.eye{font-size:13px;font-weight:700;color:var(--pri);letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(28px,7vw,44px);margin:8px 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag,.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+nav div{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:880px;margin:0 auto}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:99px;background:var(--soft);font-weight:600;font-size:14px;min-height:40px}
+section{padding:32px 0 4px}
+h2{font-size:24px;margin-bottom:12px}
+h3{font-size:18px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:#fff;border:1px solid var(--line);border-top:4px solid var(--pri);border-radius:12px;padding:12px;text-align:left;font:inherit;color:inherit;font-size:14px}
+.big{display:block;font-size:26px;font-weight:700;color:var(--pri)}
+button{font:inherit;cursor:pointer}
+.btn{min-height:40px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:6px 14px;font-weight:600;font-size:14px}
+.btn[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+b.n{color:var(--no)}
+mark{background:var(--goldbg);color:inherit;border-radius:4px;padding:0 3px}
+u{text-decoration-color:var(--ok);text-decoration-thickness:2px;text-underline-offset:3px}
+.warn{background:var(--nobg);border-left:4px solid var(--no);border-radius:10px;padding:10px 14px;margin:10px 0}
+.tip{background:var(--goldbg);border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin:10px 0}
+.tbl{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+ul,ol{padding-left:20px}li{margin:4px 0}
+details{background:#fff;border:1px solid var(--line);border-left:5px solid var(--pri);border-radius:12px;margin-bottom:8px}
+details.done{border-left-color:var(--ok);background:var(--okbg)}
+summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:600;list-style:none;min-height:48px}
+summary::-webkit-details-marker{display:none}
+.num{background:var(--soft);color:var(--pri);border-radius:8px;min-width:40px;text-align:center;padding:4px 6px;font-weight:700;flex:none}
+.body{padding:0 16px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--nobg);border-color:#ffd2d2;color:var(--no);font-weight:600}
+.edit{font-size:13px;color:var(--mut);border-top:1px dashed var(--line);margin-top:10px;padding-top:6px}
+input[type=search]{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font:inherit;background:#fff;color:var(--ink);margin-bottom:10px}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:var(--ok)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;min-height:46px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no)}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--mut);font-size:14px}
+a{color:var(--pri)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eye">Konstitutsiyaviy qonun · Oʻzbekiston Respublikasi</div>
+<h1>Vazirlar Mahkamasi toʻgʻrisida</h1>
+<div class="tags"><span class="tag">OʻRQ-982</span><span class="tag">25.10.2024</span><span class="tag">10 bob</span><span class="tag">55 modda</span><span class="tag">Tahrir: 14.08.2026</span></div>
+<p>Hukumat qanday tuziladi, nima qiladi va kimning oldida javob beradi. Vakolatlar qisqa bandlarda berilgan.</p>
+</div></header>
+<nav aria-label="Boʻlimlar"><div>
+<a href="#s1">Bir qarashda</a><a href="#s2">Tuzilma</a><a href="#s3">Raqamlar</a><a href="#s4">Vakolatlar</a><a href="#s5">Jarayon</a><a href="#s6">Farqlar</a><a href="#s7">Moddalar</a><a href="#s8">Test</a>
+</div></nav>
+<main class="wrap">
+<section id="s1"><h2>Bir qarashda</h2>
+<div class="grid" id="stats"></div>
+<div class="card"><b>Vazirlar Mahkamasi</b> — Hukumat, <mark>ijro etuvchi hokimiyatning oliy organi</mark>, <b>kollegial</b> organ (3-modda). <mark>Oliy Majlis</mark> va <mark>Prezident</mark> oldida javobgar.</div>
+<div class="tip"><b>Tarkib formulasi (6-modda):</b> Bosh vazir + oʻrinbosarlar + vazirlar + QR hukumati boshligʻi (lavozimi boʻyicha).<br><b>Rayosat (33-modda):</b> shular + <b>Bosh vazir maslahatchisi</b>.</div>
+<div class="tip"><b>5 prinsip (5-modda):</b> ustunlik (Konstitutsiya va qonun) · inson huquqlari · kollegiallik · hokimiyat boʻlinishi va hamkorligi · ochiqlik va shaffoflik.</div>
+</section>
+
+<section id="s2"><h2>Tuzilma va organlar</h2><p>Tugmani bosing.</p>
+<div class="row" id="orgBtns"></div><div class="card" id="orgOut" aria-live="polite"></div>
+<h3>Ijro organlarining 4 turi (4-modda)</h3>
+<div class="tbl"><table><tr><th>Organ</th><th>Asosiy ishi</th><th>Boshqaruv / boʻysunuv</th></tr>
+<tr><td><b>Vazirlik</b></td><td>yagona siyosatni ishlab chiqadi va amalga oshiradi</td><td>yakkaboshchilik</td></tr>
+<tr><td><b>Qoʻmita</b></td><td>tarmoq ichini muvofiqlashtiradi, tartibga soladi</td><td>kollegiallik; vazirlikka tashkiliy boʻysunadi</td></tr>
+<tr><td><b>Agentlik</b></td><td>davlat xizmatlari, huquqni qoʻllash</td><td>vazirlikka tashkiliy boʻysunadi</td></tr>
+<tr><td><b>Inspeksiya</b></td><td>davlat nazorati va tekshiruvi</td><td>vazirlikka tashkiliy boʻysunadi</td></tr></table></div>
+<div class="tip"><b>Yodlash:</b> Vazirlik — siyosat, Qoʻmita — tartib, Agentlik — xizmat, Inspeksiya — tekshiruv.</div>
+</section>
+
+<section id="s3"><h2>Raqamlar markazi</h2>
+<div class="row" id="numF"></div>
+<div class="tbl"><table><thead><tr><th>Nima</th><th>Raqam</th><th>Modda</th></tr></thead><tbody id="numT"></tbody></table></div>
+<h3>Raqam kartalari (bosib javobni oching)</h3><div class="grid" id="flash"></div>
+</section>
+
+<section id="s4"><h2>Vakolatlar (qisqa)</h2>
+<div class="row" id="vF"></div><div class="card" aria-live="polite"><h3 id="vT" style="margin-top:0"></h3><ol id="vL"></ol></div>
+<div class="tip"><b>Kalit soʻz:</b> koʻp sohaviy moddalar «yagona davlat siyosati amalga oshirilishini taʼminlaydi» bandidan boshlanadi (10, 11, 12, 13, 15, 17, 18-moddalar).</div>
+</section>
+
+<section id="s5"><h2>Hukumatni shakllantirish (7-modda)</h2>
+<h3>Bosh vazir</h3>
+<ol class="card" style="padding-left:34px">
+<li><mark>Prezident</mark> barcha fraksiyalar bilan maslahatlashadi.</li>
+<li><b class="n">Bir oy</b> ichida nomzodni <mark>Qonunchilik palatasi</mark>ga taqdim etadi.</li>
+<li>Palata <b class="n">10 kun</b> ichida koʻradi.</li>
+<li>Nomzod harakat dasturini taqdim etadi.</li>
+<li>Maʼqullash: deputatlar <b>umumiy</b> sonining <b class="n">yarmidan koʻpi</b>.</li>
+<li><mark>Prezident</mark> tayinlaydi.</li>
+</ol>
+<div class="warn"><b>Rad etilsa:</b> nomzod <b class="n">3 marta</b> rad etilsa, Prezident Bosh vazirni tayinlaydi va Qonunchilik palatasini tarqatib yuborishga <b>haqli</b> (majbur emas).</div>
+<h3>Vazirlar Mahkamasi aʼzosi</h3>
+<ol class="card" style="padding-left:34px">
+<li><mark>Prezident</mark> taqdim etadi.</li>
+<li>Dastlab <mark>masʼul qoʻmita</mark> va <mark>fraksiyalar</mark> koʻradi.</li>
+<li>Nomzod harakatlar rejasi va korrupsiyaga qarshi kurashish rejasini beradi.</li>
+<li>Palata majlisida maʼqullanadi → Prezident tayinlaydi. Rad etilsa — Prezident yangi nomzod kiritadi.</li>
+</ol>
+<h3>Ishonchsizlik votumi</h3>
+<ol class="card" style="padding-left:34px">
+<li>Bosh vazir va Palata oʻrtasida ziddiyat doimiy tus oladi.</li>
+<li>Umumiy sonning <b class="n">kamida 1/3</b> qismi Prezident nomiga taklif kiritadi.</li>
+<li>Masala Palata muhokamasiga kiritiladi.</li>
+<li>Umumiy sonning <b class="n">kamida 2/3</b> qismi ovoz bersa — votum qabul qilinadi.</li>
+<li>Prezident Bosh vazirni ozod etadi; butun tarkib isteʼfoga chiqadi.</li>
+</ol>
+</section>
+
+<section id="s6"><h2>Adashtiruvchi farqlar</h2>
+<div class="warn"><b>«Kamida 2/3»</b> (votum, 7-modda) ≠ <b>«2/3 dan koʻprogʻi»</b> (fraksiyalar tashabbusi bilan ozod etish, 8-modda). Ikkalasi ham <b>umumiy</b> sondan.</div>
+<div class="tbl"><table><tr><th>Mavzu</th><th>Birinchi</th><th>Ikkinchi</th></tr>
+<tr><td>Hujjat (37–38)</td><td><b>Qaror:</b> normativ; rasmiy <b>eʼlon</b> qilingandan (kechroq muddat boʻlmasa)</td><td><b>Farmoyish:</b> tezkor, joriy; <b>imzolangandan</b> (boshqacha qoida boʻlmasa)</td></tr>
+<tr><td>Zid hujjat (43–44)</td><td><b>QR Vazirlar Kengashi:</b> faqat toʻxtatib turadi</td><td><b>Viloyat, Toshkent sh. hokimlari:</b> toʻxtatadi <b>va bekor qiladi</b> (mulk va yer huquqi asoslari mustasno)</td></tr>
+<tr><td>Majlis (29, 35)</td><td><b>VM:</b> Bosh vazir oʻtkazadi; Prezident raislik qilishga haqli</td><td><b>Rayosat:</b> har hafta; Bosh vazir yoki oʻrinbosari</td></tr>
+<tr><td>Komissiya (26)</td><td><b>Doimiy:</b> VM «tuzadi»</td><td><b>Muvaqqat:</b> «tashkil etilishi mumkin»</td></tr>
+<tr><td>Nizom (20)</td><td colspan="2">Prezident <b>yoki</b> VM tasdiqlaydi. Tuzilma, shtat, oʻrinbosarlar soni — faqat Prezident.</td></tr></table></div>
+<h3>Kim kimni tayinlaydi</h3>
+<div class="tbl"><table><tr><th>Lavozim</th><th>Kim</th><th>Modda</th></tr>
+<tr><td>Bosh vazir, VM aʼzolari</td><td>Prezident (Palata maʼqullagach)</td><td>7</td></tr>
+<tr><td>Ijro organi rahbari</td><td>Prezident</td><td>20</td></tr>
+<tr><td>Rahbar oʻrinbosari</td><td>Prezident belgilaydigan tartibda</td><td>20</td></tr>
+<tr><td>Rahbar maslahatchisi</td><td>organ rahbari</td><td>20</td></tr>
+<tr><td>Hayʼat aʼzolari (tasdiqlash)</td><td>VM</td><td>20</td></tr>
+<tr><td>Bosh vazir maslahatchisi</td><td>Prezident</td><td>24</td></tr>
+<tr><td>BV kotibiyati rahbari</td><td>Prezident</td><td>28</td></tr>
+<tr><td>Kotibiyat rahbari oʻrinbosarlari, BV oʻrinbosarlari kotibiyati rahbarlari, Oliy Majlisdagi vakil</td><td>VM, Prezident bilan kelishib</td><td>28</td></tr>
+<tr><td>Kotibiyat boʻlinma rahbarlari, xodimlar</td><td>VM</td><td>28</td></tr></table></div>
+</section>
+
+<section id="s7"><h2>Modda-modda</h2>
+<div class="bar"><i id="prog"></i></div><p id="progT" aria-live="polite"></p>
+<input type="search" id="q" placeholder="Qidiruv: modda raqami yoki soʻz" aria-label="Moddalardan qidirish">
+<div class="row"><button type="button" class="btn" id="openAll">Hammasini ochish</button><button type="button" class="btn" id="closeAll">Yopish</button></div>
+<div id="mods"></div><p id="none" hidden>Hech narsa topilmadi</p>
+</section>
+
+<section id="s8"><h2>Test</h2><div class="card" id="quiz" aria-live="polite"></div></section>
+</main>
+<footer class="wrap">Manba: <a href="https://lex.uz/acts/-7172667">lex.uz — OʻRQ-982</a>. Oʻzgartirishlar: OʻRQ-1107 (25.12.2025), OʻRQ-1142 (30.04.2026), OʻRQ-1166 (14.08.2026). Bu oʻquv qisqartmasi — aniq iqtibos uchun rasmiy matn bilan solishtiring.</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=s=>s.replace(/\*\*(.+?)\*\*/g,'<b class="n">$1</b>').replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>').replace(/\{\{(.+?)\}\}/g,'<u>$1</u>');
+const L=s=>s.split("|");
+
+/* Vakolatlar: modda -> qisqa bandlar */
+const V={
+9:["Umumiy",L("Iqtisodiy, ijtimoiy, soliq, budjet siyosati va soha dasturlari uchun javobgar|Barqaror oʻsish, kambagʻallikni kamaytirish, oziq-ovqat xavfsizligi, investitsiya muhiti, hududlar|Ijtimoiy himoya tizimi (nogironligi boʻlganlar ham)|Ekologiya, bioxilma-xillik, iqlim, epidemiya va pandemiyaga qarshi kurash|Yoshlar siyosati, oila va anʼanaviy qadriyatlar|Fuqarolik jamiyatini qoʻllash, ijtimoiy sheriklik|Fuqarolar huquq va manfaatlarini himoya qilish|Konstitutsiya, qonun, palata va Prezident hujjatlari ijrosi|Ijro organlarini muvofiqlashtirish va nazorat|Ochiqlik, qonuniylik, korrupsiyaga qarshi kurash, davlat xizmatlari sifati|Qonunchilik palatasiga har yilgi maʼruza|Boshqaruv tuzilmasi va ijro organlarini tuzish/tugatish boʻyicha takliflar|Strategik rejalashtirishni joriy etish|Strategiya, konsepsiya, dastur, «yoʻl xaritalari»ni amalga oshirish|Qonunlardagi boshqa vakolatlar")],
+10:["Iqtisodiyot",L("Yagona va industrial siyosat|Barqaror oʻsish, islohot, diversifikatsiya, raqobatbardoshlik|Bozor mexanizmlari, tarmoq strategiyalari|Halol raqobat, tadbirkorlik va mehnat erkinligi|Sanoatni yangilash, «yashil» iqtisodiyot, qayta tiklanuvchi va atom energetikasi|Davlat rivojlantirish dasturlari|Turizm|Maxsus iqtisodiy zona, texnopark, kichik sanoat zonalari|Elektron hukumat, korporativ boshqaruv|Qishloq xoʻjaligi, yer va suv resurslari|Urbanizatsiya, uy-joy siyosati, yer munosabatlari|Erkin tadbirkorlik, xufiyona iqtisodiyotni qisqartirish, davlat-xususiy sheriklik|Tadbirkor va investorlar murojaatlari bilan ishlash")],
+11:["Budjet va soliq",L("Yagona budjet, moliya, soliq siyosati|Soliq-budjet siyosati yoʻnalishlarini ishlab chiqish va bajarish|Budjet mutanosibligi, mahalliy budjet daromadi|Fiskal siyosat, soliq tizimini soddalashtirish|Davlat qarzi: shartnoma tuzadi, strategiyani tasdiqlaydi va nazorat qiladi|Bank, sugʻurta, lizing institutlari")],
+12:["Ijtimoiy",L("Yagona ijtimoiy siyosat|Uzluksiz va inklyuziv taʼlim|Maktabgacha taʼlim, nodavlat tashkilotlar|Oliy taʼlim, ilm-fan, xorijda oʻqish|Oʻqituvchi shaʼni va farovonligi|Ilmiy va innovatsion faoliyatni ragʻbatlantirish|Sogʻliqni saqlash, tibbiy sugʻurta, sanitariya osoyishtaligi|Sport va sogʻlom turmush|Bandlik, ishsizlikdan himoya, pensiya taʼminoti|Mehnat migrantlari|Oila, onalik, otalik, bolalik, yoshlar|Xotin-qizlar huquqlari va faolligi|Ijtimoiy yordam, real daromad, uy-joy|Ehtiyojmand toifalar turmushi|Keksalarga tibbiy yordam va dam olish|Nogironligi boʻlganlar uchun imkoniyat, ish, taʼlim, axborot")],
+13:["Madaniy-gumanitar",L("Yagona madaniy-gumanitar siyosat|Ilmiy-texnikaviy va madaniy hamkorlikka rahbarlik|Madaniyat va sanʼatga koʻmak|Teatr va muzeylar|Ijod va maʼnaviyat xodimlarini ragʻbatlantirish|Tarixiy meros va davlat tili|Xalqaro madaniy aloqalar")],
+14:["Hududlar",L("Hududlarni kompleks va mutanosib rivojlantirish|Hududiy dasturlar va islohotlar|QR, viloyat, Toshkent, tuman, shahar budjetlarining maqsadli ijrosi|Orqada qolayotgan hududlar boʻyicha organlar ishini muvofiqlashtirish|Monitoring va kompleks tahlil|Xorijiy investitsiya va eksport|Hududlar boʻyicha topshiriqlar ijrosini oʻrganish|Iqtisodiy salohiyat boʻyicha takliflar")],
+15:["Ekologiya",L("Yagona ekologik siyosat|Qulay atrof-muhit huquqi|Tabiiy resurslarni muhofaza va oqilona foydalanish|Suv xoʻjaligi, suv tejash|Ekologik muvozanatni tiklash|Orolboʻyi mintaqasi|Yirik ekologik dastur va loyihalar|Avariya, halokat, tabiiy ofatlarning oldini olish va bartaraf etish")],
+16:["Tashqi siyosat",L("Tashqi siyosat, hukumatlararo aloqalar|Xorijda va xalqaro tashkilotlarda vakillik|Xalqaro shartnoma tuzish va ijrosini kuzatish|Xorijdagi shaxslar huquqini himoya qilish|Hukumatlararo komissiyalar")],
+17:["Investitsiya va tashqi savdo",L("Yagona investitsiya siyosati|Investitsiya muhiti, xorijiy sarmoya|Bojxona-tarif siyosati, eksportni qoʻllash, logistika|Tashqi iqtisodiy faoliyatga rahbarlik|Savdo, transport aloqalari, iqtisodiy xavfsizlik|Xalqaro moliya institutlari bilan hamkorlik|Tashrif yakunlari «yoʻl xaritalari»|Toʻlov balansini ishlab chiqish|Xorij kreditlariga Hukumat kafolati|Chet eldagi davlat mulkiga egalik, foydalanish, tasarruf")],
+18:["IT va aloqa",L("Yagona AKT siyosati|Raqamli iqtisodiyot, «Elektron hukumat»|Elektron xizmatlar, telekommunikatsiya|Axborot xavfsizligi")],
+19:["Tartib va mudofaa",L("Xavfsizlik, chegara, jamoat tartibiga koʻmaklashish|Huquqbuzarlik profilaktikasi dasturlari|Profilaktika subyektlari hamkorligi|Mudofaa resurslari va hududni jihozlash|Qurolli Kuchlar taʼminoti|Davlat mudofaa buyurtmasi|Harbiy hamkorlik|Safarbarlik tayyorgarligi, fuqaro muhofazasiga rahbarlik")],
+22:["Bosh vazir",L("VMga rahbarlik, shaxsiy javobgarlik|Ijro organlarini umumiy muvofiqlashtirish, kelishmovchilikni hal qilish|Majlisda raislik, qarorlarni imzolash|Xalqaro munosabatda VM nomidan ish koʻrish, shartnoma imzolash|Prezident bilan kelishib, oʻrinbosarlarga vazifa taqsimlash|Majlis talab qilinmaydigan masalalarda qaror|Viloyat va Toshkent hokimlarini ozod etish boʻyicha Prezidentga taklif|Palataga har yilgi maʼruza|Har yarim yilda davlat dasturi hisoboti|Qonunlardagi boshqa vazifalar")],
+23:["BV oʻrinbosarlari",L("Strategiya va yillik dasturlar ijrosini nazorat qilish|Qonun, soʻrov, Prezident topshiriqlari monitoringi|Tarmoq va ijtimoiy muammolarni tahlil qilish|Tuman va shaharlarda joyida nazorat|Sayyor majlis, «hukumat kunlari»|Strategik takliflar|Organlar faoliyatini muvofiqlashtirish|Rahbarlarning VM bilan ishini yoʻlga qoʻyish|Koʻrsatkichlarga erishish choralari|Hujjatlar sifatli va vaqtida ijrosi|Vazirlar, QR raisi, hokimlar sayʼ-harakatini birlashtirish|Kamchiliklarni tahlil qilish|Muammoli masalalarni VM va Prezidentga kiritish|NHH loyihasi tashabbusi|VM va Rayosat majlisida qatnashish, kun tartibiga taklif|Qonunchilikdagi boshqa vazifalar")],
+24:["BV maslahatchisi",L("Bosh vazirga takliflar va ekspertiza (shaxsan javobgar)|Hujjatlar ijrosi choralari|Organlarni umumiy muvofiqlashtirish|Vazirlar, QR raisi, hokimlar bilan hamkorlik|Kamchiliklar tahlili va takliflar|Muammoli masalalarni VM va Prezidentga kiritish|Boshqa vazifalar")],
+25:["Vazirlar",L("VM va Rayosat majlisida qatnashish|VM uchun masala tayyorlash|VMga takliflar|NHH loyihasi tashabbusi|Loyihani kollegial koʻrishda himoya qilish|Vazirlik tizimini tashkil etish|Harakatlar rejasi va maqsadli vazifalar|VM qaroriga koʻra komissiyalarga rahbarlik|Markaziy apparat va hududiy tuzilma, shtatni tasdiqlash|Viloyat, tuman yoki tumanlararo boʻlinma tuzish|Kadrlar siyosatini mustaqil yuritish|Budjet va budjetdan tashqari mablagʻni tasarruf etish")]
+};
+const VN={22:"Bosh vazir oʻz masalalarida **farmoyish** chiqaradi.|Prezidentga muntazam axborot beradi.|Yoʻqligida — oʻrinbosarlaridan biri.",23:"Oʻz sohasidagi natija uchun **shaxsan** javobgar.",24:"[[Prezident]] tayinlaydi va ozod etadi.|Funksiyalarini [[VM]] belgilaydi.",25:"Siyosat, koʻrsatkich, ijro intizomi, loyihalar sifati va vazirlik samaradorligi uchun **shaxsan** javobgar."};
+
+/* [raqam, sarlavha, bandlar, chiplar, yodlash, ogohlantirish, tahrir] */
+const MOD=[
+{b:"1-bob. Umumiy qoidalar"},
+[1,"Qonun maqsadi","VM faoliyatini tartibga solish."],
+[2,"Qonunchilik","{{Konstitutsiya}} + {{ushbu Konstitutsiyaviy qonun}} + boshqa qonunchilik hujjatlari."],
+[3,"VM maqomi","Hukumat — [[ijro etuvchi hokimiyatning oliy organi]].|Iqtisodiy, ijtimoiy, maʼnaviy sohalarga rahbarlik; qonun, palata va Prezident hujjatlari ijrosi.|Yagona ijro tizimiga rahbarlik qiluvchi **kollegial** organ.|Asosiy yoʻnalishlarni [[Prezident]] belgilaydi.|[[Oliy Majlis]] va [[Prezident]] oldida javobgar.",[],"Ikki javobgarlik: Majlis + Prezident."],
+[4,"Ijro organlari","Tizim: vazirlik, qoʻmita, agentlik, inspeksiya.|Vazirlik — **yakkaboshchilik**; qoʻmita — **kollegiallik**.|Qoʻmita, agentlik, inspeksiya — vazirlikning tashkiliy boʻysunuvida.|Alohida maqomlilari Prezidentga va (yoki) VMga boʻysunishi mumkin.|Roʻyxatni [[Prezident]] tasdiqlaydi; tuzish va tugatish — {{Prezident farmoni}}.",["4 tur"],"Vazir — yakka, qoʻmita — jamoa."],
+[5,"Prinsiplar","Konstitutsiya va qonun ustunligi.|Inson huquq va erkinliklarini taʼminlash.|Kollegiallik.|Hokimiyat boʻlinishi va hamkorligi.|Ochiqlik va shaffoflik.",["5 prinsip"]],
+{b:"2-bob. Tarkib va shakllantirish"},
+[6,"VM tarkibi","Bosh vazir, uning oʻrinbosarlari, vazirlar.|[[QR hukumati boshligʻi]] — lavozimi boʻyicha.",[],"BV + oʻrinbosar + vazir + QR.","Bosh vazir maslahatchisi VM tarkibida sanalmagan (Rayosatda bor, 33-modda)."],
+[7,"Shakllantirish va votum","BV nomzodi fraksiyalar bilan maslahatdan soʻng **bir oy** ichida kiritiladi: palata organlari shakllangach, BV ozod etilgach yoki isteʼfodan keyin.|Palata **10 kun** ichida koʻradi; nomzod harakat dasturini beradi.|Umumiy sonning **yarmidan koʻpi** → [[Prezident]] tayinlaydi.|**3 marta** rad etilsa: Prezident tayinlaydi va palatani tarqatishga haqli.|Aʼzolar: Prezident taqdimi → palata maʼqullashi → Prezident tayinlashi.|Nomzodni masʼul qoʻmita va fraksiyalar dastlab koʻradi.|Aʼzolikka nomzod harakatlar rejasi + korrupsiyaga qarshi rejani beradi.|Rad etilsa — yangi nomzod.|Aʼzo tayinlangach ishga kirishadi.|Prezident oʻz tashabbusi bilan BV, tarkib yoki aʼzoni isteʼfoga chiqarishga haqli.|Votum: taklif **kamida 1/3**, qabul **kamida 2/3** (umumiy sondan); butun tarkib isteʼfoga.|Yangi BV nomzodi fraksiyalar bilan maslahatdan keyin kiritiladi.|VM yangi saylangan Oliy Majlis oldida vakolatni soqit qiladi, yangisi tuzilguncha Prezident qaroriga koʻra ishlaydi.",["1 oy","10 kun","> 1/2","3 marta","≥ 1/3","≥ 2/3"],"1 oy – 10 kun – yarim+ – 3 marta.","","8-qism OʻRQ-1142 (30.04.2026) tahririda."],
+[8,"Bosh vazirni ozod etish","Oʻz arizasi.|Vakolatini bajara olmay qolishi.|VMda bartaraf etib boʻlmas ixtilof yoki VMning bir necha bor Konstitutsiya, qonun, Prezident hujjatlariga zid qarorlari.|Fraksiyalar tashabbusi: yetakchi fraksiyalar qoʻllashi + Prezident ovozga qoʻyishi + umumiy sonning **2/3 dan koʻpi**.|Ishonchsizlik votumi.|BV ozod etilishi = Hukumat isteʼfosi.",["5 asos","> 2/3"],"Ariza – ojizlik – ixtilof – fraksiya – votum.","Fraksiya tashabbusi: «2/3 dan koʻprogʻi». Votum: «kamida 2/3»."],
+{b:"3-bob. Vakolatlar"},
+[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],
+[20,"Ijro organlariga rahbarlik","VM ularni muvofiqlashtiradi; ular VM oldida javobgar.|Rahbarlar takliflar, loyihalar va ularning oqibati uchun **shaxsan** javobgar.|Nizomni [[Prezident]] yoki [[VM]] tasdiqlaydi.|Tuzilma, shtat, oʻrinbosarlar soni va yoʻnalishini Prezident belgilaydi.|Tuzish/tugatish boʻyicha VM Prezidentga taklif kiritadi.|Rahbarlarni Prezident tayinlaydi va ozod etadi.|Oʻrinbosarlar — Prezident belgilaydigan tartibda.|Maslahatchilarni organ rahbari tayinlaydi.|Hayʼat aʼzolarini VM tasdiqlaydi.|VM maqsadli vazifalarni baholash mezonlari asosida taʼminlaydi.|VM rahbarlar hisobotini tizimli eshitadi.|VM ayrim masalani vazirlikka berishi mumkin (Hukumatning mutlaq vakolati boʻlmasa).|Rahbarga ilmiy, ijodiy, pedagogikdan boshqa haqli ish **taqiqlanadi** (qonun va Prezident qarorlaridagi istisnolar bor).",[],"Haqli ish: faqat ilm, ijod, pedagogika.","","7-qism yangi tahrirda, 8-qism qoʻshilgan: OʻRQ-1166 (14.08.2026)."],
+[21,"Qonunchilik tashabbusi","VM bu huquqqa ega.|Loyiha [[Qonunchilik palatasi]]ga kiritiladi.|Koʻrishda qatnashish uchun vakil tayinlaydi."],
+{b:"4-bob. Faoliyatni tashkil etish"},
+[22],[23],[24],[25],
+[26,"Kollegial organlar","**Doimiy** komissiyalarni VM tuzadi, vazifa va tartibini belgilaydi.|**Muvaqqat** komissiya va ishchi organlar: taklif, loyiha, topshiriq uchun tuzilishi mumkin."],
+[27,"Masalalarni kiritish","Qonun loyihalari → palataga kiritish uchun.|Prezident hujjatlari loyihalari → Prezident Administratsiyasiga.|VM qaror va farmoyish loyihalari → qabul uchun.|Kadr takliflari; xorij safarlari boʻyicha takliflar.|Koʻrish: VM, Rayosat, komissiya va idoralararo organ majlislarida.|Konstitutsiya, ushbu qonun va Prezident belgilagan boshqa masalalar ham.|Kompleks dasturlarni BV oʻrinbosarlari va maslahatchisi kiritadi.|Kirituvchilar: VM aʼzolari, vazirlikka boʻysunmaydigan organ rahbarlari, viloyat va Toshkent hokimlari (istisnoda 1-oʻrinbosarlari).|Davlat ishtirokidagi tashkilot — tegishli ijro organi rahbari orqali."],
+[28,"Tarkibiy boʻlinmalar","BV kotibiyati va boʻlinmalari + oʻrinbosarlar kotibiyatlari.|BV kotibiyati: huquqiy, texnik, tahliliy, protokol taʼminoti; majlis va loyihalar, «yoʻl xaritalari».|Ish tartibi — VM tasdiqlaydigan nizom.|Kotibiyat rahbari — [[Prezident]].|Uning oʻrinbosarlari, oʻrinbosarlar kotibiyati rahbarlari, Oliy Majlisdagi vakil — [[VM]], Prezident bilan kelishib.|Boʻlinma rahbar va xodimlari — VM.|Muvofiqlashtiradi — BV kotibiyati rahbari."],
+[29,"VM majlislari","Eng muhim masalalar koʻriladi.|[[Bosh vazir]] oʻtkazadi; [[Prezident]] raislik qilishga haqli.|Qatnashadi: oʻrinbosarlar, maslahatchi, vazirlar, QR hukumati boshligʻi; zarurda hokimlar, organ rahbarlari.|Taklif etilishi mumkin: Prezident yordamchi va maslahatchilari, Spiker, Senat Raisi, KS raisi, Oliy sud raisi, Bosh prokuror.|OAV va fuqarolik jamiyati vakillari ham."],
+[30,"Faqat majlisda koʻriladi","Davlat budjeti; Hukumat tasarrufidagi maqsadli jamgʻarmalar.|Boshqaruv tuzilmasi; rivojlanish dasturlari loyihalari.|Qimmatli qogʻoz hajmi, ichki va tashqi qarz chegarasi.|Soliq va majburiy toʻlov stavkalari.|Qatʼiy davlat narxli mahsulot va xizmatlar roʻyxati.|Davlatlararo shartnomani imzolash takliflari.|Prezident topshirigʻi va Rayosat qarori boʻyicha boshqa masalalar.",["6 masala"],"Budjet – tuzilma – qarz – soliq – narx – shartnoma."],
+[31,"Majlisga tayyorgarlik","[[BV kotibiyati]] respublika va mahalliy organlar bilan tayyorlaydi.|Zarurda VM yoki Rayosat komissiyalari.|Loyihalar {{VM Reglamenti}}ga muvofiq.|Sayyor majlislar («hukumat kunlari») oʻtkazilishi mumkin; tartibini VM belgilaydi."],
+[32,"Qaror qabul qilish","Hukumat aʼzolarining **koʻpchilik ovozi**.|**Bayonnoma** bilan rasmiylashtiriladi.|Bayonnomani BV kotibiyati rasmiylashtiradi va tarqatadi.|Ekspertiza va hisob — {{Reglament}}."],
+{b:"5-bob. Rayosat"},
+[33,"Rayosat va tarkibi","VMning **doimiy faoliyat koʻrsatuvchi** organi.|BV, oʻrinbosarlar, maslahatchi, vazirlar, [[QR Vazirlar Kengashi raisi]]."],
+[34,"Rayosatda koʻriladi","Prezident topshiriqlari ijrosi.|Palataga kiritiladigan qonun loyihalari.|VM vakolatidagi masalalar (30-moddadagi «faqat majlisda»gilardan tashqari)."],
+[35,"Rayosat majlisi","BV kotibiyati tayyorlaydi.|**Har hafta**; BV, yoʻqligida oʻrinbosari oʻtkazadi.|Tayyorlash tartibi — {{Reglament}}.|Bayonnomani raislik qiluvchi imzolaydi.",["har hafta"]],
+{b:"6-bob. Hujjatlar"},
+[36,"Hujjat turlari","**Qaror** va **farmoyish** — butun hududda majburiy.|[[Bosh vazir]] imzolaydi.|Qonunchilikdagi hollarda imzodan oldin Prezident Administratsiyasi bilan kelishiladi.|[[Prezident]] VM hujjatlari va BV farmoyishlarini toʻxtatadi, bekor qiladi.|Ijro nazorati: bevosita yoki ijro organlari orqali."],
+[37,"Qarorlar","Normativ hujjat = **qaror**.|Konstitutsiya, qonun, palata va Prezident hujjatlari asosida.|Rasmiy eʼlon kunidan kuchga kiradi (kechroq muddat boʻlmasa).|Eʼlon: Hukumat qarorlari toʻplami, qonunchilik toʻplami, «Xalq soʻzi», «Narodnoye slovo», milliy baza."],
+[38,"Farmoyishlar","Tezkor va joriy masalalar.|**Imzolangan** kundan kuchga kiradi (boshqacha qoida boʻlmasa)."],
+{b:"7-bob. Hamkorlik"},
+[39,"Oliy Majlis bilan","Rivojlanish yoʻnalishlari va budjet parametrlarini palatalarga taqdim etadi.|Navbatdagi yil infratuzilma dasturini [[Qonunchilik palatasi]]ga kiritadi.|Har yilgi maʼruza.|**Har yarim yilda** davlat dasturi hisoboti (BV va aʼzolar).|Palata BV hisobotini parlament soʻrovi tartibida eshitishi mumkin.|Aʼzo hisobotini eshitib, isteʼfosi haqida Prezidentga taklif kiritishga haqli.|«**Hukumat soati**» — deputat savollariga javob.|Aʼzolar palata, qoʻmita majlislarida qatnashishi mumkin.|BV tushuntirish olish va berishga haqli.|Qoʻmita tavsiyalari koʻriladi, kelishilgan muddatda xabar beriladi.|Parlament, deputat, senator soʻroviga javob **shart**.|VMning Oliy Majlisdagi Vakolatli vakili ishlaydi; huquqlari qonunchilikda.",["yarim yil","yillik"],"","","2-qism (infratuzilma dasturi) OʻRQ-1107 (25.12.2025) bilan qoʻshilgan."],
+[40,"Prezident va Administratsiya bilan","Hujjat va topshiriqlar hamda Murojaatnoma ijrosi.|BV hokimlarni ozod etish haqida taklif kiritadi.|Ayrim hujjatlar Prezident bilan **majburiy** kelishiladi; roʻyxat Prezident hujjatlarida.|Boshqa masalalarda ham hamkorlik."],
+[41,"Sud hokimiyati bilan","Sudlarning moddiy-texnik taʼminotiga koʻmak.|[[Konstitutsiyaviy sud]]ga masala kiritishi mumkin.|KS Hukumat hujjatlarining Konstitutsiyaga muvofiqligini aniqlaydi.|KS majlisida BV va adliya vaziri qatnashishi mumkin."],
+[42,"Huquqni muhofaza organlari bilan","Hamkorlik; moliyaviy va moddiy-texnik taʼminot.|Ularning rahbarlari VM va Rayosat majlisida qatnashishi mumkin."],
+[43,"QR Vazirlar Kengashi bilan","Hujjatlar ijrosi haqida maʼlumot eshitadi, takliflarni koʻradi.|Dasturlarda QR huquqlarini taʼminlaydi, nizolarni hal qiladi.|Zid qaror va farmoyishlar ijrosini **toʻxtatib turishga** haqli.|QR rivojlanishi va resurslari masalasida QR fikri hisobga olinadi.|VM huzurida QR Doimiy vakolatxonasi bor.",[],"QR — faqat toʻxtatadi."],
+[44,"Mahalliy ijro organlari bilan","Rivojlantirishda faoliyatni muvofiqlashtiradi.|Hokimlar takliflarini koʻradi, nazorat qiladi, hisobot eshitadi.|Organlar va hokimlar hamkorligi, nizolarni hal qilish.|Asosiy koʻrsatkichlarni tasdiqlaydi; devon xodimlari soni va namunaviy tuzilmani belgilaydi.|Hokimlarning qonunga zid hujjatlarini **toʻxtatadi va bekor qiladi**.",[],"Hokim — toʻxtatadi + bekor qiladi.","Istisno: xususiy mulk va yer uchastkasiga huquq vujudga kelishiga asos boʻlgan qarorlar."],
+[45,"NNT va partiyalar bilan","NNT, partiyalar, fuqarolik institutlari bilan hamkorlik va yordam.|Ularning takliflarini koʻrib chiqadi."],
+{b:"8-bob. Ochiqlik"},
+[46,"Ochiqlik va murojaatlar","{{Murojaatlar toʻgʻrisidagi qonun}} boʻyicha muloqot va qabul.|Monitoring: BV va oʻrinbosarlar kotibiyatlari.|**Har chorakda** Rayosat yoki selektorda koʻriladi, javobgarlik takliflari bilan.|Xalq qabulxonalari va Virtual qabulxona bilan hamkorlik.",["har chorak"]],
+[47,"OAVda yoritish","Asos: {{Konstitutsiya 34-modda}} va {{Ochiqlik toʻgʻrisidagi qonun}}.|Rasmiy sayt; VM va Rayosat majlislarini yoritish.|Yoritish va jamoatchilikni jalb etish tartibini **Bosh vazir** belgilaydi.|Saytni BV **matbuot xizmati** yuritadi.",["34-modda"]],
+{b:"9-bob. Ragʻbatlantirish va taʼminot"},
+[48,"Moddiy ragʻbat","Ish haqi = lavozim maoshi + boshqa toʻlovlar.|Ragʻbat qonunchilikka muvofiq."],
+[49,"Ijtimoiy taʼminot","Haq toʻlanadigan yillik taʼtil.|Boshqa hududdan taklif qilingan, Toshkentda uyi yoʻqlarga arizaga koʻra xizmat uy-joyi.|Kafolatli tibbiy yordam va sanatoriy.|Boʻlinma xodimlarida unvon ustamalari saqlanadi.|Uzoq xizmat ustamasida boshqa joydagi staj hisobga olinadi.|Avvalgi ish joyi imtiyozlari saqlanadi.|Bu yerda ishlagan davr unvon stajiga qoʻshiladi."],
+{b:"10-bob. Yakunlovchi qoidalar"},
+[50,"Moliyalashtirish","**Respublika budjeti** + taqiqlanmagan boshqa manbalar."],
+[51,"Shikoyat","VM hujjatlari va mansabdorlar harakati (harakatsizligi) ustidan qonun tartibida shikoyat mumkin."],
+[52,"Kuchini yoʻqotganlar","**19 ta** band.|Asosiysi: 1993-yil 6-maydagi «VM toʻgʻrisida»gi qonun (818-XII) va uni kiritish qarori (819-XII).|2003-yil: 524-II qonun va 525-sonli qaror.|2007–2021: OʻRQ-90, 194, 233, 285, 367, 372, 389, 396, 411, 486, 527, 591, 653, 683 (qonun yoki tegishli moddasi).|2023: «Davlat qarzi toʻgʻrisida»gi OʻRQ-836 ning 56-moddasi 1-bandi.",["19 band","818-XII"],"","Matnda 525-sonli qaror «525-XII» deb yozilgan, lex.uz katalogida esa 525-II."],
+[53,"Tushuntirish","[[Adliya vazirligi]] va manfaatdor tashkilotlar."],
+[54,"Muvofiqlashtirish","VM oʻz qarorlarini moslaydi va ijro organlarining zid hujjatlari bekor qilinishini taʼminlaydi."],
+[55,"Kuchga kirish","Rasmiy **eʼlon** kunidan (26.10.2024)."]
+];
+
+const NUMS=[
+["Muddat","BV nomzodini kiritish","1 oy",7],["Muddat","Palata nomzodni koʻrishi","10 kun",7],["Muddat","Rayosat majlisi","har hafta",35],["Muddat","Murojaatlar tahlili","har chorak",46],["Muddat","Davlat dasturi hisoboti","har yarim yil",22],["Muddat","Palataga VM maʼruzasi","har yili",22],
+["Ovoz","BVni maʼqullash","umumiy sonning yarmidan koʻpi",7],["Ovoz","Votum taklifi","kamida 1/3",7],["Ovoz","Votum qabuli","kamida 2/3",7],["Ovoz","Fraksiya tashabbusi bilan ozod etish","2/3 dan koʻpi",8],["Ovoz","VM majlisi qarori","aʼzolar koʻpchiligi",32],
+["Son","Rad etish chegarasi","3 marta",7],["Son","Ijro organi turlari","4",4],["Son","Prinsiplar","5",5],["Son","BVni ozod etish asoslari","5",8],["Son","Faqat majlisda koʻriladigan masalalar","6",30],["Son","Kuchini yoʻqotgan bandlar","19",52]];
+
+const ORG=[["Prezident","Asosiy yoʻnalishlarni belgilaydi, BV nomzodini kiritadi, tayinlaydi, isteʼfoga chiqaradi. Majlisda raislik qilishga, VM hujjatlarini toʻxtatish va bekor qilishga haqli."],["Bosh vazir","VMga rahbar, majlisni oʻtkazadi, qarorlarni imzolaydi, farmoyish chiqaradi (22, 29, 36)."],["Oʻrinbosarlar","Taqsimlangan sohalarda nazorat va muvofiqlashtirish (23)."],["Maslahatchi","Prezident tayinlaydi. Rayosat aʼzosi (24, 33)."],["Vazirlar","Oʻz tizimiga yakkaboshchilik asosida rahbar (4, 25)."],["Rayosat","Doimiy faoliyat koʻrsatuvchi organ, har hafta yigʻiladi (33–35)."],["BV kotibiyati","Huquqiy, tashkiliy-texnik, tahliliy, protokol taʼminoti (28)."],["Vakolatli vakil","VMning Oliy Majlisdagi vakili: qonun ijodkorligi va parlament nazoratida hamkorlik (39)."],["Komissiyalar","Doimiy va muvaqqat (26)."]];
+
+const QUIZ=[
+["VM qanday organ?",["Ijro etuvchi hokimiyatning oliy kollegial organi","Qonun chiqaruvchi organ","Yakkaboshchilik organi","Prezident huzuridagi maslahat organi"],3],
+["VM kim oldida javobgar?",["Oliy Majlis va Prezident","Faqat Prezident","Faqat Qonunchilik palatasi","Senat va Konstitutsiyaviy sud"],3],
+["Yakkaboshchilik asosida boshqariladigan organ?",["Vazirlik","Qoʻmita","Rayosat","Vazirlar Mahkamasi"],4],
+["Davlat nazorati va tekshiruvi qaysi organning asosiy vazifasi?",["Inspeksiya","Agentlik","Qoʻmita","Vazirlik"],4],
+["Ijro organlari roʻyxatini kim tasdiqlaydi?",["Prezident","Vazirlar Mahkamasi","Qonunchilik palatasi","Bosh vazir"],4],
+["BV nomzodi qancha muddatda kiritiladi?",["Bir oy","10 kun","15 kun","Ikki oy"],7],
+["Palata BV nomzodini necha kunda koʻradi?",["10 kun","15 kun","7 kun","30 kun"],7],
+["BVni maʼqullash uchun kerak:",["Umumiy sonning yarmidan koʻpi","Hozir boʻlganlarning koʻpchiligi","Kamida 2/3","Kamida 1/3"],7],
+["Nomzod 3 marta rad etilsa, Prezident:",["BVni tayinlaydi va palatani tarqatishga haqli","Palatani tarqatishi shart","Referendum eʼlon qiladi","Toʻrtinchi nomzod kiritishi shart"],7],
+["Aʼzolikka nomzod harakatlar rejasidan tashqari nimani beradi?",["Korrupsiyaga qarshi kurashish rejasini","Budjet loyihasini","Kadrlar zaxirasini","Daromad deklaratsiyasini"],7],
+["Votum masalasini kiritish uchun taklif:",["Umumiy sonning kamida 1/3 qismi","Kamida 2/3","Yarmidan koʻpi","Bitta fraksiya"],7],
+["Votum qabul qilinishi uchun:",["Umumiy sonning kamida 2/3 qismi","2/3 dan koʻpi","Yarmidan koʻpi","Kamida 3/4"],7],
+["Fraksiyalar tashabbusi bilan BVni ozod etishga:",["Umumiy sonning 2/3 dan koʻpi","Kamida 2/3","Yarmidan koʻpi","Kamida 1/3"],8],
+["Hukumat kafolatini chet el kreditlariga kim beradi?",["Vazirlar Mahkamasi","Senat","Markaziy bank","Qonunchilik palatasi"],17],
+["Toʻlov balansini kim ishlab chiqadi (ushbu qonunga koʻra)?",["Vazirlar Mahkamasi","Qonunchilik palatasi","Senat","Hisob palatasi"],17],
+["Ijro organi rahbari qaysi haqli ish bilan shugʻullanishi mumkin?",["Ilmiy, ijodiy, pedagogik","Tadbirkorlik","Maslahat xizmati","Har qanday, ish vaqtidan tashqari"],20],
+["Ijro organlari hayʼati aʼzolarini kim tasdiqlaydi?",["Vazirlar Mahkamasi","Prezident","Organ rahbari","Bosh vazir kotibiyati"],20],
+["Hokimlarni ozod etish boʻyicha Prezidentga taklifni kim kiritadi (22-modda)?",["Bosh vazir","Senat Raisi","Spiker","Adliya vaziri"],22],
+["BV maslahatchisini kim tayinlaydi?",["Prezident","Bosh vazir","Vazirlar Mahkamasi","Qonunchilik palatasi"],24],
+["Quyidagilardan qaysi biri VM majlisida raislik qilishga haqli?",["Prezident","Spiker","Senat Raisi","Bosh prokuror"],29],
+["Qaysi masala faqat VM majlisida koʻriladi?",["Soliq stavkalarini oʻzgartirish takliflari","Prezident topshiriqlari ijrosini tashkil etish","Palataga kiritiladigan har qanday qonun loyihasi","Murojaatlar tahlili"],30],
+["VM majlisida qaror qanday qabul qilinadi?",["Hukumat aʼzolarining koʻpchilik ovozi bilan","2/3 ovoz bilan","Bosh vazir yakka oʻzi","Konsensus bilan"],32],
+["Rayosat tarkibiga VM tarkibidan tashqari kim aniq qoʻshilgan?",["Bosh vazir maslahatchisi","Adliya departamenti boshligʻi","Toshkent shahar hokimi","Vakolatli vakil"],33],
+["Rayosat majlisi qanchalik tez-tez oʻtkaziladi?",["Har haftada","Har oyda","Har chorakda","Zaruratga qarab"],35],
+["Normativ qaror qachondan kuchga kiradi (kechroq muddat boʻlmasa)?",["Rasmiy eʼlon qilingan kundan","Imzolangan kundan","10 kundan keyin","Roʻyxatdan oʻtgach"],37],
+["Farmoyish odatda qachondan kuchga kiradi?",["Imzolangan kundan","Eʼlon qilingan kundan","3 oydan keyin","Senat maʼqullagach"],38],
+["Deputatlar savoliga Hukumat javob beradigan tadbir:",["Hukumat soati","Hukumat kunlari","Parlament eshituvi","Selektor"],39],
+["Hukumat hujjatlarining Konstitutsiyaga muvofiqligini kim aniqlaydi?",["Konstitutsiyaviy sud","Oliy sud","Adliya vazirligi","Senat"],41],
+["QR Vazirlar Kengashining zid qaroriga nisbatan VM:",["Ijrosini toʻxtatib turadi","Bekor qiladi","Toʻxtatadi va bekor qiladi","Sudga beradi xolos"],43],
+["Hokimning qaysi qarorini VM bekor qila olmaydi (44-modda)?",["Yer uchastkasiga huquq vujudga kelishiga asos boʻlganini","Qonunga zid kadr qarorini","Qonunga zid budjet qarorini","Qonunga zid savdo qarorini"],44],
+["Murojaatlar holati yakunlari qachon koʻriladi?",["Har chorakda","Har haftada","Har yarim yilda","Yilda bir marta"],46],
+["Rasmiy veb-saytga axborotni kim joylaydi?",["BV matbuot xizmati","Adliya vazirligi","Vakolatli vakil","Administratsiya"],47],
+["VM faoliyati asosan qaysi mablagʻdan moliyalashtiriladi?",["Respublika budjeti","Mahalliy budjet","Maqsadli jamgʻarmalar","Davlat qarzi"],50]];
+
+/* --- Render --- */
+function chips(box,names,cb){box.innerHTML="";names.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=n;b.setAttribute("aria-pressed",i===0);b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));cb(i)};box.appendChild(b)});cb(0)}
+
+$("stats").innerHTML=[["1 oy","BV nomzodini kiritish"],["10 kun","Palata koʻrib chiqishi"],["> 1/2","BVni maʼqullash"],["≥ 2/3","ishonchsizlik votumi"],["3 marta","rad etilsa — maxsus tartib"],["Har hafta","Rayosat majlisi"]].map(s=>`<div class="stat"><span class="big">${s[0]}</span>${s[1]}</div>`).join("");
+
+chips($("orgBtns"),ORG.map(o=>o[0]),i=>$("orgOut").innerHTML=`<b>${ORG[i][0]}.</b> ${ORG[i][1]}`);
+
+const cats=["Hammasi","Muddat","Ovoz","Son"];
+chips($("numF"),cats,i=>$("numT").innerHTML=NUMS.filter(n=>!i||n[0]===cats[i]).map(n=>`<tr><td>${n[1]}</td><td><b class="n">${n[2]}</b></td><td>${n[3]}</td></tr>`).join(""));
+NUMS.slice(0,12).forEach(n=>{const b=document.createElement("button");b.type="button";b.className="stat";const q=`${n[1]}?<br><small>bosing</small>`;b.innerHTML=q;b.setAttribute("aria-pressed","false");b.onclick=()=>{const o=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",o);b.innerHTML=o?`<b class="n">${n[2]}</b><br><small>${n[3]}-modda</small>`:q};$("flash").appendChild(b)});
+
+const vk=Object.keys(V);
+chips($("vF"),vk.map(k=>V[k][0]),i=>{const k=vk[i];$("vT").textContent=`${V[k][0]} — ${k}-modda`;$("vL").innerHTML=V[k][1].map(x=>`<li>${x}</li>`).join("")});
+
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem("vm982")||"[]"))}catch(e){}
+const cards=[];let total=0;
+MOD.forEach(m=>{
+ if(m.b){const h=document.createElement("h3");h.textContent=m.b;$("mods").appendChild(h);cards.push({head:h});return}
+ const [n,t0,body,ch=[],yod="",warn="",edit=""]=m;
+ const isV=!t0, title=isV?`${V[n][0]}: vakolat va vazifalar`:t0;
+ let items=isV?V[n][1]:body.split("|");
+ let html=`<ul>${items.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>`;
+ if(isV&&VN[n])html+=`<div class="tip">${VN[n].split("|").map(fmt).join("<br>")}</div>`;
+ if(ch.length)html+=`<div class="chips">${ch.map(c=>`<span class="chip">${c}</span>`).join("")}</div>`;
+ if(warn)html+=`<div class="warn">${fmt(warn)}</div>`;
+ if(yod)html+=`<div class="tip"><b>Yodlash:</b> ${yod}</div>`;
+ if(edit)html+=`<div class="edit">${edit}</div>`;
+ const d=document.createElement("details");
+ d.innerHTML=`<summary><span class="num">${n}</span><span>${title}</span></summary><div class="body">${html}</div>`;
+ const b=document.createElement("button");b.type="button";b.className="btn";b.style.marginTop="10px";
+ const paint=()=>{const on=done.has(n);d.classList.toggle("done",on);b.setAttribute("aria-pressed",on);b.textContent=on?"✓ Yodladim":"Yodladim"};
+ b.onclick=()=>{done.has(n)?done.delete(n):done.add(n);try{localStorage.setItem("vm982",JSON.stringify([...done]))}catch(e){}paint();progress()};
+ d.querySelector(".body").appendChild(b);paint();$("mods").appendChild(d);total++;
+ cards.push({d,n,text:(title+" "+d.querySelector(".body").textContent).toLowerCase()});
+});
+function progress(){$("prog").style.width=(done.size/total*100)+"%";$("progT").textContent=`Yodlangan: ${done.size} / ${total} modda`}
+progress();
+const norm=s=>s.toLowerCase().replace(/[ʻʼ'‘’`]/g,"");
+$("q").oninput=e=>{const q=norm(e.target.value.trim());let any=0,head=null;
+ cards.forEach(c=>{if(c.head){head=c.head;head.hidden=!!q;return}
+  const num=/^\d+(-modda)?$/.test(q);
+  const ok=!q||(num?c.n===parseInt(q,10):norm(c.text).includes(q));
+  c.d.hidden=!ok;if(ok){any++;if(head)head.hidden=false}});
+ $("none").hidden=any>0};
+const all=o=>cards.forEach(c=>{if(c.d&&!c.d.hidden)c.d.open=o});
+$("openAll").onclick=()=>all(true);$("closeAll").onclick=()=>all(false);
+
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function quiz(list){
+ let i=0,score=0;const wrong=[];const box=$("quiz");
+ function next(){
+  if(i>=list.length){box.innerHTML=`<h3>Natija: ${score}/${list.length} (${Math.round(score/list.length*100)}%)</h3>`;
+   const r=document.createElement("div");r.className="row";
+   const add=(t,f)=>{const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=t;b.onclick=f;r.appendChild(b)};
+   if(wrong.length)add(`Xatolarni qayta ishlash (${wrong.length})`,()=>quiz(shuffle(wrong.slice())));
+   add("Boshidan",()=>quiz(shuffle(QUIZ.slice())));box.appendChild(r);return}
+  const [q,opts,m]=list[i];box.innerHTML=`<small>${i+1} / ${list.length}</small><h3>${q}</h3>`;
+  const btns=shuffle(opts.map((t,k)=>({t,ok:k===0}))).map(o=>{const b=document.createElement("button");b.type="button";b.className="btn opt";b.textContent=o.t;box.appendChild(b);
+   b.onclick=()=>{btns.forEach(x=>{x.el.disabled=true;if(x.ok)x.el.classList.add("ok")});
+    if(o.ok)score++;else{b.classList.add("no");wrong.push(list[i])}
+    const p=document.createElement("div");p.className="tip";p.innerHTML=`${o.ok?"Toʻgʻri.":"Notoʻgʻri."} Javob: <b>${opts[0]}</b> (${m}-modda)`;box.appendChild(p);
+    const nx=document.createElement("button");nx.type="button";nx.className="btn";nx.textContent="Keyingi →";nx.onclick=()=>{i++;next()};box.appendChild(nx)};
+   return{el:b,ok:o.ok}});
+ }
+ next();
+}
+quiz(shuffle(QUIZ.slice()));
+</script>
+</body>
+</html>

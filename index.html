@@ -37,7 +37,7 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--card);border
 button.main{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}
 svg{display:block;flex:none}
 
-header{max-width:760px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 0}
+header{max-width:760px;margin:auto;padding:14px 16px 0}
 .row{display:flex;gap:8px;align-items:center}
 .ib{width:38px;height:38px;padding:0;display:grid;place-items:center;font-size:18px;border-radius:50%;background:none}
 .name{flex:1;min-width:0}
@@ -320,15 +320,15 @@ h1{font-size:clamp(20px,6.4vw,25px)}
 
 /* ===== Liquid Glass (suyuq shisha) ===== */
 :root{--spring:cubic-bezier(.3,1.35,.45,1);
-  --wall:radial-gradient(75% 45% at 0% 0%,rgba(84,138,235,.26),transparent 70%),radial-gradient(65% 40% at 100% 40%,rgba(60,180,176,.20),transparent 70%),radial-gradient(85% 45% at 15% 100%,rgba(146,120,224,.20),transparent 70%);
-  --g:rgba(255,255,255,.56);--gline:rgba(255,255,255,.85);
-  --gs:inset 1.5px 1.5px 1px -1px #fff,inset -1.5px -1.5px 1px -1px #fff,inset 0 0 14px rgba(255,255,255,.45),0 0 0 .5px rgba(40,60,100,.10),0 6px 18px rgba(40,60,100,.10);
+  --wall:radial-gradient(circle at 88% 24%,rgba(64,170,190,.34) 0 62px,transparent 112px),radial-gradient(circle at 6% 52%,rgba(92,132,240,.32) 0 70px,transparent 124px),radial-gradient(circle at 78% 78%,rgba(160,112,226,.28) 0 76px,transparent 134px),radial-gradient(75% 45% at 0% 0%,rgba(84,138,235,.34),transparent 70%),radial-gradient(65% 40% at 100% 45%,rgba(60,180,176,.24),transparent 70%),radial-gradient(85% 45% at 15% 100%,rgba(146,120,224,.26),transparent 70%);
+  --g:rgba(255,255,255,.24);--gtop:rgba(255,255,255,.42);--gline:rgba(255,255,255,.85);
+  --gs:inset 1.5px 1.5px 1px -1px #fff,inset -1.5px -1.5px 1px -1px #fff,inset 0 0 12px rgba(255,255,255,.22),0 0 0 .5px rgba(40,60,100,.14),0 6px 18px rgba(40,60,100,.10);
   --gfloat:inset 1.5px 1.5px 1px -1px #fff,inset -1.5px -1.5px 1px -1px #fff,inset 0 0 16px rgba(255,255,255,.4),0 0 0 .5px rgba(40,60,100,.14),0 10px 30px rgba(30,45,80,.18);
   --gbar:rgba(255,255,255,.42);--gnav:rgba(255,255,255,.3);--lens:rgba(120,135,165,.16);--bounce:cubic-bezier(.3,1.7,.45,1)}
 @supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,0.044,0.149,0.284,0.428,0.565,0.687,0.789,0.871,0.933,0.977,1.007,1.026,1.035,1.038,1.037,1.033,1.028,1.023,1.018,1.013,1.009,1.005,1.003,1.001,1,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,0.999,1,1)}}
 [data-theme=dark]{
-  --wall:radial-gradient(75% 45% at 0% 0%,rgba(59,130,246,.24),transparent 70%),radial-gradient(65% 40% at 100% 40%,rgba(20,184,166,.15),transparent 70%),radial-gradient(85% 45% at 15% 100%,rgba(139,92,246,.18),transparent 70%);
-  --g:rgba(255,255,255,.075);--gline:rgba(255,255,255,.07);
+  --wall:radial-gradient(circle at 88% 24%,rgba(20,170,185,.34) 0 62px,transparent 112px),radial-gradient(circle at 6% 52%,rgba(59,110,246,.34) 0 70px,transparent 124px),radial-gradient(circle at 78% 78%,rgba(139,82,236,.30) 0 76px,transparent 134px),radial-gradient(75% 45% at 0% 0%,rgba(59,130,246,.26),transparent 70%),radial-gradient(85% 45% at 15% 100%,rgba(139,92,246,.18),transparent 70%);
+  --g:rgba(255,255,255,.04);--gtop:rgba(30,33,43,.5);--gline:rgba(255,255,255,.07);
   --gs:inset 1px 1px 1px -.5px rgba(255,255,255,.34),inset -1px -1px 1px -.5px rgba(255,255,255,.18),inset 0 0 14px rgba(255,255,255,.04),0 8px 22px rgba(0,0,0,.45);
   --gfloat:inset 1px 1px 1px -.5px rgba(255,255,255,.45),inset -1px -1px 1px -.5px rgba(255,255,255,.22),inset 0 0 16px rgba(255,255,255,.06),0 12px 32px rgba(0,0,0,.6);
   --gbar:rgba(34,37,47,.48);--gnav:rgba(34,37,47,.4);--lens:rgba(255,255,255,.14)}
@@ -394,15 +394,25 @@ button:active{transform:scale(.94);transition-duration:.12s}
   nav button{padding:9px 2px}
 }
 @media (orientation:landscape) and (max-height:500px){nav{gap:0}nav button{padding:4px 2px}}
+/* tepadagi ism va rasm: pastki menyu kabi joyida turadigan shisha */
+#top{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:3;width:min(calc(100% - 20px),728px);margin:calc(8px + env(safe-area-inset-top)) auto 0;padding:6px 10px 6px 8px;border-radius:36px;min-height:62px}
+#top.lg{background:var(--gtop);box-shadow:var(--gfloat)}
+#top h1{font-size:clamp(18px,5.2vw,22px);text-shadow:0 0 6px var(--bg)}
+#top .sign{font-size:12px;margin-top:1px;text-shadow:0 0 5px var(--bg)}
+#top .avatar{width:50px;height:50px}
+#top .ib#reload{width:42px;height:42px}#top #reload svg{left:8px;top:8px}
+@media (max-width:359px){#top{gap:6px}#top .avatar{width:44px;height:44px}}
+@media (min-width:600px){#top{width:min(calc(100% - 20px),888px)}}
+@media (min-width:1280px){#top{width:min(calc(100% - 20px),1088px)}}
+@media (orientation:landscape) and (max-height:500px){#top{min-height:52px;padding-top:3px;padding-bottom:3px}#top .avatar{width:42px;height:42px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="row"><button class="ib" id="up" aria-label="Orqaga" hidden>←</button>
+<div id="top" class="row"><button class="ib" id="up" aria-label="Orqaga" hidden>←</button>
     <button class="avatar" id="avatar" aria-label="Profil"><img alt=""></button>
     <div class="name"><h1 id="title">Qoʻllanmalarim</h1><div class="sign">© Xasan Yoʻlchiyev</div></div>
     <button class="ib" id="reload" aria-label="Yangilash" title="Yangilash"><svg class="r" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg><svg class="c" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></svg></button></div>
-  <div class="rule"></div>
+<header>
   <input id="q" placeholder="Barcha fayllardan qidirish…">
   <div id="crumbs"></div>
 </header>
@@ -477,10 +487,16 @@ const LiquidGlass=(function(){
     if(window.ResizeObserver)new ResizeObserver(()=>paint(g)).observe(el);
     paint(g);return el;
   }
-  /* sahifa surilayotganda ogʻir sindirish filtri vaqtincha oʻchadi */
-  let still=0;
-  if(chromium)addEventListener('scroll',()=>{if(!quiet){quiet=true;list.forEach(paint)}clearTimeout(still);still=setTimeout(()=>{quiet=false;list.forEach(paint)},140)},{passive:true});
-  return{apply,setMode(m){mode=m==='light'?'light':'strong';list.forEach(paint)},get mode(){return mode}};
+  /* har qanday harakat paytida (surish, boʻlim almashish, linza) ogʻir sindirish filtri vaqtincha oʻchadi — aks holda telefon qotadi */
+  let still=0,until=0;
+  function hush(ms){
+    if(!chromium)return;
+    const now=performance.now();if(now+ms<=until)return;until=now+ms;
+    if(!quiet){quiet=true;list.forEach(paint)}
+    clearTimeout(still);still=setTimeout(()=>{quiet=false;until=0;list.forEach(paint)},ms);
+  }
+  addEventListener('scroll',()=>hush(160),{passive:true,capture:true});
+  return{apply,hush,setMode(m){mode=m==='light'?'light':'strong';list.forEach(paint)},get mode(){return mode}};
 })();
 </script>
 <script src="pdf.worker.js"></script>
@@ -613,14 +629,14 @@ function drawLens(){
   lens.classList.toggle('clear',g>.25);
 }
 function tick(now){
-  anim=0;const dt=Math.max(0,Math.min((now-lastT)/1000,.032));lastT=now;
+  anim=0;LiquidGlass.hush(300);const dt=Math.max(0,Math.min((now-lastT)/1000,.032));lastT=now;
   for(let i=0;i<3;i++){spring(LX,dt/3);spring(LY,dt/3)}
   lift+=(liftT-lift)*Math.min(1,dt*16);
   if(moving(LX)||moving(LY)||Math.abs(liftT-lift)>.004)anim=requestAnimationFrame(tick);
   else{LX.x=LX.t;LY.x=LY.t;LX.v=LY.v=0;lift=liftT}
   drawLens();
 }
-function wake(){if(!anim){lastT=performance.now();anim=requestAnimationFrame(tick)}}
+function wake(){LiquidGlass.hush(500);if(!anim){lastT=performance.now();anim=requestAnimationFrame(tick)}}
 function moveLens(b,instant){
   b=b||$('nav').querySelector('button.on');if(!b||!b.offsetWidth)return;
   lens.style.width=b.offsetWidth+'px';lens.style.height=b.offsetHeight+'px';
@@ -771,7 +787,7 @@ function render(){
   if(tab!=='private')vault=null;
   $('up').hidden=!deep;$('add').hidden=!(gh&&(lib||tab==='private'&&vault));$('q').hidden=!lib;
   $('crumbs').hidden=!deep||!!q;
-  $('crumbs').replaceChildren(...chain(dir).map((c,n)=>{const b=el('button','',c.title);b.style.setProperty('--c','color-mix(in srgb,'+(n?color(c):'var(--ac)')+' 28%,var(--card))');b.style.setProperty('--i',n);b.onclick=()=>go(c.id);return b}));
+  $('crumbs').replaceChildren(...chain(dir).map((c,n)=>{const b=el('button','',c.title);b.style.setProperty('--c','color-mix(in srgb,'+(n?color(c):'var(--ac)')+' 28%,transparent)');b.style.setProperty('--i',n);b.onclick=()=>go(c.id);return b}));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   showActiveTab();
   $('flinks').replaceChildren(...(tab==='social'?[]:links()));
@@ -780,7 +796,7 @@ function render(){
   /* animatsiya faqat boshqa boʻlimga oʻtilganda takrorlanadi */
   const key=tab+'/'+dir+'/'+items.length+'/'+(vault?vault.files.length:'-'),list=$('list');
   list.querySelectorAll('.folder,.item.file').forEach((n,i)=>n.style.setProperty('--i',Math.min(i,10)));
-  if(key!==shown){shown=key;$('crumbs').classList.remove('enter');void $('crumbs').offsetWidth;$('crumbs').classList.add('enter');list.classList.remove('enter');void list.offsetWidth;list.classList.add('enter');clearTimeout(list.t);list.t=setTimeout(()=>{list.classList.remove('enter');$('crumbs').classList.remove('enter')},1100)}
+  if(key!==shown){shown=key;LiquidGlass.hush(700);$('crumbs').classList.remove('enter');void $('crumbs').offsetWidth;$('crumbs').classList.add('enter');list.classList.remove('enter');void list.offsetWidth;list.classList.add('enter');clearTimeout(list.t);list.t=setTimeout(()=>{list.classList.remove('enter');$('crumbs').classList.remove('enter')},1100)}
 }
 function libraryView(q){
   const pool=q?items.filter(x=>x.title.toLowerCase().includes(q)):children(dir);
@@ -932,16 +948,23 @@ function askNew(done){
       if(a!==b){toast('Parollar bir xil emas');return askNew(done)}done(a)});
   });
 }
+/* shifrlangan quti fonda olinadi: parol sahifasi darhol ochiladi, quti parol yozilguncha yetib keladi */
+let hasVault=false;
+function fetchVault(){const got=readBox().then(c=>{hasVault=!!c;return c});got.catch(()=>{});return got}
 async function enterPrivate(){
-  try{
-    const cur=await readBox();if(tab!=='private'||vault)return;
-    if(!cur){if(gh)createForm();return}
-    let checking=false;
-    askPass('Shaxsiy boʻlim','Fayllarni ochish uchun parolni kiriting.',async pass=>{
-      if(checking)return;checking=true;progress('Tekshirilmoqda…');
-      try{const v=await openBox(cur.box,pass);closeSheet();if(tab==='private'){vault=v;render()}}catch(e){toast(e.message)}
-      checking=false;$('busy').hidden=true});
-  }catch(e){toast('Boʻlimni ochib boʻlmadi. Internetni tekshiring.')}
+  let got=fetchVault(),checking=false;
+  const ask=()=>askPass('Shaxsiy boʻlim','Fayllarni ochish uchun parolni kiriting.',async pass=>{
+    if(checking)return;checking=true;progress('Tekshirilmoqda…');
+    try{
+      let cur;
+      try{cur=await got}catch(e){got=fetchVault();cur=await got.catch(()=>{throw new Error('Internetni tekshiring.')})}
+      if(!cur){closeSheet();if(gh&&tab==='private')createForm()}
+      else{const v=await openBox(cur.box,pass);closeSheet();if(tab==='private'){vault=v;render()}}
+    }catch(e){toast(e.message)}
+    checking=false;$('busy').hidden=true});
+  if(hasVault)return ask();
+  try{const cur=await got;if(tab!=='private'||vault)return;if(cur)ask();else if(gh)createForm()}
+  catch(e){toast('Boʻlimni ochib boʻlmadi. Internetni tekshiring.')}
 }
 function createForm(){
   askNew(pass=>{closeSheet();
@@ -967,7 +990,7 @@ function resetForm(){
       const cur=await readBox();if(cur)await api('/contents/vault.json',{method:'DELETE',body:JSON.stringify({message:'Shaxsiy boʻlim tozalandi',sha:cur.sha})});
       let list=[];try{list=await(await api('/contents/shaxsiy')).json()}catch(e){if(e.status!==404)throw e}
       for(const f of list)await removeFile(f.path);
-      vault=null;render()},'Tozalandi. «Shaxsiy» boʻlimiga kirib yangi parol qoʻying.')},'danger'),btn('Bekor qilish',closeSheet)]);
+      hasVault=false;vault=null;render()},'Tozalandi. «Shaxsiy» boʻlimiga kirib yangi parol qoʻying.')},'danger'),btn('Bekor qilish',closeSheet)]);
 }
 function privateView(){
   const out=[el('h2','','Shaxsiy fayllar')];
@@ -1583,10 +1606,11 @@ let mode='light';try{mode=localStorage.getItem('qm-mode')||'light';gh=JSON.parse
 setTheme(mode);
 try{LiquidGlass.setMode(localStorage.getItem('qm-glass')||'strong')}catch(e){}
 LiquidGlass.apply($('nav'),{bevel:20,strength:44,blur:2});
+LiquidGlass.apply($('top'),{bevel:20,strength:40,blur:4});
 LiquidGlass.apply($('add'),{bevel:14,strength:30,blur:2});
 history.replaceState(state(),'');
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-refresh();
+refresh().finally(fetchVault);
 </script>
 </body>
 </html>

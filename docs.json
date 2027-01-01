@@ -96,5 +96,13 @@
   "type": "folder",
   "title": "Vazirlar mahkamasi toʻgʻrisidagi qonun",
   "parent": "qonunlar"
+ },
+ {
+  "id": "mycjsj6izwgi2",
+  "file": "docs/mycjsj6izwgi2-mycjsjbn.pdf",
+  "type": "pdf",
+  "size": 319533,
+  "title": "VAzirlar Mahkamasi to'g'risida qoʻllanma",
+  "parent": "mycjrqv03rfzx"
  }
 ]

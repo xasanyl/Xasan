@@ -576,7 +576,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const size=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 /* papka rangi boʻlimdagi eng yuqori papkaga qarab tanlanadi, ichki papkalar ham shu rangda boʻladi */
-function color(d){const c=chain(d.id),tops=children(c[0].id).filter(isDir).sort(order);return ['#3b79d8','#2a9d6f','#e0584b','#c98a14','#8a63d2','#168c9c'][Math.max(0,tops.indexOf(c[1]))%6]}
+function color(d){const c=chain(d.id),tops=children(c[0].id).filter(isDir);return ['#3b79d8','#2a9d6f','#e0584b','#c98a14','#8a63d2','#168c9c'][Math.max(0,tops.indexOf(c[1]))%6]}
 
 /* ---------- papkalar ---------- */
 const isDir=x=>x.type==='folder';
@@ -678,7 +678,8 @@ const tabLabel=id=>navList().find(x=>x.id===id)?.label||'';
 const byId=id=>SECTIONS.find(x=>x.id===id)||items.find(x=>x.id===id);
 const parentOf=x=>isSection(x.id)?'':x.parent&&byId(x.parent)?x.parent:'huquq';
 const children=id=>items.filter(x=>parentOf(x)===id);
-const order=(a,b)=>a.title.localeCompare(b.title,'uz',{numeric:true});
+/* papka va fayllar qoʻshilgan tartibida turadi: yangisi eskisidan keyin */
+const byName=(a,b)=>a.name.localeCompare(b.name,'uz',{numeric:true});
 function chain(id){const c=[],seen=new Set();let x=byId(id);while(x&&!seen.has(x.id)){seen.add(x.id);c.unshift(x);x=byId(parentOf(x))}return c}
 const pathName=id=>chain(id).map(x=>x.title).join(' / ');
 const state=extra=>({f:dir,tab,...extra});
@@ -833,7 +834,7 @@ function render(){
 }
 function libraryView(q){
   const pool=q?items.filter(x=>x.title.toLowerCase().includes(q)):children(dir);
-  const folders=pool.filter(isDir).sort(order),files=pool.filter(x=>!isDir(x)).sort(order),out=[];
+  const folders=pool.filter(isDir),files=pool.filter(x=>!isDir(x)),out=[];
   if(folders.length){const g=el('div','folders');g.append(...folders.map((f,n)=>folderTile(f,n)));out.push(el('h2','',dir===tab&&!q?byId(tab).title+' boʻlimi':'Boʻlimlar'),g)}
   if(files.length)out.push(el('h2','','Fayllar'),...files.map(f=>fileRow(f,!!q)));
   if(!out.length)out.push(el('div','empty',q?'Hech narsa topilmadi.':gh?'Bu yer boʻsh. «＋ Qoʻshish» orqali papka yoki fayl qoʻshing.':'Hozircha fayl yoʻq.'));
@@ -1033,7 +1034,7 @@ function privateView(){
     return[...out,c];
   }
   if(!vault.files.length)out.push(el('div','empty',gh?'Boʻlim boʻsh. «＋ Qoʻshish» orqali fayl joylang.':'Hozircha fayl yoʻq.'));
-  [...vault.files].sort(order).forEach(f=>{
+  vault.files.forEach(f=>{
     const row=el('div','item file k-'+kind(f.type)),inf=el('div','info');
     inf.append(el('b','',f.title),el('small','',size(f.size)));row.append(el('span','doc',f.type.slice(0,4).toUpperCase()),inf);
     if(gh){const m=el('button','more','⋮');m.onclick=e=>{e.stopPropagation();privateActions(f)};row.append(m)}
@@ -1053,7 +1054,7 @@ function privateActions(f){
     btn('Nomini oʻzgartirish',()=>ask('Yangi nom',f.title,title=>run(()=>changePrivate(v,l=>l.map(x=>x.id===f.id?{...x,title}:x)),'Saqlandi'))),
     btn('Oʻchirish',()=>sheet([el('b','','«'+f.title+'» oʻchirilsinmi?'),btn('Ha, oʻchirilsin',()=>{closeSheet();run(async()=>{await changePrivate(v,l=>l.filter(x=>x.id!==f.id));await removeFile(f.file)},'Oʻchirildi')},'danger'),btn('Bekor qilish',closeSheet)]),'danger')]);
 }
-$('ppick').onchange=e=>{const picked=[...e.target.files],v=vault;e.target.value='';if(!v)return toast('Boʻlim qulflandi, parolni qayta kiriting');
+$('ppick').onchange=e=>{const picked=[...e.target.files].sort(byName),v=vault;e.target.value='';if(!v)return toast('Boʻlim qulflandi, parolni qayta kiriting');
   run(async()=>{for(const [n,f] of picked.entries()){
     progress('Shifrlab yuklanmoqda '+(n+1)+'/'+picked.length+': '+f.name);if(f.size>25*1048576)throw new Error('Fayl 25 MB dan katta');
     const file=await putSecret(v.key,await f.arrayBuffer());
@@ -1483,7 +1484,7 @@ function ask(label,value,done){
 $('add').onclick=()=>{if(tab==='private')return $('ppick').click();const here=dir;sheet([el('b','',pathName(here)),
   btn('Yangi papka',()=>ask('Papka nomi','',title=>run(()=>changeManifest(l=>[...l,{id:uid(),type:'folder',title,parent:here}],'Yangi papka'),'Papka yaratildi'))),
   btn('Fayl yuklash (istalgan turdagi)',()=>{closeSheet();$('pick').click()})])};
-$('pick').onchange=e=>{const files=[...e.target.files],here=dir;e.target.value='';run(async()=>{
+$('pick').onchange=e=>{const files=[...e.target.files].sort(byName),here=dir;e.target.value='';run(async()=>{
   for(const [n,f] of files.entries()){progress('Yuklanmoqda '+(n+1)+'/'+files.length+': '+f.name);const type=ext(f.name);
     await upload(uid(),f,type,{title:f.name.replace(/\.[a-z0-9]{1,8}$/i,'').replace(/_+/g,' '),parent:here})}},files.length+' ta fayl yuklandi')};
 let target=null;
@@ -1494,7 +1495,7 @@ function move(x){
   const rows=[el('b','','«'+x.title+'» qayerga koʻchirilsin?')];
   const add=(id,title,depth)=>{const b=btn('',()=>{closeSheet();patch(x.id,{parent:id},'Koʻchirildi','Koʻchirildi')});
     b.style.marginLeft=depth*18+'px';b.append(el('span','',depth?'└':'•'),el('span','',title+(id===parentOf(x)?' (hozir shu yerda)':'')));b.disabled=id===parentOf(x);rows.push(b)};
-  const walk=(id,depth)=>children(id).filter(y=>isDir(y)&&y.id!==x.id).sort(order).forEach(y=>{add(y.id,y.title,depth);walk(y.id,depth+1)});
+  const walk=(id,depth)=>children(id).filter(y=>isDir(y)&&y.id!==x.id).forEach(y=>{add(y.id,y.title,depth);walk(y.id,depth+1)});
   SECTIONS.forEach(sec=>{add(sec.id,sec.title,0);walk(sec.id,1)});sheet(rows);
 }
 function remove(x){

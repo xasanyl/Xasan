@@ -514,5 +514,13 @@
   "type": "folder",
   "title": "Konstitutsiyaviy sud toʻgʻrisidagi qonun",
   "parent": "qonunlar"
+ },
+ {
+  "id": "mydx1outpr5ep",
+  "file": "docs/mydx1outpr5ep-mydx1oy8.html",
+  "type": "html",
+  "size": 385948,
+  "title": "Konstitutsiyaviy sud qollanmasi",
+  "parent": "mydx1cqbbqkxo"
  }
 ]

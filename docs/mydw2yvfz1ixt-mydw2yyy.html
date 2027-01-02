@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuqarolik to'g'risida Qonun — Qo'llanma</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#14213d;--mut:#5b6478;--pri:#1d4ed8;--pri2:#e8efff;--acc:#d97706;--acc2:#fff4e0;--ok:#15803d;--ok2:#e3f6ea;--line:#dfe3ee;--red:#b91c1c;--red2:#fdeaea}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1424;--card:#172038;--ink:#eef1fa;--mut:#a3adc4;--pri:#7aa2ff;--pri2:#1e2b50;--acc:#fbbf24;--acc2:#3a2e12;--ok:#4ade80;--ok2:#14301f;--line:#2a3556;--red:#f87171;--red2:#3a1c1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:19px;line-height:1.6}
+header{background:linear-gradient(135deg,#1d4ed8,#0b2a7a);color:#fff;padding:28px 18px 24px;text-align:center}
+header h1{margin:0 0 6px;font-size:28px;line-height:1.25}
+header p{margin:4px 0;font-size:17px;opacity:.92}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.bar input{width:100%;padding:14px 16px;font-size:19px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.bar input:focus{outline:none;border-color:var(--pri)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+.tab{flex:0 0 auto;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
+.tab.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.box h2{margin:0 0 10px;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.num{background:var(--acc2);border:2px solid var(--acc);border-radius:14px;padding:12px;text-align:center}
+.num b{display:block;font-size:30px;color:var(--acc);line-height:1.1}
+.num span{font-size:16px}
+.chap{margin:26px 0 8px;padding:16px;border-radius:14px;background:var(--pri);color:#fff}
+.chap .n{font-size:15px;opacity:.85;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.chap h2{margin:2px 0 0;font-size:24px;line-height:1.25}
+.art{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.art summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.art summary::-webkit-details-marker{display:none}
+.badge{flex:0 0 auto;min-width:64px;text-align:center;background:var(--pri2);color:var(--pri);font-weight:800;font-size:20px;border-radius:10px;padding:6px 8px}
+.t{font-weight:700;font-size:19px;line-height:1.35}
+.chev{margin-left:auto;color:var(--mut);transition:transform .2s;font-size:20px}
+details[open] .chev{transform:rotate(90deg)}
+.body{padding:2px 18px 16px 18px;border-top:1px dashed var(--line)}
+.body ul{margin:10px 0 6px;padding-left:22px}
+.body li{margin:7px 0}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.key{background:var(--acc2);color:var(--ink);border:1.5px solid var(--acc);border-radius:10px;padding:5px 11px;font-weight:800;font-size:17px}
+.note{margin-top:10px;background:var(--pri2);border-left:5px solid var(--pri);padding:9px 12px;border-radius:8px;font-size:17px}
+mark{background:#ffe66d;color:#000;border-radius:3px;padding:0 2px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--pri2)}
+.tw{overflow-x:auto}
+.q{border:2px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--card)}
+.q p{margin:0 0 10px;font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.opt.ok{background:var(--ok2);border-color:var(--ok)}
+.opt.bad{background:var(--red2);border-color:var(--red)}
+.btn{padding:12px 20px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
+.btn.sec{background:var(--pri2);color:var(--pri)}
+.sc{font-size:22px;font-weight:800;color:var(--ok)}
+.hide{display:none!important}
+.tools{display:flex;flex-wrap:wrap;margin:6px 0}
+footer{text-align:center;color:var(--mut);font-size:15px;padding:24px 12px 50px}
+.empty{text-align:center;color:var(--mut);padding:30px}
+#top{position:fixed;right:14px;bottom:14px;width:48px;height:48px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<header>
+<h1>O'ZBEKISTON RESPUBLIKASINING<br>FUQAROLIGI TO'G'RISIDA GI QONUN</h1>
+<p><b>O'RQ-610-son</b> · 13.03.2020-yil · Kuchga kirgan: <b>15.09.2020</b></p>
+<p>58 ta modda · 10 ta bob · To'liq qo'llanma</p>
+</header>
+
+<div class="wrap">
+<div class="bar">
+<input id="s" type="search" placeholder="Qidiruv: modda raqami yoki so'z (masalan: 21 yosh, 15-modda, kafolat xati)">
+<div class="tabs" id="tabs"></div>
+</div>
+
+<div id="info"></div>
+<div id="content"></div>
+<div id="quizWrap" class="hide"></div>
+<div id="empty" class="empty hide">Hech narsa topilmadi.</div>
+</div>
+<footer>Manba: O'RQ-610-son Qonun (tahrirlar: O'RQ-683, 696, 759, 880, 905, 963). Rasmiy matn bilan solishtirib foydalaning.</footer>
+<button id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const INFO={
+ hujjat:[
+  ["O'RQ-610","Qonun raqami"],
+  ["13.03.2020","Prezident imzolagan sana"],
+  ["18.02.2020","Qonunchilik palatasi qabul qilgan"],
+  ["28.02.2020","Senat ma'qullagan"],
+  ["15.09.2020","Kuchga kirgan sana (e'londan 6 oy o'tgach)"],
+  ["01.04.2020","6, 45-moddalar va 55-modda 1-bandi amalga kiritilgan"],
+  ["58 / 10","Moddalar soni / boblar soni"]
+ ],
+ tahrir:[
+  ["O'RQ-683","21.04.2021"],["O'RQ-696","14.06.2021"],["O'RQ-759","14.03.2022"],
+  ["O'RQ-880","28.11.2023"],["O'RQ-905","07.02.2024"],["O'RQ-963","20.09.2024"]
+ ],
+ raqam:[
+  ["18 yosh","Bola — voyaga yetgunga qadar (3-modda)"],
+  ["16 yosh","Bola fuqaroligini tasdiqlovchi hujjat shu yoshgacha (7-modda)"],
+  ["14 yosh","Ota-ona fuqaroligi o'zgarsa bola fuqaroligi o'zgarishi mumkin (32-modda)"],
+  ["14–18 yosh","Fuqarolikni o'zgartirish faqat bolaning yozma roziligi bilan (36-modda)"],
+  ["21 yosh","Chet fuqaroligidan chiqish muddati — aks holda fuqarolik yo'qoladi (25-e, 31-modda)"],
+  ["7 yil","Konsullik hisobiga turmasa fuqarolik yo'qoladi (25-b, 27-modda)"],
+  ["15 yil","Fuqaroligi yo'qni fuqaro deb tan olish uchun yashash (6-modda)"],
+  ["5 yil","Umumiy tartibda uzluksiz yashash (19-b) · Komissiya muddati (46-modda)"],
+  ["3 yil","Fuqaro bilan nikohda uzluksiz yashash (19-modda 2-qism)"],
+  ["183 kun","Bir yilda chet elda bo'lish chegarasi (19-modda)"],
+  ["1 yil + 1 yil","Kafolat xati muddati + uzaytirish (20-modda)"],
+  ["3 ish kuni","Hujjatlarni tekshirish (40-modda) · Talabnomani bazaga kiritish (41-modda)"],
+  ["1 oy + 1 oy","Talabnomani ko'rish + uzaytirish (41-modda)"],
+  ["1 yil","Umumiy ko'rib chiqish muddati (41-modda) · Takroriy murojaat (42-modda)"],
+  ["3 oy","Fuqaroligi yo'qni fuqaro deb tan olish ko'rib chiqish muddati (45-modda)"],
+  ["15 kun","Qaror kuchga kirgach xabardor qilish (50-modda)"],
+  ["2 marta/oy","Komissiya majlisi kamida (49-modda)"],
+  ["2/3","Majlis kvorumi (49-modda)"],
+  ["28.07.1992","Fuqarolikka mansublik «a», «b» bandlari sanasi (5-modda)"],
+  ["01.01.2005","Tan olish uchun ro'yxatga olingan sana chegarasi (6-modda)"]
+ ]
+};
+
+const CH=[
+{n:"1-bob",t:"Umumiy qoidalar",r:"1–12",a:[
+[1,"Ushbu Qonunning maqsadi",["Maqsad: O'zbekiston fuqaroligini <b>olish va tugatish</b> sohasidagi munosabatlarni tartibga solish."],[]],
+[2,"Fuqarolik to'g'risidagi qonunchilik",["Qonunchilik: shu Qonun + boshqa qonunchilik hujjatlari.","Xalqaro shartnomada boshqacha qoida bo'lsa — <b>xalqaro shartnoma qoidalari</b> qo'llaniladi."],["O'RQ-683 tahriri"]],
+[3,"Asosiy tushunchalar",[
+"<b>Ariza beruvchi</b> — fuqarolik masalalari bo'yicha davlat organiga murojaat qilgan voyaga yetgan O'zbekiston fuqarosi, chet davlat fuqarosi yoki voyaga yetgan fuqaroligi bo'lmagan shaxs.",
+"<b>Bola</b> — 18 yoshga to'lgunga (voyaga yetgunga) qadar shaxs.",
+"<b>Vatandosh</b> — O'zbekiston hududida tug'ilgan yoki ilgari yashagan, fuqaroligiga ega bo'lmagan, tashqarida yashaydigan shaxs va uning nasl-nasab shajarasi bo'yicha to'g'ri tutashgan keyingi qarindoshlari (agar oldingi qarindoshlari O'zbekistonda yashasa va fuqaro bo'lsa).",
+"<b>Yolg'iz ota yoki ona</b> — bolani tarbiyalayotgan ota (ona); hujjatlarda ota-onadan biri haqida ma'lumot yo'q yoki faqat tarbiyalovchining so'ziga asosan kiritilgan.",
+"<b>Identifikatsiyalovchi ID-karta</b> — shaxsni, fuqaroligini va doimiy ro'yxatga olinganligini tasdiqlaydigan, chipli hujjat (O'RQ-696 bilan qo'shilgan).",
+"<b>Tirikchilikning qonuniy manbai</b> — ish haqi, tadbirkorlik/mulk foydasi, pensiya, stipendiya, alimentlar, ijtimoiy nafaqalar, moliyaviy jamg'armalar, oila a'zolari va boshqalarning moliyaviy yordami, boshqa qonuniy daromadlar.",
+"<b>Fuqaroligi bo'lmagan shaxs</b> — O'zbekistonda doimiy yashaydigan, fuqaro bo'lmagan va chet davlat fuqaroligiga mansubligiga doir dalili yo'q shaxs.",
+"<b>Fuqarolikning o'zgarishi</b> — O'zbekiston fuqaroligini olish yoki tugatish.",
+"<b>Chet davlat fuqarosi</b> — O'zbekiston fuqaroligiga ega bo'lmagan, boshqa davlat fuqaroligiga va uning dalili bor shaxs.",
+"<b>Xorijda doimiy yashovchi fuqaro</b> — O'zbekistondagi doimiy yashash joyidan ro'yxatdan chiqqan va xorijga doimiy yashashga chiqib ketish uchun ruxsatnoma rasmiylashtirgan fuqaro.",
+"<b>Yashash</b> — shaxsning O'zbekiston hududida yoki tashqarisida qonuniy asosda turishi.",
+"<b>Yashash guvohnomasi</b> — fuqaroligi bo'lmagan yoki chet fuqarosining shaxsini tasdiqlaydigan, doimiy yashashga ruxsat tasdig'i hujjati."],["18 yosh","14 ta tushuncha"]],
+[4,"O'zbekistonda fuqarolik",[
+"Fuqarolik — shaxsning davlat bilan doimiy siyosiy-huquqiy aloqasi (o'zaro huquq, majburiyat, javobgarlik).",
+"<b>Yagona fuqarolik</b> butun hudud uchun. Qoraqalpog'iston fuqarosi bir vaqtda O'zbekiston fuqarosi.",
+"Fuqarolik qanday asosda olinganidan qat'i nazar <b>hamma uchun teng</b>.",
+"Fuqarolar jinsi, irqi, millati, tili, dini, e'tiqodi, ijtimoiy kelib chiqishi va mavqeyidan qat'i nazar qonun oldida teng (4-qism — O'RQ-963 tahriri).",
+"Har bir inson fuqaro bo'lish huquqiga ega. Hech kim fuqarolikdan <b>mahrum qilinishi mumkin emas</b> (Qonunda nazarda tutilgan hollar mustasno).",
+"Davlat fuqarolar oldida, fuqaro davlat oldida mas'ul. Davlat fuqarolarini ichkarida ham, chetda ham himoya qiladi.",
+"Qabul qilish, tiklash, chiqish, yo'qotish haqidagi qarorlar — <b>Prezident farmoni</b> bilan, imzolangan kundan kuchga kiradi."],["Prezident farmoni","Yagona fuqarolik"]],
+[5,"Fuqaroligiga mansublik",[
+"Fuqaro hisoblanadi:",
+"<b>a)</b> 1992-yil 28-iyul holatiga O'zbekistonda doimiy yashagan, chet fuqarosi bo'lmagan va fuqaro bo'lish istagini bildirgan shaxs.",
+"<b>b)</b> O'zbekistonda yashagan, 1992-yil 28-iyulgacha o'qish uchun chiqib ketgan, uzluksiz ta'lim olgan yoki harbiy xizmat o'tagan va tugagach <b>bir yil ichida</b> qaytib kelib, doimiy yashash joyi bo'yicha ro'yxatga olingan shaxs (chet fuqaroligi bo'lmasa).",
+"<b>v)</b> Qonun kuchga kirgan kunda fuqarolikka ega bo'lgan shaxs.",
+"<b>g)</b> Shu Qonunga muvofiq fuqarolikni olgan shaxs.",
+"«a» va «b» bandlarda doimiy yashash fakti — <b>doimiy yashash joyi bo'yicha ro'yxatga olinganlik belgisi</b> bilan tasdiqlanadi.",
+"«a» va «b» bandlarda mansublik — holatlar boshlangan paytda amalda bo'lgan xalqaro shartnoma va qonunchilik bo'yicha aniqlanadi."],["28.07.1992","1 yil","4 band: a, b, v, g"]],
+[6,"Fuqaroligi bo'lmagan shaxsga nisbatan fuqarolikni tan olish",[
+"<b>1-qism:</b> 2005-yil 1-yanvargacha doimiy yashash joyi bo'yicha ro'yxatga olingan va ilgari chet fuqaroligida bo'lmagan shaxs — xohish bildirsa — tan olinadi.",
+"<b>2-qism:</b> ariza kunigacha O'zbekistonda kamida <b>15 yil</b> doimiy yashagan va shu davrda chet fuqaroligida bo'lmagan shaxs — fuqaro deb tan olinadi.",
+"<b>3-qism:</b> ota-onasidan biri (yolg'iz ota/ona) fuqaro deb tan olingan, chet fuqaroligini qabul qilmagan va O'zbekistonda yashayotgan <b>bola</b> — xohish bildirsa — tan olinadi.",
+"Hujjatlar bo'lmasa (5-modda 2-qismi, 6-modda 1- va 2-qismlaridagi faktlar) — faktlar <b>sud tartibida</b> aniqlanishi mumkin."],["01.01.2005","15 yil","01.04.2020 dan amalda"]],
+[7,"Fuqarolikni tasdiqlovchi hujjatlar",[
+"Fuqarolikni tasdiqlaydi: <b>pasport, ID-karta</b> yoki fuqarolik mavjudligini ko'rsatuvchi boshqa hujjat.",
+"<b>16 yoshga to'lmagan bola</b> uchun:",
+"• Tug'ilganlik haqidagi <b>guvohnoma yoki ma'lumotnoma</b> (tug'ilgan joyidan qat'i nazar) — ota-onadan birining fuqaroligini ko'rsatuvchi pasport/ID-karta/hujjat ko'rsatilganda.",
+"• Tug'ilganlik guvohnomasi yoki ma'lumotnoma (bola O'zbekistonda tug'ilsa) — fuqaroligi bo'lmagan ota-onaning <b>yashash guvohnomasi</b> ko'rsatilganda."],["16 yosh"]],
+[8,"Nikohda fuqarolikni saqlab qolish",[
+"Fuqaroning chet fuqarosi/fuqaroligi bo'lmagan shaxs bilan nikohi yoki nikohning bekor qilinishi — er-xotinning fuqaroligi o'zgarishiga <b>sabab bo'lmaydi</b>.",
+"Birining fuqaroligi o'zgarishi ikkinchisiniki o'zgarishiga sabab bo'lmaydi.",
+"Nikoh bekor qilinishi shu nikohda tug'ilgan yoki bekor qilinguncha farzandlikka olingan bola fuqaroligini o'zgartirmaydi."],[]],
+[9,"Xorijda yashovchilarning fuqaroligi saqlanishi",["Fuqaroning xorijda yashashi fuqarolikning tugatilishiga <b>sabab bo'lmaydi</b>."],[]],
+[10,"Fuqarolarni xorijda himoya qilish",[
+"Xorijda fuqarolar O'zbekistonning <b>himoyasi va homiyligi</b> ostida.",
+"Diplomatik vakolatxona va konsullik muassasalari orqali fuqarolar chet davlat qonunchiligi, xalqaro shartnomalar, xalqaro huquq normalari va urf-odatlardan to'liq foydalanishi uchun choralar ko'riladi.",
+"Konsullik muassasalari buzilgan huquqlarni tiklash bo'yicha ham choralar ko'radi (2-qism — O'RQ-683 tahriri)."],["Konsullik"]],
+[11,"Fuqaroni chet davlatga topshirishga yo'l qo'yilmasligi",["Xalqaro shartnomada boshqacha qoida bo'lmasa, fuqaro <b>chet davlatga topshirilishi mumkin emas</b>."],["Ekstraditsiya taqiqi"]],
+[12,"Chet fuqaroligiga mansublikni tan olmaslik",[
+"Fuqarolarning chet davlat fuqaroligiga mansubligi O'zbekistonda <b>tan olinmaydi</b> (ikki fuqarolik tan olinmaydi).",
+"Prezidentning chiqish/yo'qotish qarori qabul qilinguncha chet fuqaroligiga ega fuqaro O'zbekiston fuqaroligidan kelib chiqadigan <b>majburiyatlarni bajarishdan bosh tortishi yoki javobgarlikdan ozod etilishi mumkin emas</b>."],["Ikki fuqarolik yo'q"]]
+]},
+
+{n:"2-bob",t:"Fuqaroligini olish",r:"13–17",a:[
+[13,"Fuqarolikni olish asoslari",[
+"Fuqarolik olinadi:",
+"• <b>tug'ilganlik bo'yicha</b>;",
+"• bola <b>farzandlikka olinganda</b>;",
+"• <b>qabul qilish va tiklash</b> natijasida.",
+"Xalqaro shartnomalarda va Qonunda nazarda tutilgan boshqa asoslarga ko'ra ham olinishi mumkin."],["3 asos"]],
+[14,"Tug'ilganlik bo'yicha olish",[
+"Bola, tug'ilgan joyidan qat'i nazar, tug'ilganda:",
+"<b>a)</b> ota-onasi (yolg'iz ota/ona) fuqaro bo'lsa;",
+"<b>b)</b> biri fuqaro, boshqasi fuqaroligi bo'lmagan shaxs, bedarak yo'qolgan deb topilgan yoki turgan joyi noma'lum bo'lsa;",
+"<b>v)</b> biri fuqaro, boshqasi chet davlat fuqarosi bo'lsa — fuqaroligini oladi.",
+"«v» bandida faqat fuqaro ota-onasi yoki boshqa qonuniy vakillarining <b>iltimosnomasi</b>ga binoan.",
+"O'zbekistonda tug'ilgan, ota-onasi (yolg'iz ota/ona) <b>fuqaroligi bo'lmagan</b> bola — fuqaro bo'ladi.",
+"O'zbekistonda turgan, <b>ota-onasi noma'lum</b> bola — fuqaro.",
+"Ota yoki ona fuqaro bo'lgan bolaga otalik/onalik belgilansa yoki tan olinsa — bola fuqarolikni oladi."],["a, b, v bandlar","Ota-onasi noma'lum — fuqaro"]],
+[15,"Ota-onasi fuqaro bo'lmagan bolaning mansubligi",[
+"O'zbekistonda tug'ilgan, tug'ilganda ota-onasi (yolg'iz ota/ona) chet fuqarolari bo'lgan yoki biri chet fuqarosi, boshqasi fuqaroligi bo'lmagan bola — tug'ilganlik bo'yicha fuqarolikni <b>olmaydi</b>."],[]],
+[16,"Bola farzandlikka olinganda fuqarolikni olishi",[
+"Fuqarolar farzandlikka olayotgan chet fuqarosi yoki fuqaroligi bo'lmagan bola — fuqarolikni oladi.",
+"Biri fuqaro, boshqasi fuqaroligi bo'lmagan er-xotin olsa — fuqarolikni oladi.",
+"Biri fuqaro, boshqasi chet fuqarosi bo'lgan er-xotin olsa — <b>farzandlikka oluvchilarning o'zaro kelishuviga</b> ko'ra."],[]],
+[17,"Farzandlikka olingan bolaning fuqarolikni saqlab qolishi",[
+"Fuqaro bola O'zbekistonda farzandlikka olinsa — fuqarolikni <b>saqlab qoladi</b>.",
+"Fuqaro bolani biri chet fuqarosi, boshqasi fuqaro bo'lgan er-xotin farzandlikka olsa, ularning iltimosnomasiga ko'ra <b>fuqarolikdan chiqishga ruxsat</b> berilishi mumkin."],[]]
+]},
+
+{n:"3-bob",t:"Fuqaroligiga qabul qilish va uni tiklash",r:"18–22",a:[
+[18,"Qabul qilish turlari",["Qabul qilish <b>uch tartibda</b>: <b>umumiy</b>, <b>soddalashtirilgan</b>, <b>alohida</b>."],["3 tartib"]],
+[19,"Umumiy tartibda qabul qilish",[
+"Chet fuqarosi yoki fuqaroligi bo'lmagan shaxs, agar:",
+"<b>a)</b> chet davlat fuqaroligidan chiqishni rasmiylashtirgan bo'lsa;",
+"<b>b)</b> fuqaroligi bo'lmagan shaxs — yashash guvohnomasi olingan kundan iltimosnoma kunigacha O'zbekistonda <b>uzluksiz 5 yil</b> doimiy yashagan bo'lsa;",
+"<b>v)</b> tirikchilikning qonuniy manbaiga ega bo'lsa;",
+"<b>g)</b> Konstitutsiyaga rioya etish majburiyatini olsa;",
+"<b>d)</b> davlat tilini muloqot uchun zarur darajada bilsa (tartibni Vazirlar Mahkamasi belgilaydi).",
+"«b» sharti (5 yil) <b>tatbiq etilmaydi</b>: O'zbekistonda tug'ilib yashayotgan yoki fuqaro bilan nikohda bo'lib, nikohdan keyin turmush o'rtog'i bilan <b>uzluksiz 3 yil</b> yashagan fuqaroligi bo'lmagan shaxsga.",
+"Bir yilda O'zbekistondan tashqariga jami <b>183 kundan ortiq bo'lmagan</b> muddatga chiqsa — yashash muddati uzluksiz hisoblanadi."],["5 yil","3 yil","183 kun","a, b, v, g, d"]],
+[20,"Soddalashtirilgan tartibda qabul qilish",[
+"<b>Vatandosh</b> (chet fuqarosi yoki fuqaroligi bo'lmagan) uchun, agar:",
+"<b>a)</b> O'zbekistonda yashaydigan fuqaro bo'lgan, nasl-nasab bo'yicha to'g'ri tutashgan kamida bitta oldingi qarindoshi bo'lsa;",
+"<b>b)</b> tirikchilikning qonuniy manbai bo'lsa;",
+"<b>v)</b> Konstitutsiyaga rioya etish majburiyatini olsa;",
+"<b>g)</b> davlat tilini muloqot uchun zarur darajada bilsa (O'RQ-683 tahriri).",
+"«a» sharti ilm-fan, texnika, madaniyat, sport sohasida katta yutuqli yoki O'zbekiston uchun manfaatli kasb/malakali vatandoshga va (yoki) uning oila a'zolariga nisbatan <b>hisobga olinmasligi</b> mumkin.",
+"<b>Fuqarolik masalalari komissiyasi</b> materiallarni ko'radi va Prezidentga takliflar kiritadi.",
+"Qaror asosida chet fuqaroligidan chiqadigan shaxsga <b>kafolat xati</b> beriladi — muddati <b>1 yil</b>, Komissiya qarori bilan yana <b>1 yilga</b> uzaytirilishi mumkin.",
+"Kafolat xatini ichki ishlar organi yoki konsullik muassasasi topshiradi yoki pochta orqali yuboradi.",
+"Qabul qilish Prezident farmoniga muvofiq — ariza beruvchi chet fuqaroligidan chiqqanligi haqida hujjat taqdim etgach amalga oshiriladi."],["Kafolat xati: 1+1 yil","Vatandosh","Komissiya"]],
+[21,"Alohida tartibda qabul qilish",["Prezident <b>milliy manfaatlardan</b> kelib chiqib chet fuqarolari va fuqaroligi bo'lmagan shaxslarga 19 va 20-moddalar talablarini qo'llamasdan fuqarolik berishi mumkin."],["Faqat Prezident"]],
+[22,"Fuqarolikni tiklash",[
+"Ilgari fuqaro bo'lgan shaxsning fuqaroligi <b>25-moddaning 1-qismi «a» va «g» bandlari</b> bo'yicha yo'qotilmagan bo'lsa — tiklash haqida iltimosnoma berish huquqi bor.",
+"Iltimosnomada fuqarolik tugatilish sabablari ko'rsatiladi.",
+"Hujjatlar rasmiylashtirilishi — 19, 37 va 38-moddalardagi tartibda.",
+"Fuqarolikni <b>bir martadan ortiq tiklashga</b> yo'l qo'yilmaydi."],["Faqat 1 marta tiklanadi","25-modda «a», «g» — tiklanmaydi"]]
+]},
+
+{n:"4-bob",t:"Fuqaroligini tugatish",r:"23–31",a:[
+[23,"Tugatish asoslari",["Fuqarolik tugatiladi: <b>a)</b> fuqarolikdan chiqish; <b>b)</b> fuqarolikni yo'qotish."],["2 asos"]],
+[24,"Fuqarolikdan chiqish",["37 va 39-moddalardagi tartibda, fuqaroning <b>iltimosnomasi</b>ga asosan amalga oshiriladi."],[]],
+[25,"Fuqarolikni yo'qotish asoslari",[
+"<b>a)</b> Chet davlatning harbiy xizmatiga, xavfsizlik, huquqni muhofaza qiluvchi organlariga, davlat hokimiyati va boshqaruvi organlariga xizmatga kirish;",
+"<b>b)</b> Xorijda doimiy yashovchi shaxs <b>7 yil</b> mobaynida uzrli sabablarsiz doimiy konsullik hisobiga turmasa;",
+"<b>v)</b> Qabul qilish bila turib yolg'on ma'lumot yoki soxta hujjat taqdim etish natijasida bo'lsa;",
+"<b>g)</b> Chet davlat foydasini ko'zlab faoliyat yoki tinchlik va xavfsizlikka qarshi jinoyat orqali jamiyat va davlat manfaatlariga jiddiy zarar yetkazsa;",
+"<b>d)</b> Ixtiyoriy ravishda chet davlat fuqaroligini olsa;",
+"<b>e)</b> Voyaga yetmagan yoshida tug'ilganlik bo'yicha yoki ota/onasi asosida chet fuqaroligini olgan va <b>21 yoshga</b> to'lgunga qadar undan chiqishni rasmiylashtirmasa.",
+"Shaxsning fuqaroligini yo'qotishi eri (xotini) va farzandlari fuqaroligi o'zgarishiga sabab bo'lmaydi."],["6 asos: a–e","7 yil","21 yosh"]],
+[26,"Chet davlat xizmatiga kirganlik faktini aniqlash",[
+"Konsullik muassasalari manfaatdor vazirliklar ma'lumotlarini tekshiradi, jismoniy va yuridik shaxslar murojaatlarini o'rganadi (O'RQ-880 tahriri).",
+"Fakt tasdiqlansa <b>Tashqi ishlar vazirligi</b> xulosa tayyorlab, Komissiyaga yuboradi."],["TIV xulosa"]],
+[27,"Doimiy konsullik hisobiga turmaganlarni aniqlash",[
+"Konsullik muassasalari: shaxsan murojaatlarni va TIV orqali kelgan ma'lumotlarni tekshiradi; chet davlat so'rovnomalarini o'rganadi; ozodlikdan mahrum qilish joylaridagi fuqarolar hisobini yuritadi; <b>IIV har chorakda</b> beradigan so'rovnomalar bo'yicha ro'yxatlarni tekshiradi.",
+"Fakt aniqlansa TIV xulosa tayyorlab, Komissiyaga yuboradi.",
+"7 yil turmagan fuqaro doimiy konsullik hisobiga qo'yish haqida ariza berish huquqiga ega — konsullik 25-modda qoidalarini tushuntiradi.",
+"<b>Uzrli sabablar:</b> kasallik, yashayotgan mamlakatda konsullik muassasasi yo'qligi va fuqaroga bog'liq bo'lmagan boshqa sabablar."],["IIV: har chorak","7 yil"]],
+[28,"Yolg'on ma'lumot/soxta hujjat orqali qabul qilinganlikni aniqlash",[
+"IIV yoki TIV materiallarni <b>prokuratura</b> organlariga topshiradi (O'RQ-696 tahriri).",
+"Fakt <b>sudning qonuniy kuchga kirgan qarori</b> bilan belgilanadi.",
+"Sud qarorning ko'chirma nusxasini IIV/TIV ga yuboradi → ular xulosa tayyorlab, Komissiyaga yuboradi."],["Sud qarori"]],
+[29,"Chet davlat foydasiga faoliyat/tinchlikka qarshi jinoyat",[
+"Fakt <b>sudning qonuniy kuchga kirgan hukmi</b> bilan belgilanadi.",
+"Sud hukmning ko'chirma nusxasini IIV ga yuboradi; IIV xulosa tayyorlab Komissiyaga yuboradi."],["Sud hukmi","IIV"]],
+[30,"Ixtiyoriy chet fuqaroligini olganlarni aniqlash",[
+"Ichki ishlar organlari va konsullik muassasalari ma'lumotlarni tekshiradi, murojaatlarni o'rganadi (O'RQ-880 tahriri).",
+"Fakt aniqlansa fuqaroga <b>25-modda qoidalari tushuntiriladi</b>; IIV yoki TIV xulosa tayyorlab Komissiyaga yuboradi."],[]],
+[31,"Voyaga yetmaganida chet fuqaroligini olganlarni aniqlash",[
+"Aniqlash: ichki ishlar organlari va konsullik muassasalari (O'RQ-880 tahriri).",
+"Fuqaroga yoki qonuniy vakiliga 25-modda tushuntiriladi.",
+"<b>21 yoshgacha</b> chet fuqaroligi tugatilgani haqida axborot bermasa — IIV yoki TIV xulosa tayyorlab Komissiyaga yuboradi."],["21 yosh"]]
+]},
+
+{n:"5-bob",t:"Ota-onasining fuqaroligi o'zgarganda va farzandlikka olinganda bolaning fuqaroligi",r:"32–36",a:[
+[32,"Ota-onasi fuqaroligi o'zgarganda bolaniki o'zgarishi",[
+"<b>14 yoshga to'lmagan</b> bolaning ota-onasi fuqarolikni olsa yoki undan chiqsa — bola fuqaroligi o'zgarishi mumkin.",
+"Fuqaro bolaning fuqaroligi, agar bola fuqaroligi bo'lmagan shaxs bo'lib qolmasa, o'zgarishi mumkin.",
+"<b>Ota-onalik huquqidan mahrum</b> ota-onaning fuqaroligi o'zgarsa — bolaniki o'zgarmaydi. Bola fuqaroligi o'zgarganda bunday ota-onaning roziligi talab qilinmaydi."],["14 yosh"]],
+[33,"Vasiylik/homiylik belgilangan bolaning fuqarolikni saqlashi",[
+"O'zbekistonda yashayotgan bolaning ota-onasi fuqarolikdan chiqsa va bola tarbiyasida ishtirok etmasa — ota-onasining <b>notarial tasdiqlangan arizasi</b> va vasiy/homiyning iltimosnomasiga ko'ra bola fuqarolikni saqlab qoladi."],["Notarial ariza"]],
+[34,"Ota-onadan biri fuqarolik olganda bolaning fuqarolik olishi",[
+"Biri fuqarolik olayotgan, boshqasi chet fuqarosi bo'lib qolsa — fuqarolik olayotgan ota/ona iltimosnomasiga ko'ra, tug'ilgan joyidan qat'i nazar, bola fuqarolik olishi mumkin.",
+"Boshqasi O'zbekistonda doimiy yashovchi chet fuqarosi bo'lsa — <b>14 yoshga to'lmagan</b>, O'zbekistonda tug'ilgan va doimiy yashayotgan bola fuqarolikni <b>oladi</b>.",
+"Boshqasi fuqaroligi bo'lmagan shaxs bo'lib qolsa va bola O'zbekistonda yashasa — bola fuqarolikni <b>oladi</b>.",
+"Boshqasi fuqaroligi bo'lmagan va bola tashqarida doimiy yashasa — iltimosnomaga ko'ra olishi <b>mumkin</b>."],["14 yosh"]],
+[35,"Ota-onadan biri fuqarolikdan chiqqanda bolaning fuqarolikni saqlashi",[
+"Biri chiqayotgan, boshqasi fuqaro bo'lib qolsa — bola fuqarolikni <b>saqlab qoladi</b>.",
+"Chiqayotgan ota/ona iltimosnomasiga ko'ra bolaga chiqishga ruxsat berilishi mumkin — fuqarolikni saqlab qolgan ota/onaning <b>yozma roziligi</b> bo'lsa."],["Yozma rozilik"]],
+[36,"Bolaning roziligini olish",[
+"Ota-onasi fuqaroligi o'zgarganda yoki bola farzandlikka olinganda <b>14 yoshdan 18 yoshgacha</b> bo'lgan bola fuqaroligi faqat uning <b>yozma roziligi</b> bilan o'zgartirilishi mumkin."],["14–18 yosh","Yozma rozilik"]]
+]},
+
+{n:"6-bob",t:"Qabul qilish, tiklash yoki chiqish chog'ida hujjatlarni tayyorlash tartibi",r:"37–40",a:[
+[37,"Iltimosnomalarga doir umumiy talablar",[
+"Iltimosnoma <b>Prezident nomiga</b>, ariza beruvchi tomonidan <b>shaxsan</b> beriladi.",
+"O'zbekistonda yashovchi — doimiy yoki vaqtincha turgan joyidagi <b>ichki ishlar organi</b>ga; xorijda yashovchi — <b>konsullik muassasasi</b>ga.",
+"Uzrli sabab (kasallik, konsullik yo'qligi) bo'lsa — notarial tasdiqlangan iltimosnoma ishonchli shaxslar orqali (O'RQ-696 tahriri).",
+"Iltimosnoma va ilovalar ariza beruvchi tomonidan <b>sana ko'rsatilib imzolanadi</b>.",
+"O'zi imzolay olmasa — topshirig'iga ko'ra boshqa shaxs, mansabdor shaxs hozirligida, sababni ko'rsatib imzolaydi; mansabdor shaxs bu haqda yozib qo'yadi."],["Shaxsan","Prezident nomiga"]],
+[38,"Qabul qilish/tiklash iltimosnomasiga ilovalar",[
+"<b>Umumiy tartib yoki tiklash:</b> so'rovnoma; pasport yoki ID-karta (yashash guvohnomasi); nikoh tuzilganligi/bekor qilinganligi guvohnomasi; bola ko'rsatilsa — tug'ilganlik guvohnomasi (va yashash guvohnomasi); tirikchilik manbai hujjati.",
+"<b>Soddalashtirilgan tartib</b> — yuqoridagilarga qo'shimcha: ariza beruvchining tug'ilganlik guvohnomasi; O'zbekistonda yashayotgan fuqaro oldingi qarindoshining pasporti/ID-kartasi yoki manfaatdor vazirlik iltimosnomasi; <b>sudlanganlik holati yo'qligi yoki mavjudligi</b> hujjati.",
+"<b>Alohida tartib</b>: pasport yoki ID-karta (yashash guvohnomasi)."],["3 tartib — 3 xil ilova"]],
+[39,"Fuqarolikdan chiqish iltimosnomasiga ilovalar",[
+"So'rovnoma; pasport yoki ID-karta; nikoh guvohnomasi; bola ko'rsatilsa — tug'ilganlik guvohnomasi va (bor bo'lsa) pasport/ID-karta.",
+"O'zbekistonda doimiy yashovchi fuqaro eri (xotini), ota-onasi va qaramog'idagi shaxslarning <b>mulkiy e'tirozlari yo'qligi haqida notarial tasdiqlangan arizalari</b> talab qilinadi."],["Mulkiy e'tiroz yo'q — notarial ariza"]],
+[40,"Hujjatlarni rasmiylashtirish tartibi",[
+"Iltimosnomani qabul qilgan organ hujjatlarning to'g'ri rasmiylashtirilganligini <b>3 ish kuni</b> ichida tekshiradi.",
+"Kamchiliklarni bartaraf etish uchun qo'shimcha hujjat talab qilishga yoki boshqa organlardan ma'lumot so'rashga haqli.",
+"Iltimosnoma 37, 38 va 39-moddalardagi <b>barcha hujjatlar</b> taqdim etilgan paytdan ko'rib chiqish uchun qabul qilingan hisoblanadi."],["3 ish kuni"]]
+]},
+
+{n:"7-bob",t:"Materiallarni ko'rib chiqish muddatlari va tugatish asoslari",r:"41–42",a:[
+[41,"Ko'rib chiqish muddatlari",[
+"Ichki ishlar organi/konsullik hujjatlar ro'yxatdan o'tgach <b>3 ish kuni</b> ichida idoralararo ma'lumotlar bazasiga talabnoma kiritadi.",
+"Talabnomani ko'rish, tekshiruv va xulosa muddati — <b>1 oy</b>; qo'shimcha hujjat kerak bo'lsa <b>1 oygacha uzaytirilishi</b> mumkin.",
+"Konsullik muassasasi materiallarni diplomatik pochta jadvaliga qarab TIV ga yuboradi.",
+"Komissiyaga materiallarni IIV/TIV tayyorlash muddati <b>1 oydan oshmasligi</b> kerak.",
+"Umumiy muddat — bazaga kiritilgan sanadan <b>1 yildan oshmasligi</b> kerak."],["3 ish kuni","1 oy + 1 oy","1 yil"]],
+[42,"Ko'rib chiqishni tugatish",[
+"Tugatish asoslari:",
+"<b>a)</b> davlat oldida bajarilmagan majburiyatlar yoki fuqarolar/davlat organlari/tashkilotlar manfaati bilan bog'liq mulkiy majburiyatlar;",
+"<b>b)</b> shaxs qidiruvda;",
+"<b>v)</b> ayblanuvchi sifatida javobgarlikka tortilgan, sudlangan va jazoni o'tayotgan;",
+"<b>g)</b> qonuniy kuchga kirgan va ijro etilishi lozim bo'lgan sud hukmi mavjud;",
+"<b>d)</b> bila turib yolg'on ma'lumot yoki soxta hujjat taqdim etgan;",
+"<b>e)</b> O'zbekistonning davlat xavfsizligi manfaatlariga zid;",
+"<b>j)</b> shaxs vafot etgan.",
+"Tugatilgani haqida organ yozma xabardor qiladi, sabablarni ko'rsatadi.",
+"«a», «b», «v», «g» holatlari bartaraf etilsa — qayta murojaat qilish huquqi bor.",
+"To'langan <b>davlat boji yoki konsullik yig'imi qaytarilmaydi</b>.",
+"Takroriy murojaat — Komissiya tugatish qarorini qabul qilgandan <b>1 yil</b> o'tgach (yangi holatlar bo'lsa — muddatdan oldin ham)."],["7 asos: a–j","1 yil","Bojlar qaytarilmaydi"]]
+]},
+
+{n:"8-bob",t:"Mansublikni aniqlash va fuqarolikni tan olish tartibi",r:"43–45",a:[
+[43,"Fuqaroligiga mansublikni aniqlash",[
+"Ariza — doimiy yashash joyidagi ichki ishlar organiga; xorijda — konsullik muassasasiga.",
+"Aniqlash ariza va hujjatlar asosida yoki O'zbekiston/chet davlat vakolatli organi <b>so'rovi</b> bo'yicha ham amalga oshirilishi mumkin.",
+"Hujjatlar bo'lsa — pasport, ID-karta yoki boshqa hujjat beriladi.",
+"Hujjat yo'q yoki shubha bo'lsa — davlat organlariga so'rovnoma yuboriladi, tekshiruv xulosasi chiqariladi.",
+"Pasport/ID-karta <b>5, 6, 13–16 va 32–36-moddalar</b> buzilib olingani aniqlansa — ichki ishlar organi xulosasiga ko'ra <b>olib qo'yiladi</b>; norozi bo'lsa — <b>sudga</b> murojaat qilish huquqi bor.",
+"Xulosalarni tasdiqlaydi: Qoraqalpog'iston IIV vaziri, Toshkent shahri va viloyati IIB boshliqlari yoki viloyatlar IIB boshliqlari."],["5, 6, 13–16, 32–36"]],
+[44,"Fuqarolikka mansub emaslik ma'lumotnomasi",[
+"So'rovnoma — doimiy yashash joyidagi ichki ishlar organiga; xorijda — konsullik muassasasiga.",
+"Ilova: <b>tug'ilganlik guvohnomasi</b>; <b>pasport yoki shaxsni tasdiqlovchi boshqa hujjat</b> (O'RQ-905 tahriri).",
+"Ko'rib chiqish muddati — bazaga talabnoma kiritilgandan <b>1 oy</b>.",
+"Yakunda ichki ishlar organi ma'lumotnoma beradi."],["1 oy"]],
+[45,"Fuqarolikni tan olishni rasmiylashtirish",[
+"Ariza — doimiy yashash joyidagi ichki ishlar organiga.",
+"Ilovalar: so'rovnoma; yashash guvohnomasi; nikoh guvohnomasi; FIO o'zgargani haqida ma'lumotnoma (bo'lsa); 2005-yil 1-yanvargacha kirib kelganlik va ro'yxatga olinganlik yoki O'zbekistonda <b>15 yil va undan ortiq</b> yashaganlik hujjatlari (O'RQ-696, 905).",
+"Ko'rib chiqish muddati — ariza topshirilgan kundan <b>3 oy</b>.",
+"6-modda holatlari tasdiqlansa — shaxs Qoraqalpog'iston IIV vaziri, Toshkent shahri/viloyati IIBB, viloyatlar IIB boshliqlari tasdiqlagan va <b>IIV bilan kelishilgan</b> xulosaga asosan fuqaro deb tan olinadi."],["3 oy","15 yil","01.04.2020 dan amalda"]]
+]},
+
+{n:"9-bob",t:"Prezident huzuridagi Fuqarolik masalalari komissiyasi",r:"46–49",a:[
+[46,"Komissiyani tuzish",[
+"Prezidentning fuqarolik masalalari bo'yicha konstitutsiyaviy vakolatlarini amalga oshirish uchun <b>5 yil</b> muddatga tuziladi.",
+"<b>Maslahat-ko'maklashuvchi</b> organ. Tarkibini Prezident tasdiqlaydi: rais, rais o'rinbosari, kotib va a'zolar.",
+"Rais, o'rinbosar va a'zolar <b>jamoatchilik asosida</b> ishtirok etadi.",
+"Rais yo'q bo'lsa — vazifalari rais o'rinbosariga yuklanadi.",
+"Reglamentni Prezident tasdiqlaydi."],["5 yil","Jamoatchilik asosida"]],
+[47,"Komissiyaning asosiy vazifalari",[
+"Fuqarolik iltimosnomalarini ko'rib chiqish, Prezidentga <b>takliflar kiritish</b>;",
+"Prezident qarorlari ijrosi ustidan <b>nazorat</b>;",
+"Fuqarolik qonunchiligi ijrosini tahlil qilish, muammolarni bartaraf etish bo'yicha takliflar (O'RQ-683 tahriri);",
+"Xalqaro amaliyot va ilg'or xorijiy tajribani o'rganish."],["4 vazifa"]],
+[48,"Komissiyaning huquqlari",[
+"Davlat organlaridan qo'shimcha hujjat va materiallar talab qilib olish;",
+"Normativ-huquqiy hujjatlar tayyorlashda qatnashish, Prezidentga takliflar kiritish;",
+"Majlislarga davlat organlari va tashkilotlar vakillarini taklif etish.",
+"Komissiya 42-moddaning 1-qismidagi asoslarga ko'ra ko'rib chiqishni <b>tugatish haqida qaror</b> qabul qiladi."],["3 huquq"]],
+[49,"Ish tartibi va qarorlar qabul qilish",[
+"Majlislar zaruratga qarab, lekin <b>oyda kamida 2 marta</b>.",
+"Majlis a'zolarning kamida <b>2/3</b> qismi hozir bo'lsa vakolatli.",
+"Majlislarda ishtirok etib ma'ruza qilishi mumkin: <b>Konstitutsiyaviy sud raisi, Oliy sud raisi, Bosh vazir, Bosh prokuror</b>.",
+"Qaror majlisda hozir bo'lgan a'zolarning <b>ko'pchilik ovozi</b> bilan; ovozlar teng bo'lsa — <b>raislik qiluvchining ovozi hal qiluvchi</b>.",
+"Qaror <b>bayonnoma</b> bilan rasmiylashtiriladi, ishtirok etgan <b>barcha a'zolar imzolaydi</b>.",
+"Dastlabki materiallarni tayyorlash — <b>Prezident Administratsiyasi</b>ning tegishli bo'linmasi."],["Oyda 2 marta","2/3 kvorum","Teng bo'lsa rais ovozi"]]
+]},
+
+{n:"10-bob",t:"Yakunlovchi qoidalar",r:"50–58",a:[
+[50,"Qarorlarni ijro etuvchi organlar",[
+"O'zbekistonda doimiy yashovchilarga nisbatan — <b>IIV</b> va bo'linmalari; xorijda yashovchilarga — <b>TIV</b> va konsullik muassasalari.",
+"Shaxs qaror kuchga kirgan kundan <b>15 kunlik</b> muddatda xabardor qilinadi."],["15 kun"]],
+[51,"Berilishi lozim bo'lgan hujjatlar",[
+"Fuqarolikni olgan shaxsga: ichki ishlar organi — <b>ID-karta</b> yoki boshqa hujjat; konsullik — <b>xorijga chiqish uchun biometrik pasport</b> yoki boshqa hujjat.",
+"O'zbekistonda doimiy yashab turgan, fuqaroligi tugatilgan shaxsga — ichki ishlar organi <b>yashash guvohnomasi</b> beradi.",
+"Doimiy ro'yxatga olinmagan, fuqaroligi tugatilgan shaxs chiqib ketayotganda — fuqaroligi bo'lmagan shaxsning <b>harakatlanish hujjati</b> (O'RQ-759 tahriri).",
+"Fuqarolikdan chiqish ruxsat etilgan shaxsga (bolaga ham) — fuqarolik tugatilganligi haqida <b>ma'lumotnoma</b> (O'RQ-696 tahriri)."],["ID-karta / biometrik pasport"]],
+[52,"Idoralararo ma'lumotlar bazasi",[
+"Davlat organlari o'zaro hamkorligi, hujjat va ma'lumotlarni kiritish, hisobga olish va monitoring uchun shakllantiriladi.",
+"Ishlash tartibini <b>Vazirlar Mahkamasi</b> belgilaydi."],["Vazirlar Mahkamasi"]],
+[53,"Nizolarni hal etish",["Nizolar qonunchilikda belgilangan tartibda hal etiladi (O'RQ-683 tahriri)."],[]],
+[54,"Qonunchilikni buzganlik uchun javobgarlik",["Aybdor shaxslar belgilangan tartibda javobgar bo'ladi (O'RQ-683 tahriri)."],[]],
+[55,"Boshqa hujjatlarga o'zgartishlar; kuchini yo'qotganlar",[
+"<b>1-band:</b> 2020-yil 6-yanvardagi «Davlat boji to'g'risida»gi <b>O'RQ-600</b>-son Qonunga o'zgartishlar (5-modda 6-band, 22-modda 3-qism, ilovaning 6-bandi «i»).",
+"<b>2-band:</b> kuchini yo'qotgan deb topiladi: 1992-yil 2-iyuldagi <b>632-XII</b>-son «Fuqarolik to'g'risida»gi Qonun; 633-XII-son Qaror; 714-II, O'RQ-389, O'RQ-411, O'RQ-542-son qonunlarning tegishli qismlari."],["632-XII — eski qonun","O'RQ-600 — Davlat boji"]],
+[56,"Ijroni ta'minlash",["IIV, TIV va boshqa vazirliklar/idoralar Qonun ijrosini, ijrochilarga yetkazilishini va mohiyati aholi o'rtasida tushuntirilishini ta'minlaydi (O'RQ-880 tahriri)."],[]],
+[57,"Qonunchilikni muvofiqlashtirish",["<b>Vazirlar Mahkamasi</b> hukumat qarorlarini Qonunga muvofiqlashtiradi; boshqaruv organlari Qonunga zid hujjatlarni qayta ko'rib chiqadi va bekor qiladi (nomi — O'RQ-683 tahriri)."],[]],
+[58,"Qonunning kuchga kirishi",[
+"Rasmiy e'londan <b>6 oy</b> o'tgach kuchga kiradi (→ 15.09.2020).",
+"6 va 45-moddalar hamda 55-modda 1-bandi — <b>2020-yil 1-apreldan</b> amalga kiritiladi.",
+"Imzolagan: Prezident <b>Sh. Mirziyoyev</b>, Toshkent sh., 2020-yil 13-mart, O'RQ-610-son."],["6 oy","01.04.2020"]]
+]}
+];
+
+const QZ=[
+["Bola — necha yoshga to'lgunga qadar shaxs?",["16","18","14","21"],1,"3-modda: 18 yoshgacha."],
+["Fuqaroligi bo'lmagan shaxsni fuqaro deb tan olish uchun O'zbekistonda necha yil doimiy yashash kerak (6-modda)?",["5","10","15","7"],2,"6-modda 2-qism: kamida 15 yil."],
+["Umumiy tartibda qabul qilishda uzluksiz yashash muddati?",["3 yil","5 yil","7 yil","10 yil"],1,"19-modda «b»: 5 yil."],
+["Bir yilda chet elda necha kundan ortiq bo'lmasa yashash uzluksiz hisoblanadi?",["90","120","183","365"],2,"19-modda: 183 kun."],
+["Kafolat xatining amal qilish muddati?",["6 oy","1 yil","2 yil","3 yil"],1,"20-modda: 1 yil, yana 1 yilga uzaytirilishi mumkin."],
+["Fuqarolik tiklash necha marta mumkin?",["1 marta","2 marta","3 marta","Cheklanmagan"],0,"22-modda: bir martadan ortiq mumkin emas."],
+["Xorijda doimiy yashovchi fuqaro necha yil konsullik hisobiga turmasa fuqarolikni yo'qotadi?",["3","5","7","10"],2,"25-modda «b»: 7 yil."],
+["Chet fuqaroligidan chiqishni necha yoshgacha rasmiylashtirish kerak (25-e)?",["18","21","25","16"],1,"25-modda «e»: 21 yosh."],
+["14–18 yoshli bola fuqaroligini o'zgartirish uchun nima kerak?",["Faqat ota roziligi","Sud qarori","Bolaning yozma roziligi","Hech narsa"],2,"36-modda."],
+["Hujjatlar to'g'ri rasmiylashtirilganini tekshirish muddati?",["1 kun","3 ish kuni","10 kun","1 oy"],1,"40-modda: 3 ish kuni."],
+["Talabnomani ko'rish va xulosa tayyorlash muddati?",["1 oy","2 oy","3 oy","6 oy"],0,"41-modda: 1 oy (yana 1 oygacha uzaytirilishi mumkin)."],
+["Fuqaroligi bo'lmagan shaxsni fuqaro deb tan olish arizasini ko'rish muddati?",["1 oy","3 oy","6 oy","1 yil"],1,"45-modda: 3 oy."],
+["Komissiya necha yil muddatga tuziladi?",["3","4","5","7"],2,"46-modda: 5 yil."],
+["Komissiya majlislari oyda kamida necha marta?",["1","2","3","4"],1,"49-modda."],
+["Komissiya majlisi kvorumi?",["1/2","2/3","3/4","Barcha a'zolar"],1,"49-modda: kamida 2/3."],
+["Fuqarolik haqidagi qarorlar qanday hujjat bilan qabul qilinadi?",["Qonun","Farmon (Prezident)","VM qarori","Sud hukmi"],1,"4-modda."],
+["Qonun kuchga kirgan sana?",["13.03.2020","01.04.2020","15.09.2020","01.01.2021"],2,"E'londan 6 oy o'tgach: 15.09.2020."],
+["Qaror kuchga kirgach shaxs necha kun ichida xabardor qilinadi (50-modda)?",["3","7","15","30"],2,"50-modda: 15 kun."],
+["Ota-onasi noma'lum, O'zbekistonda turgan bola kim?",["Fuqaroligi bo'lmagan","Chet fuqarosi","O'zbekiston fuqarosi","Hal qilinmaydi"],2,"14-modda."],
+["Fuqaro bilan nikohda bo'lgan fuqaroligi yo'q shaxs uchun uzluksiz yashash muddati (19-modda 2-qism)?",["1 yil","3 yil","5 yil","7 yil"],1,"3 yil (nikohdan keyin turmush o'rtog'i bilan)."]
+];
+
+const $=id=>document.getElementById(id);
+let cur="all";
+
+function head(){
+ let h='<div class="box"><h2>📌 Qonun pasporti</h2><div class="grid">';
+ INFO.hujjat.forEach(x=>h+=`<div class="num"><b>${x[0]}</b><span>${x[1]}</span></div>`);
+ h+='</div></div>';
+ h+='<div class="box"><h2>📝 Tahrir kiritgan qonunlar</h2><div class="tw"><table><tr><th>Qonun</th><th>Sana</th></tr>';
+ INFO.tahrir.forEach(x=>h+=`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`);
+ h+='</table></div></div>';
+ h+='<div class="box"><h2>🔢 Eng muhim raqamlar va muddatlar</h2><div class="grid">';
+ INFO.raqam.forEach(x=>h+=`<div class="num"><b>${x[0]}</b><span>${x[1]}</span></div>`);
+ h+='</div></div>';
+ h+='<div class="box"><h2>📚 Boblar xaritasi</h2><div class="tw"><table><tr><th>Bob</th><th>Nomi</th><th>Moddalar</th></tr>';
+ CH.forEach(c=>h+=`<tr><td><b>${c.n}</b></td><td>${c.t}</td><td><b>${c.r}</b></td></tr>`);
+ h+='</table></div></div>';
+ $("info").innerHTML=h;
+}
+
+function tabs(){
+ let h=`<button class="tab on" data-k="all">Hammasi</button>`;
+ CH.forEach((c,i)=>h+=`<button class="tab" data-k="${i}">${c.n}</button>`);
+ h+=`<button class="tab" data-k="quiz">✅ Mashq</button>`;
+ $("tabs").innerHTML=h;
+ $("tabs").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("on"));b.classList.add("on");
+  cur=b.dataset.k;$("s").value="";render();window.scrollTo({top:0});};
+}
+
+function artHTML(a){
+ const keys=a[3].length?`<div class="keys">${a[3].map(k=>`<span class="key">${k}</span>`).join("")}</div>`:"";
+ return `<details class="art" id="m${a[0]}" data-n="${a[0]}"><summary><span class="badge">${a[0]}-m.</span><span class="t">${a[1]}</span><span class="chev">›</span></summary><div class="body"><ul>${a[2].map(p=>`<li>${p}</li>`).join("")}</ul>${keys}</div></details>`;
+}
+
+function render(){
+ const q=$("s").value.trim().toLowerCase();
+ const quiz=cur==="quiz";
+ $("info").classList.toggle("hide",!(cur==="all"&&!q));
+ $("quizWrap").classList.toggle("hide",!quiz);
+ $("content").classList.toggle("hide",quiz);
+ if(quiz){buildQuiz();$("empty").classList.add("hide");return;}
+ let out="",count=0;
+ CH.forEach((c,i)=>{
+  if(cur!=="all"&&+cur!==i)return;
+  let items=c.a.filter(a=>{
+   if(!q)return true;
+   const m=q.match(/^(\d+)\s*-?\s*(modda|m\.?)?$/);
+   if(m&&!isNaN(+m[1])&&q.length<=9&&/^\d+/.test(q)&&(m[2]||q.length<=2)&&+m[1]===a[0])return true;
+   const txt=(a[0]+"-modda "+a[1]+" "+a[2].join(" ")+" "+a[3].join(" ")).replace(/<[^>]+>/g,"").toLowerCase();
+   return txt.includes(q);
+  });
+  if(!items.length)return;
+  count+=items.length;
+  out+=`<div class="chap"><div class="n">${c.n} · ${c.r}-moddalar</div><h2>${c.t}</h2></div>`;
+  out+=items.map(artHTML).join("");
+ });
+ $("content").innerHTML=out;
+ $("empty").classList.toggle("hide",count>0);
+ if(q){document.querySelectorAll(".art").forEach(d=>d.open=true);
+  const re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
+  document.querySelectorAll(".art .body li, .art .t").forEach(el=>{
+   el.innerHTML=el.innerHTML.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,txt)=>tag?tag:txt.replace(re,"<mark>$1</mark>"));
+  });
+ }
+}
+
+function buildQuiz(){
+ const w=$("quizWrap");
+ let h='<div class="box"><h2>✅ O\'z-o\'zini tekshirish</h2><p>20 ta savol. Variantni bosing — to\'g\'ri javob va izoh chiqadi.</p><div class="sc" id="sc">Ball: 0 / '+QZ.length+'</div><div class="tools"><button class="btn" id="shuf">🔀 Aralashtirish</button><button class="btn sec" id="rst">↺ Qaytadan</button></div></div><div id="ql"></div>';
+ w.innerHTML=h;
+ const draw=(order)=>{
+  let score=0,answered=0;
+  $("ql").innerHTML=order.map((qi,n)=>{const q=QZ[qi];
+   return `<div class="q" data-i="${qi}"><p>${n+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}<div class="note hide"></div></div>`}).join("");
+  $("ql").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;
+   const box=b.closest(".q");if(box.dataset.done)return;box.dataset.done=1;
+   const q=QZ[+box.dataset.i],j=+b.dataset.j;
+   box.querySelectorAll(".opt").forEach((o,k)=>{if(k===q[2])o.classList.add("ok");});
+   if(j===q[2])score++;else b.classList.add("bad");
+   answered++;
+   const n=box.querySelector(".note");n.classList.remove("hide");n.textContent=(j===q[2]?"✔ To'g'ri. ":"✘ Noto'g'ri. ")+q[3];
+   $("sc").textContent="Ball: "+score+" / "+QZ.length+(answered===QZ.length?"  — tugadi!":"");
+  };
+ };
+ const ord=()=>QZ.map((_,i)=>i);
+ draw(ord());
+ $("rst").onclick=()=>{draw(ord());$("sc").textContent="Ball: 0 / "+QZ.length;};
+ $("shuf").onclick=()=>{const o=ord().sort(()=>Math.random()-.5);draw(o);$("sc").textContent="Ball: 0 / "+QZ.length;};
+}
+
+$("s").addEventListener("input",()=>{if(cur==="quiz"){cur="all";document.querySelectorAll(".tab").forEach((t,i)=>t.classList.toggle("on",i===0));}render();});
+head();tabs();render();
+</script>
+</body>
+</html>

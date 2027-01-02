@@ -54,8 +54,8 @@
    "id": "account",
    "label": "Akkaunt",
    "icon": {
-    "t": "text",
-    "v": "👤"
+    "t": "tb",
+    "v": "user"
    }
   }
  ]

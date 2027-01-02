@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jismoniy va yuridik shaxslarning murojaatlari toʻgʻrisida — Toʻliq qoʻllanma</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root {
+  --bg: #0f1419;
+  --card: #1a2332;
+  --card2: #243044;
+  --accent: #10b981;
+  --accent2: #34d399;
+  --accent-dark: #059669;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #2d3a4f;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  padding-bottom: 60px;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+
+/* HEADER */
+.hero {
+  background: linear-gradient(145deg, #064e3b 0%, #0f172a 60%, #1e293b 100%);
+  border: 1px solid #065f46;
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(16,185,129,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero h1 {
+  font-size: clamp(1.25rem, 4.2vw, 1.7rem);
+  font-weight: 800;
+  color: #ecfdf5;
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+.hero .sub {
+  color: #a7f3d0;
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.meta-chip {
+  background: rgba(16,185,129,0.15);
+  border: 1px solid rgba(16,185,129,0.35);
+  color: #6ee7b7;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.lex-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(90deg, #10b981, #059669);
+  color: #042f2e;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 11px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(16,185,129,0.35);
+  transition: transform 0.15s;
+}
+.lex-btn:hover { transform: translateY(-2px); }
+
+/* NAV */
+.toc {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.toc a {
+  background: var(--card2);
+  color: var(--accent2);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+.toc a:hover { border-color: var(--accent); background: #064e3b; }
+
+/* SECTION */
+.section-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--accent2);
+  margin: 28px 0 12px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  letter-spacing: 0.2px;
+}
+
+/* CARD */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  margin-bottom: 14px;
+  position: relative;
+}
+.card-num {
+  position: absolute;
+  top: -11px;
+  left: 16px;
+  background: var(--accent);
+  color: #042f2e;
+  font-weight: 800;
+  font-size: 0.75rem;
+  padding: 3px 11px;
+  border-radius: 20px;
+}
+.card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f0fdf4;
+  margin: 6px 0 10px;
+  padding-right: 8px;
+}
+.card p, .card li { font-size: 0.9rem; color: var(--text); }
+.card ul, .card ol { padding-left: 18px; margin: 8px 0; }
+.card li { margin-bottom: 5px; }
+
+/* HIGHLIGHT BOXES */
+.muddat {
+  background: linear-gradient(135deg, #1e3a2f, #0f2922);
+  border: 1px solid #10b981;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.muddat .num {
+  background: var(--accent);
+  color: #042f2e;
+  font-weight: 800;
+  font-size: 1.15rem;
+  min-width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.muddat .txt { font-size: 0.88rem; color: #a7f3d0; }
+.muddat .txt b { color: #ecfdf5; }
+
+.note {
+  background: #1e293b;
+  border-left: 4px solid var(--warn);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-size: 0.86rem;
+  color: #fde68a;
+}
+.list-box {
+  background: var(--card2);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+.list-box .title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent2);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.list-box ol { counter-reset: item; list-style: none; padding: 0; }
+.list-box ol li {
+  counter-increment: item;
+  margin-bottom: 7px;
+  padding-left: 28px;
+  position: relative;
+  font-size: 0.88rem;
+}
+.list-box ol li::before {
+  content: counter(item);
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--accent-dark);
+  color: #fff;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bold { font-weight: 700; color: #f0fdf4; }
+.tag {
+  display: inline-block;
+  background: rgba(16,185,129,0.2);
+  color: var(--accent2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-right: 4px;
+}
+
+/* GLOSSARY */
+.glossary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.term {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.term dt {
+  font-weight: 700;
+  color: var(--accent2);
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+}
+.term dd { font-size: 0.86rem; color: var(--muted); }
+
+/* FOOTER */
+footer {
+  margin-top: 36px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  text-align: center;
+}
+footer .lex-btn { margin: 12px auto; }
+.footer-toc {
+  text-align: left;
+  margin-top: 18px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  columns: 2;
+  column-gap: 20px;
+}
+.footer-toc a {
+  color: var(--accent2);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 4px;
+}
+@media (max-width: 600px) {
+  .footer-toc { columns: 1; }
+  .muddat { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Jismoniy va yuridik shaxslarning murojaatlari toʻgʻrisida</h1>
+  <p class="sub">Oʻzbekiston Respublikasining Qonuni (yangi tahrir)</p>
+  <div class="meta-row">
+    <span class="meta-chip">Asl: 03.12.2014 · OʻRQ-378</span>
+    <span class="meta-chip">Yangi tahrir: 11.09.2017 · OʻRQ-445</span>
+    <span class="meta-chip">Kuchga kirgan: 12.09.2017</span>
+    <span class="meta-chip">Oxirgi oʻzgartirishlar: 2021, 2024, 2026</span>
+  </div>
+  <a class="lex-btn" href="https://lex.uz/docs/3336169" target="_blank" rel="noopener">
+    lex.uz da ochish →
+  </a>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a>
+  <a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a>
+  <a href="#m9">9</a><a href="#m10">10</a><a href="#m11">11</a>
+  <a href="#m15">15</a><a href="#m16">16</a><a href="#m17">17</a><a href="#m18">18</a>
+  <a href="#m19">19</a><a href="#m20">20</a><a href="#m21">21</a><a href="#m22">22</a>
+  <a href="#m27">27</a><a href="#m28">28</a><a href="#m29">29</a><a href="#m30">30</a>
+  <a href="#m31">31</a>
+  <a href="#boshqa">Boshqa moddalar</a>
+  <a href="#muddatlar">Barcha muddatlar</a>
+  <a href="#atamalar">Atamalar</a>
+</nav>
+
+<!-- ========== CHUQUR TUSHUNTIRISH ========== -->
+<div class="section-title">Asosiy moddalar — chuqur tushuntirish</div>
+
+<!-- 1 -->
+<div class="card" id="m1">
+  <span class="card-num">1-modda</span>
+  <h3>Ushbu Qonunning maqsadi va qoʻllanilish sohasi</h3>
+  <p><span class="bold">Maqsad:</span> davlat organlari va davlat muassasalariga (davlat organlari), shuningdek ularning mansabdor shaxslariga jismoniy va yuridik shaxslarning murojaatlari sohasidagi munosabatlarni tartibga solish.</p>
+  <p>Qonun <span class="bold">davlat ishtirokidagi tashkilotlarga</span> va <span class="bold">fuqarolarning oʻzini oʻzi boshqarish organlariga</span> (tashkilotlar) ham tatbiq etiladi.</p>
+  <div class="note">
+    <strong>Qoʻllanilmaydi:</strong> maʼmuriy javobgarlik, fuqarolik/jinoyat/iqtisodiy protsessual va jinoyat-ijroiya qonunchiligi bilan tartibga solingan murojaatlarga; davlat organlarining oʻzaro yozishmalariga.
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="card" id="m2">
+  <span class="card-num">2-modda</span>
+  <h3>Murojaatlar toʻgʻrisidagi qonunchilik</h3>
+  <p>Murojaatlar toʻgʻrisidagi qonunchilik ushbu Qonun va boshqa qonunchilik hujjatlaridan iborat.</p>
+</div>
+
+<!-- 3 -->
+<div class="card" id="m3">
+  <span class="card-num">3-modda</span>
+  <h3>Asosiy tushunchalar</h3>
+  <div class="list-box">
+    <div class="title">Asosiy atamalar</div>
+    <ol>
+      <li><span class="bold">Ariza</span> — huquqlarni, erkinliklarni va qonuniy manfaatlarni amalga oshirishda yordam soʻrash.</li>
+      <li><span class="bold">Taklif</span> — davlat va jamiyat faoliyatini takomillashtirishga doir tavsiya.</li>
+      <li><span class="bold">Shikoyat</span> — buzilgan huquqlarni tiklash va qonuniy manfaatlarni himoya qilish talabi.</li>
+      <li><span class="bold">Elektron murojaat</span> — axborot-kommunikatsiya texnologiyalari orqali berilgan murojaat (real vaqt rejimidagi ogʻzaki murojaatlar bundan mustasno).</li>
+      <li><span class="bold">Takroriy murojaat</span> — avvalgi murojaat boʻyicha qaror ustidan shikoyat yoki muddat oʻtganligi haqida xabar.</li>
+      <li><span class="bold">Anonim murojaat</span> — familiya, yashash joyi yoki yuridik shaxsning nomi/manzili koʻrsatilmagan yoki yolgʻon koʻrsatilgan murojaat.</li>
+      <li><span class="bold">Murojaatning dublikati</span> — ayni bir shaxsning murojaatining koʻchirma nusxasi.</li>
+      <li><span class="bold">Ommaviy qabul</span> — rahbarning jismoniy shaxslar va yuridik shaxslar vakillari bilan ommaviy uchrashuvlarida qabul.</li>
+      <li><span class="bold">Videokonferensaloqa</span> — real vaqt rejimida audio-video almashish orqali interaktiv hamkorlik.</li>
+      <li><span class="bold">Davlat ishtirokidagi tashkilot</span> — ustav fondida davlat ulushi bor tijorat yoki davlat tomonidan tashkil etilgan notijorat tashkilot.</li>
+      <li><span class="bold">Ishonch telefoni</span> — murojaatlarni qabul qilish uchun maxsus telefon aloqa tizimi.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="card" id="m4">
+  <span class="card-num">4-modda</span>
+  <h3>Murojaatlarni koʻrib chiqishning asosiy prinsiplari</h3>
+  <div class="list-box">
+    <div class="title">6 ta asosiy prinsip</div>
+    <ol>
+      <li>Qonuniylik</li>
+      <li>Murojaatlarni oʻz vaqtida va toʻliq koʻrib chiqish</li>
+      <li>Murojaatlarga nisbatan talablarning bir xilligi</li>
+      <li>Jismoniy va yuridik shaxslarning huquqlari, erkinliklari va qonuniy manfaatlariga rioya etilishi</li>
+      <li>Byurokratizm va sansalorlikka yoʻl qoʻyilmasligi</li>
+      <li>Davlat organlari, tashkilotlar va mansabdor shaxslar faoliyatining shaffofligi</li>
+    </ol>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="card" id="m5">
+  <span class="card-num">5-modda</span>
+  <h3>Murojaatlarning shakllari va turlari</h3>
+  <p><span class="bold">Shakllar:</span> ogʻzaki, yozma yoki elektron.</p>
+  <p><span class="bold">Turlari:</span> ariza, taklif, shikoyat.</p>
+  <p>Shakli va turidan qatʼi nazar, barcha murojaatlar <span class="bold">bir xil ahamiyatga</span> ega.</p>
+</div>
+
+<!-- 6 -->
+<div class="card" id="m6">
+  <span class="card-num">6-modda</span>
+  <h3>Murojaatlarga qoʻyiladigan talablar (rekvizitlar)</h3>
+  <div class="list-box">
+    <div class="title">Majburiy rekvizitlar</div>
+    <ol>
+      <li><span class="bold">Jismoniy shaxs:</span> familiya (ism, otasining ismi) + yashash joyi</li>
+      <li><span class="bold">Yuridik shaxs:</span> toʻliq nomi + joylashgan yeri (pochta manzili)</li>
+      <li>Davlat organining / tashkilotning aniq nomi</li>
+      <li>Mansabdor shaxsning lavozimi va (yoki) familiyasi</li>
+      <li>Murojaatning mohiyati bayon etilgan boʻlishi</li>
+    </ol>
+  </div>
+  <p>Ixtiyoriy: elektron pochta, telefon, faks. Murojaat davlat tilida yoki boshqa tillarda berilishi mumkin.</p>
+  <p><span class="bold">Yozma murojaat</span> imzo bilan tasdiqlanishi shart. Vakil orqali berilganda vakolatni tasdiqlovchi hujjat ilova qilinadi.</p>
+</div>
+
+<!-- 7 -->
+<div class="card" id="m7">
+  <span class="card-num">7-modda</span>
+  <h3>Murojaatlar va ommaviy axborot vositalari</h3>
+  <p>OAV tahririyatlaridan kelgan murojaatlar ushbu Qonundagi tartib va muddatlarda koʻrib chiqiladi. OAV ga yoʻllangan murojaatlardan jamoatchilik fikrini oʻrganish uchun foydalanish mumkin.</p>
+</div>
+
+<!-- 8 -->
+<div class="card" id="m8">
+  <span class="card-num">8-modda</span>
+  <h3>Jismoniy shaxslarni va yuridik shaxslarning vakillarini qabul qilish</h3>
+  <p>Davlat organlari va tashkilotlarda shaxsiy qabul tashkil etiladi. Rahbar yoki vakolatli mansabdor shaxs <span class="bold">har qanday masala</span> boʻyicha qabulni rad eta olmaydi (faqat avvalgi murojaat boʻyicha qaror qabul qilingan va xabar berilgan hollarda rad etilishi mumkin).</p>
+</div>
+
+<!-- 9 -->
+<div class="card" id="m9">
+  <span class="card-num">9-modda</span>
+  <h3>Qabul qilish tartibi</h3>
+  <div class="list-box">
+    <div class="title">Asosiy qoidalar</div>
+    <ol>
+      <li>Qabul rahbar yoki vakolatli mansabdor shaxs tomonidan oʻtkaziladi</li>
+      <li>Maxsus boʻlinmalar yoki masʼul shaxslar belgilanishi mumkin</li>
+      <li>Sayyor shaxsiy qabullar va ommaviy qabullar tashkil etilishi mumkin</li>
+      <li>Qabul jadvali, vaqti, joyi va oldindan yozilish tartibi veb-sayt va stendlarda eʼlon qilinadi</li>
+      <li>Ogʻzaki murojaatda shaxsni tasdiqlovchi hujjat koʻrsatiladi (ommaviy qabul bundan mustasno)</li>
+      <li>Ishonch telefoni, tezkor aloqa va videokonferensaloqa orqali ham murojaat berish mumkin</li>
+      <li>Videokonferensaloqa tartibi Vazirlar Mahkamasi tomonidan belgilanadi</li>
+    </ol>
+  </div>
+</div>
+
+<!-- 10 -->
+<div class="card" id="m10">
+  <span class="card-num">10-modda</span>
+  <h3>Oʻzbekiston Respublikasi Prezidentining Xalq qabulxonalari va Virtual qabulxonasi</h3>
+  <p>Xalq qabulxonalari va Virtual qabulxona Prezident tomonidan tuziladi. Xalq qabulxonalari yuridik shaxs maqomiga ega emas.</p>
+  <div class="list-box">
+    <div class="title">Tizim tuzilmasi</div>
+    <ol>
+      <li>Prezidentning Xalq qabulxonasi (markaziy)</li>
+      <li>Qoraqalpogʻiston, viloyatlar va Toshkent shahridagi Xalq qabulxonalari</li>
+      <li>Tumanlar va shaharlardagi Xalq qabulxonalari</li>
+    </ol>
+  </div>
+  <p><span class="bold">Virtual qabulxona</span> — murojaatlarni qabul qilish, toʻplash, tasniflash, monitoring va nazorat qilish uchun axborot tizimi.</p>
+</div>
+
+<!-- 11 -->
+<div class="card" id="m11">
+  <span class="card-num">11-modda</span>
+  <h3>Xalq qabulxonalari va Virtual qabulxonaning asosiy vazifalari</h3>
+  <div class="list-box">
+    <div class="title">Asosiy vazifalar</div>
+    <ol>
+      <li>Aholi bilan toʻgʻridan-toʻgʻri muloqotni tashkil etish</li>
+      <li>Murojaat qilishga oid konstitutsiyaviy huquqning soʻzsiz amalga oshirilishi uchun sharoit yaratish</li>
+      <li>Kelib tushgan murojaatlarning toʻliq, xolisona va oʻz vaqtida koʻrib chiqilishini tashkil etish</li>
+      <li>Davlat organlariga yuborilgan murojaatlar ustidan tizimli monitoring va nazorat</li>
+      <li>Shaxsiy qabullarni (shu jumladan videokonferensaloqa) oʻtkazish</li>
+      <li>Elektron axborot tizimini joriy etish va yuritish</li>
+    </ol>
+  </div>
+</div>
+
+<!-- 15 -->
+<div class="card" id="m15">
+  <span class="card-num">15-modda</span>
+  <h3>Murojaat etish huquqini amalga oshirish kafolatlari</h3>
+  <p>Jismoniy va yuridik shaxslarga <span class="bold">yakka tartibda yoki jamoa boʻlib</span> murojaat etish huquqi kafolatlanadi. Huquq ixtiyoriy amalga oshiriladi — hech kim majbur qilinishi mumkin emas. Xorijiy jismoniy/yuridik shaxslar va fuqaroligi boʻlmagan shaxslar ham shu huquqqa ega.</p>
+</div>
+
+<!-- 16 -->
+<div class="card" id="m16">
+  <span class="card-num">16-modda</span>
+  <h3>Murojaat etish huquqidan foydalanilayotganda kamsitishga yoʻl qoʻyilmasligi</h3>
+  <p>Jinsi, irqi, millati, tili, dini, eʼtiqodi, ijtimoiy kelib chiqishi, ijtimoiy mavqeyi, mulk shakli, joylashgan yeri, tashkiliy-huquqiy shakliga qarab kamsitish <span class="bold">taqiqlanadi</span>.</p>
+</div>
+
+<!-- 17 -->
+<div class="card" id="m17">
+  <span class="card-num">17-modda</span>
+  <h3>Huquqlar, erkinliklar va qonuniy manfaatlarga rioya etilishining kafolatlari</h3>
+  <p>Davlat organlari, tashkilotlar va mansabdor shaxslar Konstitutsiya va qonunlar talablariga rioya etishi, murojaatlarni toʻliq, xolisona va oʻz vaqtida koʻrib chiqishi, buzilgan huquqlarni tiklash choralarini koʻrishi shart.</p>
+</div>
+
+<!-- 18 -->
+<div class="card" id="m18">
+  <span class="card-num">18-modda</span>
+  <h3>Murojaatlarni qabul qilish va koʻrib chiqish kafolatlari</h3>
+  <p>Murojaatlar <span class="bold">qabul qilinishi va koʻrib chiqilishi shart</span>. Faqat 29 va 30-moddalarda nazarda tutilgan hollar bundan mustasno.</p>
+</div>
+
+<!-- 19 -->
+<div class="card" id="m19">
+  <span class="card-num">19-modda</span>
+  <h3>Maʼlumotlarning oshkor etilmasligi kafolatlari</h3>
+  <p>Shaxsiy hayot, yuridik shaxs faoliyati toʻgʻrisidagi maʼlumotlar roziligisiz, davlat siri yoki qonun bilan qoʻriqlanadigan sir, shuningdek huquqlarni kamsitadigan axborot oshkor etilishi <span class="bold">taqiqlanadi</span>. Murojaatga taalluqli boʻlmagan maʼlumotlarni aniqlashga yoʻl qoʻyilmaydi.</p>
+</div>
+
+<!-- 20 -->
+<div class="card" id="m20">
+  <span class="card-num">20-modda</span>
+  <h3>Xavfsizlik kafolatlari</h3>
+  <p>Murojaat etganligi, fikr bildirganligi yoki tanqid qilganligi munosabati bilan jismoniy shaxs, uning vakili, oila aʼzolari, yuridik shaxs va uning vakilini <span class="bold">taʼqib etish man etiladi</span>.</p>
+</div>
+
+<!-- 21 -->
+<div class="card" id="m21">
+  <span class="card-num">21-modda</span>
+  <h3>Murojaatlarni berish tartibi</h3>
+  <p>Murojaat masalani hal etish vakolatiga ega organ/tashkilotga bevosita yoki boʻysunuv tartibida yuqori organga beriladi. Mustaqil, vakil orqali, pochta yoki elektron shaklda berish mumkin. Voyaga yetmaganlar va muomalaga layoqatsiz shaxslar uchun qonuniy vakillar murojaat beradi.</p>
+  <p>Ilova qilingan hujjatlar odatda qaytarilmaydi (yozma ariza boʻlsa qaytariladi).</p>
+</div>
+
+<!-- 22 -->
+<div class="card" id="m22">
+  <span class="card-num">22-modda</span>
+  <h3>Murojaatlarni berish muddatlari</h3>
+  <p>Qoida tariqasida muddat belgilanmaydi. Lekin:</p>
+  <div class="muddat">
+    <div class="num">1 yil</div>
+    <div class="txt">Boʻysunuv tartibida yuqori organga <b>ariza yoki shikoyat</b> — huquqlar buzilganligi maʼlum boʻlgan paytdan eʼtiboran <b>uzogʻi bilan 1 yil</b> ichida beriladi. Uzrli sabab bilan oʻtkazib yuborilgan muddat tiklanishi mumkin.</div>
+  </div>
+</div>
+
+<!-- 27 -->
+<div class="card" id="m27">
+  <span class="card-num">27-modda</span>
+  <h3>Murojaatlarga javoblar</h3>
+  <p>Koʻrib chiqish natijasida qaror qabul qilinadi va murojaat qiluvchiga <span class="bold">darhol</span> yozma yoki elektron shaklda xabar qilinadi. Javob rahbar yoki mansabdor shaxs tomonidan imzolanadi. Jamoaviy murojaatda javob roʻyxatdagi birinchi shaxsga yuboriladi (boshqacha talab boʻlmasa).</p>
+  <p>Javob har bir masala boʻyicha aniq asoslarni (zaruratga qarab qonun normalariga havola bilan) oʻz ichiga olishi kerak. Ommaviy qabulda joyida hal etilgan ogʻzaki murojaatlarga yozma/elektron javob talab etilmaydi.</p>
+</div>
+
+<!-- 28 -->
+<div class="card" id="m28">
+  <span class="card-num">28-modda</span>
+  <h3>Murojaatlarni koʻrib chiqish muddatlari</h3>
+  <div class="muddat">
+    <div class="num">15 kun</div>
+    <div class="txt"><b>Ariza yoki shikoyat</b> — kelib tushgan kundan eʼtiboran <b>15 kun</b> ichida koʻrib chiqiladi.</div>
+  </div>
+  <div class="muddat">
+    <div class="num">1 oy</div>
+    <div class="txt">Qoʻshimcha oʻrganish/tekshirish/hujjat soʻrash talab etilganda — <b>1 oygacha</b>. Istisno tariqasida yana <b>1 oyga</b> uzaytirilishi mumkin (murojaat etuvchiga xabar qilinadi).</div>
+  </div>
+  <div class="muddat">
+    <div class="num">1 oy</div>
+    <div class="txt"><b>Taklif</b> — kelib tushgan kundan eʼtiboran <b>1 oygacha</b>. Qoʻshimcha oʻrganish talab etilsa, bu haqda <b>10 kun</b> ichida yozma xabar qilinadi.</div>
+  </div>
+</div>
+
+<!-- 29 -->
+<div class="card" id="m29">
+  <span class="card-num">29-modda</span>
+  <h3>Murojaatlarni koʻrmay qoldirish</h3>
+  <div class="list-box">
+    <div class="title">Koʻrib chiqilmaydigan murojaatlar</div>
+    <ol>
+      <li>Anonim murojaatlar</li>
+      <li>Vakil orqali berilgan, lekin vakolatni tasdiqlovchi hujjat yoʻq murojaatlar</li>
+      <li>Qonunda belgilangan boshqa talablarga muvofiq boʻlmagan murojaatlar</li>
+    </ol>
+  </div>
+  <p>Koʻrmay qoldirilganda xulosa tuziladi va rahbar/vakolatli shaxs tomonidan tasdiqlanadi. Vakolat hujjati yoʻqligi sababli qoldirilganda murojaat qiluvchi xabardor qilinadi.</p>
+</div>
+
+<!-- 30 -->
+<div class="card" id="m30">
+  <span class="card-num">30-modda</span>
+  <h3>Murojaatlarni koʻrib chiqishni tugatish</h3>
+  <div class="list-box">
+    <div class="title">Tugatish asoslari</div>
+    <ol>
+      <li>Takroriy murojaatda yangi vajlar/holatlar yoʻq, avvalgi materiallar toʻliq va javob berilgan</li>
+      <li>Murojaat qiluvchi murojaatni chaqirib olgan yoki tugatishni soʻragan</li>
+      <li>Manzil/elektron pochta oʻzgarganligi haqida xabar bermaganligi sababli chaqirish imkonsiz</li>
+      <li>Chaqirilgan murojaat qiluvchi kelmay qolgan</li>
+      <li>Jismoniy shaxs vafot etgan va huquqiy vorislikka yoʻl qoʻymaydigan holat</li>
+    </ol>
+  </div>
+  <div class="muddat">
+    <div class="num">3 kun</div>
+    <div class="txt">Murojaat chaqirib olinganda — murojaat <b>3 kun ichida</b> qaytariladi.</div>
+  </div>
+</div>
+
+<!-- 31 -->
+<div class="card" id="m31">
+  <span class="card-num">31-modda</span>
+  <h3>Murojaatga javobni tushuntirish va uni tuzatish</h3>
+  <p>Murojaat qiluvchining iltimosiga koʻra javob mazmunini oʻzgartirmasdan tushuntiriladi, xatolar va arifmetik xatolar tuzatiladi.</p>
+  <div class="muddat">
+    <div class="num">10 kun</div>
+    <div class="txt">Javobni tushuntirish/tuzatish toʻgʻrisidagi iltimos <b>10 kun ichida</b> koʻrib chiqiladi.</div>
+  </div>
+</div>
+
+<!-- ========== BOSHQA MODDALAR ========== -->
+<div class="section-title" id="boshqa">Qolgan moddalar (qisqa, lekin toʻliq)</div>
+
+<div class="card">
+  <span class="card-num">12</span>
+  <h3>Xalq qabulxonalarining huquq va majburiyatlari</h3>
+  <p>Huquqlar: hujjat/axborot soʻrash, joyiga chiqib oʻrganish, tartibni takomillashtirish takliflari, javobgarlikka tortish boʻyicha takliflar. Majburiyatlar: Qonun talablariga rioya, axborot tizimidan foydalanish, axborot xavfsizligi, uzluksiz ishlash, navbat boshqaruvi.</p>
+</div>
+
+<div class="card">
+  <span class="card-num">13</span>
+  <h3>Virtual qabulxona orqali real vaqt rejimida maslahat</h3>
+  <p>Turli soha mutaxassislari jalb etilib, jismoniy va yuridik shaxslarga real vaqt rejimida maslahat beriladi.</p>
+</div>
+
+<div class="card">
+  <span class="card-num">14</span>
+  <h3>Davlat organlari va tashkilotlarning virtual qabulxonalarini tashkil etish</h3>
+  <p>Davlat organlari, tashkilotlar va mansabdor shaxslar oʻz virtual qabulxonalarini tashkil etishi mumkin. Ular tuzuvchi organ nomidan faoliyat koʻrsatadi.</p>
+</div>
+
+<div class="card">
+  <span class="card-num">23</span>
+  <h3>Murojaatlar boʻyicha ish yuritish</h3>
+  <p>Murojaat <span class="bold">oʻsha kunning oʻzida</span> (ish vaqtidan keyin kelgan boʻlsa — keyingi ish kuni) roʻyxatdan oʻtkaziladi. Roʻyxatdan oʻtkazishni rad etishga yoʻl qoʻyilmaydi. Roʻyxat daftari yuritiladi. Ommaviy qabulda joyida hal etilgan ogʻzaki murojaatlar roʻyxatdan oʻtkazilishi shart emas (bayonnomada qayd etiladi).</p>
+</div>
+
+<div class="card">
+  <span class="card-num">24</span>
+  <h3>Murojaatlarni koʻrib chiqish tartibi</h3>
+  <p>Murojaat shu organ/tashkilot yoki masʼul mansabdor shaxs tomonidan koʻrib chiqiladi. Bir nechta boʻlinmaga taalluqli boʻlsa, barchasi ijrochi etib belgilanadi. Qoʻshimcha axborot <span class="bold">10 kun ichida</span> taqdim etilishi shart. Zarur hollarda joyiga borib koʻrib chiqish mumkin.</p>
+</div>
+
+<div class="card">
+  <span class="card-num">24¹</span>
+  <h3>Voyaga yetmagan shaxslarning murojaatlarini koʻrib chiqish xususiyatlari</h3>
+  <p>Voyaga yetmaganlar mustaqil murojaat berishga haqli. Koʻrib chiqish qonuniy vakillar va vasiylik organlari ishtirokida amalga oshirilishi mumkin. Toʻliq muomala layoqati yoʻqligi sababli murojaatni koʻrmay qoldirishga yoʻl qoʻyilmaydi.</p>
+</div>
+
+<div class="card">
+  <span class="card-num">25</span>
+  <h3>Ayrim murojaatlarni koʻrib chiqish tartibi</h3>
+  <div class="muddat">
+    <div class="num">5 kun</div>
+    <div class="txt">Vakolatga kirmaydigan murojaat <b>5 kun ichida</b> tegishli organga yuboriladi va murojaat etuvchiga xabar qilinadi. Zarur maʼlumotlar boʻlmasa — <b>5 kun ichida</b> asoslantirilgan tushuntirish bilan qaytariladi.</div>
+  </div>
+  <p>Takroriy murojaatlar umumiy asoslarda koʻrib chiqiladi (30-modda holatlari bundan mustasno). Dublikat avvalgi murojaat bilan birga koʻrib chiqiladi.</p>
+</div>
+
+<div class="card">
+  <span class="card-num">26</span>
+  <h3>Murojaat etuvchini eshitish</h3>
+  <p>Davlat organi yoki mansabdor shaxs oʻz tashabbusi yoki murojaat etuvchi iltimosiga koʻra eshitishni tashkil etishi mumkin. Ekspertlar va manfaatdor tashkilotlar vakillari jalb etilishi mumkin.</p>
+</div>
+
+<div class="card">
+  <span class="card-num">32</span>
+  <h3>Murojaatlarni koʻrib chiqishda jismoniy va yuridik shaxslarning huquqlari</h3>
+  <div class="list-box">
+    <div class="title">Huquqlar</div>
+    <ol>
+      <li>Koʻrib chiqish borishi haqida axborot olish</li>
+      <li>Vajlarni shaxsan bayon etish va tushuntirish berish</li>
+      <li>Tekshirish materiallari va natijalar bilan tanishish</li>
+      <li>Qoʻshimcha materiallar taqdim etish yoki soʻrash</li>
+      <li>Advokat yordamidan foydalanish</li>
+      <li>Koʻrib chiqishni tugatish yoki javobni tushuntirish/tuzatishni soʻrash</li>
+      <li>Murojaatni chaqirib olish</li>
+      <li>Qabul qilish yoki koʻrib chiqishni qonunga xilof rad etganlik ustidan shikoyat qilish</li>
+    </ol>
+  </div>
+</div>
+
+<div class="card">
+  <span class="card-num">33</span>
+  <h3>Davlat organlari, tashkilotlar va mansabdor shaxslarning huquq va majburiyatlari</h3>
+  <p><span class="bold">Huquqlar:</span> zarur axborot soʻrash, murojaat qiluvchini chaqirish, bila turib yolgʻon maʼlumot uchun zarar undirish.</p>
+  <p><span class="bold">Majburiyatlar:</span> qonunchilikka rioya, hujjatlar bilan tanishish imkoniyati berish, natija haqida darhol xabar qilish, shikoyat tartibini tushuntirish, qaror ijrosini nazorat qilish, qonunga xilof harakatlarni bartaraf etish, taʼqibni bartaraf etish, zarar oʻrnini qoplash. Xodimlarni oʻqitish va <span class="bold">3 yilda kamida 1 marta</span> malaka oshirish.</p>
+</div>
+
+<div class="card">
+  <span class="card-num">34</span>
+  <h3>Monitoring va nazorat</h3>
+  <p>Rahbarlar doimiy monitoring va nazoratni amalga oshiradi. Oraliq javob berilgan, lekin toʻliq koʻrib chiqilmagan murojaatlar nazoratdan olinmaydi.</p>
+</div>
+
+<div class="card">
+  <span class="card-num">35</span>
+  <h3>Umumlashtirish va tahlil</h3>
+  <p>Statistik hisob yuritiladi. Har chorakda umumlashtirish va tahlil qilinadi. Natijalar rasmiy veb-saytlarda eʼlon qilinadi.</p>
+</div>
+
+<div class="card">
+  <span class="card-num">36</span>
+  <h3>Nizolarni hal etish</h3>
+  <p>Nizolar qonunchilikda belgilangan tartibda (shu jumladan sud tartibida) hal etiladi.</p>
+</div>
+
+<div class="card">
+  <span class="card-num">37</span>
+  <h3>Moddiy zarar oʻrnini qoplash va maʼnaviy ziyon kompensatsiyasi</h3>
+  <p>Ariza/shikoyat qanoatlantirilganda, berish va koʻrib chiqish bilan bogʻliq zarar, joylarga borish xarajatlari va yoʻqotilgan ish haqi sud tartibida qoplanadi. Maʼnaviy ziyon ham kompensatsiya qilinishi mumkin. Toʻlangan mablagʻlar aybdordan regress tartibida undiriladi.</p>
+</div>
+
+<div class="card">
+  <span class="card-num">38</span>
+  <h3>Javobgarlik</h3>
+  <p>Murojaatlar toʻgʻrisidagi qonunchilikni buzganlik, shuningdek tuhmat va haqoratdan iborat murojaat berganlik belgilangan tartibda javobgarlikka sabab boʻladi.</p>
+</div>
+
+<!-- ========== BARCHA MUDDATLAR ========== -->
+<div class="section-title" id="muddatlar">Qonundagi barcha asosiy muddatlar (yigʻindi)</div>
+<div class="card">
+  <div class="muddat"><div class="num">1 yil</div><div class="txt">Yuqori organga ariza/shikoyat berish muddati (huquq buzilganligi maʼlum boʻlgan kundan)</div></div>
+  <div class="muddat"><div class="num">15 kun</div><div class="txt">Ariza yoki shikoyatni koʻrib chiqishning asosiy muddati</div></div>
+  <div class="muddat"><div class="num">1 oy</div><div class="txt">Qoʻshimcha oʻrganish kerak boʻlganda ariza/shikoyat muddati; taklifni koʻrib chiqish muddati</div></div>
+  <div class="muddat"><div class="num">+1 oy</div><div class="txt">Ariza/shikoyat muddatini istisno tariqasida uzaytirish (maksimal)</div></div>
+  <div class="muddat"><div class="num">10 kun</div><div class="txt">Taklif qoʻshimcha oʻrganish talab etsa — xabar berish; qoʻshimcha axborot taqdim etish; javobni tushuntirish/tuzatish</div></div>
+  <div class="muddat"><div class="num">5 kun</div><div class="txt">Vakolatga kirmaydigan murojaatni tegishli organga yuborish yoki qaytarish</div></div>
+  <div class="muddat"><div class="num">3 kun</div><div class="txt">Chaqirib olingan murojaatni qaytarish</div></div>
+  <div class="muddat"><div class="num">oʻsha kun</div><div class="txt">Murojaatni roʻyxatdan oʻtkazish (ish vaqtidan keyin kelgan boʻlsa — keyingi ish kuni)</div></div>
+  <div class="muddat"><div class="num">3 yil</div><div class="txt">Murojaatlar bilan ishlovchi xodimlarni kamida 1 marta malaka oshirish davriyligi</div></div>
+</div>
+
+<!-- ========== ATAMALAR ========== -->
+<div class="section-title" id="atamalar">Ushbu Qonunga muvofiq atamalar lugʻati</div>
+<div class="glossary">
+  <div class="term"><dt>Ariza</dt><dd>Huquqlarni, erkinliklarni va qonuniy manfaatlarni amalga oshirishda yordam koʻrsatish toʻgʻrisidagi iltimos bayon etilgan murojaat</dd></div>
+  <div class="term"><dt>Taklif</dt><dd>Davlat va jamiyat faoliyatini takomillashtirishga doir tavsiyalarni oʻz ichiga olgan murojaat</dd></div>
+  <div class="term"><dt>Shikoyat</dt><dd>Buzilgan huquqlarni, erkinliklarni tiklash va qonuniy manfaatlarni himoya qilish toʻgʻrisidagi talab bayon etilgan murojaat</dd></div>
+  <div class="term"><dt>Elektron murojaat</dt><dd>Axborot-kommunikatsiya texnologiyalari vositasida berilgan murojaat (real vaqt rejimidagi ogʻzaki murojaatlar bundan mustasno)</dd></div>
+  <div class="term"><dt>Takroriy murojaat</dt><dd>Avvalgi murojaat yuzasidan qabul qilingan qaror ustidan shikoyat yoki muddat oʻtganligi haqida xabar qilinayotgan murojaat</dd></div>
+  <div class="term"><dt>Anonim murojaat</dt><dd>Familiya, yashash joyi yoki yuridik shaxsning nomi/manzili koʻrsatilmagan yoxud yolgʻon koʻrsatilgan murojaat</dd></div>
+  <div class="term"><dt>Murojaatning dublikati</dt><dd>Ayni bir jismoniy yoki yuridik shaxs murojaatining koʻchirma nusxasi</dd></div>
+  <div class="term"><dt>Ommaviy qabul</dt><dd>Davlat organi rahbarining yoki vakolat berilgan mansabdor shaxsning jismoniy shaxslar va yuridik shaxslar vakillari bilan ommaviy uchrashuvlarida murojaatlarni qabul qilish</dd></div>
+  <div class="term"><dt>Videokonferensaloqa</dt><dd>Uzoqdagi abonentlarning real vaqt rejimida audio- va videoaxborot almashish imkoniyati bilan interaktiv hamkorligi</dd></div>
+  <div class="term"><dt>Davlat ishtirokidagi tashkilot</dt><dd>Ustav fondida davlat ulushi mavjud boʻlgan tijorat tashkiloti yoxud davlat organi tomonidan tashkil/taʼsis etilgan notijorat tashkiloti</dd></div>
+  <div class="term"><dt>Ishonch telefoni</dt><dd>Jismoniy va yuridik shaxslarning murojaatlarini qabul qilish uchun moʻljallangan maxsus telefon aloqa tizimi</dd></div>
+  <div class="term"><dt>Davlat organlari</dt><dd>Davlat organlari va davlat muassasalari (ushbu Qonun matnida)</dd></div>
+  <div class="term"><dt>Tashkilotlar</dt><dd>Davlat ishtirokidagi tashkilotlar va fuqarolarning oʻzini oʻzi boshqarish organlari (ushbu Qonun matnida)</dd></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-weight:700;color:#ecfdf5;margin-bottom:6px;">Jismoniy va yuridik shaxslarning murojaatlari toʻgʻrisida</p>
+  <p style="font-size:0.85rem;color:var(--muted);">OʻRQ-445-son · 11.09.2017 (yangi tahrir) · Kuchga kirgan: 12.09.2017</p>
+  <a class="lex-btn" href="https://lex.uz/docs/3336169" target="_blank" rel="noopener">
+    Qonunning toʻliq matni (lex.uz) →
+  </a>
+  <div class="footer-toc">
+    <a href="#m1">1. Maqsad va qoʻllanilish sohasi</a>
+    <a href="#m2">2. Qonunchilik</a>
+    <a href="#m3">3. Asosiy tushunchalar</a>
+    <a href="#m4">4. Prinsiplar</a>
+    <a href="#m5">5. Shakllar va turlar</a>
+    <a href="#m6">6. Talablar (rekvizitlar)</a>
+    <a href="#m7">7. OAV</a>
+    <a href="#m8">8. Qabul qilish</a>
+    <a href="#m9">9. Qabul tartibi</a>
+    <a href="#m10">10. Xalq qabulxonalari</a>
+    <a href="#m11">11. Vazifalar</a>
+    <a href="#m15">15. Murojaat huquqi kafolatlari</a>
+    <a href="#m16">16. Kamsitish taqiqi</a>
+    <a href="#m17">17. Huquqlarga rioya</a>
+    <a href="#m18">18. Qabul va koʻrib chiqish kafolati</a>
+    <a href="#m19">19. Maʼlumotlar maxfiyligi</a>
+    <a href="#m20">20. Xavfsizlik</a>
+    <a href="#m21">21. Berish tartibi</a>
+    <a href="#m22">22. Berish muddatlari</a>
+    <a href="#m27">27. Javoblar</a>
+    <a href="#m28">28. Koʻrib chiqish muddatlari</a>
+    <a href="#m29">29. Koʻrmay qoldirish</a>
+    <a href="#m30">30. Tugatish</a>
+    <a href="#m31">31. Javobni tushuntirish</a>
+    <a href="#muddatlar">Barcha muddatlar</a>
+    <a href="#atamalar">Atamalar</a>
+  </div>
+  <p style="margin-top:16px;font-size:0.75rem;color:#64748b;">Ushbu qoʻllanma rasmiy qonun matniga asoslangan. Rasmiy manba — lex.uz</p>
+</footer>
+
+</div>
+</body>
+</html>

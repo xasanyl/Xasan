@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iste'molchilar huquqlarini himoya qilish to'g'risida — qo'llanma</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mut:#5d6578;--ac:#1f5fd6;--ac2:#e8f0ff;--bd:#dfe3ee;--hl:#fff3b8;--ok:#1a8f4c;--warn:#c4420f}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#181c26;--tx:#e8ebf3;--mut:#9aa3b8;--ac:#7aa5ff;--ac2:#1d2740;--bd:#2a3042;--hl:#4a4113;--ok:#4cd08a;--warn:#ff9a6b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:980px;margin:auto}
+h1{font-size:1.35rem;margin:0 0 4px}
+.sub{color:var(--mut);font-size:.9rem}
+.wrap{max-width:980px;margin:auto;padding:0 16px 60px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.tabs button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 12px;border-radius:999px;cursor:pointer;font-size:.88rem}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input[type=search]{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:1rem;margin:6px 0 12px}
+.panel{display:none}.panel.on{display:block}
+.grp{margin:22px 0 8px;font-weight:700;color:var(--ac);font-size:1.02rem;border-bottom:2px solid var(--ac2);padding-bottom:4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin:10px 0;overflow:hidden}
+.card.done{opacity:.6}
+.ch{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.no{background:var(--ac);color:#fff;border-radius:10px;padding:3px 10px;font-weight:700;white-space:nowrap}
+.ttl{flex:1;font-weight:600}
+.ch input{width:20px;height:20px}
+.cb{display:none;padding:2px 16px 14px 16px;border-top:1px dashed var(--bd)}
+.card.open .cb{display:block}
+.cb ul{margin:8px 0;padding-left:20px}.cb li{margin:4px 0}
+.nums{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 2px}
+.nm{background:var(--ac2);border-radius:12px;padding:8px 14px;min-width:110px}
+.nm b{display:block;font-size:2.2rem;line-height:1.05;color:var(--ac)}
+.nm span{font-size:.8rem;color:var(--mut)}
+.big{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.bn{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px}
+.bn b{display:block;font-size:3.2rem;line-height:1;color:var(--ac)}
+.bn u{text-decoration:none;font-weight:700;display:block;margin:2px 0 4px}
+.bn small{color:var(--mut)}
+.bn.p b{color:var(--warn)}
+.bn .m{display:inline-block;background:var(--ac2);border-radius:8px;padding:1px 8px;font-size:.78rem;margin-top:6px}
+.lst{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 16px;margin:12px 0}
+.lst h3{margin:0 0 6px;font-size:1.02rem}.lst h3 em{font-style:normal;background:var(--ac);color:#fff;border-radius:8px;padding:1px 8px;font-size:.8rem;margin-left:6px}
+.lst ol{margin:6px 0 2px;padding-left:24px}.lst li{margin:4px 0}
+.lst .cnt{display:inline-block;font-size:1.5rem;font-weight:800;color:var(--ac);margin-right:6px}
+.exp{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 18px;margin:12px 0}
+.exp h3{margin:0 0 6px;color:var(--ac)}
+.exp p{margin:6px 0}
+.step{display:flex;gap:10px;margin:8px 0}.step i{font-style:normal;background:var(--ac);color:#fff;border-radius:50%;min-width:28px;height:28px;display:grid;place-items:center;font-weight:700}
+mark{background:var(--hl);color:inherit;border-radius:3px}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ok);width:0}
+.tools button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 10px;border-radius:8px;cursor:pointer;margin-right:6px;font-size:.82rem}
+</style>
+<style>
+/* ===== Yengil, o'qishga qulay dizayn ===== */
+:root,:root{--bg:#f4f9ff;--card:#ffffff;--tx:#25324d;--mut:#667694;--ac:#2f7de1;--ac2:#e7f1ff;--bd:#d8e6f8;--hl:#fff6c9;--ok:#2aa56b;--warn:#e0703a}
+@media (prefers-color-scheme:dark){:root{--bg:#f4f9ff;--card:#ffffff;--tx:#25324d;--mut:#667694;--ac:#2f7de1;--ac2:#e7f1ff;--bd:#d8e6f8;--hl:#fff6c9;--ok:#2aa56b;--warn:#e0703a}}
+html{font-size:17px}
+body{background:linear-gradient(180deg,#e9f3ff 0,#f6faff 320px,#f6faff 100%);color:var(--tx);line-height:1.75;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 16px 10px}
+h1{font-size:1.45rem;line-height:1.3;color:#1d4f9f}
+.sub{color:var(--mut)}
+.fs{margin-top:8px}.fs button{border:1px solid var(--bd);background:#fff;color:var(--ac);padding:4px 12px;border-radius:10px;cursor:pointer;font-weight:700;margin-right:6px}
+.tabs{background:rgba(244,249,255,.94);backdrop-filter:blur(6px);padding:10px 0;border-bottom:1px solid var(--bd)}
+.tabs button{background:#fff;border:1px solid var(--bd);color:#3d5a8a;padding:9px 14px;font-weight:600;box-shadow:0 1px 2px rgba(47,125,225,.08)}
+.tabs button.on{background:linear-gradient(135deg,#4a95f0,#2f7de1);color:#fff;border-color:#2f7de1}
+input[type=search]{border:1.5px solid var(--bd);background:#fff;box-shadow:0 2px 8px rgba(47,125,225,.06)}
+input[type=search]:focus{outline:none;border-color:var(--ac)}
+.grp{background:var(--ac2);border:none;border-radius:12px;padding:9px 14px;color:#1d4f9f;font-size:1rem;margin:26px 0 10px;letter-spacing:.2px}
+.card{border:1px solid var(--bd);border-left:6px solid #9cc4f5;border-radius:14px;box-shadow:0 2px 10px rgba(47,125,225,.07)}
+.g0{border-left-color:#8fb8f0}.g1{border-left-color:#7fd0b4}.g2{border-left-color:#f2c26b}.g3{border-left-color:#f09db0}.g4{border-left-color:#b6a2ee}
+.g5{border-left-color:#7ccbe0}.g6{border-left-color:#f4a77c}.g7{border-left-color:#9fd47c}.g8{border-left-color:#e6a0d8}.g9{border-left-color:#a7b8d6}
+.no{background:#e1eeff;color:#1d4f9f;border-radius:10px}
+.ttl{font-size:1.04rem;color:#1f2d4a}
+.cb{padding:6px 18px 16px;border-top:1px solid #edf3fc}
+.cb li{margin:7px 0}
+.nm{background:#eef5ff;border:1px solid #d8e6f8}
+.nm b{font-size:2.5rem;color:#1d6fe0}
+/* muddatlar */
+.big{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-items:start}
+.bn{border-radius:18px;border:1px solid var(--bd);padding:16px 18px;box-shadow:0 3px 12px rgba(47,125,225,.08);background:#eef5ff}
+.bn b{font-size:4.2rem;font-weight:800;color:#1d6fe0;letter-spacing:-1px}
+.bn u{font-size:1.2rem;color:#1d4f9f}
+.bn small{display:block;color:#4a5b7a;font-size:.92rem;margin-top:4px}
+.bn.k{background:#e8f2ff}.bn.o{background:#e6f8ef}.bn.y{background:#f1ecff}.bn.p{background:#fff1e7}
+.bn.o b{color:#1f9a63}.bn.y b{color:#7a58d6}.bn.p b{color:#e0703a}.bn.o u{color:#17734a}.bn.y u{color:#5a3fb0}.bn.p u{color:#b4521f}
+/* vakolat ro'yxatlari */
+.lst{border-radius:16px;box-shadow:0 2px 10px rgba(47,125,225,.07);padding:16px 18px}
+.lst h3{font-size:1.06rem;color:#1d4f9f}
+.lst h3 em{background:#e1eeff;color:#1d4f9f}
+.lst .cnt{font-size:2rem;color:#2f7de1}
+.lst ol{list-style:none;counter-reset:c;padding:0;margin:10px 0}
+.lst li{counter-increment:c;position:relative;padding:8px 10px 8px 46px;margin:6px 0;background:#f5f9ff;border-radius:10px}
+.lst li::before{content:counter(c);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:#2f7de1;color:#fff;font-weight:700;display:grid;place-items:center;font-size:.85rem}
+/* tushuntirish */
+.exp{border-radius:16px;border-left:6px solid #7fd0b4;box-shadow:0 2px 10px rgba(47,125,225,.07)}
+.exp h3{color:#17734a}
+/* rasmiy matn */
+details.ot{margin:12px 0 4px}
+details.ot>summary{cursor:pointer;display:inline-block;background:#fff7dc;border:1px solid #f1dc93;color:#8a6a07;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.9rem;list-style:none}
+details.ot>summary::-webkit-details-marker{display:none}
+details.ot[open]>summary{background:#ffefb0}
+.ar{margin:12px 0;background:#fffdf3;border:1px solid #f4e8b4;border-left:5px solid #f0cf5a;border-radius:12px;padding:12px 16px;font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;line-height:1.8;color:#2f2a18}
+.ar h4{margin:0 0 6px;font-family:system-ui,sans-serif;font-size:.95rem;color:#8a6a07}
+.ar p{margin:6px 0}.ar p.li{padding-left:16px;position:relative}.ar p.li::before{content:"•";position:absolute;left:2px;color:#c9a01c}
+@media(max-width:520px){html{font-size:16px}.bn b{font-size:3.6rem}}
+</style>
+</head>
+<body>
+<header>
+<h1>⚖️ Iste'molchilarning huquqlarini himoya qilish to'g'risida</h1>
+<div class="sub">O'zbekiston Respublikasining Qonuni · 1996-yil 26-aprel · 221-I-son · 30 ta asosiy modda (+12-1, 27-1, 28-1)</div>
+</header>
+<div class="wrap">
+<div class="tabs" id="tabs">
+<button data-p="p1" class="on">📖 Moddalar</button>
+<button data-p="p2">🔢 Muddatlar va raqamlar</button>
+<button data-p="p3">🏛 Vakolatlar</button>
+<button data-p="p4">✅ Huquqlar</button>
+<button data-p="p5">🧠 Tushuntirish</button>
+</div>
+
+<div class="panel on" id="p1">
+<input type="search" id="q" placeholder="Qidirish: modda raqami yoki so'z (masalan: 14, penya, kafolat)…">
+<div class="tools"><button id="openAll">Hammasini ochish</button><button id="closeAll">Yopish</button><button id="resetDone">Belgilarni tozalash</button></div>
+<div class="bar"><i id="pb"></i></div><div class="sub" id="pt"></div>
+<div id="cards"></div>
+</div>
+
+<div class="panel" id="p2"><div id="bigs"></div></div>
+<div class="panel" id="p3"><div id="auth"></div></div>
+<div class="panel" id="p4"><div id="rights"></div></div>
+<div class="panel" id="p5" id="expl"></div>
+</div>
+
+<script>
+const G=[
+["I. UMUMIY QOIDALAR (asos)",[1,2,3]],
+["II. ISTE'MOLCHINING ASOSIY HUQUQLARI VA AXBOROT",[4,5,6,7,8]],
+["III. SHARTNOMA VA TO'LOV",[9,10]],
+["IV. KAFOLAT VA XAVFSIZLIK",[11,12]],
+["V. TOVAR BO'YICHA BUZILISHLAR (topshirish, nuqson, almashtirish)",["12-1",13,14,15,16,17,18]],
+["VI. ISH VA XIZMAT BO'YICHA BUZILISHLAR",[19]],
+["VII. ZARAR, JAVOBGARLIK",[20,21,22,27,"27-1"]],
+["VIII. DAVLAT ORGANLARI VA HIMOYA",[23,24,25,26]],
+["IX. MAXSUS SOHALAR",[28,"28-1"]],
+["X. SUD VA JAMOAT BIRLASHMALARI",[29,30]]
+];
+const A={
+1:["Asosiy tushunchalar",["<b>Iste'molchi</b> — foyda olish maqsadisiz tovar sotib oluvchi, ish/xizmatga buyurtma beruvchi fuqaro (jismoniy shaxs).","<b>Ishlab chiqaruvchi / ijrochi / sotuvchi</b> — korxona, tashkilot, muassasa, YaTT yoki o'zini o'zi band qilgan shaxs.","<b>Shartnoma</b> — og'zaki yoki yozma kelishuv (sifat, miqdor, muddat, narx).","<b>Nuqson</b> — normativ talab/shartnoma/odatdagi sifatga nomuvofiqlik. <b>Jiddiy nuqson</b> — foydalanib bo'lmaydi yoki bartaraf etish uchun ko'p mehnat va vaqt kerak.","<b>Kafolat muddati</b> — shu davrda ishlab chiqaruvchi sifatni kafolatlaydi. <b>Xizmat muddati</b> — tugagach foydalanish to'xtatilishi lozim. <b>Yaroqlilik muddati</b> — tugagach tovar xavf tug'dirishi mumkin.","<b>Kassa cheki</b> — narx, sana, kassa apparati raqami. <b>Tovar cheki</b> — narx, sana, sotuvchi nomi va manzili.","<b>Qaytarib olish</b> — xavfli tovarni iste'molchidan qaytarish; <b>muomaladan chiqarish</b> — xavfli tovar taklifini (ofertani) tugatish.","Xavfsizlik, muvofiqlik sertifikati, normativ hujjatlar ta'riflari ham shu yerda."],[]],
+2:["Qonunchilik",["Qonunchilik = shu Qonun + boshqa qonun hujjatlari.","Qoraqalpog'istonda uning qonunchiligi ham qo'llanadi.","Boshqa hujjatlar Qonundagi huquqlarni <b>cheklay olmaydi</b>, kafolatlarni kamaytira olmaydi."],[]],
+3:["Xalqaro shartnomalar",["Xalqaro shartnomada boshqacha qoida bo'lsa — <b>xalqaro shartnoma qoidasi</b> qo'llanadi."],[]],
+4:["Asosiy huquqlar (6 ta)",["1) To'g'ri va to'liq ma'lumot olish.","2) Erkin tanlash va sifatli bo'lishini talab qilish.","3) Xavfsiz bo'lishini talab qilish.","4) Zararni (moddiy va ma'naviy) to'liq qoplashni talab qilish.","5) Sudga va vakolatli organlarga murojaat qilish.","6) Iste'molchilarning jamoat birlashmalarini tuzish.","Ijtimoiy himoyaga muhtojlarga imtiyozlar belgilanishi mumkin."],[["6","ta asosiy huquq"]]],
+5:["Ishlab chiqaruvchi/sotuvchi haqida ma'lumot",["Ishlab chiqaruvchi: korxona nomi va yuridik manzilini bildirishi shart (marka/tovar belgisida yoki boshqa usulda).","Sotuvchi/ijrochi: firma nomi, manzili, ish tartibi — <b>lavhada</b>.","Muvaqqat bino, yarmarka, ko'chma do'kon va doimiy manzildan tashqarida ham shu ma'lumot beriladi.","Savdo va xizmat qoidalari to'liq aytiladi.","Ma'lumot <b>davlat tilida</b>, qo'shimcha boshqa tillarda ham bo'lishi mumkin."],[]],
+6:["Tovar (ish, xizmat) haqida ma'lumot",["Ma'lumot o'z vaqtida, zarur, to'g'ri, tushunarli bo'lishi shart (etiketka, tamg'a, texnik hujjat).","Majburiy ko'rsatiladigan <b>13 ta</b> band: nomi; normativ hujjat; iste'mol xususiyatlari; narx va shartlar; ishlab chiqarilgan sana; kafillik; foydalanish qoidalari; xizmat/yaroqlilik muddati; ishlab chiqaruvchi nomi, manzili, litsenziya <b>QR-kodi</b> (import: importchi ham); kelib chiqqan mamlakat; da'vo qabul qiluvchi/ta'mirlovchi manzillari; saqlash va utilizatsiya; konsertda fonogramma haqida axborot.","Ma'lumot — davlat tilida.","Majburiy sertifikatlanadigan tovarda muvofiqlik haqida ma'lumot beriladi.","Axborot yo'q bo'lsa — davlat organi ko'rsatmasi bilan <b>sotuv to'xtatiladi</b>."],[["13","ta majburiy band"]]],
+7:["Noto'g'ri ma'lumot berilsa — huquqlar",["1) Kerakli xossasiz tovar olingan bo'lsa → shartnomani bekor qilish + zararni qoplash.","2) Maqsadda foydalana olmasa → ma'lumotni <b>3 kun</b>ichida berishni talab qilish; berilmasa → bekor qilish + zarar.","3) Hayot, sog'liq, mol-mulkka zarar → qonunda nazarda tutilgan talablar.","Iste'molchi maxsus bilimga ega emas deb faraz qilinadi.","Noto'g'ri reklama zarari <b>to'liq</b> qoplanadi."],[["3","kun (axborot berish)"]]],
+8:["Shartnoma tuzish va sifatni tekshirish",["Narxnoma va ma'lumot = <b>taklif (oferta)</b>.","Predmet, miqdor, narx kelishilsa — shartnoma tuzilgan.","Darhol bajariladigan shartnoma — odatda <b>og'zaki</b>; oldindan buyurtma, jo'natma savdo — <b>yozma</b>.","Iste'molchi sifat, butlik, vazn, narxni tekshirishga haqli.","Sotuvchi: o'lchov asboblari, narx hujjatlari, ishlatib ko'rsatish, o'rgatish, zarur bo'lsa — ekspertizaga yuborish majburiyatida."],[]],
+9:["Shartnomalarning ayrim turlari",["Ayrim oldi-sotdi turlari va realizatsiya qoidalarini <b>Hukumat</b> tasdiqlaydi."],[]],
+10:["To'lov shakli va chek",["To'lov shakli — kelishuv bilan; kreditga sotish — qonun tartibida.","Har bir sotuvda <b>kassa yoki tovar cheki</b> beriladi; chek bermay sotish <b>taqiqlanadi</b>.","To'lov naqd yoki naqd pulsiz.","To'lov shakliga qarab narxni farqlash (sun'iy oshirish/pasaytirish) <b>taqiqlanadi</b>; naqd pulsizga rag'bat berilishi mumkin."],[]],
+11:["Kafillik majburiyatlari",["Uzoq muddat foydalaniladigan tovar/xizmatga kafolat muddati belgilanadi.","Hisob: sotilgan kundan; aniqlab bo'lmasa — ishlab chiqarilgan kundan.","Butlovchi buyum kafolati asosiy buyumnikidan kam bo'lmaydi.","Kafolat muddati pasport yoki boshqa hujjatda ko'rsatiladi.","Ishlab chiqaruvchi ta'mir, texnik xizmat va ehtiyot qismlarni ta'minlaydi: ishlab chiqarish va xizmat muddati davomida; muddat bo'lmasa — ishlab chiqarishdan olib tashlangandan <b>10 yil</b>.","Dori, tibbiy buyum, oziq-ovqat, maishiy kimyoda ishlab chiqarilgan sana, yaroqlilik muddati, saqlash sharti bo'lishi shart; sanasiz yoki muddati o'tganini qabul qilish/sotish <b>man etiladi</b>."],[["10","yil (ehtiyot qismlar)"]]],
+12:["Xavfsizlik talabi",["Iste'molchi sanitariya-gigiyena, radiologiya, epidemiyaga qarshi talablarga javob beruvchi, xavfsiz tovarni talab qiladi.","Xavfsizlik muddati: xizmat/yaroqlilik muddati; belgilanmasa — sotilgandan <b>10 yil</b>.","Javobgar <b>5 tomon</b>: ishlab chiqaruvchi; normativ hujjat tasdiqlagan organ; sertifikat bergan organ; sog'liq/ekologiya/veterinariya organlari; ruxsat bergan boshqa organlar.","Zarar 20-modda bo'yicha qoplanadi.","Xavf aniqlansa: ishlab chiqarish/sotuvni <b>darhol to'xtatish</b>, muomaladan chiqarish, qaytarib olish.","Sababni bartaraf etib bo'lmasa — tovar ishlab chiqarishdan olib tashlanadi; dori, oziq-ovqat, maishiy kimyo utilizatsiya qilinadi.","Qaytarib olish zarari to'liq qoplanadi; barcha choralar ko'rilgan bo'lsa — keyingi zarardan ozod."],[["10","yil (xavfsizlik)"],["5","javobgar tomon"]]],
+"12-1":["Topshirish muddati buzilsa",["Sotuvchi tovarni shartnomada belgilangan muddatda topshirishi shart.","Kechiktirsa: har bir birlik (daqiqa, soat, kun) uchun bajarilmagan qismning <b>0,5%</b> penya.","Penya jami tovar bahosidan oshmaydi.","Penya va zarar — majburiyatni asl holda bajarishdan ozod etmaydi.","Penya shartnomada 0,5% dan kam belgilanishi mumkin emas."],[["0,5%","penya (har birlik)"]]],
+13:["Nuqsonli tovar sotilganda huquqlar",["Iste'molchi <b>5 ta</b> talabdan birini tanlaydi: 1) shunday tovarga almashtirish; 2) boshqa markaga almashtirib, narxni qayta hisoblash; 3) nuqsonni bepul bartaraf etish yoki xarajatni qoplash; 4) narxni mutanosib kamaytirish; 5) shartnomani bekor qilish + zarar.","Talab muddati: kafolat/yaroqlilik davomida; ular yo'q bo'lsa — <b>6 oy</b>; ko'chmas mulk — topshirilgandan <b>2 yil</b>; mavsumiy tovar — Hukumat belgilagan muddat.","To'plam/garnitur bo'lsa — butun to'plamga yoki nuqsonli qismga talab qo'yish mumkin.","Talab <b>sotuvchiga</b> qo'yiladi; asos: chek yoki texnik pasport.","Pasport yo'qolsa — qonun bo'yicha tiklanadi.","Nuqsonni ishlab chiqaruvchi bartaraf etadi; ularning o'zaro munosabati shartnoma bilan."],[["5","ta talab"],["6","oy"],["2","yil (ko'chmas mulk)"]]],
+14:["Almashtirish tartibi",["Ayni shunday tovarga almashtirish: <b>7 kun</b>; qo'shimcha tekshiruv zarur bo'lsa — <b>20 kun</b>.","Ayni shunday tovar bo'lmasa — <b>1 oy</b>; cho'l va olis joylarda — keyingi yetkazishgacha, lekin <b>2 oydan</b> kechikmay.","Muddat o'tgan har kun uchun — tovar bahosining <b>1%</b> neustoyka (penya).","Iste'molchi roziligi bilan boshqa markaga almashtirilib, narx qayta hisoblanadi."],[["7","kun"],["20","kun"],["1","oy"],["2","oy"],["1%","kuniga penya"]]],
+15:["Nuqsonni bepul bartaraf etish",["Kafolat davomida: sotuvchi <b>20 kun</b>, ishlab chiqaruvchi <b>10 kun</b> ichida.","Kafolatdan keyin: ishlab chiqaruvchining aybi bilan jiddiy nuqson bo'lsa — xizmat muddati davomida; belgilanmasa <b>10 yil</b>.","Uzoq muddatli tovar ta'mirda bo'lsa — <b>3 kun</b>da ayni shunday tovar vaqtincha beriladi (almashuv fondi).","Kafolat muddati tovardan foydalana olmagan davrga <b>uzaytiriladi</b>.","Kechiktirilgan har kun uchun — narxning <b>1%</b> penyasi."],[["20","kun (sotuvchi)"],["10","kun (ishlab chiqaruvchi)"],["3","kun (vaqtincha tovar)"],["10","yil"],["1%","kuniga penya"]]],
+16:["Narxni kamaytirish yoki bekor qilish",["Sotuvchi almashtirish/bartaraf etish talabini bajarmasa — iste'molchi narxni nuqsonga mutanosib kamaytirishni yoki shartnomani bekor qilib zararni (20 va 22-moddalar bo'yicha) qoplashni talab qiladi."],[]],
+17:["Hisob-kitob",["Ayni shunday markaga almashtirilsa — narx o'zgargan bo'lsa ham qayta hisob <b>yo'q</b>.","Boshqa markaga almashtirilsa — farq: arzon bo'lsa iste'molchi qo'shib to'laydi, qimmat bo'lsa — qaytariladi (narx oshsa — talab paytidagi, tushsa — xarid paytidagi narx).","Bekor qilishda: narx oshsa — talab paytidagi, tushsa — xarid paytidagi qiymat.","Kredit shartnomasi bekor bo'lsa — to'langan pul, kredit xarajatlari va foizlar qaytariladi.","Pul to'lov shaklida qaytariladi.","<b>5 kg</b> dan og'ir yoki hajmi katta tovar: tashish sotuvchi/ishlab chiqaruvchi hisobidan."],[["5","kg (og'ir tovar)"]]],
+18:["Maqbul sifatli tovarni almashtirish",["Nooziq-ovqat tovarini xarid qilgandan <b>10 kun</b> ichida shu sotuvchida ayni shunday tovarga almashtirish; yo'q bo'lsa — pulni qaytarish.","Shart: foydalanilmagan, shikastlanmagan, qadog'i bilan, iste'mol xususiyati saqlangan, shu joydan olinganligi isbotlangan.","Pul to'lov shaklida qaytariladi.","Almashtirilmaydigan tovarlar ro'yxati — Hukumat qoidalarida."],[["10","kun"]]],
+19:["Ish va xizmat shartnomasi buzilsa",["Ijrochi muddat, hajm, sifatda ishni bajarishi shart.","Boshlamasa yoki muddatda tugatmasligi ayon bo'lsa — iste'molchi shartnomadan voz kechadi + zarar.","Jiddiy buzilishda <b>4 ta</b> talab: bepul bartaraf etish; narxni kamaytirish; shunday sifatli materialdan yangi buyum yoki takroran bajarish; shartnomani bekor qilib zararni to'liq qoplash.","Talab muddati: qabul qilishda/jarayonda; kafolat davomida, bo'lmasa qabul qilgandan <b>6 oy</b>; ko'chmas mulkda — aniqlangandan <b>2 yil</b>.","Nuqsonni bartaraf etish: shartnomada, aks holda talabdan <b>20 kun</b> ichida.","Kechiksa: har kun/soat uchun ish qiymatining <b>1%</b> neustoyka (qiymatdan oshmaydi).","Iste'molchi materiali yo'qolsa/buzilsa — shunday ashyo yoki qiymatini <b>2 baravar</b> to'lash.","Sifatsiz ish zarari uchun javobgarlik: 20, 22, 27, 29-moddalar."],[["4","ta talab"],["6","oy"],["2","yil"],["20","kun"],["1%","kuniga penya"],["2×","material qiymati"]]],
+20:["Nuqson tufayli zarar uchun mulkiy javobgarlik",["Hayot, sog'liq, mol-mulkka zarar sotuvchi/ishlab chiqaruvchi/ijrochi tomonidan qoplanadi.","Muvofiqlikni baholash qoidalari buzilsa — baholash organi <b>solidar</b> javobgar.","Shartnoma tuzmagan har qanday iste'molchi ham zararni talab qila oladi.","Zarar xizmat/yaroqlilik muddati ichida yuzaga kelsa; belgilanmasa — <b>10 yil</b>.","Ozod bo'lish: yengib bo'lmas kuch yoki iste'molchi qoidani buzganini isbotlasa.","Nuqson tasdiqlansa — ekspertiza xarajatlari to'liq qoplanadi."],[["10","yil"]]],
+21:["Iste'molchi huquqini cheklovchi shartlar",["Huquqni cheklovchi, qonunga zid shartlar — <b>haqiqiy emas</b>; zarar qoplanadi.","Pullik qo'shimcha tovar/xizmatni majburlash va ko'rsatilmagan xizmat uchun haq olish — mumkin emas.","Huquqlarni kamsituvchi shart kiritish va imtiyozlarni bermaslik — taqiqlanadi."],[]],
+22:["Ma'naviy zarar",["Aybdor shaxs to'laydi; miqdorini <b>sud</b> belgilaydi.","Mulkiy zarar qoplanishidan qat'i nazar to'lanadi."],[]],
+23:["Davlat himoyasi",["Davlat kafolat beradi; ta'minlovchilar: hokimiyat va boshqaruv organlari hamda sudlar.","Iste'molchi talablarini qondirishda <b>ustuvor</b> huquqqa ega.","Maxsus vakolatli organlar: 5 ta nomlangan + boshqa (batafsil «Vakolatlar» bo'limida)."],[["5+","vakolatli organ"]]],
+24:["Mahalliy hokimiyat organlari",["Quyidagi <b>4 ta</b> vazifa: qonun bajarilishini tashkil etish; vakolatli organlar va jamoat birlashmalari bilan hamkorlik; shikoyat, ariza, takliflarni ko'rish; boshqa vakolatlar."],[["4","ta vazifa"]]],
+25:["Iste'molchilar huquqlarini himoya qilish agentligi",["Monopoliyaga qarshi kurashish qo'mitasi huzuridagi agentlik va hududiy organlari: <b>14 ta</b> vakolat (batafsil «Vakolatlar» bo'limida)."],[["14","ta vakolat"]]],
+26:["Xavfsizlik va sifat nazorati organlari",["Texnik tartibga solish agentligi, Sog'liqni saqlash vazirligi, Qurilish vazirligi, Ekologiya qo'mitasi va boshqalar: <b>3 ta</b> vakolat — majburiy talablarni belgilash va nazorat; ko'rsatmalar yo'llash va iste'molchilarni xabardor qilish; buzganlarga sudga da'vo.","Faoliyatni Hukumat muvofiqlashtiradi."],[["3","ta vakolat"]]],
+27:["Buzganlik uchun javobgarlik",["Ishlab chiqaruvchi/ijrochi/sotuvchi javobgar.","Mansabdor shaxslar va YaTT/o'zini o'zi band qilganlar <b>ma'muriy</b> javobgar: sanasiz/muddati o'tgan tovar sotish, ko'rsatmani bajarmaslik, axborot bermaslik yoki bila turib yolg'on berish, majburiy sertifikatlash qoidasini buzish, nuqsonli tovar bilan zarar yetkazish.","Jazo — kamchilikni bartaraf qilish majburiyatidan ozod etmaydi.","Xavfsizlik nazorati organlari mansabdorlari ham qonun bo'yicha javobgar."],[]],
+"27-1":["Ko'rsatma ustidan shikoyat",["Davlat organi ko'rsatmasi ustidan: to'g'ridan-to'g'ri <b>sudga</b> yoki yuqori organga.","Yuqori organga shikoyat sudga borish huquqini istisno qilmaydi.","Sudga shikoyat ko'rsatma ijrosini qaror kuchga kirguncha <b>to'xtatadi</b> (istisno: favqulodda vaziyat, epidemiya, hayot va sog'liqqa xavf)."],[]],
+28:["Moliyaviy xizmatlar",["Moliyaviy xizmat ijrochisi tugatilish/to'lovga qobiliyatsizlik xavfiga qarshi o'z javobgarligini <b>sug'urta</b> qildirishi shart.","Sug'urta shartnomasi borligi haqida iste'molchiga axborot beradi."],[]],
+"28-1":["Axborot tizimlari (onlayn) orqali savdo",["Namuna/tavsif bo'yicha onlayn sotish mumkin.","Shartnomadan oldin davlat tilida (yoki kelishilgan tilda) <b>10 ta</b> ma'lumot: sotuvchi nomi, manzili, shikoyat tartibi; ishlab chiqaruvchi/importchi; iste'mol xususiyatlari; litsenziya QR-kodi; narx, yetkazish, to'lov; kafillik va ta'mir; boshqa shartlar; minimal amal muddati (davriy bo'lsa); taklifni qabul qilish muddati; bekor qilish tartibi.","Bekor qilinganda qaytarish joyi haqida xabar beriladi.","Tovar namuna/tavsifga mos bo'lishi, butlik va yaroqlilikni tekshirish imkoni berilishi kerak; mos bo'lmasa — almashtirish yoki pulni qaytarish.","Qaytarish xarajatlari — <b>sotuvchida</b>.","Qadog'ni ochish yoki ko'zdan kechirish tufayli qiymat pasayishi bekor qilish huquqidan mahrum etmaydi.","Pul belgilangan muddatda qaytarilmasa — har kun uchun summaning <b>1%</b> penyasi (summadan oshmaydi)."],[["10","ta ma'lumot"],["1%","kuniga penya"]]],
+29:["Sud orqali himoya",["Huquq buzilsa — sudga murojaat.","Da'vo: javobgar yoki <b>iste'molchi joylashgan yer</b> yoxud zarar yetkazilgan joydagi sudga.","Nazorat organlari va jamoat birlashmalari iste'molchi manfaatida da'vo qilsa — <b>davlat bojidan ozod</b>."],[]],
+30:["Iste'molchilarning jamoat birlashmalari",["Ixtiyoriy tuziladi, qonunchilik doirasida ishlaydi.","<b>5 ta</b> huquq: taklif kiritish; axborot va maslahat xizmati; jamoatchilik muhokamalari; iste'molchilik savodxonligini oshirish; davlat va mahalliy organlar bilan hamkorlik.","Qonunga muvofiq boshqa huquqlari ham bo'lishi mumkin."],[["5","ta huquq"]]]
+};
+const BIG=[
+["3","kun","Noto'g'ri ma'lumot: axborotni berish muddati (7-m.)","c"],
+["3","kun","Ta'mir paytida ayni shunday tovarni vaqtincha berish (15-m.)","c"],
+["7","kun","Nuqsonli tovarni almashtirish (14-m.)","c"],
+["10","kun","Maqbul sifatli nooziq-ovqatni almashtirish / pulni qaytarish (18-m.)","c"],
+["10","kun","Ishlab chiqaruvchi nuqsonni bepul bartaraf etadi (15-m.)","c"],
+["20","kun","Sotuvchi nuqsonni bepul bartaraf etadi (15-m.)","c"],
+["20","kun","Qo'shimcha tekshiruv bo'lsa — almashtirish (14-m.)","c"],
+["20","kun","Ish/xizmat nuqsonini bartaraf etish (19-m.)","c"],
+["1","oy","Ayni shunday tovar yo'q bo'lsa — almashtirish (14-m.)","c"],
+["2","oy","Olis joylarda almashtirish — eng ko'pi bilan (14-m.)","c"],
+["6","oy","Kafolat/yaroqlilik belgilanmagan tovar va ishdagi nuqsonni aniqlash (13, 19-m.)","c"],
+["2","yil","Ko'chmas mulk nuqsoni (13, 19-m.)","c"],
+["10","yil","Xavfsizlik, zarar qoplash, ehtiyot qismlar, kafolatdan keyingi jiddiy nuqson (11, 12, 15, 20-m.)","c"],
+["5","kg","Og'ir tovarni tashish sotuvchi hisobidan (17-m.)","c"],
+["0,5%","","Topshirish kechiksa: har birlik uchun penya (12-1-m.)","p"],
+["1%","","Almashtirish/ta'mir/ish/pul qaytarish kechiksa: har kun uchun penya (14, 15, 19, 28-1-m.)","p"],
+["2×","","Iste'molchi materiali yo'qolsa — qiymatini 2 baravar to'lash (19-m.)","p"]
+];
+const AUTH=[
+["23-modda","Maxsus vakolatli davlat organlari",["Monopoliyaga qarshi kurashish qo'mitasi huzuridagi Iste'molchilar huquqlarini himoya qilish agentligi","Investitsiyalar va tashqi savdo vazirligi huzuridagi Texnik jihatdan tartibga solish agentligi","Sog'liqni saqlash vazirligi","Qurilish vazirligi","Ekologiya va atrof-muhitni muhofaza qilish davlat qo'mitasi","Boshqa nazorat qiluvchi davlat boshqaruvi organlari"]],
+["25-modda","Iste'molchilar huquqlarini himoya qilish agentligi va hududiy organlari",["Yagona davlat siyosatini ishlab chiqish va amalga oshirish","Davlat organlari faoliyatini muvofiqlashtirish","Fuqarolik jamiyati institutlari bilan hamkorlik","Nazorat xaridi va ekspertiza (test) tashkil etish","Buzilish faktlari bo'lsa tekshiruv o'tkazish (moliyaviy-xo'jalik faoliyatiga aralashmasdan)","Normativ hujjatlarning tartibga solish ta'sirini baholash","Davlat nazoratini amalga oshirish","Qonunchilik qo'llanishi bo'yicha rasmiy tushuntirish berish","Hujjat, tushuntirish va axborot so'rab olish","Kamchiliklarni bartaraf etish haqida ko'rsatma yuborish","Sudgacha hal qilishga ko'maklashish","Sud majlisida mutaxassis sifatida qatnashish","Iste'molchilar (nomuayyan doira) huquqini himoya qilib sudga murojaat etish","Qonunchilikka muvofiq boshqa vakolatlar"]],
+["26-modda","Xavfsizlik va sifat nazorati organlari",["Majburiy talablarni belgilash va rioya etilishini nazorat qilish","Buzilishni bartaraf etish, ishlab chiqarishdan olib tashlash, sotuvni to'xtatish, qaytarib olish haqida ko'rsatma berish va iste'molchilarni xabardor qilish","Buzganlar ustidan sudga da'vo arizasi berish"]],
+["24-modda","Mahalliy hokimiyat organlari",["Qonun bajarilishini tashkil etish","Vakolatli organlar va jamoat birlashmalari bilan hamkorlik","Shikoyat, ariza va takliflarni ko'rib chiqish","O'z huquqlari doirasida boshqa vakolatlar"]],
+["30-modda","Iste'molchilarning jamoat birlashmalari huquqlari",["Qonunchilikni takomillashtirish bo'yicha taklif kiritish","Axborot va maslahat xizmati ko'rsatish","Jamoatchilik muhokamalari o'tkazish va natijalarni taqdim etish","Iste'molchilik savodxonligini oshirish","Davlat va mahalliy organlar bilan hamkorlik qilish va ko'maklashish"]],
+["12-modda","Xavfli tovar uchun javobgar tomonlar",["Ishlab chiqaruvchi (ijrochi)","Normativ hujjatlarni tasdiqlagan organ","Muvofiqlik sertifikati bergan organ","Sog'liq, ekologiya, veterinariya organlari","Xavfli tovarga ruxsat bergan boshqa organlar"]]
+];
+const RIGHTS=[
+["4-modda","Iste'molchining asosiy huquqlari",["To'g'ri va to'liq ma'lumot olish","Erkin tanlash va sifatli bo'lishini talab qilish","Xavfsiz bo'lishini talab qilish","Moddiy ziyon va ma'naviy zararni to'liq qoplashni talab qilish","Sudga va vakolatli organlarga murojaat qilish","Jamoat birlashmalarini tuzish"]],
+["7-modda","Noto'g'ri ma'lumot berilganda",["Shartnomani bekor qilish va zararni talab qilish","Ma'lumotni 3 kun ichida berishni talab qilish (aks holda bekor qilish)","Hayot, sog'liq, mol-mulkka zarar bo'lsa — qonuniy talablar qo'yish"]],
+["8-modda","Shartnoma va tekshirish",["Erkin xarid qilish","Sifat, butlik, vazn, narxni tekshirish","Sotuvchidan: asboblar, narx hujjatlari, ishlatib ko'rsatish, o'rgatish, ekspertiza talab qilish"]],
+["13-modda","Nuqsonli tovar — 5 ta talab (bittasini tanlaydi)",["Ayni shunday tovarga almashtirish","Boshqa markaga almashtirish va narxni qayta hisoblash","Nuqsonni bepul bartaraf etish yoki xarajatni qoplash","Narxni mutanosib kamaytirish","Shartnomani bekor qilish va zararni qoplash"]],
+["19-modda","Ish/xizmat nuqsoni — 4 ta talab",["Nuqsonni bepul bartaraf etish","Narxni mutanosib kamaytirish","Yangi buyum bepul tayyorlash yoki ishni takroran bajarish","Shartnomani bekor qilib zararni to'liq qoplash"]],
+["28-1-modda","Onlayn savdo",["Namuna/tavsifga mos tovar olish","Tovarni qabul qilishda tekshirish","Mos kelmasa — almashtirish yoki pulni qaytarish","Qaytarish xarajatlarini sotuvchi to'laydi","Pul kechiksa — kuniga 1% penya"]],
+["21–23, 29-modda","Himoya kafolatlari",["Cheklovchi shartlar haqiqiy emas","Ma'naviy zarar haqi (sud belgilaydi)","Talablarni qondirishda ustuvorlik","Sudga murojaat (o'z joyida), ayrim hollarda davlat bojidan ozodlik"]]
+];
+const EXPL=[
+["1-qadam. Qonun kimni himoya qiladi? (1–3-m.)","Avval tushunchalar: <b>iste'molchi</b> — foyda uchun emas, shaxsiy ehtiyoj uchun oluvchi fuqaro; qarshi tomon — ishlab chiqaruvchi, sotuvchi, ijrochi. Boshqa hujjatlar bu qonundagi huquqlarni kamaytira olmaydi, xalqaro shartnoma esa ustun."],
+["2-qadam. Sotib olishdan OLDIN: huquq va axborot (4–8-m.)","Iste'molchining 6 ta asosiy huquqi bor. Sotuvchi o'zi, tovari, narxi, muddati haqida davlat tilida to'liq ma'lumot berishi shart. Ma'lumot noto'g'ri bo'lsa — 3 kunda to'ldirish yoki bekor qilish. Shartnoma og'zaki ham tuziladi, lekin oldindan buyurtmada yozma bo'ladi."],
+["3-qadam. Sotib olish paytida: to'lov va chek (9–10-m.)","Chek berilishi shart (chek — keyingi barcha talablarning asosiy isboti). Naqd va naqd pulsiz uchun narx farqlanmaydi."],
+["4-qadam. Sotib olgandan KEYIN: kafolat va xavfsizlik (11–12-m.)","Kafolat sotilgan kundan boshlanadi. Xavfsizlik 10 yil (yoki xizmat muddati) davomida ta'minlanadi. Xavfli tovar topilsa — sotuv darhol to'xtaydi va qaytarib olinadi."],
+["5-qadam. Muammo chiqsa: tovar (12-1, 13–18-m.)","Tovar kechiksa — kuniga 0,5% penya. Nuqson chiqsa — 5 ta talabdan birini tanlaysiz (almashtirish, boshqa markaga, bepul ta'mir, narx kamaytirish, bekor qilish). Muddatlar: almashtirish 7 kun (tekshiruv bo'lsa 20), bepul ta'mir — sotuvchi 20, ishlab chiqaruvchi 10 kun. Kechiksa — kuniga 1% penya. Nuqsonsiz, sifatli nooziq-ovqatni ham 10 kun ichida almashtirish mumkin (foydalanilmagan, qadog'i bilan)."],
+["6-qadam. Muammo chiqsa: ish/xizmat (19-m.)","Mantiq tovarnikiga o'xshash: nuqson bo'lsa 4 ta talab, 20 kunda tuzatish, kechiksa kuniga 1%. Nuqsonni aniqlash muddati 6 oy (ko'chmas mulkda 2 yil)."],
+["7-qadam. Zarar bo'lsa: javobgarlik (20–22, 27-m.)","Hayot, sog'liq, mol-mulkka zarar to'liq qoplanadi, shartnoma tuzmagan odam ham talab qila oladi. Ma'naviy zararni sud belgilaydi. Qoidabuzar mansabdor/tadbirkor ma'muriy javobgar."],
+["8-qadam. Kim himoya qiladi? (23–26, 27-1-m.)","Davlat: Iste'molchilar huquqlarini himoya qilish agentligi (14 vakolat) va xavfsizlik nazorati organlari (3 vakolat), mahalliy hokimiyat (4 vazifa). Tadbirkor ko'rsatmadan sudga yoki yuqori organga shikoyat qila oladi."],
+["9-qadam. Maxsus sohalar (28, 28-1-m.)","Moliyaviy xizmatlarda ijrochi javobgarligini sug'urtalaydi. Onlayn savdoda 10 ta ma'lumot oldindan beriladi, qaytarish xarajati sotuvchida, pul kechiksa kuniga 1%."],
+["10-qadam. So'nggi himoya: sud va jamoat (29–30-m.)","Sudga o'z joyingizdan murojaat qilasiz; nazorat organlari va jamoat birlashmalari uchun davlat boji yo'q. Jamoat birlashmalari 5 ta huquq bilan iste'molchilarni qo'llab-quvvatlaydi."],
+["Eslab qolish formulasi","<b>3 – 7 – 10 – 20</b> kun: 3 (axborot, vaqtincha tovar), 7 (almashtirish), 10 (sifatli nooziq-ovqat va ishlab chiqaruvchi ta'miri), 20 (sotuvchi ta'miri, ish nuqsoni, tekshiruvli almashtirish). Undan keyin: <b>1 oy – 2 oy – 6 oy – 2 yil – 10 yil</b>. Penya: <b>0,5%</b> (topshirish) va <b>1%</b> (qolgan hammasi)."]
+];
+const $=s=>document.querySelector(s);
+let done={};try{done=JSON.parse(localStorage.getItem('ist_done')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('ist_done',JSON.stringify(done))}catch(e){}}
+function build(){
+ let h='';
+ G.forEach(g=>{h+=`<div class="grp">${g[0]}</div>`;
+  g[1].forEach(n=>{const a=A[n];if(!a)return;
+   const nums=a[2].length?`<div class="nums">${a[2].map(x=>`<div class="nm"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`:'';
+   h+=`<div class="card ${done[n]?'done':''}" data-n="${n}"><div class="ch"><span class="no">${n}-m.</span><span class="ttl">${a[0]}</span><input type="checkbox" ${done[n]?'checked':''} title="O'zlashtirdim"></div><div class="cb">${nums}<ul>${a[1].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`})});
+ $('#cards').innerHTML=h;prog();
+}
+function prog(){const t=Object.keys(A).length,d=Object.values(done).filter(Boolean).length;$('#pb').style.width=(d/t*100)+'%';$('#pt').textContent=`O'zlashtirilgan: ${d} / ${t} modda`}
+$('#cards').addEventListener('click',e=>{
+ const c=e.target.closest('.card');if(!c)return;
+ if(e.target.type==='checkbox'){done[c.dataset.n]=e.target.checked;c.classList.toggle('done',e.target.checked);save();prog();return}
+ if(e.target.closest('.ch'))c.classList.toggle('open');
+});
+$('#openAll').onclick=()=>document.querySelectorAll('.card').forEach(c=>c.classList.add('open'));
+$('#closeAll').onclick=()=>document.querySelectorAll('.card').forEach(c=>c.classList.remove('open'));
+$('#resetDone').onclick=()=>{done={};save();build()};
+$('#q').addEventListener('input',e=>{
+ const v=e.target.value.trim().toLowerCase();
+ document.querySelectorAll('.card').forEach(c=>{
+  c.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));
+  const t=c.textContent.toLowerCase();const show=!v||t.includes(v)||(c.dataset.n===v);
+  c.style.display=show?'':'none';if(v&&show)c.classList.add('open');
+ });
+ document.querySelectorAll('.grp').forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&!n.classList.contains('grp')){if(n.style.display!=='none')any=true;n=n.nextElementSibling}g.style.display=any?'':'none'});
+});
+function bigs(){
+ const c=BIG.filter(b=>b[3]==='c'),p=BIG.filter(b=>b[3]==='p');
+ const f=b=>`<div class="bn ${b[3]}"><b>${b[0]}</b><u>${b[1]}</u><small>${b[2]}</small></div>`;
+ $('#bigs').innerHTML=`<div class="grp">MUDDATLAR (kichikdan kattaga)</div><div class="big">${c.map(f).join('')}</div><div class="grp">PENYA VA JARIMA MIQDORLARI</div><div class="big">${p.map(f).join('')}</div>`;
+}
+function lists(id,arr){
+ $(id).innerHTML=arr.map(a=>`<div class="lst"><h3><span class="cnt">${a[2].length}</span>${a[1]}<em>${a[0]}</em></h3><ol>${a[2].map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('');
+}
+function expl(){
+ $('#p5').innerHTML=EXPL.map((e,i)=>`<div class="exp"><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join('');
+}
+$('#tabs').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+ window.scrollTo({top:0});
+});
+/* ====== RASMIY MATNLAR ====== */
+const TT={
+1:["Ushbu Qonunda qo'llaniladigan asosiy tushunchalar",`Ushbu Qonunda quyidagi tushunchalar qo'llaniladi:
+• iste'molchi — foyda chiqarib olish bilan bog'liq bo'lmagan holda shaxsiy iste'mol yoki boshqa maqsadlarda tovar sotib oluvchi, ish, xizmatga buyurtma beruvchi yoxud shu niyatda bo'lgan fuqaro (jismoniy shaxs);
+• ishlab chiqaruvchi — iste'molchiga realizatsiya qilish uchun tovar ishlab chiqaradigan korxona, tashkilot, muassasa yakka tartibdagi tadbirkor yoki o'zini o'zi band qilgan shaxslar;
+• ijrochi — maishiy xizmat, uy-joy-kommunal, ta'mirlash-qurilish, transport xizmati va xizmat ko'rsatishning boshqa sohalarida shartnoma bo'yicha iste'molchi uchun ishlar bajaradigan yoki xizmatlar ko'rsatadigan korxona, tashkilot, muassasa yakka tartibdagi tadbirkor yoki o'zini o'zi band qilgan shaxslar;
+• sotuvchi — oldi-sotdi shartnomasi bo'yicha iste'molchiga tovar realizatsiya qiladigan korxona, tashkilot, muassasa, yakka tartibdagi tadbirkor yoki o'zini o'zi band qilgan shaxslar;
+• shartnoma — tovarni olish-sotishni amalga oshirishda, ishlar bajarish va xizmatlar ko'rsatishda sifat, miqdor, muddat, narx va boshqa shartlar to'g'risida iste'molchi bilan sotuvchi (ishlab chiqaruvchi, ijrochi) o'rtasidagi og'zaki yoki yozma kelishuv;
+• tovar — ishlab chiqaruvchi faoliyatining iste'molchiga shartnoma bo'yicha sotish uchun mo'ljallagan mahsuli, shu jumladan, import mahsuloti;
+• normativ hujjatlar — texnik jihatdan tartibga solish sohasidagi normativ hujjatlar hamda boshqa hujjatlar (shaharsozlik normalari va qoidalari, davlat farmakopeyasi hamda farmakopeya maqolalari), texnik tavsiflar, retseptlar, shuningdek tovarning (ishning, xizmatning) sifatiga va xavfsizligiga doir majburiy talablarni o'z ichiga olgan boshqa hujjatlar;
+• tovar (ish, xizmat)ning xavfsizligi — tovarni iste'mol qilish, undan foydalanish, uni saqlash, tashish yoki utilizatsiya qilishning, shuningdek, ish yoki xizmat natijalaridan foydalanishning odatdagi sharoitlarida iste'molchining hayoti, sog'ligi yoki mol-mulkiga va atrof-muhitga zarar yetkazilishi ehtimoli bilan bog'liq xavf xatarning yo'qligi;
+• muvofiqlik sertifikati — sertifikatlangan mahsulotning belgilangan talablarga muvofiqligini tasdiqlovchi hujjat;
+• tovar (ish, xizmat)ning nuqsoni — tovar (ish, xizmat)ning normativ hujjatlarning majburiy talablariga, shartnoma shartlariga yoxud tovar (ish, xizmat)ning sifatiga odatda qo'yiladigan talablarga nomuvofiqligi;
+• tovar (ish, xizmat)ning jiddiy nuqsoni — tovar (ish, xizmat)dan belgilangan maqsadda foydalanib bo'lmaydigan qilib qo'yadigan yoxud bartaraf etish uchun ko'p mehnat va vaqt sarflash talab qiladigan kamchilik;
+• kafolat muddati — tovardan (xizmatdan) foydalanishning (onlar hisobidagi) normativ muddati yoki tovar (xizmat)ning muayyan vazifani (necha soatda, nechta ish jarayonida, qancha kilometr masofani bosib o'tib va h.k.) bajarish vaqti tarzida belgilangan muddati bo'lib, bu muddat ichida ishlab chiqaruvchi (ijrochi), basharti tovarni ishlatish (xizmatdan foydalanish) qoidalariga rioya etilgan bo'lsa, tovarning (xizmatning) sifatiga nisbatan normativ hujjatlarda nazarda tutilgan talablar bajarilishini kafolatlaydi va ta'minlaydi;
+• xizmat muddati — tovardan foydalanishning belgilangan muddati bo'lib, u tamom bo'lgach, tovarning texnik holatidan qati nazar, undan foydalanish to'xtatilishi lozim;
+• yaroqlilik (saqlash) muddati — muayyan davr bo'lib, bu davrda tovar foydalanishga yaroqli bo'ladi va u tamom bo'lgach, tovar odamlar hayoti hamda sog'ligi uchun xavf tug'dirishi mumkin;
+• kassa cheki — tovarning sotib olinganligini yoki ish (xizmat)ning haqi to'langanligini tasdiqlaydigan, tovar (ish, xizmat)ning bahosi, haq to'langan sana va kassa apparatining nomeri ko'rsatilgan hujjat;
+• tovar cheki — tovarning sotib olinganligini yoki ish (xizmat)ning haqi to'langanligini tasdiqlovchi, tovar (ish, xizmat)ning bahosi, haq to'langan sana hamda sotuvchining nomi va joylashgan manzili haqida ma'lumot ko'rsatilgan hujjat;
+• tovarni (ishni, xizmatni) iste'molchidan qaytarib olish — agar tovar (ish, xizmat) iste'molchi mulkiga aylangan yoki unga taklif etilgan bo'lsa, ishlab chiqaruvchi (ijrochi, sotuvchi) tomonidan amalga oshiriladigan, tovarning (ishning, xizmatning) xavfsizligi talablariga mos bo'lmagan tovarni (ishni, xizmatni) qaytarib olishga qaratilgan har qanday chora;
+• tovarni (ishni, xizmatni) muomaladan chiqarish — ishlab chiqaruvchi (ijrochi, sotuvchi) tomonidan amalga oshiriladigan, tovarning (ishning, xizmatning) xavfsizligi talablariga mos bo'lmagan tovarga (ishga, xizmatga) ofertani tugatish va bunga yo'l qo'ymaslikka qaratilgan har qanday chora;`],
+2:["Iste'molchilarning huquqlarini himoya qilish to'g'risidagi qonunchilik",`Iste'molchilarning huquqlarini himoya qilish to'g'risidagi qonunchilik ushbu Qonundan va boshqa qonunchilik hujjatlaridan iboratdir.
+Qoraqalpog'iston Respublikasida iste'molchilarning huquqlarini himoya qilish Qoraqalpog'iston Respublikasi qonunchiligi bilan ham tartibga solinadi.
+Qonunchilik hujjatlari ushbu Qonunda belgilangan iste'molchilarning huquqlarini cheklab qo'yishi, ularni himoya qilishning kafolatlarini kamaytirishi mumkin emas.`],
+3:["Xalqaro shartnomalar va bitimlar",`Agar O'zbekiston Respublikasi ishtirok etgan xalqaro shartnoma yoki bitimda iste'molchilarning huquqlarini himoya qilish to'g'risidagi O'zbekiston Respublikasi qonunchiligida nazarda tutilganidan boshqacha qoidalar belgilangan bo'lsa, xalqaro shartnoma yoki bitim qoidalari qo'llaniladi.`],
+4:["Iste'molchilarning asosiy huquqlari",`Iste'molchilar quyidagi huquqlarga ega:
+• tovar (ish, xizmat) haqida, shuningdek, ishlab chiqaruvchi (ijrochi, sotuvchi) haqida to'g'ri va to'liq ma'lumot olish;
+• tovarni (ishni, xizmatni) erkin tanlash va uning tegishli darajada sifatli bo'lishini talab qilish;
+• tovarning (ishning, xizmatning) xavfsiz bo'lishini talab qilish;
+• hayoti, sog'ligi va mol-mulki uchun xavfli nuqsoni bo'lgan tovar (ish, xizmat), shuningdek ishlab chiqaruvchining (ijrochining, sotuvchining) g'ayriqonuniy harakati (harakatsizligi) tufayli yetkazilgan moddiy ziyon, ma'naviy zararning o'rni to'liq hajmda qoplanishini talab qilish;
+• buzilgan huquqlari yoki qonun bilan muhofaza etiladigan manfaatlari himoya qilinishini so'rab sudga, boshqa vakolatli davlat organlariga murojaat etish;
+• iste'molchilarning jamoat birlashmalarini tuzish.
+Iste'molchilarning ijtimoiy himoyaga muhtojlar toifasiga kiritilgan ayrim guruhlari uchun qonunchilik bilan savdo, maishiy xizmat va xizmat ko'rsatishning boshqa turlari bo'yicha imtiyozlar va afzalliklar belgilanishi mumkin.`],
+5:["Ishlab chiqaruvchi (ijrochi, sotuvchi), savdo va xizmat ko'rsatish qoidalari to'g'risidagi ma'lumot",`Ishlab chiqaruvchi o'z korxonasining nomi va joylashgan (yuridik) manzili haqida iste'molchini xabardor qilishi shart. Bunday ma'lumot ishlab chiqarish markasi yoki tovar belgisida ko'rsatilgan bo'lishi yoxud boshqa usulda taqdim etilishi lozim.
+Sotuvchi (ijrochi) o'z tashkilotining firma nomi, uning joylashgan (yuridik) manzili va ish tartibini iste'molchilarga ma'lum qilishi shart. Bunday ma'lumot lavhada aks ettirilishi lozim.
+Ushbu moddaning ikkinchi qismida nazarda tutilgan ma'lumot savdo va xizmat ko'rsatish muvaqqat binolar, yarmarkalar, ko'chma do'konchalar orqali amalga oshirilgan yoki savdo va xizmat ko'rsatish sotuvchi (ijrochi)ning doimiy joylashgan manzilidan tashqarida amalga oshirilgan boshqa hollarda ham iste'molchilar e'tiboriga yetkazilishi kerak.
+Sotuvchi (ijrochi) iste'molchiga tovarlar savdosi, maishiy va boshqa turdagi xizmat ko'rsatishning qoidalari to'g'risida to'liq ma'lumot berishi shart.
+Ishlab chiqaruvchi (ijrochi, sotuvchi) haqidagi, savdo va xizmat ko'rsatish qoidalari to'g'risidagi ma'lumot iste'molchiga davlat tilida taqdim etiladi. Mazkur ma'lumot qo'shimcha ravishda boshqa tillarda ham taqdim etilishi mumkin.`],
+6:["Tovar (ish, xizmat)lar to'g'risidagi ma'lumot",`Ishlab chiqaruvchi (ijrochi, sotuvchi) iste'molchiga o'zi realizatsiya qilayotgan tovar (ish, xizmat)lar haqida o'z vaqtida zarur, to'g'ri va tushunarli ma'lumot berishi shart. Bunda mazkur ma'lumot tovarlarning etiketkalarida, tamg'alarida, texnik hujjatida yoki tovarlarning (ishlarning, xizmatlarning) ayrim turlari uchun qabul qilingan boshqa usulda iste'molchilarga yetkazilishi mumkin.
+Tovar (ish, xizmat) haqidagi ma'lumotda quyidagilar ko'rsatilishi shart:
+• tovarning (ishning, xizmatning) nomi;
+• tovar (ish, xizmat) majburiy talablariga muvofiq kelishi shart bo'lgan normativ hujjatning nomi;
+• tovar (ish, xizmat)ning asosiy iste'mol xususiyatlari, shu jumladan, o'ziga xos xususiyatlari ro'yxati;
+• narxi (tarifi) va sotib olish shartlari;
+• normativ-huquqiy hujjatlarga yoki texnik jihatdan tartibga solish sohasidagi normativ hujjatlarga muvofiq ishlab chiqarish sanasi ko'rsatilishi kerak bo'lgan tovarning ishlab chiqarilgan sanasi;
+• ishlab chiqaruvchi (ijrochi)ning kafillik majburiyatlari;
+• tovardan samarali va xavfsiz foydalanish qoidalari hamda shartlari;
+• tovarning xizmat (yaroqlilik) muddati va ushbu muddat tugaganidan keyin iste'molchi nima ishlar qilishi zarurligi, shuningdek bunday ishlarni bajarmaslik natijasida kelib chiqishi mumkin bo'lgan oqibatlar to'g'risidagi ma'lumotlar;
+• ishlab chiqaruvchining (ijrochining, sotuvchining) to'liq nomi va joylashgan yeri (yuridik manzili), litsenziyalar va ruxsat etish xususiyatiga ega hujjatlarning QR-kodi (matritsali shtrix kodi), import qilinadigan tovarlar uchun esa ishlab chiqaruvchining hamda import qiluvchining nomi va joylashgan yeri (yuridik manzili);
+• tovar kelib chiqqan mamlakatning nomi;
+• ishlab chiqaruvchi (ijrochi, sotuvchi)ning hamda ular iste'molchidan da'vo qabul qilishga vakolat bergan, shuningdek, ta'mirlashlarini bajaradigan va texnikaviy xizmat ko'rsatadigan korxonalarning manzillari;
+• tovarlarni saqlash, xavfsiz utilizatsiya qilish usullari hamda qoidalari.
+• konsert-tomosha tadbirlari o'tkazilayotganda fonogrammadan foydalanish to'g'risidagi axborot.
+Konsert-tomosha tadbirining dasturida ijrochilar va asar mualliflari to'g'risidagi ma'lumotlar ko'rsatilishi shart.
+Tovar (ish, xizmat) to'g'risidagi ma'lumot iste'molchiga davlat tilida taqdim etiladi. Mazkur ma'lumot qo'shimcha ravishda boshqa tillarda ham taqdim etilishi mumkin.
+Texnik jihatdan tartibga solinishi majburiy bo'lgan tovar bo'yicha iste'molchiga uning texnik tartibga solish sohasidagi normativ hujjatlar talablariga muvofiqligi to'g'risida tegishli ma'lumotlar taqdim etilishi kerak.
+Tovar (ish, xizmat) haqidagi zarur axborotning yo'qligi bunday tovar (ish, xizmat)ni realizatsiya qilish ma'lumot berilgunga qadar tegishli davlat boshqaruvi organining ko'rsatmasi bo'yicha to'xtatib turilishiga sabab bo'ladi.`],
+7:["Tovar (ish, xizmat) haqida noto'g'ri ma'lumot berilgan taqdirda iste'molchining huquqlari",`Agar tovar (ish, xizmat) haqida noto'g'ri yoki yetarli darajada to'liq bo'lmagan ma'lumot berilganligi:
+• zarur iste'mol xossalariga ega bo'lmagan tovar (ish, xizmat) sotib olinishiga sabab bo'lsa, iste'molchi shartnomani bekor qilishga va o'ziga yetkazilgan zararning qoplanishini talab qilishga haqlidir;
+• sotib olingan tovar (ish, xizmat)dan ko'zlangan maqsadda foydalana olmaslikka sabab bo'lsa, iste'molchi tegishli ma'lumot oqilona qisqa (ko'pi bilan uch kunlik) muddatda berilishini talab qilishga haqlidir. Agar ma'lumot aytilgan muddatda berilmasa, iste'molchi shartnomani bekor qilib, zararning qoplanishini talab qilishga haqlidir;
+• iste'molchining hayotiga, sog'ligiga yoxud mol-mulkiga zarar yetkazilishiga sabab bo'lsa, u ishlab chiqaruvchi (ijrochi, sotuvchi) oldiga qonunchilikda nazarda tutilgan talablarni qo'yishga haqlidir.
+Iste'molchining tovar (ish, xizmat) haqidagi noto'g'ri yoki yetarli darajada to'liq bo'lmagan ma'lumot tufayli yetkazilgan zararni qoplash to'g'risidagi talablari sotib olingan tovar (ish, xizmat)ning xossalari va jihatlari haqida iste'molchi maxsus bilimga ega emas degan taxminga asoslanib qarab chiqiladi.
+Noto'g'ri reklama oqibatida sotib olingan tovar (ish, xizmat) tufayli iste'molchiga yetkazilgan zarar ishlab chiqaruvchi (ijrochi, sotuvchi) tomonidan to'liq hajmda qoplanishi lozim.`],
+8:["Iste'molchining savdo va boshqa xizmat ko'rsatish turlari sohasida shartnoma tuzish hamda sotib olinayotgan tovar (ish, xizmat) sifatini tekshirish huquqi",`Iste'molchi shartnoma tuzish yo'li bilan tovarni (ish xizmat)ni erkin sotib olish huquqiga ega bo'lib, bu shartnomaga ko'ra sotuvchi (ishlab chiqaruvchi, ijrochi) iste'molchiga muayyan miqdordagi va maqbul sifatli tovarni mulk qilib topshirish (ish bajarish, xizmat ko'rsatish) majburiyatini, iste'molchi esa, shartlashilgan pulni to'lash majburiyatini o'z zimmalariga oladilar.
+Narxnoma bilan qo'yilgan tovarlar hamda tovar (ish, xizmatlar) haqida keluvchilar e'tiboriga havola etiladigan ma'lumot tegishli shartnomani tuzish uchun taklif deb hisoblanadi.
+Tomonlar o'rtasida shartnoma narsasi, miqdor, narx va boshqa muhim shartlar to'g'risida kelishuvga erishilsa, iste'molchi bilan ishlab chiqaruvchi (ijrochi, sotuvchi) o'rtasida shartnoma tuzilgan hisoblanadi.
+Tuzilgan zahoti bajariladigan shartnoma, qoida tariqasida, og'zaki shaklda tuziladi, qonunchilikda belgilab qo'yilgan hollar bundan mustasno. Tuzilgan vaqtdan boshqa paytda (oldindan beriladigan buyurtmalar bo'yicha, jo'natma savdoda va boshqa hollarda) bajariladigan shartnoma yozma shaklda tuziladi.
+Iste'molchi sotib olingan tovar (ish, xizmat) sifatini, butligini, vazni va narxini tekshirish huquqiga ega, sotuvchi (ishlab chiqaruvchi, ijrochi) esa, nazorat-o'lchov asboblarini, narxga doir hujjatlarni taqdim etishi, tovarni ishlatib ko'rsatishi, undan xavfsiz va to'g'ri foydalanishni o'rgatishi, zarurat bo'lsa, tovarni ekspertizaga yuborishi shart.`],
+9:["Oldi-sotdi shartnomalarining ayrim turlari to'g'risidagi qoidalar",`Oldi-sotdi shartnomalarining ayrim turlari to'g'risidagi qoidalar, shuningdek, ayrim turdagi tovarlarni (ishlarni, xizmatlarni) realizatsiya qilish qoidalari O'zbekiston Respublikasi Hukumati tomonidan tasdiqlanadi.`],
+10:["Tovar (ish, xizmat)lar uchun haq to'lash shakli hamda tartibi",`Tovar (ish, xizmat)lar uchun haq to'lash shakli hamda tartibi iste'molchi bilan sotuvchi (ishlab chiqaruvchi, ijrochi) o'rtasidagi kelishuvga binoan belgilanadi. Tovarlarni kreditga sotish qonunchilikda belgilangan tartibda amalga oshiriladi.
+Oldi-sotdi amalga oshirilganda iste'molchiga kassa yoki tovar cheki beriladi. Tovarni kassa yoki tovar chekini bermasdan sotish taqiqlanadi.
+Tovarlar (ishlar, xizmatlar) uchun haq to'lash naqd pulli yoki naqd pulsiz shaklda amalga oshirilishi mumkin. Sotuvchining (ijrochining) haq to'lash shakliga qarab tovarning ayni bir markasi (modeli, artikuli), shuningdek bir xil hajmdagi va sifatdagi ishlar, xizmatlar uchun har xil narxlar (tariflar) belgilashi, shu jumladan ularni sun'iy ravishda oshirishi yoki pasaytirishi taqiqlanadi. Tovarlar (ishlar, xizmatlar) uchun naqd pulsiz shaklda haq to'langanda, iste'molchilarga rag'batlantirishlar berilishi mumkin.`],
+11:["Ishlab chiqaruvchi (ijrochi)ning kafillik majburiyatlari",`Uzoq muddat foydalaniladigan barcha turdagi tovarlar va xizmatlarga ishlab chiqaruvchi (ijrochi) kafolat muddati belgilashi lozim. Kafolat muddati tovar iste'molchiga sotilgan yoki xizmat ko'rsatilgan kundan boshlab hisoblanadi. Agar tovar sotilgan kunni aniqlashning imkoni bo'lmasa, bu muddat tovar ishlab chiqarilgan kundan boshlab hisoblanadi.
+Ishlab chiqaruvchi (ijrochi) kafolat muddati mobaynida tovar (xizmat)ning, shu jumladan, butlovchi buyumlarning normal ishlashini (qo'llanilishini, ulardan foydalanilishini) ta'minlashi shart. Butlovchi buyumlarning kafolat muddati, agar qonunchilikda boshqacha qoida belgilanmagan bo'lsa, asosiy buyumning kafolat muddatidan kam bo'lmasligi lozim.
+Kafolat muddati tovar (xizmat)ning pasportida yoki tovarni sotish yoxud xizmat ko'rsatish paytida tovar bilan birgalikda iste'molchiga beriladigan boshqa hujjatda ko'rsatiladi.
+Ishlab chiqaruvchi tovardan kafolat muddati va xizmat muddati mobaynida foydalanish imkoniyatini ta'minlashi, tovarning ta'mirlanishini va unga texnik xizmat ko'rsatilishini tashkil etishi, tovarni ishlab chiqarish muddati mobaynida hamda u ishlab chiqarishdan olib tashlanganidan keyin tovarning xizmat muddati mobaynida, bunday muddat bo'lmagan taqdirda esa, tovar ishlab chiqarishdan olib tashlangan paytdan e'tiboran o'n yil mobaynida yetarli hajmda va turda ehtiyot qismlari ishlab chiqarishi hamda savdo va ta'mirlash tashkilotlariga yetkazib berishi shart.
+Dori vositalari va tibbiy buyumlarda, oziq-ovqat va maishiy kimyo tovarlarida ularning ishlab chiqarilgan sanasi, yaroqlilik muddati hamda ularni saqlash shartlari ko'rsatilgan bo'lishi lozim. Sotuvchilarga ishlab chiqarilgan sanasi va yaroqlilik muddati ko'rsatilmagan yoki yaroqlilik muddati o'tgan tovarlarni qabul qilish hamda realizatsiya qilish man etiladi.`],
+12:["Iste'molchining tovar (ish, xizmat) xavfsiz bo'lishiga talab qo'yish huquqi",`Iste'molchi o'zi sotib olgan tovar (ish, xizmat) sanitariya-gigiyena, shu jumladan, radiologiya, epidemiyaga qarshi talablarga va amaldagi boshqa normalar hamda qoidalarga rioya etgan holda ishlab chiqarilgan yoki bajarilgan bo'lishiga va uning hayoti, sog'ligi, atrof-muhit uchun xavfsiz bo'lishiga, shuningdek, uning mol-mulkiga zarar yetkazmasligiga kafolat berilishini talab qilish huquqiga ega.
+Tovar (ish, xizmat)ning iste'molchilar hayoti, sog'ligi, mol-mulki va atrof-muhit uchun xavfsiz bo'lishiga doir talablar qonunchilik bilan belgilanadi.
+Ishlab chiqaruvchi (ijrochi) tovar (ish, xizmat)ning xizmat muddati yoki yaroqlilik muddati mobaynida, agar bunday muddat belgilanmagan bo'lsa, tovar iste'molchiga sotilgan (ish bajarilgan) dan e'tiboran o'n yil mobaynida uning xavfsiz bo'lishini ta'minlashi shart.
+Iste'molchilarning hayoti, sog'ligi, mol-mulki hamda atrof-muhit uchun xavf tug'diruvchi tovar ishlab chiqarganlik (ish bajarganlik, xizmat ko'rsatganlik) uchun qonunchilikka muvofiq:
+• ishlab chiqaruvchi (ijrochi);
+• normativ hujjatlarni tasdiqlagan organ;
+• muvofiqlik sertifikati bergan organ;
+• sog'liqni saqlash, ekologiya va atrof-muhitni muhofaza qilish, veterinariya xizmati organlari yoki xavfli tovar (ish, xizmat)ni ishlab chiqarish yoxud realizatsiya qilishga ruxsat bergan boshqa organlar javobgar bo'ladi.
+Tovar (ish, xizmat)ning xavfsiz bo'lishi ta'minlanmaganligi oqibatida iste'molchining hayoti, sog'ligi yoki mol-mulkiga yetkazilgan zarar ushbu Qonunning 20-moddasiga muvofiq qoplanishi lozim.
+Agar tovar (ish, xizmat)dan xavfsiz foydalanish yoki uni shu tarzda tashish va saqlash uchun maxsus qoidalarga rioya etish zarur bo'lsa, ishlab chiqaruvchi (ijrochi) bunday qoidalarni ishlab chiqishi, sotuvchi (ijrochi) esa, ularni iste'molchilar e'tiboriga yetkazishi shart.
+Agar tovardan foydalanish, uni saqlash, tashish yoki utilizatsiya qilish, ish (xizmat) natijalari iste'molchining hayoti, sog'ligi, mol-mulkiga yoki atrof-muhitga zarar yetkazayotganligi yoxud zarar yetkazishi mumkinligi aniqlansa, ishlab chiqaruvchi (ijrochi, sotuvchi) zarar keltiruvchi sabablar bartaraf etilgunga qadar ularni ishlab chiqarishni (bajarishni, uni realizatsiya qilishni) darhol to'xtatishi, muomaladan chiqarish va iste'molchilardan qaytarib olish choralarini ko'rishi shart.
+Zarar yetkazilishining sabablarini bartaraf etish mumkin bo'lmagan taqdirda, ishlab chiqaruvchi (ijrochi, sotuvchi) bunday tovarni ishlab chiqarishdan olib tashlashi, ishni bajarish va xizmat ko'rsatishni tugatishi shart, bunda davolashga, oziq-ovqatga mo'ljallangan tovarlar va maishiy kimyo tovarlari sotuvchi yoki ishlab chiqaruvchi tomonidan utilizatsiya qilinishi shart. Bu majburiyatlar sotuvchi yoki ishlab chiqaruvchi (ijrochi) tomonidan bajarilmagan taqdirda, tovarni ishlab chiqarishdan olib tashlash, ishni bajarish va xizmat ko'rsatishni to'xtatish, ularni muomaladan chiqarish va iste'molchilardan qaytarib olish tovarning (ishning, xizmatning) xavfsiz bo'lishi va sifati ustidan nazoratni amalga oshiruvchi davlat boshqaruvi organlari ko'rsatmasiga binoan amalga oshiriladi.
+Iste'molchining hayoti, sog'ligi va mol-mulkiga hamda atrof-muhit uchun xavfli bo'lgan tovarlarning partiyalarini muomaladan chiqarish, ishlarni bajarishni va xizmatlar ko'rsatishni taqiqlab qo'yish tartibi O'zbekiston Respublikasi Hukumati tomonidan belgilanadi.
+Tovarni qaytarib olish, ishni bajarishni va xizmat ko'rsatishni taqiqlab qo'yish munosabati bilan iste'molchiga yetkazilgan zarar ishlab chiqaruvchi (ijrochi, sotuvchi) tomonidan to'liq hajmda qoplanishi lozim.
+Agar ishlab chiqaruvchi (sotuvchi) xavfli xossalarga ega bo'lgan tovarni qaytarib olish yuzasidan barcha zarur choralarni ko'rgan bo'lsa, u iste'molchi mazkur tovardan foydalanishni davom ettiraverishi tufayli yetkazilgan zarar uchun javobgarlikdan ozod qilinadi.`],
+"12-1":["Oldi-sotdi shartnomasi bo'yicha tovarni topshirish muddatini (muddatlarini) buzish",`Oldi-sotdi shartnomasiga muvofiq sotuvchi shartnomada belgilangan muddatda (muddatlarda) tovarni iste'molchiga topshirishi shart.
+Tovarni topshirish sotuvchi tomonidan oldi-sotdi shartnomasiga muvofiq uni iste'molchiga yoki u ko'rsatgan shaxsga topshirish yo'li bilan amalga oshiriladi.
+Sotuvchi oldi-sotdi shartnomasida ko'rsatilgan muddatda (muddatlarda) tovarni topshirish bo'yicha majburiyatni bajarmagan taqdirda, sotuvchi kechiktirilgan har bir vaqt birligi (shartnomada ko'rsatilgan daqiqa, soat, kun) uchun majburiyatning bajarilmagan qismining 0,5 foizi miqdorida iste'molchiga penya to'laydi, biroq bunda penyaning umumiy summasi topshirilmagan tovar bahosidan oshib ketmasligi kerak. Penyani to'lash sotuvchini oldi-sotdi shartnomasida ko'rsatilgan muddatda (muddatlarda) tovarni topshirish bo'yicha majburiyatni buzganlik oqibatida iste'molchiga yetkazilgan zararning o'rnini qoplashdan ozod etmaydi.
+Sotuvchining ushbu moddaning uchinchi qismida nazarda tutilgan penyani to'lashi va zararning o'rnini qoplashi sotuvchini majburiyatlarni asl holida bajarishdan ozod etmaydi.
+Oldi-sotdi shartnomasini tuzishda va savdo qoidalarini belgilashda penya miqdori ushbu moddaning uchinchi qismida nazarda tutilgan miqdordan kam etib belgilanishi mumkin emas.`],
+13:["Iste'molchiga nuqsonli tovar sotilganda uning huquqlari",`Nuqsonli tovar sotilganda iste'molchi, agar bu hol shartnoma tuzish paytida aytib o'tilmagan bo'lsa, o'z xohishiga qarab quyidagilardan birini talab qilishga haqli:
+• tovarni ayni shunday markali (modelli, artikulli) maqbul sifatli tovarga almashtirib berish;
+• tovarni boshqa markali (modelli, artikulli) shunday tovarga almashtirib, uning xarid narxini tegishincha qayta hisob-kitob qilish;
+• tovarning nuqsonlarini bepul bartaraf etish yoki iste'molchining yoxud uchinchi shaxsning nuqsonlarni bartaraf etishga qilgan xarajatlarini qoplash;
+• xarid narxini nuqsonga mutanosib ravishda kamaytirish;
+• shartnomani bekor qilib, ko'rilgan zararni qoplash.
+Agar nuqsonlar:
+• tovarning kafolat muddati yoxud yaroqlilik muddati mobaynida;
+• kafolat muddati va yaroqlilik muddati belgilanmagan tovarlar bo'yicha olti oy mobaynida;
+• ko'chmas mulk iste'molchiga o'tkazilgan kundan e'tiboran ikki yil mobaynida, agar shartnomada bundan uzoqroq muddat nazarda tutilmagan bo'lsa;
+• mavsumiy tovarlar uchun O'zbekiston Respublikasi Hukumati tomonidan belgilangan muddat mobaynida aniqlangan bo'lsa, iste'molchi mazkur huquqlarini ro'yobga chiqarishi mumkin.
+Iste'molchi o'ziga sotilgan to'plamlar, garniturlar, komplektlar va komplekslarning mustaqil tarkibiy qismi bo'lgan va mustaqil narxga ega bo'lgan buyumlarda nuqsonlar borligini aniqlagan taqdirda, butun to'plam, garnitur, komplekt va kompleksga nisbatan ham, ularning nuqsonlari bor mustaqil tarkibiy qismlariga nisbatan ham ushbu moddaning birinchi qismida nazarda tutilgan talablarni qo'yishga haqlidir.
+Ushbu moddaning birinchi qismida bayon etilgan talablarni iste'molchi sotuvchiga qo'yadi.
+Iste'molchining talablari u kassa yoki tovar chekini yoxud sotib olinganlikni tasdiqlovchi boshqa hujjatlarni (dalillarni), kafolat muddati belgilangan tovarlar bo'yicha esa, tegishlicha rasmiylashtirilgan texnik pasport yoki uning o'rnini bosuvchi boshqa hujjatga taqdim etgan taqdirda ko'rib chiqiladi.
+Iste'molchining texnik pasportni yo'qotib qo'ygan taqdirda, uni qayta tiklash qonunchilikka muvofiq amalga oshiriladi.
+Tovarda aniqlangan nuqsonlar ishlab chiqaruvchi tomonidan bartaraf etiladi. Ishlab chiqaruvchi bilan sotuvchining o'zaro munosabatlari shartnoma bilan tartibga solinadi.`],
+14:["Nuqsonli tovarni almashtirib berish tartibi",`Iste'molchi tovarning ishlab chiqarilishiga, tuzilishiga, tarkibiga doir kamchiliklarni yoki boshqa nuqsonlarni aniqlagan taqdirda sotuvchi (ishlab chiqaruvchi) uni ayni shunday markali (modelli, artikulli) tovarga yetti kunlik muddatda, tovar sifatini sotuvchi (ishlab chiqaruvchi) tomonidan qo'shimcha ravishda tekshirish zarur bo'lganida esa, iste'molchi talab qo'ygan paytdan e'tiboran yigirma kun ichida almashtirib berishi shart.
+Ayni shunday markali (modelli, artikulli) tovar bo'lmagan taqdirda, iste'molchining almashtirib berish xususidagi talabi da'vo qilingan paytdan e'tiboran bir oy ichida qondirilishi kerak. Cho'l va olis joylarda, tovarlar vaqti-vaqti bilan olib boriladigan joylarda iste'molchining bunday talabi ushbu joylarga navbatdagi tovar yetkazib berish uchun ketadigan muddat ichida, lekin ikki oydan kechiktirmay qondirilishi lozim.
+Ana shu muddatlarning o'tkazib yuborilgan har bir kuni uchun sotuvchi (ishlab chiqaruvchi) iste'molchiga almashtirilgan tovarni berish bilan bir vaqtda tovar bahosining bir foizi miqdorida neustoyka (penya) to'laydi.
+Iste'molchining roziligi bilan sotuvchi nuqsonli tovarni boshqa markali (modelli, artikulli) shunday tovarga almashtirib berib, xarid narxini tegishincha qayta hisob-kitob qilishi shart.`],
+15:["Tovar nuqsonlarini bepul bartaraf etish tartibi",`Tovarda kafolat muddatida topilgan nuqsonlarni sotuvchi iste'molchi tegishli talab qo'ygan paytdan e'tiboran yigirma kun ichida, ishlab chiqaruvchi esa, o'n kun ichida bepul bartaraf etishi lozim.
+Iste'molchi kafolat muddati tugaganidan keyin tovarning nuqsonlarini bepul bartaraf etish to'g'risida ishlab chiqaruvchiga talab qo'yishga haqli. Bunday talab, basharti tovarda ishlab chiqaruvchining aybi bilan yo'l qo'yilgan jiddiy nuqsonlar aniqlangan bo'lsa, belgilangan xizmat muddati mobaynida, agar xizmat muddati belgilanmagan bo'lsa, o'n yil mobaynida qo'yilishi mumkin.
+Uzoq muddat davomida foydalaniladigan tovarni ta'mirlashga ketadigan vaqtda foydalanib turish uchun iste'molchining talabiga binoan nuqsonli tovar qaytarib berilganidan keyin uch kun ichida unga ayni shunday markali (modelli, artikulli) tovar berib turiladi (sotuvchining hisobidan uning o'zi yoki vakili eltib beradi). Buning uchun ishlab chiqaruvchi sotuvchi bilan birgalikda shartnoma asosida tovarlarning almashuv fondini nazarda tutishlari shart. Mazkur talablar tatbiq etilmaydigan uzoq muddat davomida foydalaniladigan tovarlar ro'yxatini O'zbekiston Respublikasi Hukumati belgilaydi.
+Tovardagi nuqsonlarni bartaraf etish xususida talab qo'yilgan taqdirda, undan foydalanishning kafolat muddati iste'molchining tovardan foydalana olmagan davrga teng muddatga uzaytiriladi. Mazkur muddat iste'molchi nuqsonlarni bartaraf etish talabi bilan murojaat etgan kundan e'tiboran hisoblana boshlaydi.
+Sotuvchi (ishlab chiqaruvchi) iste'molchining ta'mirlashga ketadigan vaqtda foydalanish uchun shunday tovarni berib turish haqidagi talabini bajarish kechiktirilgan har bir kun uchun, shuningdek, nuqsonlarni bartaraf etishning shartnomadan kelib chiqadigan muddatlaridan ortiq kechiktirilgan har bir kun uchun tovar narxining bir foizi miqdorida iste'molchiga neustoyka (penya) to'laydi.`],
+16:["Iste'molchining nuqsonli tovarning xarid narxini nuqsonga mutanosib ravishda kamaytirishni yoki shartnomani bekor qilishni talab qilish huquqi",`Agar sotuvchi (ishlab chiqaruvchi) iste'molchining tovarni almashtirib berish yoki undagi nuqsonlarni bartaraf etish haqidagi talablarini bajarmagan bo'lsa, iste'molchi tovarning xarid narxini nuqsonga mutanosib ravishda kamaytirishni yoki shartnomani bekor qilib yetkazilgan ziyon va ma'naviy zararni ushbu Qonunning 20 va 22-moddalariga muvofiq qoplashni talab qilishga haqli.`],
+17:["Iste'molchiga nuqsonli tovar sotilgan taqdirda u bilan hisob-kitob qilish",`Nuqsonli tovar ayni shunday markali (modelli, artikulli) tovarga almashtirib berilgan vaqtda tovarning narxi o'zgargan bo'lsa, qayta hisob-kitob qilinmaydi.
+Nuqsonli tovar boshqa markali (modelli, artikulli) tovarga almashtirib berilayotganda, agar almashtirilishi kerak bo'lgan tovar narxi uning o'rniga berilayotgan tovar narxidan past bo'lsa, iste'molchi narxlardagi farqni qo'shimcha ravishda to'lashi lozim, almashtirilishi kerak bo'lgan tovar narxi uning o'rniga berilayotgan tovar narxidan yuqori bo'lsa, iste'molchiga narxlardagi farq qaytariladi. Bunday hisob-kitob chog'ida almashtirilishi kerak bo'lgan tovar narxi oshgan taqdirda, uning talab qo'yilgan paytdagi narxi, narxi pasaygan taqdirda esa, xarid qilingan paytdagi narxi qo'llaniladi.
+Shartnoma bekor qilinayotganda tovar narxi oshgan bo'lsa, iste'molchi bilan hisob-kitob tovarning tegishli talab qo'yilgan paytdagi qiymatiga qarab, narxi pasaygan taqdirda esa, xarid qilingan paytdagi qiymatiga qarab amalga oshiriladi.
+Tovarni kreditga sotish to'g'risidagi shartnoma bekor qilinganligi munosabati bilan tovar qaytarilgan taqdirda, tovar qaytarilguniga qadar shartnoma bo'yicha iste'molchi tomonidan to'langan pul summasi unga qaytarib beriladi, shuningdek kredit olish bilan bevosita bog'liq bo'lgan barcha xarajatlarning hamda kredit bo'yicha hisoblangan foizlar summasining o'rni qoplanadi.
+Agar taraflarning kelishuvida boshqacha qoida nazarda tutilmagan bo'lsa, iste'molchi tomonidan to'langan pul summasini unga qaytarish tovar uchun haq to'lash qanday shaklda amalga oshirilgan bo'lsa, xuddi shunday shaklda amalga oshiriladi.
+Hajmi katta yoki vazni besh kilogrammdan ziyod tovarni ta'mirlash, narxini tushirish, almashtirish uchun eltish va iste'molchiga qaytarib keltirib berish sotuvchining (ishlab chiqaruvchining) kuchi bilan va uning hisobidan amalga oshiriladi. Ushbu majburiyat bajarilmagan taqdirda tovarni eltish va qaytarib olib kelish iste'molchi tomonidan amalga oshirilishi mumkin Bunda iste'molchining tovarni eltish va qaytarib olib ketish bilan bog'liq xarajatlarini sotuvchi (ishlab chiqaruvchi) qoplashi shart.`],
+18:["Iste'molchining maqbul sifatli tovarni almashtirib olish huquqi",`Iste'molchi maqbul sifatli nooziq-ovqat tovarini xarid qilgan kunidan e'tiboran o'n kun ichida ushbu tovar sotib olingan joydagi sotuvchidan uni ayni shunday tovarga almashtirib olishga bunday tovar sotuvda bo'lmasa, pulini qaytarib olishga haqli.
+Agar tovardan foydalanilmagan, u shikastlanmagan, qadog'i bilan qaytarilgan bo'lsa, uning iste'mol xususiyatlari saqlangan va ushbu sotuvchidan sotib olganligini tasdiqlovchi asoslar bo'lsa, iste'molchining tovarni almashtirish yoxud qaytarib olish haqidagi talabi qanoatlantirilishi lozim.
+Agar taraflarning kelishuvida boshqacha qoida nazarda tutilmagan bo'lsa, iste'molchi tomonidan to'langan pul summasini unga qaytarish tovar uchun haq to'lash qanday shaklda amalga oshirilgan bo'lsa, xuddi shunday shaklda amalga oshiriladi.
+Almashtirib olish tartibi va almashtirib berilmaydigan tovarlar ro'yxati O'zbekiston Respublikasi Hukumati tasdiqlaydigan qoidalar bilan belgilanadi.`],
+19:["Ishni bajarish, xizmat ko'rsatish to'g'risidagi shartnoma shartlari buzilgan taqdirda iste'molchining huquqlari",`Ijrochi ayrim turdagi ishlarni bajarish (xizmatlar ko'rsatish) qoidalarida yoki shartnomada belgilangan muddatda, hajmda va sifatda ishni bajarishi (xizmat ko'rsatishi) shart.
+Ishni bajarish (xizmat ko'rsatish) muddati ish bajarilishi (xizmat ko'rsatilishi) lozim bo'lgan sanaga (davrga), shuningdek, ijrochi ishni bajarishga (xizmat ko'rsatishga) kirishishi lozim bo'lgan sanaga (davrga) qarab belgilanishi mumkin. Agar ish bajarish xizmat ko'rsatish shartnomaning amal qilish muddati davomida qismlarga bo'lib-bo'lib ado etiladigan bo'lsa (vaqtli matbuotni yetkazib berish, texnik xizmat ko'rsatish va boshqalar), ishlar bajarish (xizmatlar ko'rsatish)ning bosqichma-bosqich muddatlari (davrlari) nazarda tutilishi kerak.
+Agar ijrochi shartnomani ijro etishga o'z vaqtida kirishmasa yoki shartnomaning belgilangan muddatda bajarilmasligi ayon bo'lib qolsa, iste'molchi ishni bajarish, xizmat ko'rsatish to'g'risidagi shartnomadan voz kechishga va yetkazilgan zararning qoplanishini talab qilishga haqli.
+Agar ijrochi shartnoma shartlarini ish (xizmat)ni yomonlashtirgan darajada jiddiy buzgan bo'lsa, yoxud ishda (xizmatda) boshqa jiddiy nuqsonlarga yo'l qo'ygan bo'lsa, iste'molchi o'z xohishiga ko'ra nuqsonlar bepul bartaraf etilishini, bajarilgan ish (ko'rsatilgan xizmat) bahosi nuqsonlarga mutanosib ravishda kamaytirilishini, xuddi shunday sifatli shu xildagi materialdan boshqa buyum bepul tayyorlab berilishini yoxud ishning takroran bajarilishini yoinki shartnoma bekor qilinib, ko'rilgan zarar to'liq qoplanishini talab qilishga haqli.
+Iste'molchi ushbu moddaning to'rtinchi qismida ko'rsatilgan huquqlarni:
+• ishni (xizmatni) qabul qilib olish vaqtida yoki uning bajarilishi jarayonida nuqsonlar aniqlangan taqdirda;
+• kafolat muddati davomida, kafolat muddati bo'lmagan taqdirda esa, ish (xizmat) qabul qilib olingan kundan e'tiboran olti oy davomida;
+• import yoki boshqa ko'chmas mulkda nuqsonlar aniqlangan kundan e'tiboran ikki yil davomida ro'yobga chiqarishi mumkin.
+Ish bajarish (xizmat ko'rsatish) jarayonida aniqlangan nuqsonlarni bartaraf etish muddatlari shartnomada belgilab qo'yiladi. Bajarilgan ish (ko'rsatilgan xizmat)dagi nuqsonlar, agar shartnomada birmuncha qisqaroq muddat belgilanmagan bo'lsa, iste'molchi talab qilgan kundan e'tiboran yigirma kun ichida ijrochi tomonidan bartaraf etilishi kerak. Nuqsonlar belgilangan muddatda bartaraf etilmagan, shuningdek, ish bajarishni (xizmat ko'rsatishni) boshlash va tugallash kechiktirilgan taqdirda, ijrochi iste'molchi har bir kechiktirilgan kun, soat (agar muddat soatlarda belgilangan bo'lsa) uchun ish (xizmat) qiymatining yoki buyurtma qiymatini (agar uning qiymati alohida belgilanmagan bo'lsa) bir foizi miqdorida neustoyka (penya) to'laydi.
+Iste'molchi undirib olgan neustoyka (penya) summasi ish bajarish (xizmat ko'rsatish)ning alohida turi bahosidan yoki buyurtmaning umumiy bahosidan ortiq bo'lishi mumkin emas.
+Bajarilgan ishdagi nuqsonlarni bartaraf etish kechiktirilganligi uchun ijrochi to'lagan neustoyka (penya) qoplanishi lozim bo'lgan zarar hisobiga kirmaydi.
+Ijrochining majburiyatni umuman yoki lozim darajada bajarilmaganlik uchun neustoyka (penya) to'lashi va zararni qoplashi uni majburiyatni asl holida bajarishdan ozod etmaydi.
+Iste'molchidan qabul qilib olingan ashyo (material) yo'qolgan, ishdan chiqqan, unga putur yetgan taqdirda yoki iste'molchining materialidan foydalanib bajarilgan ishda jiddiy nuqsonlar bo'lsa yo u buzib bajarilgan taqdirda ijrochi iste'molchiga aynan o'xshash sifatli ashyoni qaytarishi (o'zining aynan o'xshash sifatli materialidan ish bajarishi yoki xizmat ko'rsatishi), buning imkoniyati bo'lmagan taqdirda esa, ashyoning (materialning) talab qo'yilgan paytdagi qiymatini ikki baravar qilib to'lashi shart.
+Ijrochi tomonidan ishlar bajarish va xizmatlar ko'rsatish uchun qabul qilib olinayotgan ashyo (material) qiymati shartnoma tuzish paytida tomonlarning kelishuviga muvofiq belgilanadi.
+Ishda (xizmatda) jiddiy nuqsonlar mavjud bo'lganida yoki shartnoma talablari jiddiy buzilganida, shuningdek, ashyo (material) yo'qolgan, ishdan chiqqan, unga putur yetgan taqdirda iste'molchi bilan hisob-kitob ishning (xizmatning) yoki materialning shartnomani bekor qilish paytidan oshgan narxini hisobga olgan holda amalga oshiriladi.
+Sifatsiz bajarilgan ish (ko'rsatilgan xizmat) tufayli iste'molchiga yetkazilgan zarar uchun ijrochi ushbu Qonunning 20, 22, 27, 29-moddalariga muvofiq javobgar bo'ladi.
+Ishlar bajarish va xizmatlar ko'rsatish to'g'risida tuzilgan shartnomalar bo'yicha iste'molchilar bilan ijrochi o'rtasidagi munosabatlarning o'z mohiyatiga ko'ra ushbu moddaga mos kelmaydigan xususiyatlari, shuningdek, shartnomalarning umuman yoki lozim darajada ijro etilmaganligi tufayli kelib chiqadigan oqibatlar bunday shartnomalarning alohida turlari to'g'risida qonunchilikda belgilab qo'yiladigan qoidalar bilan aniqlanadi.`],
+20:["Tovar (ish, xizmat)ning nuqsonlari tufayli yetkazilgan zarar uchun mulkiy javobgarlik",`Tovar (ish, xizmat)ning tuzilishiga, ishlab chiqarilishiga, tarkibiga bog'liq bo'lgan va boshqa nuqsonlari, shuningdek iste'molchining hayoti, sog'ligi yoki mol-mulkining xavfsizligini ta'min eta olmaydigan materiallar, uskunalar, asbob-anjomlar, moslamalar yoki boshqa vositalar qo'llanilishi oqibatida iste'molchining hayotiga, sog'ligi yoki mol-mulkiga yetkazilgan zarar sotuvchi (ishlab chiqaruvchi, ijrochi) tomonidan qoplanishi lozim.
+Muvofiqlikni baholash qoidalarini buzish natijasida iste'molchining hayoti va sog'ligiga zarar yetkazilgan taqdirda, yetkazilgan zararning o'rnini qoplashda muvofiqlikni baholash organi sotuvchi (ishlab chiqaruvchi, ijrochi) bilan birga solidar javobgar bo'ladi.
+Sotuvchi (ishlab chiqaruvchi, ijrochi) bilan shartnoma munosabatlariga kirishgan-kirishmaganidan qat'i nazar, har qanday iste'molchi tovar (ish, xizmat)ning nuqsoni tufayli yetkazilgan zarar qoplanishini talab qilish huquqiga ega.
+Iste'molchining hayoti, sog'ligi yoki mol-mulkiga yetkazilgan zarar, agar u normativ hujjatlarda nazarda tutilgan tovarning xizmat (yaroqlilik) muddati mobaynida, bunday muddat belgilanmagan taqdirda esa, tovar ishlab chiqarilgan (ish, xizmat qabul qilingan) paytdan e'tiboran o'n yil mobaynida yuzaga kelgan bo'lsa, qoplanishi lozim.
+Sotuvchi (ishlab chiqaruvchi, ijrochi) zarar bartaraf qilib bo'lmaydigan kuch yoki foydalanish, saqlash yoxud tashishning belgilangan qoidalari iste'molchi tomonidan buzilishi tufayli yetkazilganligini isbotlasa, u javobgarlikdan ozod qilinadi.
+Tovarda (ishda, xizmatda) nuqsonlar borligi va uning normativ hujjatlar talablariga muvofiq emasligi tasdiqlangan taqdirda, sotuvchi (ishlab chiqaruvchi, ijrochi) tekshiruv (test, ekspertiza) o'tkazgan iste'molchiga yoki iste'molchilar huquqlarini himoya qilish bo'yicha vakolatli davlat organlariga tovarlarni (ishlarni, xizmatlarni) tekshirish (testdan o'tkazish, ekspertiza qilish) bilan bog'liq xarajatlarning o'rnini to'liq qoplashi kerak.`],
+21:["Shartnomaning iste'molchi huquqlarini cheklab qo'yadigan shartlari haqiqiy emasligi",`Shartnomaning iste'molchi huquqlarini cheklab qo'yadigan va qonunchilikka zid bo'lgan talablari haqiqiy emas deb hisoblanadi. Agar ularni qo'llanishi natijasida iste'molchiga zarar yetkazilgan bo'lsa, bu zarar ishlab chiqaruvchi (sotuvchi, ijrochi) tomonidan qoplanishi lozim.
+Sotuvchi (ijrochi) iste'molchini haq evaziga qo'shimcha tovarlar sotib olishga yoki qo'shimcha xizmatlardan foydalanishga qistashga, shuningdek ko'rsatilmagan xizmatlar uchun haq olishga haqli emas.
+Shartnomaga iste'molchilarning qonunchilikda nazarda tutilgan huquqlarini kamsitadigan shartlarni kiritish, shuningdek ularga qonunchilikda belgilangan imtiyozlar va afzalliklarni bermaslik taqiqlanadi.`],
+22:["Ma'naviy zarar uchun haq to'lash",`Iste'molchining huquqlari buzilishi tufayli unga yetkazilgan ma'naviy zarar uchun uni yetkazgan shaxs, basharti u aybdor bo'lsa, haq to'lashi lozim. Ma'naviy zarar uchun to'lanadigan haq miqdorini sud belgilaydi.
+Ma'naviy zarar uchun haq to'lash mulkiy ziyon va iste'molchi ko'rgan zararning o'rni qoplanishidan qat'i nazar, amalga oshiriladi.`],
+23:["Iste'molchilar huquqlarining davlat tomonidan himoya qilinishini ta'minlash",`Davlat iste'molchilarning tovar (ish, xizmat) sotib olishi va undan foydalanish chog'idagi huquqlari hamda qonun bilan qo'riqlanadigan manfaatlari himoya qilinishini kafolatlaydi.
+Iste'molchilarning huquqlari davlat tomonidan himoya qilinishini davlat hokimiyati va boshqaruvi organlari, shuningdek, sudlar ta'minlaydilar.
+Sotuvchi (ishlab chiqaruvchi, ijrochi) bilan shartnomaviy munosabatlarda iste'molchi qonunchilikda nazarda tutilgan o'z talablari qanoatlantirilishi uchun ustuvor huquqqa ega.
+Quyidagilar iste'molchilarning huquqlarini himoya qilish uchun maxsus vakolat berilgan davlat organlaridir: O'zbekiston Respublikasi Monopoliyaga qarshi kurashish qo'mitasi huzuridagi Iste'molchilar huquqlarini himoya qilish agentligi; O'zbekiston Respublikasi Investitsiyalar va tashqi savdo vazirligi huzuridagi O'zbekiston texnik jihatdan tartibga solish agentligi; O'zbekiston Respublikasi Sog'liqni saqlash vazirligi; O'zbekiston Respublikasi Qurilish vazirligi; O'zbekiston Respublikasi Ekologiya va atrof-muhitni muhofaza qilish davlat qo'mitasi; iste'molchilarning huquqlarini himoya qilish to'g'risidagi qonunchilikka rioya etilishini o'z vakolatlari doirasida nazorat qiluvchi boshqa davlat boshqaruvi organlari.`],
+24:["Mahalliy hokimiyat organlari tomonidan iste'molchilar huquqlarining himoya qilinishi",`Iste'molchilar huquqlari himoya qilinishi uchun mahalliy hokimiyat organlari:
+• iste'molchilarning huquqlarini himoya qilish sohasidagi qonunchilik bajarilishini tashkil etadilar;
+• iste'molchilarning huquqlarini himoya qilish vakolati berilgan davlat organlari va iste'molchilarning jamoat birlashmalari bilan hamkorlik qiladilar;
+• iste'molchilarning shikoyatlari, arizalari va takliflarini ko'rib chiqadilar;
+• o'z huquqlari doirasida boshqa vakolatlarni ham amalga oshiradilar.`],
+25:["O'zbekiston Respublikasi Monopoliyaga qarshi kurashish qo'mitasi huzuridagi Iste'molchilar huquqlarini himoya qilish agentligi va uning hududiy organlari",`O'zbekiston Respublikasi Monopoliyaga qarshi kurashish qo'mitasi huzuridagi Iste'molchilar huquqlarini himoya qilish agentligi va uning hududiy organlari iste'molchilarning huquqlarini himoya qilish maqsadida o'z vakolatlari doirasida:
+• iste'molchilar huquqlarini himoya qilish sohasida yagona davlat siyosati ishlab chiqilishini va uning amalda ro'yobga chiqarilishini amalga oshiradi;
+• davlat organlarining va tashkilotlarning iste'molchilar huquqlarini himoya qilish sohasidagi faoliyatini muvofiqlashtirishni amalga oshiradi;
+• iste'molchilar huquqlarini himoya qilish sohasida fuqarolik jamiyati institutlari va boshqa tashkilotlar bilan hamkorlik qiladi;
+• tovarlarning (ishlarning, xizmatlarning) nazorat xaridi amalga oshirilishini, texnik jihatdan tartibga solish sohasidagi vakolatli davlat organlari bilan birgalikda ularning ekspertizadan (testdan) o'tkazilishini tashkil etadi;
+• iste'molchilarning huquqlarini himoya qilish to'g'risidagi qonunchilikning buzilishi faktlari mavjud bo'lgan taqdirda, tadbirkorlik subyektlarida (moliyaviy-xo'jalik faoliyatiga aralashmagan holda) tekshirishlarni o'tkazadi;
+• normativ-huquqiy hujjatlar loyihalarining, shuningdek qabul qilingan normativ-huquqiy hujjatlarning iste'molchilarga tartibga solish ta'sirini baholashdan o'tkazadi;
+• iste'molchilarning huquqlarini himoya qilish to'g'risidagi qonunchilikka rioya etilishi ustidan davlat nazoratini amalga oshiradi;
+• iste'molchilarning huquqlarini himoya qilish to'g'risidagi qonunchilikning qo'llanilishiga doir masalalar yuzasidan rasmiy tushuntirishlar beradi;
+• iste'molchilarning huquqlarini himoya qilish to'g'risidagi qonunchilikni buzish alomatlari aniqlangan taqdirda, ishlab chiqaruvchidan (ijrochidan, sotuvchidan) zarur hujjatlarni, tushuntirishlarni va boshqa axborotni so'rab oladi;
+• iste'molchilarning huquqlarini buzayotgan kamchiliklarni bartaraf etish to'g'risida ishlab chiqaruvchiga (ijrochiga, sotuvchiga) ko'rsatma yuboradi;
+• iste'molchilar huquqlarining buzilishi bilan bog'liq masalalarni sudga qadar hal qilishni tashkil etishga ko'maklashadi;
+• sud majlislarida iste'molchilarning huquqlarini himoya qilish masalalari bo'yicha mutaxassis sifatida belgilangan tartibda ishtirok etadi;
+• iste'molchilarning (iste'molchilar nomuayyan doirasining) huquqlarini himoya qilib, sudga murojaat etish huquqiga ega;
+• qonunchilikka muvofiq boshqa vakolatlarni amalga oshiradi.`],
+26:["Tovarlar (ishlar, xizmatlar) xavfsiz bo'lishini va ularning sifatini nazorat qiluvchi davlat boshqaruvi organlarining vakolatlari",`Tovar (ish, xizmat)lar xavfsiz bo'lishini va ularning sifatini ta'minlash maqsadida O'zbekiston Respublikasi Investitsiyalar va tashqi savdo vazirligi huzuridagi O'zbekiston texnik jihatdan tartibga solish agentligi, O'zbekiston Respublikasi Sog'liqni saqlash vazirligi, O'zbekiston Respublikasi Qurilish vazirligi, O'zbekiston Respublikasi Ekologiya va atrof-muhitni muhofaza qilish davlat qo'mitasi hamda tovar (ish, xizmat)lar xavfsiz bo'lishi va sifati ustidan nazoratni amalga oshiruvchi boshqa davlat boshqaruv organlari o'z vakolatlari doirasida:
+• tovar (ish, xizmat)lar xavfsiz bo'lishiga va ularning sifatiga doir majburiy talablarni belgilaydilar hamda bu talablarga rioya etilishi ustidan nazoratni amalga oshiradilar;
+• tovar (ish, xizmat)lar xavfsiz bo'lishiga va ularning sifatiga doir talablar buzilishini bartaraf etish, past sifatli tovarlarni ishlab chiqarishdan olib tashlash, chiqarish va realizatsiya qilishni to'xtatish (ishlar bajarilishini, xizmatlar ko'rsatilishini to'xtatish), ularni iste'molchilardan qaytarib olish to'g'risida ishlab chiqaruvchilarga (ijrochilarga, sotuvchilarga) ko'rsatmalar yo'llaydilar, shuningdek, bu haqda iste'molchilarni xabardor qiladilar;
+• ishlab chiqaruvchi (ijrochi, sotuvchi)lar tovarlar (ishlar, xizmatlar) xavfsiz bo'lishi va ularning sifatiga doir talablarni buzganlari taqdirda ularning ustidan sudlarga da'vo arizasi beradilar.
+Tovar (ish, xizmat)lar xavfsiz bo'lishi va ularning sifati ustidan nazoratni amalga oshiruvchi davlat boshqaruvi organlari faoliyatini O'zbekiston Respublikasi Hukumati muvofiqlashtirib boradi.`],
+27:["Iste'molchilarning huquqlarini himoya qilish to'g'risidagi qonunchilikni buzganlik uchun javobgarlik",`Ishlab chiqaruvchi (ijrochi, sotuvchi) iste'molchilarning huquqlarini himoya qilish to'g'risidagi qonunchilikni buzganligi uchun javobgar bo'ladi.
+Ishlab chiqaruvchining (ijrochining, sotuvchining) mansabdor shaxslari, shuningdek yakka tartibdagi tadbirkorlar o'zini o'zi band qilgan shaxslar ishlab chiqarilgan sanasi va yaroqlilik muddati ko'rsatilishi shart ekanligi qonunchilikda belgilangan tovarlarni ishlab chiqarilgan sanasi va yaroqlilik muddati ko'rsatilmagan holda realizatsiya qilish va sotish uchun qabul qilganlik, yaroqlilik muddati o'tgan tovarlarni realizatsiya qilish va sotish uchun qabul qilganlik, iste'molchilarning huquqlari buzilishlarini bartaraf etish to'g'risidagi ko'rsatmalarni bajarishdan bo'yin tovlaganlik, o'z vaqtida yoki lozim darajada bajarmaganlik, shuningdek iste'molchilarga tovarlar (ishlar, xizmatlar) to'g'risida axborot taqdim etmaganlik yoki bila turib noto'g'ri ma'lumotlar taqdim etganlik, tovarlarni (ishlarni, xizmatlarni) majburiy sertifikatlashtirish qoidalarini buzganlik, normativ hujjatlar talablariga javob bermaydigan tovar (ish, xizmat) tufayli iste'molchilarga zarar yetkazganlik uchun ma'muriy javobgarlikka tortiladi.
+Ma'muriy jazo chorasi qo'llanilganligi ishlab chiqaruvchilarni (ijrochilarni, sotuvchilarni) yo'l qo'yilgan qoidabuzarliklarni bartaraf qilish majburiyatidan ozod etmaydi.
+Tovar (ish, xizmat)lar xavfsiz bo'lishi haqidagi talablarga javob bermaydigan tovar (ish, xizmat)lar tufayli iste'molchilarga zarar yetkazilsa, tovarlar (ishlar, xizmatlar) xavfsiz bo'lishi va ularning sifati ustidan nazoratni amalga oshiruvchi davlat boshqaruvi organlarining mansabdor shaxslari qonunchilikka muvofiq javobgar bo'ladilar.`],
+"27-1":["Davlat boshqaruvi organining ko'rsatmasi ustidan shikoyat qilish",`Ishlab chiqaruvchi (ijrochi, sotuvchi) davlat boshqaruvi organining ko'rsatmasi ustidan bevosita sudga yoki bo'ysunuv tartibida yuqori turuvchi organga yoxud mansabdor shaxsga shikoyat qilishga haqli.
+Davlat boshqaruvi organining ko'rsatmasi ustidan bo'ysunuv tartibida yuqori turuvchi organga yoxud mansabdor shaxsga shikoyat qilinishi sudga shikoyat qilish huquqini istisno etmaydi.
+Davlat boshqaruvi organining ko'rsatmasi ustidan sudga shikoyat qilinishi uning ijro etilishini sudning hal qiluv qarori qonuniy kuchga kirguniga qadar to'xtatib turadi, bundan favqulodda vaziyatlar, epidemiyalar hamda aholining hayoti va sog'ligiga boshqa haqiqiy xavf yuzaga kelishining oldini olish bilan bog'liq bo'lgan ko'rsatmalar mustasno.`],
+28:["Moliyaviy xizmatlar sohasida iste'molchilarning huquqlarini himoya qilish",`Moliyaviy xizmatlar ko'rsatadigan ijrochi o'zining tugatilishi yoki to'lovga qobiliyatsiz bo'lishi ehtimolini nazarda tutgan holda iste'molchining talablarini qondirish maqsadida o'z javobgarligini sug'urta qildirishi shart.
+Moliyaviy xizmatlar ijrochisi iste'molchiga yetkazilgan zarar uchun o'zining javobgarligi to'g'risida sug'urta shartnomasi borligi haqida iste'molchiga axborot berishi shart.`],
+"28-1":["Tovarlarni (ishlarni, xizmatlarni) axborot tizimlaridan foydalangan holda realizatsiya qilishda iste'molchilarning huquqlarini himoya qilish",`Tovarlar (ishlar, xizmatlar) namunalar va (yoki) ularning tavsifi bo'yicha axborot tizimlaridan foydalangan holda realizatsiya qilinishi mumkin.
+Axborot tizimlaridan foydalangan holda tuziladigan shartnomaga muvofiq tovarlarni (ishlarni, xizmatlarni) realizatsiya qilishda sotuvchi (ishlab chiqaruvchi, ijrochi) iste'molchiga shartnoma tuzilguniga qadar davlat tilida yoki taraflarning kelishuviga ko'ra boshqa tilda quyidagi ma'lumotlarni taqdim etishi kerak:
+• sotuvchining (ijrochining) nomi, uning manzili va shikoyatlarni qabul qilish tartibi;
+• ishlab chiqaruvchining (ijrochining, sotuvchining) to'liq nomi va joylashgan yeri (yuridik manzili), import qilinadigan tovarlar uchun esa ishlab chiqaruvchining hamda import qiluvchining nomi va joylashgan yeri (yuridik manzili);
+• tovarlarning (ishlarning, xizmatlarning) asosiy iste'mol xususiyatlari va o'ziga xos xususiyatlari;
+• litsenziyalar va ruxsat etish xususiyatiga ega hujjatlarning QR-kodi (matritsali shtrix kodi);
+• tovarlarning (ishlarning, xizmatlarning) narxi, yetkazib berish narxi va to'lov shartlari;
+• ishlab chiqaruvchining (bajaruvchining) kafillik majburiyatlari, tovarni ta'mirlash shartlari, shuningdek uni saqlash bilan bog'liq xizmatlar;
+• shartnomani bajarishning boshqa shartlari;
+• agar davriy ravishda tovarlarni yetkazib berish, xizmatlar ko'rsatish yoki ishlarni bajarish nazarda tutilgan bo'lsa, shartnomaning eng kam amal qilish muddati;
+• tegishli shartnomani tuzish uchun takliflarni qabul qilish muddati;
+• shartnomani bekor qilish tartibi.
+Axborot tizimlaridan foydalangan holda tuzilgan shartnoma bekor qilinganda, sotuvchi (ijrochi) iste'molchiga tovarni qaytarib berish amalga oshiriladigan joy to'g'risida xabar berishi kerak.
+Tovarni namuna va (yoki) uning tavsifi bo'yicha realizatsiya qilish chog'ida sotuvchi (ijrochi) namunaga va (yoki) tavsifga muvofiq bo'lgan tovarni taqdim etishi, shuningdek iste'molchiga tovarni qabul qilib olishida uning butligini, yaroqliligini va iste'mol xususiyatlari to'liq saqlanganligini tekshirish imkoniyatini berishi shart. Agar tovar namunaga va (yoki) tavsifga muvofiq bo'lmasa, sotuvchi (ijrochi) iste'molchini bu haqda oldindan xabardor qilishi kerak. Tovar namunaga va (yoki) tavsifga muvofiq bo'lmagan hollarda, iste'molchi uni almashtirishni yoki pul summasini qaytarishni talab qilish huquqiga ega.
+Tovarni qaytarib berish bilan bog'liq barcha xarajatlar sotuvchining (ijrochining) zimmasida bo'ladi.
+Iste'molchining aybisiz yetkazilgan shikastlantirishlar, shuningdek tovarni ko'zdan kechirish va uni tekshirib ko'rish maqsadida qadog'ini ochish sababli tovar qiymatining pasayishi iste'molchini shartnomani bekor qilish huquqidan mahrum etmaydi.
+Agar shartnoma bekor qilinganidan keyin iste'molchi to'lagan pul summasi shartnomada belgilangan muddat ichida unga sotuvchi tomonidan qaytarilmasa, sotuvchi iste'molchiga shartnomada belgilangan muddatlardan ortiq har bir kechiktirilgan kun uchun qaytarilishi lozim bo'lgan pul summasining bir foizi miqdorida neustoyka (penya) to'laydi. Bunda neustoykaning (penyaning) miqdori qaytarilishi lozim bo'lgan pul summasidan oshib ketishi mumkin emas. Neustoykaning (penyaning) to'langanligi sotuvchini shartnoma bekor qilinishi munosabati bilan yuzaga keladigan majburiyatlarni bajarishdan ozod etmaydi.`],
+29:["Iste'molchilarning huquqlarini sud orqali himoya qilish",`Iste'molchining huquqlari buzilgan taqdirda, u sudga murojaat qilishga haqlidir. Da'volar, agar qonun hujjatlarida boshqacha qoida belgilanmagan bo'lsa, javobgar, iste'molchi joylashgan yerdagi yoki zarar yetkazilgan joydagi sudga taqdim etiladi.
+Iste'molchilar o'z huquqlarining buzilishi bilan bog'liq da'volar bo'yicha, shuningdek, tovar (ish, xizmat)lar xavfsiz bo'lishi ularning sifati ustidan nazoratni amalga oshiruvchi davlat organlari, iste'molchilarning jamoat birlashmalari iste'molchining (iste'molchilar nomuayyan doirasining) manfaatlarini ko'zlab qo'zg'atiladigan da'volar bo'yicha davlat boji to'lashdan ozod qilinadilar.`],
+30:["Iste'molchilarning jamoat birlashmalari",`Iste'molchilar o'z huquqlari va manfaatlarini himoya qilish maqsadida ixtiyoriy ravishda iste'molchilar birlashmalarini tuzishlari mumkin.
+Iste'molchilarning birlashmalari o'z faoliyatini qonunchilikka muvofiq amalga oshiruvchi jamoat birlashmalaridir.
+Iste'molchilarning jamoat birlashmalari quyidagi huquqlarga ega:
+• vakolatli davlat organlariga iste'molchilarning huquqlarini himoya qilish to'g'risidagi qonunchilikni takomillashtirish yuzasidan takliflar kiritish;
+• iste'molchilarga axborotga oid va maslahat xizmatlari ko'rsatish;
+• iste'molchilarning huquqlarini himoya qilish sohasida ijtimoiy ahamiyatga molik masalalar yuzasidan jamoatchilik muhokamalarini o'tkazish, ularning natijalariga ko'ra tayyorlangan takliflar va tavsiyalarni vakolatli davlat organlariga taqdim etish hamda e'lon qilish;
+• aholining iste'molchilikka oid savodxonligini oshirish bo'yicha ma'rifiy ishlarni amalga oshirish;
+• iste'molchilarning huquqlari va manfaatlarini himoya qilish chora-tadbirlarini amalga oshirishda vakolatli davlat organlari, mahalliy davlat hokimiyati organlari, fuqarolarning o'zini o'zi boshqarish organlari bilan hamkorlik qilish hamda ularga ko'maklashish.
+Iste'molchilarning jamoat birlashmalari qonunchilikka muvofiq boshqa huquqlarga ham ega bo'lishi mumkin.`]
+};
+/* ====== YORDAMCHI FUNKSIYALAR ====== */
+function fmt(t){return t.split('\n').map(l=>l.startsWith('• ')?`<p class="li">${l.slice(2)}</p>`:`<p>${l}</p>`).join('')}
+function ot(refs){
+ return `<details class="ot"><summary>📜 Rasmiy matn · ${refs.map(r=>r+'-modda').join(', ')}</summary>${refs.map(r=>`<div class="ar"><h4>${r}-modda. ${TT[r][0]}</h4>${fmt(TT[r][1])}</div>`).join('')}</details>`;
+}
+/* Moddalar */
+build=function(){
+ let h='';
+ G.forEach((g,gi)=>{h+=`<div class="grp">${g[0]}</div>`;
+  g[1].forEach(n=>{const a=A[n];if(!a)return;
+   const nums=a[2].length?`<div class="nums">${a[2].map(x=>`<div class="nm"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`:'';
+   h+=`<div class="card g${gi} ${done[n]?'done':''}" data-n="${n}"><div class="ch"><span class="no">${n}-m.</span><span class="ttl">${a[0]}</span><input type="checkbox" ${done[n]?'checked':''} title="O'zlashtirdim"></div><div class="cb">${nums}<ul>${a[1].map(x=>`<li>${x}</li>`).join('')}</ul>${ot([n])}</div></div>`})});
+ $('#cards').innerHTML=h;prog();
+};
+/* Muddatlar */
+const BREF=[[7],[15],[14],[18],[15],[15],[14],[19],[14],[14],[13,19],[13,19],[11,12,15,20],[17],["12-1"],[14,15,19,"28-1"],[19]];
+function bigs2(){
+ const cls=b=>b[3]==='p'?'p':(b[1]==='kun'?'k':(b[1]==='oy'?'o':(b[1]==='yil'?'y':'k')));
+ const f=(b,i)=>`<div class="bn ${cls(b)}"><b>${b[0]}</b><u>${b[1]||'miqdor'}</u><small>${b[2]}</small>${ot(BREF[i])}</div>`;
+ const idx=BIG.map((b,i)=>[b,i]);
+ $('#bigs').innerHTML=`<div class="grp">⏱ MUDDATLAR — kichikdan kattaga</div><div class="big">${idx.filter(x=>x[0][3]==='c').map(x=>f(x[0],x[1])).join('')}</div><div class="grp">💰 PENYA VA JARIMA MIQDORLARI</div><div class="big">${idx.filter(x=>x[0][3]==='p').map(x=>f(x[0],x[1])).join('')}</div>`;
+}
+/* Vakolatlar / Huquqlar */
+function lists2(id,arr,refs){
+ $(id).innerHTML=arr.map((a,i)=>`<div class="lst"><h3><span class="cnt">${a[2].length}</span>${a[1]}<em>${a[0]}</em></h3><ol>${a[2].map(x=>`<li>${x}</li>`).join('')}</ol>${ot(refs[i])}</div>`).join('');
+}
+function expl2(){
+ const R=[[1,2,3],[4,5,6,7,8],[9,10],[11,12],["12-1",13,14,15,16,17,18],[19],[20,21,22,27],[23,24,25,26,"27-1"],[28,"28-1"],[29,30],null];
+ $('#p5').innerHTML=EXPL.map((e,i)=>`<div class="exp"><h3>${e[0]}</h3><p>${e[1]}</p>${R[i]?ot(R[i]):''}</div>`).join('');
+}
+/* Shrift o'lchami */
+(function(){const d=document.createElement('div');d.className='fs';d.innerHTML='<button id="fm">A−</button><button id="fp">A+</button> <span class="sub">shrift o\'lchami</span>';document.querySelector('header').appendChild(d);
+ let s=17;try{s=+localStorage.getItem('ist_fs')||17}catch(e){}
+ const ap=()=>{document.documentElement.style.fontSize=s+'px';try{localStorage.setItem('ist_fs',s)}catch(e){}};ap();
+ $('#fm').onclick=()=>{s=Math.max(13,s-1);ap()};$('#fp').onclick=()=>{s=Math.min(26,s+1);ap()};})();
+build();bigs2();
+lists2('#auth',AUTH,[[23],[25],[26],[24],[30],[12]]);
+lists2('#rights',RIGHTS,[[4],[7],[8],[13],[19],["28-1"],[21,22,23,29]]);
+expl2();
+</script>
+</body>
+</html>

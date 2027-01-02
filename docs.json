@@ -536,5 +536,11 @@
   "size": 99600,
   "title": "Sudyalar oliy kengashi qollanmasi",
   "parent": "mydx2rie1fmzv"
+ },
+ {
+  "id": "mydx4bfj1gd6b",
+  "type": "folder",
+  "title": "Aholining bandligi toʻgʻrisidagi qonun",
+  "parent": "qonunlar"
  }
 ]

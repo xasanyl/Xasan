@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Referendum qonuni qoʻllanmasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7f6;--surface:#ffffff;--surface2:#eef4f3;--ink:#14282b;--muted:#4f6467;
+  --pri:#0f5c63;--pri-ink:#ffffff;--pri-soft:#dcedee;
+  --gold:#8f6710;--gold-bg:#fbf1d6;--gold-line:#e6cf93;
+  --ok:#17693f;--ok-bg:#ddf2e5;--bad:#a8261d;--bad-bg:#fbe4e1;--line:#d3dfdf;
+  --shadow:0 1px 2px rgba(15,50,55,.08),0 6px 18px rgba(15,50,55,.06);
+  --head:"Fraunces",Georgia,serif;--body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1719;--surface:#142427;--surface2:#1a2f33;--ink:#e6f0ef;--muted:#a1b6b8;
+    --pri:#5cc2c9;--pri-ink:#07282b;--pri-soft:#17383c;
+    --gold:#e3b650;--gold-bg:#35290f;--gold-line:#6b5420;
+    --ok:#62d093;--ok-bg:#113120;--bad:#ff8f85;--bad-bg:#3a1714;--line:#2b4448;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1719;--surface:#142427;--surface2:#1a2f33;--ink:#e6f0ef;--muted:#a1b6b8;
+  --pri:#5cc2c9;--pri-ink:#07282b;--pri-soft:#17383c;
+  --gold:#e3b650;--gold-bg:#35290f;--gold-line:#6b5420;
+  --ok:#62d093;--ok-bg:#113120;--bad:#ff8f85;--bad-bg:#3a1714;--line:#2b4448;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* top nav */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:8px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none;flex:1}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.nav a:hover{background:var(--pri-soft)}
+.theme{min-width:40px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:18px;line-height:1}
+
+/* hero */
+.hero{padding:28px 0 8px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.hero h1{font-size:clamp(30px,7vw,52px);font-weight:800;margin:8px 0 12px;color:var(--pri)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tag{background:var(--pri-soft);color:var(--pri);border:1px solid var(--line);padding:5px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.tag.g{background:var(--gold-bg);color:var(--gold);border-color:var(--gold-line)}
+.lead{max-width:70ch;color:var(--muted);margin:0 0 6px}
+
+section{padding:26px 0 6px;scroll-margin-top:64px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.sec-h h2{font-size:clamp(23px,5vw,32px);color:var(--pri)}
+.sec-h .k{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em}
+.sub{color:var(--muted);margin:0 0 14px;max-width:70ch}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.stat .v{font-family:var(--head);font-weight:800;font-size:28px;color:var(--pri);font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .l{font-size:14px;color:var(--muted);margin-top:4px}
+.stat .a{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--gold)}
+.formula{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:14px 16px}
+.formula b{color:var(--pri)}
+.formula .row{margin:6px 0;font-variant-numeric:tabular-nums}
+
+.callout{border-radius:12px;padding:12px 14px;margin:12px 0;border:1px solid}
+.callout.gold{background:var(--gold-bg);border-color:var(--gold-line)}
+.callout.bad{background:var(--bad-bg);border-color:var(--bad)}
+.callout h3{font-size:18px;margin-bottom:6px}
+.callout ul{margin:6px 0 0;padding-left:20px}
+.callout li{margin:4px 0}
+
+/* structure */
+.chbar{display:flex;flex-wrap:wrap;gap:8px}
+.chbtn{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);text-align:left;font-weight:600}
+.chbtn small{display:block;color:var(--muted);font-weight:500}
+.chbtn[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.chbtn[aria-pressed="true"] small{color:inherit;opacity:.85}
+.panel{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.panel h3{font-size:20px;color:var(--pri);margin-bottom:6px}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lk{min-height:40px;min-width:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);font-weight:700;font-variant-numeric:tabular-nums}
+.lk:hover{background:var(--pri-soft)}
+.lk.miss{border-style:dashed;color:var(--bad);background:var(--bad-bg);cursor:default}
+
+/* chips + tables */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.fc{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.fc[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.val{font-weight:700;color:var(--bad);font-variant-numeric:tabular-nums}
+td.art{font-weight:700;color:var(--pri);white-space:nowrap}
+.hflag{font-size:12px;font-weight:700;background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-line);padding:1px 7px;border-radius:999px;margin-left:6px}
+
+.cards{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media(min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.cards{grid-template-columns:repeat(3,1fr)}}
+.ncard{min-height:92px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.ncard .q{font-weight:600}
+.ncard .ans{display:none;margin-top:8px;color:var(--bad);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.ncard .ans small{display:block;color:var(--pri);font-size:13px}
+.ncard[aria-pressed="true"]{border-color:var(--pri)}
+.ncard[aria-pressed="true"] .ans{display:block}
+.ncard .hint{color:var(--muted);font-size:13px;margin-top:6px}
+.ncard[aria-pressed="true"] .hint{display:none}
+
+/* organs */
+.otabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.olist{counter-reset:o;list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.olist li{counter-increment:o;padding:10px 12px 10px 48px;position:relative;border-bottom:1px solid var(--line)}
+.olist li:last-child{border-bottom:0}
+.olist li::before{content:attr(data-i);position:absolute;left:10px;top:9px;min-width:28px;height:28px;border-radius:8px;background:var(--pri-soft);color:var(--pri);font-weight:800;display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.olist .ar{color:var(--gold);font-weight:700;font-size:13px}
+
+/* path */
+.path{list-style:none;margin:0;padding:0;border-left:3px solid var(--pri-soft);margin-left:14px}
+.path li{position:relative;padding:0 0 18px 22px}
+.path li::before{content:attr(data-i);position:absolute;left:-17px;top:0;width:30px;height:30px;border-radius:50%;background:var(--pri);color:var(--pri-ink);font-weight:800;font-size:13px;display:grid;place-items:center}
+.path h3{font-size:18px;margin-bottom:2px}
+.path .ar{color:var(--gold);font-weight:700;font-size:13px}
+.branch{display:grid;gap:6px;margin-top:8px}
+.br{border-radius:10px;padding:8px 10px;border:1px solid var(--line);background:var(--surface);font-size:15px}
+.br.ok{border-left:5px solid var(--ok)}
+.br.no{border-left:5px solid var(--bad)}
+.br.mid{border-left:5px solid var(--gold)}
+
+/* compare */
+.cmp{margin-bottom:18px}
+.cmp h3{font-size:19px;margin:0 0 8px;color:var(--pri)}
+
+/* articles */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.search{flex:1;min-width:200px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.prog{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.progtxt{font-size:14px;color:var(--muted);margin:6px 0 12px}
+.chh{margin:22px 0 8px;font-size:18px;color:var(--gold);font-family:var(--head)}
+details.mod{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--pri);border-radius:12px;margin:0 0 10px;box-shadow:var(--shadow)}
+details.mod.done{border-left-color:var(--ok)}
+details.mod summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;cursor:pointer}
+details.mod summary::-webkit-details-marker{display:none}
+.mn{min-width:52px;height:38px;padding:0 8px;border-radius:10px;background:var(--pri);color:var(--pri-ink);font-family:var(--head);font-weight:800;font-size:18px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+details.mod.done .mn{background:var(--ok);color:var(--pri-ink)}
+.mt{font-weight:700;flex:1}
+.mchev{transition:transform .2s;color:var(--muted)}
+details[open] .mchev{transform:rotate(90deg)}
+.mbody{padding:2px 16px 14px}
+.mbody ul{margin:6px 0 10px;padding-left:20px}
+.mbody li{margin:6px 0}
+.mbody .h{font-weight:700;margin:10px 0 2px;color:var(--pri)}
+b.n{color:var(--bad);font-weight:800}
+mark{background:var(--gold-bg);color:inherit;padding:0 3px;border-radius:4px;border-bottom:2px solid var(--gold-line)}
+u.doc{text-decoration:underline;text-decoration-color:var(--ok);text-decoration-thickness:2px;text-underline-offset:3px}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad);padding:2px 10px;border-radius:999px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.blk{border-radius:10px;padding:10px 12px;margin:10px 0;border:1px solid}
+.blk.no{background:var(--bad-bg);border-color:var(--bad)}
+.blk.no ul{margin-bottom:0}
+.blk.warn{background:var(--gold-bg);border-color:var(--gold-line)}
+.blk.odd{background:var(--surface2);border:1px dashed var(--gold)}
+.memo{background:var(--pri-soft);border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.memo span{color:var(--gold);font-weight:800}
+.mfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.done-btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--ok);background:transparent;color:var(--ok);font-weight:700}
+.done-btn[aria-pressed="true"]{background:var(--ok);color:var(--pri-ink)}
+.empty{padding:20px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:12px}
+
+/* quiz */
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.qmeta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:14px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.qq{font-family:var(--head);font-size:21px;font-weight:600;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opt{min-height:48px;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ink)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.expl{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--pri-soft)}
+.res{text-align:center;padding:10px 0}
+.res .big{font-family:var(--head);font-size:56px;font-weight:800;color:var(--pri);font-variant-numeric:tabular-nums}
+.qrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+footer{margin-top:30px;padding:20px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer b{color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Boʻlimlar">
+      <a href="#glance">Bir qarashda</a>
+      <a href="#struct">Tuzilma</a>
+      <a href="#nums">Raqamlar</a>
+      <a href="#powers">Vakolatlar</a>
+      <a href="#path">Yoʻl</a>
+      <a href="#compare">Qiyoslash</a>
+      <a href="#articles">Moddalar</a>
+      <a href="#quiz">Test</a>
+    </nav>
+    <button type="button" class="theme" id="themeBtn" aria-label="Mavzuni almashtirish">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Qonun qoʻllanmasi · Saylov huquqi</div>
+    <h1>Oʻzbekiston Respublikasining referendumi toʻgʻrisida</h1>
+    <div class="tags">
+      <span class="tag">265-II-son</span>
+      <span class="tag">30.08.2001 (yangi tahrir)</span>
+      <span class="tag">46 ta modda</span>
+      <span class="tag g">oxirgi oʻzgartirish: 05.10.2026</span>
+    </div>
+    <p class="lead">Qonunning 1991-yil 18-noyabrdagi tahriri 2001-yil 30-avgustda yangi tahrirda tasdiqlangan. Bu qoʻllanmada barcha moddalar (1–43, shu jumladan 25¹, 26¹, 35¹, 35²), muddatlar, sonlar va kvorumlar yodlash uchun jamlangan.</p>
+  </div>
+
+  <section id="glance">
+    <div class="sec-h"><span class="k">01</span><h2>Bir qarashda</h2></div>
+    <div class="stats" id="stats"></div>
+    <div class="formula" id="formula"></div>
+    <div id="oddBox"></div>
+  </section>
+
+  <section id="struct">
+    <div class="sec-h"><span class="k">02</span><h2>Tuzilma</h2></div>
+    <p class="sub">Qonun 8 ta boʻlimdan iborat. Boʻlimni bosing — mazmuni va moddalari ochiladi.</p>
+    <div class="chbar" id="chbar"></div>
+    <div class="panel" id="chpanel" aria-live="polite"></div>
+  </section>
+
+  <section id="nums">
+    <div class="sec-h"><span class="k">03</span><h2>Raqamlar markazi</h2></div>
+    <p class="sub">Har bir son, muddat va kvorum modda raqami bilan. «Hisob» belgisi — qonun matnida bevosita yozilmagan, hisoblab chiqarilgan qiymat (tekshirib oling).</p>
+    <div class="chips" id="numFilter" role="group" aria-label="Turkum"></div>
+    <div class="tscroll"><table><thead><tr><th>Nima</th><th>Raqam</th><th>Modda</th></tr></thead><tbody id="numBody"></tbody></table></div>
+    <h3 style="margin:20px 0 4px;font-size:20px;color:var(--pri)">Raqam kartalari</h3>
+    <p class="sub" style="margin-bottom:0">Avval oʻzingiz eslang, keyin kartani bosib javobni ochib koʻring.</p>
+    <div class="cards" id="numCards"></div>
+  </section>
+
+  <section id="powers">
+    <div class="sec-h"><span class="k">04</span><h2>Komissiyalar vakolatlari</h2></div>
+    <p class="sub">Qonun matnida bandlar raqamlanmagan (22-moddadan tashqari). Bandlar soni — hisob.</p>
+    <div class="otabs" id="otabs" role="group" aria-label="Komissiya"></div>
+    <ol class="olist" id="olist"></ol>
+  </section>
+
+  <section id="path">
+    <div class="sec-h"><span class="k">05</span><h2>Referendum yoʻli</h2></div>
+    <p class="sub">Tashabbusdan qaror kuchga kirguncha boʻlgan qadamlar.</p>
+    <ol class="path" id="pathList"></ol>
+  </section>
+
+  <section id="compare">
+    <div class="sec-h"><span class="k">06</span><h2>Qiyoslash va adashtiruvchi farqlar</h2></div>
+    <div id="warnBox"></div>
+    <div id="cmpBox"></div>
+  </section>
+
+  <section id="articles">
+    <div class="sec-h"><span class="k">07</span><h2>Modda-modda</h2></div>
+    <div class="tools">
+      <input type="search" class="search" id="q" placeholder="Qidiruv: modda raqami, soʻz, muddat…" aria-label="Qidiruv">
+      <button type="button" class="btn" id="openAll">Hammasini ochish</button>
+      <button type="button" class="btn" id="closeAll">Hammasini yopish</button>
+    </div>
+    <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+    <div class="progtxt" id="progTxt" aria-live="polite"></div>
+    <div class="sr" id="found" aria-live="polite"></div>
+    <div id="modList"></div>
+  </section>
+
+  <section id="quiz">
+    <div class="sec-h"><span class="k">08</span><h2>Test</h2></div>
+    <div class="quiz" id="quizBox" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Manba:</b> Oʻzbekiston Respublikasining Qonuni «Oʻzbekiston Respublikasining referendumi toʻgʻrisida», 265-II-son, 2001-yil 30-avgust (yangi tahriri). Matn — taqdim etilgan rasmiy nashr (18 bet).</p>
+    <p><b>Tahrir sanasi:</b> oxirgi oʻzgartirish 05.10.2026-y., 03/26/1181/1033-son. Oldingi oʻzgartirishlar: 2004-y. (QHT, 51-son, 514-modda); 05.09.2019 (03/19/563/3685); 21.04.2021 (03/21/683/0375); 14.03.2022 (03/22/759/0213); 16.06.2022 (03/22/779/0528); 27.10.2022 (03/22/796/0966); 08.05.2023 (03/23/838/0257); 29.11.2023 (03/23/880/0905); 19.12.2023 (03/23/883/0949). Qaysi norma qaysi qonun bilan oʻzgargani matnda koʻrsatilmagan.</p>
+    <p>Qoʻllanma oʻquv maqsadida tuzilgan. Rasmiy matn bilan solishtiring.</p>
+  </div>
+</footer>
+
+<script id="data">
+"use strict";
+const CH=[
+ {id:1,r:"I",t:"Umumiy qoidalar",a:"1–10",d:"Referendum tushunchasi, predmeti, taqiqlangan holatlar, prinsiplar, ovoz berish huquqi, oshkoralik, kuzatuvchilar, tashviqot."},
+ {id:2,r:"II",t:"Referendumni tayinlash",a:"11–14",d:"Tashabbus subyektlari, fuqarolar imzo yigʻishi, Oliy Majlis palatalarining qarorlari. 15-modda matnda yoʻq."},
+ {id:3,r:"III",t:"Referendum uchastkalari",a:"16",d:"Saylov uchastkalari referendum uchastkalari hisoblanadi; maxsus uchastkalar."},
+ {id:4,r:"IV",t:"Komissiyalar",a:"17–25¹",d:"MSK, hududiy va uchastka komissiyalari: tuzilishi, vakolatlari, a’zolik, ish tartibi, shikoyat va murojaatlar."},
+ {id:5,r:"V",t:"Roʻyxatlar va byulleten",a:"26–30",d:"Ovoz beruvchilar roʻyxati, chet eldagi fuqarolar, tanishtirish, bahs, byulleten, yetkazib berish."},
+ {id:6,r:"VI",t:"Ovoz berish va natijalar",a:"31–38",d:"Bino, vaqt, ovoz berish tartibi, muddatidan oldin ovoz berish (35¹, 35²), sanash, yakunlar."},
+ {id:7,r:"VII",t:"Eʼlon qilish, kuchga kirish",a:"39–41",d:"Yakunlarni eʼlon qilish, kuchga kirish, majburiylik."},
+ {id:8,r:"VIII",t:"Yakunlovchi qoidalar",a:"42–43",d:"Moliyalashtirish va javobgarlik."}
+];
+
+const MOD=[
+{n:"1",c:1,t:"Oʻzbekiston Respublikasining referendumi",
+ p:["Referendum — qonunlar va boshqa qarorlar qabul qilish maqsadida, jamiyat va davlat hayotining eng muhim masalalari yuzasidan **fuqarolarning umumxalq ovoz berishi**.","Saylovlar bilan bir qatorda **xalq irodasining bevosita ifodasi**.","Referendumda qabul qilingan qarorlar **oliy yuridik kuchga** ega.","Boshqacha tartib nazarda tutilmagan boʻlsa, ular **faqat referendum yoʻli bilan** bekor qilinadi yoki oʻzgartiriladi.","Referendum Oʻzbekistonning **butun hududida** oʻtkaziladi."],
+ k:["oliy yuridik kuch","butun hudud"],m:"Umumxalq ovozi → oliy kuch → faqat referendum bilan oʻzgaradi."},
+{n:"2",c:1,t:"Referendum predmeti boʻlmaydigan masalalar",
+ p:["Quyidagi **6 ta** masala referendum predmeti boʻlishi mumkin emas:","**1)** hududiy yaxlitlikni oʻzgartirish;","**2)** Davlat budjeti va soliqlar;","**3)** amnistiya va afv etish;","**4)** jamoat tartibi, aholi sogʻligʻi va xavfsizligini taʼminlash boʻyicha favqulodda va shoshilinch chora-tadbirlar;","**5)** xalqaro shartnomalardan kelib chiqadigan majburiyatlarni bajarish;","**6)** mansabdor shaxslarni tayinlash va vazifasidan ozod etish."],
+ k:["6 ta masala"],m:"Hudud – Pul – Afv – Favqulodda – Shartnoma – Mansab (6 ta)."},
+{n:"3",c:1,t:"Referendum oʻtkazilishini istisno etadigan holatlar",
+ p:["Butun hududda joriy etilgan **harbiy vaqt** yoki **favqulodda holat** davrida referendum oʻtkazilmaydi.","Harbiy vaqt tugagan yoki favqulodda holat bekor qilingandan keyin ham **3 oy davomida** oʻtkazilmaydi.","Natijalar rasman eʼlon qilingandan keyin **1 yil davomida** mazmuni yoki maʼnosiga koʻra xuddi shunday savolli referendum oʻtkazilmaydi.","Konstitutsiyaviy sud masalani Konstitutsiyaga muvofiq emas deb topsa, shu masala boʻyicha referendum oʻtkazilmaydi."],
+ k:["3 oy","1 yil"],w:"Ikki xil «1 yil» bor: 3-modda — natija eʼlonidan keyin; 14-modda — tashabbus rad etilgandan keyin qayta kiritish.",m:"Urush/favqulodda + 3 oy; natija + 1 yil; Konstitutsiyaviy sud «yoʻq» desa — referendum yoʻq."},
+{n:"4",c:1,t:"Referendum toʻgʻrisidagi qonunchilik",
+ p:["Referendum qonunchiligi: ==Konstitutsiya==, ushbu Qonun va boshqa qonunchilik hujjatlari."],k:[],m:"Konstitutsiya + shu Qonun + boshqa hujjatlar."},
+{n:"5",c:1,t:"Referendum oʻtkazishning asosiy prinsiplari",
+ p:["Ovoz berish **umumiy, teng, toʻgʻridan-toʻgʻri** va **yashirin**.","Ishtirok etish **ixtiyoriy va erkin**; ishtirok etishga yoki etmaslikka majburlashga, irodaga taʼsir qilishga hech kim haqli emas.","**Har bir fuqaro — 1 ovoz**.","Tayyorgarlik va oʻtkazish **ochiq va oshkora**; irodasini bildirishi nazorat qilinishiga yoʻl qoʻyilmaydi.","Fuqarolar referendumda **bevosita** ishtirok etadilar."],
+ k:["1 ovoz"],m:"Umumiy – Teng – Toʻgʻridan-toʻgʻri – Yashirin; 1 fuqaro = 1 ovoz."},
+{n:"6",c:1,t:"Referendumda ishtirok etish huquqi",
+ p:["Referendum kuniga qadar **yoki kunida** **18 yoshga** toʻlgan har bir fuqaro ishtirok etish huquqiga ega.","Chet elda istiqomat qilayotgan yoki turgan fuqaro ham toʻla huquqli.","Huquqdan **faqat qonunga muvofiq va sud qarori asosida** mahrum etilishi mumkin: sud muomalaga layoqatsiz deb topgan fuqarolar; ogʻir va oʻta ogʻir jinoyat uchun sud hukmiga koʻra ozodlikdan mahrum etish joylarida saqlanayotganlar.","Boshqa har qanday hollarda huquqni toʻgʻridan-toʻgʻri yoki bilvosita cheklash mumkin emas.","Kelib chiqishi, ijtimoiy va mulkiy mavqeyi, irqi va millati, jinsi, maʼlumoti, tili, dinga munosabati, mashgʻulotining turi va xususiyatiga qarab cheklash man etiladi."],
+ k:["18 yosh"],w:"Ovoz berish yoshi — 18 (6-modda), komissiya aʼzoligi yoshi — 21 (23-modda).",m:"18 yosh + chet eldagilar ham; cheklash faqat sud orqali."},
+{n:"7",c:1,t:"Tayyorgarlik koʻrish va oʻtkazishda oshkoralik",
+ p:["Qatnashayotgan ==davlat organlari== va ==jamoat birlashmalari== faoliyatini oshkora amalga oshiradi.","Tayyorgarlik va oʻtkazishni ==referendum oʻtkazuvchi komissiyalar== amalga oshiradi.","Komissiyalar fuqarolarni xabardor qiladi: ovoz berish uchastkalari, komissiyalar tarkibi, manzili, ish vaqti; ovoz beruvchilar roʻyxati bilan tanishtiradi; ovoz berish yakunlaridan xabardor qiladi.","Ommaviy axborot vositalari tayyorgarlik va oʻtish jarayonini yoritib boradi."],
+ k:[],m:"Oshkoralik: organlar + komissiyalar + OAV."},
+{n:"8",c:1,t:"Tayyorgarlik koʻrish va oʻtkazishda ochiqlik",
+ p:["Barcha tadbirlarda qatnashish huquqiga ega: ==siyosiy partiyalar==, ==fuqarolarning oʻzini oʻzi boshqarish organlari==, ==fuqarolar tashabbuskor guruhlari== kuzatuvchilari; ==OAV vakillari==; boshqa davlatlar va xalqaro tashkilotlar kuzatuvchilari. Vakolatlari hujjatlar bilan tasdiqlangan boʻlishi kerak.","Manfaatdor tashkilotlar va tashabbuskor guruhlar oʻz kuzatuvchilari haqida hududiy komissiyalarga referendumga **kechi bilan 10 kun** qolganida maʼlum qiladi.","Hududiy komissiya ariza olganidan keyin **5 kun ichida** kuzatuvchiga mandat beradi.","Boshqa davlatlar va xalqaro tashkilotlar kuzatuvchilariga mandatni ==Markaziy saylov komissiyasi== beradi."],
+ k:["kechi bilan 10 kun","5 kun"],m:"Maʼlum qilish: ≤10 kun qolganda; mandat: 5 kun; chet elga mandatni MSK beradi."},
+{n:"9",c:1,t:"Kuzatuvchilarning huquqlari",
+ ph:"Kuzatuvchilar huquqlari (5 ta)",
+ p:["Komissiyalarning **majlislarida** hozir boʻlish.","Uchastkada hozir boʻlish: tayyorgarlik, kabinalar joylashuvi, qutilarning **muhrlanishi**, fuqarolarni roʻyxatga olish, byulletenlar berilishi.","Ovozlarni sanab chiqishda va uchastka komissiyasining yakunlar **bayonini** tuzishda hozir boʻlish.","Natijalar hujjatlarining **tasdiqlangan nusxalarini** soʻrash va olish.","Qonun buzilgan deb hisoblash uchun asos boʻlsa, kuzatuvlari haqida **yuqori komissiyaga** maʼlum qilish."],
+ xh:"Kuzatuvchilarga man etiladi (4 ta)",
+ x:["Ovoz beruvchi byulletenga belgi qoʻyayotganda **kabinada yoki xonada** boʻlish.","Ovoz beruvchilarga taʼsir oʻtkazish, tashviqot materiali yoki adabiyoti tarqatish.","Ovoz beruvchilardan qanday ovoz berganini surishtirish yoki belgi qoʻyishda yordam koʻrsatish.","Uchastka komissiyasi faoliyatiga, jumladan qutilarni muhrlash, ochish, ovozlarni sanash chogʻida **aralashish**."],
+ p2:["Harbiy qismlar, qamoqda saqlash va ozodlikdan mahrum etish joylaridagi uchastkalarga borishi haqida uchastka komissiyasini **kamida 3 kun oldin** xabardor qilishi kerak."],
+ k:["5 ta huquq","4 ta taqiq","kamida 3 kun oldin"],m:"5 huquq, 4 taqiq; yopiq joylarga borishdan 3 kun oldin xabar."},
+{n:"10",c:1,t:"Tashviqot olib borish",
+ p:["Fuqarolar, jamoat birlashmalari va oʻzini oʻzi boshqarish organlari referendum oʻtkazilishini yoqlab yoki unga qarshi, shuningdek masalani yoqlab yoki qarshi **monelliksiz tashviqot** olib borishga haqli.","Radio, televideniye va boshqa OAVdan foydalanish mumkin.","Tashviqotni fuqarolarga **bepul yoki imtiyozli shartlarda tovar berish**, xizmat koʻrsatish (axborot xizmatlari bundan mustasno) yoki **pul toʻlash** bilan qoʻshib olib borish **taqiqlanadi**.","Referendum oʻtkaziladigan kunda va referendumga **1 kun qolganda** tashviqot yuritishga yoʻl qoʻyilmaydi."],
+ k:["1 kun qolganda","referendum kuni"],w:"Hisob (matnda yozilmagan): tashviqotsiz kunlar — ovoz berish kuni va undan oldingi kun, jami 2 kun. Tekshirib oling.",m:"Tovar/pul bilan qoʻshib tashviqot — taqiq; tashviqot yoʻq: ovoz kuni + 1 kun oldin."},
+{n:"11",c:2,t:"Referendumni oʻtkazish tashabbusi",
+ p:["Tashabbus bilan chiqadi: **(1)** Oʻzbekiston fuqarolari; **(2)** Oliy Majlis palatalari; **(3)** Prezident.","Uchala subyekt tashabbusni koʻrsatishda, qonun yoki qaror loyihasini ishlab chiqishda va masala taʼrifini (mohiyatining aniq ifodasini) belgilashda **teng huquqli**."],
+ k:["3 subyekt"],m:"Tashabbus: fuqarolar – palatalar – Prezident (teng huquqli)."},
+{n:"12",c:2,t:"Fuqarolarning tashabbusini amalga oshirish tartibi",
+ p:["Tashabbus huquqi amalga oshadi: ishtirok etish huquqiga ega fuqarolar umumiy sonining **kamida 5 foizi** imzo bergan boʻlsa va imzolar Qoraqalpogʻiston Respublikasi, viloyatlar va Toshkent shahri boʻyicha **bir tekis va mutanosib** taqsimlangan boʻlsa.","Imzo yigʻish uchun **kamida 100 kishidan** iborat ==tashabbuskor guruh== tuziladi.","Guruhning vakolatli vakili ==Markaziy saylov komissiyasiga== roʻyxatdan oʻtkazish uchun ariza beradi. Ilova **4 ta**: aʼzolar roʻyxati (FIO, tugʻilgan sana, manzil, pasport yoki ID-karta seriyasi va raqami); vakil tayinlash qarori va ishonchnoma; tashabbus koʻrsatgan yigʻilish bayoni; masalaning taʼrifi.","MSK hujjatlar tushgan kundan **5 kun ichida** roʻyxatga olish yoki rad etish haqida qaror qiladi. Rad etilsa — asosli javob beradi.","Roʻyxatga olingach, vakilga ==roʻyxatdan oʻtganlik guvohnomasi== beriladi: **3 oy** haqiqiy.","Imzo yigʻish **faqat guvohnomadan keyin**; ilgari yigʻilgan imzolar hisobga olinmaydi. Xarajatlarni guruh qiladi.","Imzo varaqasida masala taʼrifi boʻladi. Fuqaro: FIO, tugʻilgan sana, manzil, pasport/ID-karta seriyasi va raqami, imzo sanasini yozadi. Qonun loyihasi qoʻyilsa, fuqaro talabiga koʻra loyiha matni beriladi.","Varaqani imzo yigʻuvchi va guruhning vakolatli vakili tasdiqlaydi.","Imzolar ish, xizmat, oʻquv, turar joyida va taqiqlanmagan joylarda yigʻiladi; majburlash va ogʻdirib olishga yoʻl qoʻyilmaydi.","Varaqalar Qoraqalpogʻiston, har bir viloyat va Toshkent shahri boʻyicha **alohida jildlarga** tikiladi; yakuniy bayon bilan vakil tomonidan MSKga topshiriladi. MSK qabul sanasi va vaqti koʻrsatilgan maʼlumotnoma beradi.","MSK tekshirib, varaqalar tushgan kundan **10 kun ichida** ==Qonunchilik palatasiga== xulosa yuboradi va ==Prezidentni== xabardor qiladi.","Imzo qalbakilashtirilgan yoki Qonun buzilgan boʻlsa, MSK tashabbusni **haqiqiy emas** deb qaror chiqaradi; nusxasi guruhga yuboriladi."],
+ k:["5 foiz","kamida 100 kishi","4 ta ilova","5 kun","3 oy","10 kun"],
+ w:"«5 foiz» (imzo) va «5 kun» (roʻyxatga olish) — farq qiling. Imzoning aniq soni Qonunda yozilmagan: u ovoz berish huquqiga ega fuqarolar umumiy soniga bogʻliq.",
+ m:"100 kishilik guruh → MSK 5 kun → guvohnoma 3 oy → imzo ≥5% (hududlar boʻyicha mutanosib) → MSK 10 kun → Qonunchilik palatasi."},
+{n:"13",c:2,t:"Referendum tayinlash huquqi",
+ p:["Referendumni ==Oliy Majlis== tayinlaydi.","Prezident tashabbuskor boʻlsa, u Oliy Majlisga murojaat etishi **yoki** referendum oʻtkazish haqida oʻz qarorini qabul qilishi mumkin.","Masalaning matni referendum tayinlanganda **maʼqullanadi**."],
+ k:[],m:"Tayinlaydi — Oliy Majlis; Prezident — murojaat yoki oʻz qarori."},
+{n:"14",c:2,t:"Oliy Majlis palatalari tomonidan referendumni tayinlash tartibi",
+ ph:"Qonunchilik palatasi",
+ p:["Materiallar va masʼul qoʻmita xulosasini **2 hafta ichida** koʻrib chiqadi.","**3 ta** qarordan birini qabul qiladi: **(1)** referendumni tayinlash va oʻtkazish chora-tadbirlari haqida; **(2)** tashabbusni rad etish; **(3)** taklif qilingan qonun yoki qarorni referendumsiz qabul qilish.","Qaror **3 kun ichida** Senatga va tashabbuskorlarga yuboriladi.","Tashabbus rad etilsa, shu mazmundagi masala Qonunchilik palatasiga **1 yildan keyingina** qayta kiritiladi."],
+ p2:["**Senat** (alohida blok):","Materiallar, Qonunchilik palatasi qarori va qoʻmita xulosasini **2 hafta ichida** koʻrib chiqadi.","**2 ta** qarordan birini qabul qiladi: **(1)** tayinlash; **(2)** tashabbusni rad etish. Referendumsiz qabul qilish — yoʻq.","Qaror **3 kun ichida** Qonunchilik palatasiga va tashabbuskorlarga yuboriladi.","Senat tayinlasa, ikkala palata qarorlari Senat qaror chiqargan kundan **kechi bilan 3 kun ichida** matbuot va OAVda eʼlon qilinadi.","Qarorlarda sana belgilanadi: ovoz berish palatalar qarorlari eʼlon qilingan kundan **1,5 oydan 3 oygacha** boʻlgan davrda istalgan kunga tayinlanadi."],
+ k:["2 hafta","3 variant (QP)","2 variant (Senat)","3 kun","1 yil","1,5–3 oy"],
+ w:"Qonunchilik palatasida 3 variant, Senatda 2 variant. «1 yil» faqat Qonunchilik palatasi rad etganda aytilgan.",
+ g:"Qonunda 15-modda yoʻq: 14-moddadan keyin darhol 16-modda keladi.",
+ m:"QP: 2 hafta, 3 variant; Senat: 2 hafta, 2 variant; qaror 3 kun; sana 1,5–3 oy."},
+{n:"16",c:3,t:"Referendum uchastkalari",
+ p:["Saylov kodeksiga muvofiq tuzilgan **saylov uchastkalari** referendum davrida **referendum uchastkalari** hisoblanadi.","Chet davlatlardagi diplomatik va boshqa vakolatxonalar huzurida, harbiy qismlar, sanatoriylar, dam olish uylari, kasalxonalar va boshqa statsionar davolash muassasalarida, olis va borish qiyin yerlarda, qamoqda saqlash va ozodlikdan mahrum etish joylarida uchastkalar **Saylov kodeksidagi tartibda** tuziladi."],
+ k:[],g:"15-modda tushib qolgan, shuning uchun III boʻlim 14-moddadan keyin 16-modda bilan boshlanadi.",m:"Saylov uchastkasi = referendum uchastkasi; maxsus uchastkalar ham bor."},
+{n:"17",c:4,t:"Referendum oʻtkazuvchi komissiyalar",
+ p:["Referendumni **3 turdagi** komissiya oʻtkazadi: **(1)** ==Markaziy saylov komissiyasi==; **(2)** ==hududiy komissiyalar== — viloyatlar va Toshkent shahar hududiy saylov komissiyalari; **(3)** ==referendum oʻtkazuvchi uchastka komissiyalari==.","Qoraqalpogʻiston hududida hududiy komissiyalar vakolatlarini ==Qoraqalpogʻiston Respublikasi MSK== amalga oshiradi.","Referendum bilan bir vaqtda Prezident saylovi, Qonunchilik palatasi, Qoraqalpogʻiston Joʻqorgʻi Kengesi, viloyat, tuman va shahar hokimiyat vakillik organlariga saylov oʻtkazilsa, referendumni oʻtkazish tegishli **saylov komissiyalari zimmasiga yuklanishi mumkin**."],
+ k:["3 turdagi komissiya"],m:"MSK → hududiy → uchastka; Qoraqalpogʻistonda hududiy vazifani oʻz MSK i bajaradi."},
+{n:"18",c:4,t:"Markaziy saylov komissiyasining vakolatlari",
+ p:["Qonunda **19 ta** vakolat sanalgan (bandlar raqamlanmagan; soni — hisob). Asosiylari:","Hududiy va uchastka komissiyalari tizimiga **boshchilik** qiladi, Qonun ijrosi ustidan nazorat, yagona qoʻllanilishini taʼminlaydi.","Uslubiy taʼminot: qarorlar, yoʻriqnomalar, nizomlar, tushuntirishlar.","Chet eldagi uchastkalarni hududga biriktiradi.","Qarorlari Qonunga zid boʻlsa, hududiy va uchastka komissiyalari qarorlarini **mustaqil yoki Bosh prokuror taqdimnomasiga binoan bekor qiladi**.","Chet davlatlar va xalqaro tashkilotlar kuzatuvchilariga **mandat** beradi.","**Smeta** ishlab chiqadi va tasdiqlaydi, mablagʻlarni taqsimlaydi.","Byulleten, roʻyxat, imzo varaqasi, bayonnoma shakllari, qutilar va muhrlar namunalarini belgilaydi.","Referendum **natijalarini aniqlaydi** va yakunlarini eʼlon qiladi.","Qonun buzilganligi materiallarini sudga yoki huquqni muhofaza qiluvchi organlarga topshiradi.","Hujjatlarning idoraviy arxivlarga topshirilishini taʼminlaydi."],
+ k:["19 ta vakolat (hisob)"],
+ w:"Toʻliq roʻyxat uchun «Vakolatlar» boʻlimiga qarang (19 ta band).",
+ m:"MSK: boshchilik, qoida, mandat (chet), smeta, shakllar, natija, bekor qilish."},
+{n:"19",c:4,t:"Hududiy komissiyalarni tuzish",
+ p:["Hududiy komissiyalarni Saylov kodeksida belgilangan tartibda ==Markaziy saylov komissiyasi== tuzadi."],k:[],m:"Hududiyni tuzadi — MSK."},
+{n:"20",c:4,t:"Hududiy komissiyaning vakolatlari",
+ p:["Qonunda **12 ta** vakolat sanalgan (soni — hisob). Asosiylari:","Hududda Qonun ijrosini nazorat qiladi.","**Uchastkalarni tuzadi**, hudud boʻyicha tartib raqamini belgilaydi, manzili bilan roʻyxatini eʼlon qiladi.","**Uchastka komissiyalarini tuzadi**, tarkibi va manzilini eʼlon qiladi, faoliyatini muvofiqlashtiradi.","Mablagʻlarni uchastkalar oʻrtasida taqsimlaydi; binolar, transport, aloqa bilan taʼminlanishini nazorat qiladi.","Uchastka komissiyalarini **byulletenlar bilan taʼminlaydi**.","Hudud boʻyicha **ovoz berish yakunlarini aniqlaydi** va MSKga taqdim etadi.","Murojaatlarni koʻrib chiqadi; buzilish materiallarini sud yoki huquqni muhofaza organlariga topshiradi."],
+ k:["12 ta vakolat (hisob)"],m:"Hududiy: uchastka tuzadi, komissiya tuzadi, byulleten beradi, hudud yakunini aniqlaydi."},
+{n:"21",c:4,t:"Uchastka komissiyasini tuzish",
+ p:["Referendum tayinlash haqidagi qaror eʼlon qilinganidan keyin ==hududiy komissiya== tomonidan **25 kundan kechikmay** tuziladi.","Tarkib: **5–19 nafar** aʼzo, shu jumladan rais, rais oʻrinbosari va kotib. Zarur boʻlsa soni koʻpaytirilishi yoki kamaytirilishi mumkin.","Chet eldagi vakolatxona huzuridagi komissiyada rais vazifasini vakolatxona **rahbari** bajaradi.","Nomzodlarni fuqarolarning oʻzini oʻzi boshqarish organlari, jamoat birlashmalari, korxona, muassasa va tashkilotlar taklif qiladi; nomzodlar xalq deputatlari tuman, shahar Kengashlari majlisida muhokama qilinadi va hududiy komissiyaga **tasdiqlash uchun tavsiya etiladi**."],
+ k:["25 kundan kechikmay","5–19 nafar"],m:"Qaror eʼlonidan ≤25 kun; 5–19 aʼzo; nomzodlarni Kengash muhokama qiladi."},
+{n:"22",c:4,t:"Uchastka komissiyasining vakolatlari",
+ p:["Qonun matnida bandlar raqamlangan: **1, 2, 4, 5, 6, 7, 8, 9** (3-band raqami yoʻq).","**1)** uchastkada ishtirok etish huquqiga ega fuqarolar roʻyxatini tuzadi.","**2)** fuqarolarni roʻyxat bilan tanishtiradi, xato va noaniqliklar haqidagi arizalarni koʻrib chiqadi, oʻzgartirish kiritish masalasini hal etadi.","**4)** aholini ovoz berish kuni va joyi haqida xabardor qiladi.","**5)** ovoz berish xonalari, kabinalari, qutilari va boshqa ashyolar tayyorlanishini taʼminlaydi.","**6)** uchastkada ovoz berishni tashkil etadi.","**7)** berilgan ovozlarni hisoblab chiqadi.","**8)** ovoz berishga tayyorgarlik va oʻtkazish boʻyicha ariza va shikoyatlarni koʻrib chiqadi, qarorlar qabul qiladi.","**9)** Qonun va boshqa hujjatlarga muvofiq oʻzga vakolatlarni amalga oshiradi."],
+ k:["8 ta band"],g:"Raqamlashda 3-band yoʻq: 1, 2, 4, 5, 6, 7, 8, 9.",m:"Roʻyxat – tanishtirish – xabar – tayyorlash – tashkil – sanash – shikoyat – boshqa."},
+{n:"23",c:4,t:"Uchastka komissiyalariga aʼzolik",
+ p:["Aʼzo boʻlishi mumkin: **21 yoshga** toʻlgan, oʻrta yoki oliy maʼlumotli, qoida tariqasida saylov va referendumlarni oʻtkazish tajribasiga ega, aholi orasida obroʻ-eʼtiborli fuqarolar."],
+ xh:"Aʼzo boʻla olmaydi",
+ x:["Siyosiy partiyalarning aʼzolari.","Deputatlar va senatorlar.","Viloyat, tuman va shahar hokimlari hamda ularning oʻrinbosarlari.","Boshqa saylov komissiyalarining aʼzolari.","Prokuratura organlari va sudlarning mansabdor shaxslari.","Fuqarolar tashabbuskor guruhi tarkibiga kiruvchi shaxslar.","Ogʻir yoki oʻta ogʻir jinoyat uchun sudlanganlik holati tugallanmagan yoki olib tashlanmagan fuqarolar."],
+ p2:["Aʼzolarning **yarmidan koʻpi** bir tashkilotda ishlaydigan boʻlsa, ular tarkibga tavsiya etilmaydi (istisno: chet eldagi vakolatxonalar, harbiy qismlar, sanatoriy, dam olish uylari, kasalxona va boshqa statsionar muassasalar, qamoq va ozodlikdan mahrum etish joylari).","Aʼzo shaxsan bergan arizasiga koʻra yoki vakolatidan mahrum etilsa, vazifasidan ozod qilinadi.","Vakolatdan mahrum etish huquqi — komissiyani tuzgan ==hududiy komissiyada==; Qonunni buzgan yoki vazifalarini muntazam eʼtiborsiz qoldirgan aʼzo mahrum etiladi.","Zarurat boʻlsa yangi aʼzo tasdiqlanadi.","Bir shaxs **faqat bitta** komissiyaga aʼzo boʻlishi mumkin."],
+ k:["21 yosh","yarmidan koʻpi"],w:"Yosh: ovoz berish — 18, komissiya aʼzoligi — 21.",m:"21 yosh + oʻrta/oliy ma’lumot; partiya, deputat, hokim, prokuror/sud — mumkin emas; 1 shaxs = 1 komissiya."},
+{n:"24",c:4,t:"Komissiyalar ishini tashkil etish va vakolat muddati",
+ p:["Majlis **vakolatli**: shu kungi komissiya tarkibining **kamida 2/3 qismi** ishtirok etsa.","Qaror **ochiq ovoz** bilan, komissiya **umumiy tarkibining koʻpchilik ovozi** bilan qabul qilinadi.","Rozi boʻlmagan aʼzo alohida fikrini bayon etadi — **yozma shaklda** bayonga ilova qilinadi.","Ovozlar teng boʻlsa, **raislik qiluvchining ovozi** hal qiluvchi.","Qaror quyi komissiyalar, barcha davlat organlari, jamoat birlashmalari va rahbarlar uchun majburiy.","Uchastka komissiyasi aʼzolari ishlab chiqarish yoki xizmat vazifalaridan ozod qilinishi mumkin; **oʻrtacha oylik ish haqi** saqlanadi.","Aʼzolarga transport, ovqatlanish va boshqa xarajatlar uchun **kompensatsiya** toʻlanadi.","Davlat organlari yordam berishi, maʼlumot taqdim etishi shart; binolar va jihozlar **bepul** beriladi.","Komissiya murojaat qilsa, organlar masalani **koʻpi bilan 3 kun** ichida koʻrib chiqib javob berishi shart.","Uchastka komissiyalari natijalar eʼlon qilinganidan keyin **faoliyatini tugatadi**."],
+ k:["2/3 (majlis)","koʻpchilik (qaror)","3 kun"],
+ w:"Kvorum — «shu kungi tarkibning 2/3»; qaror — «umumiy tarkibning koʻpchilik ovozi». Ikki xil asos!",
+ m:"Majlis: shu kungi tarkib 2/3; qaror: umumiy tarkib koʻpchiligi; teng boʻlsa — rais ovozi."},
+{n:"25",c:4,t:"Komissiya qarorlari ustidan shikoyatlarni koʻrib chiqish",
+ p:["Fuqarolar va kuzatuvchilar komissiya qarori ustidan qaror qabul qilinganidan keyin **5 kun ichida** sudga shikoyat qiladi.","==MSK== qarorlari ustidan **5 kun ichida** ==Oliy sudga== shikoyat qilinadi.","Shikoyat kelib tushganidan keyin **3 kun ichida** koʻriladi; referendumga **6 kundan kam** qolgan boʻlsa — **darhol**.","Shikoyat bergan shaxslar koʻrib chiqishda bevosita ishtirok etish huquqiga ega."],
+ k:["5 kun","3 kun","6 kundan kam — darhol"],m:"Shikoyat 5 kun (MSK — Oliy sud); koʻrish 3 kun; <6 kun qolsa — darhol."},
+{n:"25¹",c:4,t:"Murojaatlarni koʻrib chiqish tartibi",
+ p:["Hududiy va uchastka komissiyalari jismoniy va yuridik shaxslarning murojaatlarini koʻrib chiqadi, tekshiruv oʻtkazadi va **3 kunlik** muddatda **yozma javob** beradi.","Referendumga **6 kundan kam** qolganida yoki **ovoz berish kuni** kelgan murojaatlar **darhol** koʻrib chiqiladi.","Komissiya harakatlari va qarorlari ustidan shikoyatlar bu tartibga kirmaydi.","Murojaatlar **qaydlov daftarida** roʻyxatga olinadi.","Rais murojaatni koʻrish uchun komissiyani chaqiradi; majlisga manfaatdor shaxslar taklif etilishi mumkin.","Vakolatiga kirmaydigan murojaat **3 kunlik** muddatda tegishli organlarga yuboriladi, murojaat qilgan shaxs xabardor qilinadi.","Aʼzolar natija va qaror haqida murojaat qilgan shaxsni xabardor qilishi shart."],
+ k:["3 kun","6 kundan kam — darhol"],g:"Qoʻshimcha modda (25¹); qaysi qonun bilan kiritilgani matnda koʻrsatilmagan.",m:"Murojaat: 3 kun yozma javob; <6 kun qolsa yoki ovoz kuni — darhol; daftarda roʻyxat."},
+{n:"26",c:5,t:"Ovoz beruvchi fuqarolarning roʻyxatlarini tuzish",
+ p:["Roʻyxatga ishtirok etish huquqiga ega, uchastka hududida **doimiy yoki vaqtincha** istiqomat qiluvchi fuqarolar kiritiladi.","Roʻyxatga: **FIO, tugʻilgan sana, turar joy manzili**.","Fuqaro **faqat bitta** roʻyxatga kiritiladi.","Roʻyxatlar Oʻzbekiston saylovchilarining **yagona elektron roʻyxati** asosida tuziladi.","Harbiy qismlarda — komandirlar maʼlumotlari asosida (harbiy xizmatchilar, oila aʼzolari va boshqa fuqarolar, agar qism joylashgan yerda yashasa). Qismdan tashqarida yashovchi harbiy xizmatchilar — turar joyi boʻyicha umumiy asosda.","Vakolatxonalar, sanatoriy, kasalxona, qamoq uchastkalarida — muassasa rahbarlari taqdim etgan maʼlumotlar asosida."],
+ k:["1 roʻyxat"],m:"Yagona elektron roʻyxat; FIO + tugʻilgan sana + manzil; bitta roʻyxat."},
+{n:"26¹",c:5,t:"Chet davlatlarda turgan fuqarolarni roʻyxatga kiritish",
+ p:["Fuqaro vakolatxona huzuridagi uchastka komissiyasiga referendumdan **15 kun oldin** yozma yoki Tashqi ishlar vazirligi rasmiy veb-sayti orqali **elektron** murojaat qiladi.","Komissiya shaxsiy maʼlumotlarni **3 kun ichida** tekshiradi va masalani hal qiladi.","Komissiya roʻyxatga kiritilganlar haqidagi maʼlumotni **darhol** ==Tashqi ishlar vazirligiga== beradi.","TIV uni **darhol** ==Vazirlar Mahkamasi huzuridagi Davlat personallashtirish markaziga== tuzatish kiritish uchun taqdim etadi."],
+ k:["15 kun oldin","3 kun"],g:"Qoʻshimcha modda (26¹).",m:"Chet elda: 15 kun oldin murojaat → 3 kun tekshiruv → TIV → Davlat personallashtirish markazi."},
+{n:"27",c:5,t:"Roʻyxatlar bilan tanishtirish",
+ p:["Roʻyxatlar ovoz berishga **10 kun** qolganda hamma tanishishi uchun taqdim qilinadi.","Vakolatxonalar, sanatoriy, dam olish uylari, kasalxona, olis yerlar, qamoq uchastkalarida — **7 kun** qolganida.","Tanishish: uchastka binosida va MSK rasmiy veb-sayti orqali; chet eldagilar uchun TIV va vakolatxonalar saytlari orqali ham.","Roʻyxatga oʻzgartirish kiritish referendumga **5 kun** qolganida **toʻxtatiladi**."],
+ k:["10 kun","7 kun (maxsus)","5 kun — oʻzgartirish toʻxtaydi"],w:"10 / 7 / 5 — uchtasini adashtirmang: 10 — tanishtirish, 7 — maxsus uchastkalarda, 5 — oʻzgartirish toʻxtaydi.",m:"10 (umumiy) – 7 (maxsus) – 5 (oʻzgartirish stop)."},
+{n:"28",c:5,t:"Roʻyxatlar xususida bahslashuv",
+ p:["Har bir fuqaro roʻyxatdagi xato yoki noaniqlik haqida uchastka komissiyasiga **arz** qilishi mumkin.","Komissiya **24 soat ichida** tekshirishi va xatoni tuzatishi yoki rad etish asoslari koʻrsatilgan **maʼlumotnoma** berishi shart.","Komissiya xatti-harakati va qarori ustidan sudga shikoyat qilinishi mumkin."],
+ k:["24 soat"],m:"Xato haqida ariza — 24 soatda tuzatish yoki maʼlumotnoma."},
+{n:"29",c:5,t:"Referendumda ovoz berish byulleteni",
+ p:["Byulletenda masala matni aniq beriladi; variantlar «ha» yoki «yoʻq», yoxud «rozi» yoki «qarshi».","Bir nechta masala — **bitta byulletenda**, ketma-ket raqamlanadi, **gorizontal chiziqlar** bilan ajratiladi. Qonun loyihasi moddasining muqobil matnlari ham shunday.","Byulletenda toʻldirish tartibi haqida tushuntirish boʻladi.","Davlat tilida, shuningdek hududiy komissiya qaroriga binoan hudud aholisining koʻpchiligi soʻzlashadigan tillarda chop etiladi.","Brayl alifbosi asosida toʻldirish uchun **trafaretlar** tayyorlanishi mumkin."],
+ k:[],m:"Ha/yoʻq yoki rozi/qarshi; bir byulletenda ketma-ket raqam, gorizontal chiziq."},
+{n:"30",c:5,t:"Ovoz berish byulletenlarini yetkazib berish",
+ p:["Uchastka komissiyalari byulletenlarni referendum kuniga (shu jumladan muddatidan oldin ovoz berish kuniga) **kamida 3 kun** qolganida hududiy komissiyalardan oladi. Berilgani va olingani rais yoki oʻrinbosari yoxud kotib imzosi bilan tasdiqlanadi.","Olinadigan byulletenlar soni uchastka roʻyxatidagi fuqarolar sonining **yarim foizidan** koʻp boʻlishi mumkin emas (matndagi ibora shunday).","Byulletenning **oʻng yuqori burchagiga** komissiyaning **2 aʼzosi** imzo qoʻyadi, imzolar **muhr** bilan tasdiqlanadi. Tasdiqlanmagan byulletenlar sanashda hisobga olinmaydi.","Chet eldagi uchastkalar uchun MSK TIV maʼlumotlari asosida byulletenlar tayyorlanishi va yetkazilishini taʼminlaydi."],
+ k:["kamida 3 kun","yarim foiz","2 aʼzo imzosi"],
+ g:"«Roʻyxatdagilar sonining yarim foizidan koʻp boʻlishi mumkin emas» iborasi matnda aynan shunday. Mazmuni noaniq koʻrinadi — rasmiy matn bilan solishtiring.",
+ m:"Byulleten: ≥3 kun oldin; 2 aʼzo imzosi + muhr; imzosizi hisobga olinmaydi."},
+{n:"31",c:6,t:"Ovoz berish binosi",
+ p:["Maxsus ajratilgan binolarda; yashirin ovoz berish uchun yetarli **kabinalar yoki xonalar**, byulletenlar beriladigan joy va **qutilar** boʻlishi kerak.","Qutilar shunday joylashtiriladi: ovoz beruvchi albatta **kabinadan oʻtib** keladi.","Binoda yoki uning oldida uchastka komissiyasi **stend** jihozlaydi: byulleten namunasi va toʻldirish tartibi; qonun loyihasi qoʻyilgan boʻlsa — loyiha matni; amaldagi qonun bekor qilinishi yoki oʻzgartirilishi nazarda tutilsa — shu amaldagi qonun matni.","Binoni ==tuman, shahar hokimligi== taʼminlaydi.","Binoni jihozlash va tartibni saqlash — ==uchastka komissiyasi== zimmasida.","Binoda boshqa **siyosiy tadbirlar** oʻtkazilishi mumkin emas."],
+ k:[],m:"Kabina oldida quti; stend; bino — hokimlik; tartib — komissiya."},
+{n:"32",c:6,t:"Ovoz berish vaqti va joyi",
+ p:["Ovoz berish referendum kuni **8.00 dan 20.00 gacha**.","Vaqt va joy haqida uchastka komissiyasi kamida **10 kun** qolganda xabardor qiladi.","Chet eldagi vakolatxona uchastkalarida — mahalliy vaqt bilan **8.00–20.00**.","Vakolatxona, harbiy qism, sanatoriy, dam olish uyi, kasalxona va boshqa statsionar muassasa, olis yerlar, qamoq uchastkalarida: roʻyxatdagi **barcha fuqaro ovoz bergan** boʻlsa, komissiya ovoz berish tugaganini istalgan vaqtda eʼlon qilishi mumkin.","Oʻzbekiston hududidagi uchastkalarda qutilarni **20.00 dan oldin** ochish va ovozlarni sanash mumkin emas."],
+ k:["8.00–20.00","kamida 10 kun"],w:"Hisob: 8.00–20.00 = 12 soat.",m:"8–20; 10 kun oldin xabar; barcha ovoz bergan boʻlsa (maxsus joylar) — erta tugash; qutini 20.00 gacha ochish yoʻq."},
+{n:"33",c:6,t:"Ovoz berishning boshlanishi",
+ p:["Ovoz berish binosi uchastka komissiyasi aʼzolarining **kamida 2/3 qismi hozir boʻlgandagina** ochiladi.","Rais aʼzolar hozirligida qutini **muhrlaydi**, byulletenlar va roʻyxatlarni aʼzolar oʻrtasida taqsimlaydi va ovoz berish boshlanganini eʼlon qiladi.","Byulletenlarning umumiy soni **alohida hujjat** bilan rasmiylashtiriladi."],
+ k:["2/3 hozir"],w:"24-moddadagi 2/3 — majlis kvorumi; 33-moddadagi 2/3 — binoni ochish sharti.",m:"Bino 2/3 hozir boʻlganda ochiladi; rais qutini muhrlaydi."},
+{n:"34",c:6,t:"Ovoz berishda ishtirok etuvchi fuqaroning shaxsini aniqlash",
+ p:["Fuqaro aʼzoga **shaxsini tasdiqlovchi hujjatni** koʻrsatadi va **roʻyxatga imzo** qoʻyadi, keyin byulleten beriladi.","Biror sababga koʻra roʻyxatga kirmay qolganlar shaxsni va turar joyni tasdiqlovchi hujjatga asosan **roʻyxat ilovasiga** kiritiladi."],
+ k:[],m:"Hujjat → imzo → byulleten; roʻyxatda yoʻq boʻlsa — ilovaga."},
+{n:"35",c:6,t:"Ovoz berish tartibi",
+ p:["Byulleten **yashirin kabinada yoki xonada** toʻldiriladi; ovoz beruvchidan boshqa shaxslar hozir boʻlishi taqiqlanadi.","Mustaqil toʻldira olmagan fuqaro oʻz xohishiga koʻra **boshqa shaxsni** taklif qilishi mumkin; komissiya aʼzolari, kuzatuvchilar va OAV vakillari bundan mustasno.","Belgi variant roʻparasidagi, **oʻng tomondagi boʻsh kvadratga** qoʻyiladi: «+», «✓» (tasdiq belgisi) yoki «x».","Toʻldirilgan byulletenni fuqaro qutiga tashlaydi; qutilar aʼzolar va kuzatuvchilarga koʻrinib turishi kerak.","Buzib qoʻyilgan byulleten iltimosga koʻra yangisiga almashtiriladi; buzilganlar **hisobga olinadi, bekor qilinadi va alohida saqlanadi**.","Boraolmaganlar uchun ovoz berish turgan joyida tashkil etiladi: **kamida 2 nafar** aʼzo **koʻchma quti** bilan boradi; kuzatuvchilar va OAV vakillari hozir boʻlishi mumkin.","Aʼzo, OAV vakili yoki kuzatuvchi ovoz berish sirini oshkor qilsa yoki irodaga taʼsir qilishga urinsa: aʼzo komissiya ishidan **chetlashtiriladi**, OAV vakili va kuzatuvchi binodan **darhol chiqarib yuboriladi** (qarorni uchastka komissiyasi qabul qiladi)."],
+ k:["kamida 2 aʼzo (koʻchma quti)","+ / ✓ / x"],m:"Yashirin kabina; belgi: + ✓ x; koʻchma quti — kamida 2 aʼzo; sirni buzsa — chetlatiladi."},
+{n:"35¹",c:6,t:"Muddatidan oldin ovoz berish",
+ p:["Referendum kuni yashash joyida boʻlish imkoniyati yoʻq ovoz beruvchi huquqli.","Boshlanadi — referendumga **10 kun** qolganida; tugaydi — **3 kun** qolganida. Vaqtni ==MSK== belgilaydi va OAV orqali eʼlon qiladi.","Sabablar (taʼtil, xizmat safari, xorijga chiqish va hokazo) koʻrsatilgan **ariza** asosida byulleten uchastka komissiyasidan olinadi.","Byulleten olganlik haqida roʻyxatga **kamida 2 nafar** aʼzo hozirligida imzo qoʻyiladi.","Byulleten maxsus jihozlangan yashirin kabinada toʻldiriladi.","Toʻldirilgan byulleten **yopiq konvertda** qoldiriladi; konvert uchastka komissiyasining **seyfida** saqlanadi; yelimlangan joyga **2 aʼzo imzosi** qoʻyilib, **muhr** bilan tasdiqlanadi."],
+ k:["10 kun qolganda boshlanadi","3 kun qolganda tugaydi","2 aʼzo"],
+ w:"Hisob (matnda yozilmagan): boshlanish va tugash orasidagi farq 7 kun; chegara kunlari kiritilsa — 8 kun. Tekshirib oling.",
+ g:"Qoʻshimcha modda (35¹).",m:"Muddatidan oldin: 10 → 3 kun; ariza; 2 aʼzo; konvert — seyf."},
+{n:"35²",c:6,t:"Fuqaroning chet davlatda turgan joyida ovoz berishi",
+ p:["Xalqaro shartnomalarga va chet davlatlarning vakolatli organlari bilan kelishuvlarga muvofiq, **aholi zich joylashgan hududlarda** muddatidan oldin ovoz berish fuqaroning **turgan joyida** oʻtkazilishi mumkin.","Vaqt va joy haqida qarorni vakolatxona huzuridagi uchastka komissiyasi qabul qiladi va OAV orqali xabardor qiladi.","Ovoz berish komissiyaning **kamida 2 nafar** aʼzosi hozirligida oʻtadi.","Tugagach, aʼzolar koʻchma qutini ochadi, byulletenlarni **sanamasdan** maxsus qopga joylaydi, qopni **plombalaydi** va **dalolatnoma** tuzadi.","Qop plombalangan holda dalolatnoma bilan **referendum uchastkasiga** olib boriladi va referendum kuni **sanash boshlanguniga qadar** saqlanadi."],
+ k:["kamida 2 aʼzo"],g:"Qoʻshimcha modda (35²).",m:"Chet elda turgan joyda: koʻchma quti → sanamasdan qop → plomba → dalolatnoma → sanashgacha saqlanadi."},
+{n:"36",c:6,t:"Referendum uchastkasida ovozlarni sanab chiqish",
+ p:["Ovoz berish tugagach, **foydalanilmagan** byulletenlar qutilarni ochishdan oldin sanab chiqiladi va **bekor qilinadi**.","Qutilar rais ovoz berish tugadi deb eʼlon qilganidan keyin ochiladi; tugaguncha ochish taqiqlanadi. Tartib: **avval koʻchma, soʻngra statsionar** qutilar.","Ovozlarni bevosita komissiya aʼzolari sanaydi.","Byulleten haqiqiyligiga shubha boʻlsa — **ovozga qoʻyiladi**. Haqiqiy emas deb topilsa, orqa tomonda sabablari yoziladi; yozuvni **kamida 3 aʼzo** imzolaydi.","Komissiya avval umumiy sonni (roʻyxatdagilar) va byulleten olganlar sonini aniqlaydi, keyin qutidagi byulletenlarga asosan **4 ta** koʻrsatkichni: ishtirok etganlar, yoqlab, qarshi, haqiqiy emas.","Shikoyatlar koʻrib chiqilgach, majlisda yakunlar haqida qaror qabul qilinadi.","**Bayonnoma** imzolanadi (rais, oʻrinbosar, kotib, boshqa aʼzolar), oʻqib eshittiriladi; koʻchirma nusxa binoga **kamida 48 soat** osib qoʻyiladi.","Kuzatuvchilar tasdiqlangan koʻchirma nusxani olishga haqli.","Koʻchirma nusxa axborot-kommunikatsiya texnologiyalari orqali hududiy komissiyaga **darhol** yuboriladi; asl nusxani rais yoki oʻrinbosari **ichki ishlar organlari xodimlari kuzatuvida** topshiradi."],
+ k:["kamida 3 aʼzo imzosi","4 ta koʻrsatkich","48 soat"],m:"Avval ishlatilmaganlarni bekor qil; quti: koʻchma → statsionar; bayonnoma 48 soat osiladi."},
+{n:"37",c:6,t:"Hudud boʻyicha ovoz berish yakunlarini aniqlash",
+ p:["Uchastka bayonnomalari asosida hududiy komissiya Qoraqalpogʻiston, viloyatlar va Toshkent shahri boʻyicha **6 ta** koʻrsatkichni aniqlaydi: roʻyxatdagilar umumiy soni; byulleten olganlar; ishtirok etganlar; yoqlab; qarshi; haqiqiy emas.","Nomuvofiqlik topilsa, hududiy komissiya majlisida uchastka komissiyasiga bartaraf etishni **taklif qilishga** haqli.","Natijalar majlisda aniqlanib, bayonnomaga kiritiladi, imzolanadi va MSKga taqdim etiladi.","Bayonnoma koʻchirma nusxasi hududiy komissiya binosiga **kamida 48 soat** osib qoʻyiladi."],
+ k:["6 ta koʻrsatkich","48 soat"],m:"Hududiy: 6 koʻrsatkich; nomuvofiqlik — taklif; bayonnoma 48 soat; MSKga."},
+{n:"38",c:6,t:"Referendum natijalarini aniqlash",
+ p:["MSK hududiy bayonnomalar asosida **6 ta** koʻrsatkichni aniqlaydi (roʻyxatdagilar, byulleten olganlar, ishtirokchilar, yoqlab, qarshi, haqiqiy emas).","Ovoz berishda ishtirok etganlarning **yarmidan koʻprogʻi** yoqlab ovoz bergan boʻlsa, qaror **qabul qilingan** deb topiladi.","Roʻyxatdagi fuqarolarning **yarmidan kami** ishtirok etgan boʻlsa, MSK referendumni **oʻtmagan** deb topadi.","Natijaga taʼsir qilgan qoidabuzarlik tufayli yakunlar umuman yoki ayrim hudud/uchastkalar boʻyicha **haqiqiy emas** deb topilishi mumkin. Qarorni MSK qabul qiladi; ustidan yakunlar eʼlon qilingan kundan **5 kun ichida** Oliy sudga shikoyat qilinadi.","Ayrim hududlar yoki uchastkalar natijasi haqiqiy emas deb topilsa, agar ularsiz ham referendum haqiqiy deb topilishi mumkin boʻlsa, ular umumiy natijadan **chiqarib tashlanadi**.","MSK majlisida yakunlar chiqariladi, bayonnoma imzolanadi; yakunlar boʻyicha MSK qaror qabul qiladi."],
+ k:["yarmidan koʻprogʻi (yoqlaganlar)","yarmidan kami (ishtirok) — oʻtmagan","5 kun"],
+ w:"Ikki xil asos: qabul — ISHTIROK ETGANLARNING yarmidan koʻprogʻi yoqlasa; oʻtmagan — ROʻYXATDAGILARNING yarmidan kami ishtirok etsa. Hisob: ishtirok roʻyxatning aynan yarmi boʻlsa, «yarmidan kami» sharti bajarilmaydi.",
+ m:"Qabul: ishtirokchilarning >1/2 yoqlasa. Oʻtmagan: roʻyxatning <1/2 qatnashsa."},
+{n:"39",c:7,t:"Referendum yakunlarini eʼlon qilish",
+ p:["MSK yakunlar boʻyicha qarorni referendum oʻtkazilgandan keyin **koʻpi bilan 10 kun ichida** MSK rasmiy veb-saytida va rasmiy manbalarda eʼlon qiladi.","Qonun qabul qilingan boʻlsa, uning matni yakunlar haqidagi qaror bilan birga eʼlon qilinadi."],
+ k:["koʻpi bilan 10 kun"],m:"Eʼlon: ≤10 kun; qonun matni birga."},
+{n:"40",c:7,t:"Referendumda qabul qilingan qarorlarning kuchga kirishi",
+ p:["Boshqacha qoida kelib chiqmasa, qaror yoki qonun MSK yakunlarni **rasmiy eʼlon qilgan kundan** kuchga kiradi.","Yakunlar rasmiy eʼlon qilingan **kunning oʻzida** qaror (qonun shaklida ham) ijrosini tashkil etish uchun **Oliy Majlis palatalariga** va **Prezidentga** yuboriladi."],
+ k:["eʼlon kunidan"],m:"Kuchga kirish — eʼlon kunidan; shu kuni palatalarga va Prezidentga yuboriladi."},
+{n:"41",c:7,t:"Referendumda qabul qilingan qarorlarning majburiyligi",
+ p:["Qaror butun hududda **majburiy**; davlat organlari hujjatlari bilan tasdiq talab qilmaydi.","Qonunlar va boshqa normativ hujjatlar referendum qaroriga **muvofiqlashtirilishi** lozim.","Konstitutsiya normalariga oʻzgartirish talab etilsa, bu normalar referendum qaroriga muvofiqlashtiriladi.","Normativ-huquqiy hujjat qabul qilish zarur boʻlsa, davlat organi qaror kuchga kirgan kundan **10 kun ichida** hujjatlar roʻyxatini va tayyorlash muddatini oʻz vakolati doirasida belgilashi shart."],
+ k:["10 kun"],m:"Majburiy; hujjatlar muvofiqlashtiriladi; 10 kunda roʻyxat va muddat."},
+{n:"42",c:8,t:"Referendumni moliyalashtirish",
+ p:["Xarajatlar shu maqsadga ajratilgan **Davlat budjeti** mablagʻlari hisobidan qoplanadi.","Jamoat birlashmalari, korxonalar, muassasalar, tashkilotlar va fuqarolar oʻz mablagʻlarini **ixtiyoriy** berishi mumkin; mablagʻlarni ==MSK== qabul qilib oladi."],
+ k:[],m:"Davlat budjeti + ixtiyoriy mablagʻ (MSK qabul qiladi)."},
+{n:"43",c:8,t:"Qonunni buzganlik uchun javobgarlik",
+ p:["Quyidagilar belgilangan tartibda javobgar boʻladi:","fuqarolarning ishtirok etish yoki tashviqot huquqiga **zoʻravonlik, aldash, tahdid** yoki boshqa yoʻl bilan qarshilik qilganlar;","**soxta hujjat** tuzgan, ovozlarni **atayin notoʻgʻri sanagan**, **yashirin ovoz berishni buzgan** yoki Qonun boshqacha buzilishiga yoʻl qoʻyganlar: mansabdor shaxslar, komissiya aʼzolari, tashabbuskor guruh aʼzolari."],
+ k:[],m:"Javobgar: zoʻravon/aldovchi; soxta hujjat; notoʻgʻri sanash; yashirin ovozni buzish."}
+];
+
+const NUMS=[
+ ["son","Ovoz berish huquqi yoshi","18 yosh (kunga qadar yoki kunida)","6"],
+ ["son","Komissiya aʼzosi boʻlish yoshi","21 yosh","23"],
+ ["son","Har bir fuqaroning ovozi","1 ovoz","5"],
+ ["son","Referendum predmeti boʻlmaydigan masalalar","6 ta","2"],
+ ["son","Tashabbus uchun imzo","kamida 5 foiz","12"],
+ ["son","Tashabbuskor guruh","kamida 100 kishi","12"],
+ ["son","Guruhni roʻyxatga olish arizasiga ilovalar","4 ta","12"],
+ ["son","Kuzatuvchi huquqlari / taqiqlari","5 ta / 4 ta","9"],
+ ["son","Uchastka komissiyasi tarkibi","5–19 nafar","21"],
+ ["son","Byulletenga imzo qoʻyuvchi aʼzolar (oʻng yuqori burchak, muhr)","2 nafar","30"],
+ ["son","Byulletenlar soni chegarasi (matndagi ibora)","roʻyxatdagilar sonining yarim foizi","30"],
+ ["son","Koʻchma quti bilan boruvchi aʼzolar","kamida 2 nafar","35"],
+ ["son","Muddatidan oldin: byulleten olganda roʻyxatga imzo, konvert imzosi","kamida 2 nafar / 2 aʼzo","35¹"],
+ ["son","Chet eldagi turgan joyda ovoz berishda aʼzolar","kamida 2 nafar","35²"],
+ ["son","Byulleten haqiqiy emasligi yozuvini imzolovchilar","kamida 3 aʼzo","36"],
+ ["son","Hududiy komissiya va MSK aniqlaydigan koʻrsatkichlar","6 ta","37, 38"],
+ ["son","Uchastka komissiyasi aniqlaydigan ovoz koʻrsatkichlari","4 ta (ishtirok, yoqlab, qarshi, haqiqiy emas)","36"],
+ ["son","MSK vakolatlari soni","19 ta (hisob)","18","h"],
+ ["son","Hududiy komissiya vakolatlari soni","12 ta (hisob)","20","h"],
+ ["son","Uchastka komissiyasi vakolatlari (raqamlangan)","8 ta band: 1, 2, 4–9 (3 yoʻq)","22"],
+ ["muddat","Harbiy vaqt/favqulodda holat tugagach referendum oʻtkazilmaydi","3 oy","3"],
+ ["muddat","Natijalar eʼlonidan keyin shunday savolli referendum yoʻq","1 yil","3"],
+ ["muddat","Tashabbus rad etilgach qayta kiritish","1 yildan keyin","14"],
+ ["muddat","Kuzatuvchilar haqida maʼlum qilish","kechi bilan 10 kun qolganida","8"],
+ ["muddat","Kuzatuvchiga mandat berish","5 kun ichida","8"],
+ ["muddat","Yopiq uchastkalarga kuzatuvchi borishi haqida xabar","kamida 3 kun oldin","9"],
+ ["muddat","Tashviqot taqiqlangan kunlar","referendum kuni va 1 kun qolganda","10"],
+ ["muddat","MSK: guruhni roʻyxatga olish/rad etish","5 kun ichida","12"],
+ ["muddat","Roʻyxatdan oʻtganlik guvohnomasi","3 oy haqiqiy","12"],
+ ["muddat","MSK xulosa yuboradi (imzo varaqalari tushgandan)","10 kun ichida","12"],
+ ["muddat","Qonunchilik palatasi koʻrib chiqadi","2 hafta","14"],
+ ["muddat","Senat koʻrib chiqadi","2 hafta","14"],
+ ["muddat","Palata/Senat qarorini yuborish","3 kun ichida","14"],
+ ["muddat","Senat tayinlasa, qarorlarni eʼlon qilish","kechi bilan 3 kun","14"],
+ ["muddat","Ovoz berish sanasi (palatalar qarori eʼlonidan)","1,5 oydan 3 oygacha","14"],
+ ["muddat","Uchastka komissiyasini tuzish","25 kundan kechikmay","21"],
+ ["muddat","Organlar komissiya murojaatiga javobi","koʻpi bilan 3 kun","24"],
+ ["muddat","Komissiya qaroriga shikoyat (sudga / MSK — Oliy sudga)","5 kun ichida","25"],
+ ["muddat","Shikoyatni koʻrish","3 kun; <6 kun qolsa — darhol","25"],
+ ["muddat","Murojaatga yozma javob","3 kun; <6 kun qolsa yoki ovoz kuni — darhol","25¹"],
+ ["muddat","Chet elda roʻyxatga kiritish murojaati","referendumdan 15 kun oldin","26¹"],
+ ["muddat","Chet elda murojaatni tekshirish","3 kun ichida","26¹"],
+ ["muddat","Roʻyxat bilan tanishtirish (umumiy)","10 kun qolganda","27"],
+ ["muddat","Roʻyxat bilan tanishtirish (maxsus uchastkalar)","7 kun qolganda","27"],
+ ["muddat","Roʻyxatga oʻzgartirish toʻxtaydi","5 kun qolganida","27"],
+ ["muddat","Roʻyxat xatosi arizasini tekshirish","24 soat","28"],
+ ["muddat","Byulletenlarni olish","kamida 3 kun qolganida","30"],
+ ["muddat","Ovoz berish vaqti va joyi haqida xabar","kamida 10 kun qolganda","32"],
+ ["muddat","Muddatidan oldin ovoz berish boshlanadi","10 kun qolganida","35¹"],
+ ["muddat","Muddatidan oldin ovoz berish tugaydi","3 kun qolganida","35¹"],
+ ["muddat","Bayonnoma koʻchirma nusxasi osib qoʻyiladi","kamida 48 soat","36, 37"],
+ ["muddat","Yakunlarni haqiqiy emas deb topish ustidan shikoyat","5 kun ichida","38"],
+ ["muddat","Yakunlarni eʼlon qilish","koʻpi bilan 10 kun","39"],
+ ["muddat","Qaror ijrosi uchun normativ hujjatlar roʻyxati va muddatini belgilash","10 kun ichida","41"],
+ ["vaqt","Ovoz berish vaqti","8.00 dan 20.00 gacha","32"],
+ ["vaqt","Ovoz berish davomiyligi","12 soat (hisob)","32","h"],
+ ["vaqt","Qutilarni ochish mumkin emas","20.00 dan oldin (Oʻzbekiston hududida)","32"],
+ ["vaqt","Roʻyxat xatosi arizasi","24 soat","28"],
+ ["vaqt","Bayonnoma osib qoʻyiladi","kamida 48 soat","36, 37"],
+ ["ovoz","Komissiya majlisi vakolatli","shu kungi tarkibning kamida 2/3 qismi","24"],
+ ["ovoz","Komissiya qarori","umumiy tarkibning koʻpchilik ovozi","24"],
+ ["ovoz","Ovozlar teng boʻlsa","raislik qiluvchining ovozi hal qiladi","24"],
+ ["ovoz","Ovoz berish binosi ochiladi","aʼzolarning kamida 2/3 qismi hozir boʻlsa","33"],
+ ["ovoz","Qaror qabul qilingan","ishtirokchilarning yarmidan koʻprogʻi yoqlasa","38"],
+ ["ovoz","Referendum oʻtmagan","roʻyxatdagilarning yarmidan kami ishtirok etsa","38"]
+];
+
+const NUMCAT=[["all","Hammasi"],["son","Son va yosh"],["muddat","Muddat"],["vaqt","Soat va vaqt"],["ovoz","Kvorum va ovoz"]];
+
+const ORG={
+ msk:{n:"MSK (18-modda)",items:[
+  "Hududiy va uchastka komissiyalari tizimiga boshchilik qiladi; Qonun ijrosini nazorat qiladi, bir xil qoʻllanilishini taʼminlaydi.",
+  "Uslubiy taʼminot: qarorlar, yoʻriqnomalar, nizomlar, tushuntirishlar.",
+  "Saylovchilarning yagona elektron roʻyxatidan foydalanish faoliyatiga rahbarlik va muvofiqlashtirish.",
+  "Chet eldagi vakolatxonalar huzuridagi uchastkalarni hududga biriktirish.",
+  "Hududiy komissiyalar tarkibi va joylashgan yeri maʼlumotlarini eʼlon qiladi.",
+  "Hududiy va uchastka komissiyalari tarkibiga oʻzgartirish kiritish tartibini belgilaydi.",
+  "Qarorlari Qonunga zid boʻlsa, mustaqil yoki Bosh prokuror taqdimnomasiga binoan bekor qiladi.",
+  "Chet davlatlar va xalqaro tashkilotlar kuzatuvchilariga mandat beradi.",
+  "Smeta ishlab chiqadi va tasdiqlaydi; mablagʻlarni taqsimlaydi; binolar, transport, aloqa bilan taʼminlanishini nazorat qiladi.",
+  "Partiyalar, oʻzini oʻzi boshqarish organlari, tashabbuskor guruhlar, OAV, chet davlat va xalqaro kuzatuvchilar mandati namunasini belgilaydi.",
+  "Byulleten, roʻyxat, imzo varaqasi, bayonnoma shakllari; qutilar va muhrlar namunalari; saqlash tartibini belgilaydi.",
+  "Komissiyalar, partiyalar, vazirliklar, hokimiyat organlari, NNT vakillari maʼlumotlarini eshitadi.",
+  "Referendum natijalarini aniqlaydi va yakunlarini eʼlon qiladi.",
+  "Murojaatlarni koʻrib chiqadi, qaror qabul qiladi (komissiyalar harakatlari ustidan shikoyatlar mustasno).",
+  "Qonun buzilganligi materiallarini sudga yoki huquqni muhofaza qiluvchi organlarga topshiradi.",
+  "Xorijiy referendumlarni kuzatishda, jumladan xalqaro missiyalar tarkibida ishtirok etadi.",
+  "Xalqaro tashkilotlarni va chet davlatlarning saylov organlarini kuzatish uchun taklif etadi.",
+  "Hujjatlarning idoraviy arxivlarga topshirilishini taʼminlaydi.",
+  "Jamoatchilik va OAV bilan aloqalarni mustahkamlaydi va rivojlantiradi."
+ ]},
+ hud:{n:"Hududiy komissiya (20-modda)",items:[
+  "Hududda Qonun ijrosini nazorat qiladi.",
+  "Uchastkalarni tuzadi, hudud boʻyicha tartib raqamini belgilaydi, manzili bilan roʻyxatini eʼlon qiladi.",
+  "Uchastka komissiyalarini tuzadi, tarkibi va manzilini eʼlon qiladi.",
+  "Uchastka komissiyalari faoliyatini muvofiqlashtiradi.",
+  "Mablagʻlarni uchastkalar oʻrtasida taqsimlaydi; binolar, transport, aloqa bilan taʼminlanishini nazorat qiladi.",
+  "Masala mazmunini tushuntirish tadbirlarida OAVga koʻmaklashadi.",
+  "Hokimiyat vakillari, birlashmalar, korxona va tashkilotlar rahbarlari axborotini tinglaydi.",
+  "Roʻyxatlar tuzilishi va hamma tanishishini kuzatib boradi.",
+  "Uchastka komissiyalarini byulletenlar bilan taʼminlaydi.",
+  "Hudud boʻyicha yakunlarni aniqlaydi va MSKga taqdim etadi.",
+  "Murojaatlarni koʻrib chiqadi (komissiyalar harakatlari ustidan shikoyatlar mustasno).",
+  "Qonun buzilganligi materiallarini sudga yoki huquqni muhofaza organlariga topshiradi."
+ ]},
+ uch:{n:"Uchastka komissiyasi (22-modda)",items:[
+  "(1) Uchastka boʻyicha ishtirok etish huquqiga ega fuqarolar roʻyxatini tuzadi.",
+  "(2) Roʻyxat bilan tanishtiradi; xato va noaniqlik haqidagi arizalarni koʻrib chiqadi; oʻzgartirish masalasini hal etadi.",
+  "(4) Aholini ovoz berish kuni va joyi haqida xabardor qiladi. (3-band raqami matnda yoʻq.)",
+  "(5) Ovoz berish xonalari, kabinalari, qutilari va boshqa ashyolar tayyorlanishini taʼminlaydi.",
+  "(6) Uchastkada ovoz berishni tashkil etadi.",
+  "(7) Uchastkada berilgan ovozlarni hisoblab chiqadi.",
+  "(8) Ariza va shikoyatlarni koʻrib chiqadi, qarorlar qabul qiladi.",
+  "(9) Qonun va boshqa hujjatlarga muvofiq oʻzga vakolatlarni amalga oshiradi."
+ ]}
+};
+
+const PATH=[
+ {t:"Tashabbus",d:"Fuqarolar, Oliy Majlis palatalari yoki Prezident.",a:"11"},
+ {t:"Tashabbuskor guruh va MSK",d:"Kamida 100 kishilik guruh; MSKga ariza + 4 ta ilova; MSK 5 kun ichida qaror qiladi.",a:"12",b:[["ok","Roʻyxatga olinadi → guvohnoma (3 oy haqiqiy)"],["no","Rad etiladi → MSK asosli javob beradi"]]},
+ {t:"Imzo yigʻish",d:"Faqat guvohnomadan keyin; kamida 5 foiz; Qoraqalpogʻiston, viloyatlar va Toshkent shahri boʻyicha bir tekis va mutanosib. Imzo varaqalari hududlar boʻyicha alohida jildlarda MSKga topshiriladi.",a:"12"},
+ {t:"MSK xulosasi",d:"Varaqalar tushgandan 10 kun ichida Qonunchilik palatasiga xulosa; Prezident xabardor qilinadi.",a:"12",b:[["no","Qalbakilashtirish yoki buzilish aniqlansa: tashabbus haqiqiy emas"]]},
+ {t:"Qonunchilik palatasi (2 hafta)",d:"Qaror 3 kun ichida Senatga va tashabbuskorlarga yuboriladi.",a:"14",b:[["ok","Referendumni tayinlash"],["no","Tashabbusni rad etish (qayta kiritish — 1 yildan keyin)"],["mid","Qonun/qarorni referendumsiz qabul qilish"]]},
+ {t:"Senat (2 hafta)",d:"Qaror 3 kun ichida Qonunchilik palatasiga va tashabbuskorlarga yuboriladi.",a:"14",b:[["ok","Referendumni tayinlash"],["no","Tashabbusni rad etish"]]},
+ {t:"Qarorlarni eʼlon qilish va sana",d:"Senat tayinlasa, ikkala palata qarori kechi bilan 3 kun ichida eʼlon qilinadi; ovoz berish eʼlondan 1,5–3 oy ichida.",a:"14"},
+ {t:"Uchastka komissiyalari",d:"Hududiy komissiya qaror eʼlonidan 25 kundan kechikmay; 5–19 aʼzo.",a:"21"},
+ {t:"Roʻyxatlar",d:"10 kun qolganda tanishtirish (maxsus uchastkalarda 7 kun); 5 kun qolganda oʻzgartirish toʻxtaydi; chet elda — 15 kun oldin murojaat.",a:"26¹, 27"},
+ {t:"Muddatidan oldin ovoz berish",d:"10 kun qolganida boshlanadi, 3 kun qolganida tugaydi.",a:"35¹"},
+ {t:"Ovoz berish",d:"8.00–20.00; binoni ochish uchun aʼzolarning kamida 2/3 qismi hozir boʻlishi kerak.",a:"32, 33"},
+ {t:"Sanash va bayonnomalar",d:"Uchastka → hududiy → MSK; bayonnomalar kamida 48 soat osib qoʻyiladi.",a:"36–38"},
+ {t:"MSK qarori",d:"Natijani aniqlaydi.",a:"38",b:[["ok","Ishtirokchilarning yarmidan koʻprogʻi yoqlasa — qabul"],["no","Roʻyxatdagilarning yarmidan kami qatnashsa — oʻtmagan"],["mid","Qoidabuzarlik natijaga taʼsir qilsa — haqiqiy emas (5 kun ichida Oliy sudga shikoyat)"]]},
+ {t:"Eʼlon va kuchga kirish",d:"≤10 kun ichida eʼlon; eʼlon kunidan kuchga kiradi; shu kuni palatalarga va Prezidentga yuboriladi; davlat organi 10 kun ichida normativ hujjatlar roʻyxatini belgilaydi.",a:"39–41"}
+];
+
+const WARN=[
+ ["2/3 uch joyda","24-modda: majlis vakolatli — shu kungi tarkibning kamida 2/3 qismi. 33-modda: ovoz berish binosi — aʼzolarning kamida 2/3 qismi hozir boʻlgandagina ochiladi. Qaror esa umumiy tarkibning koʻpchilik ovozi bilan (24)."],
+ ["«Yarmidan koʻprogʻi» va «yarmidan kami»","38-modda: qaror qabul qilinadi — ISHTIROK ETGANLARNING yarmidan koʻprogʻi yoqlasa. Referendum oʻtmagan — ROʻYXATDAGILARNING yarmidan kami ishtirok etsa."],
+ ["Ikki xil «1 yil»","3-modda: natija eʼlonidan keyin 1 yil shunday savol qoʻyilmaydi. 14-modda: Qonunchilik palatasi tashabbusni rad etsa, 1 yildan keyingina qayta kiritiladi."],
+ ["5 foiz, 5 kun","12-modda: imzo — kamida 5 FOIZ; MSK roʻyxatga olishi — 5 KUN. 25-modda: shikoyat — 5 kun. 27-modda: oʻzgartirish — 5 kun qolganda toʻxtaydi."],
+ ["10 kun — koʻp joyda","8 (kuzatuvchi haqida maʼlum qilish, kechi bilan 10 kun qolganida), 12 (MSK xulosasi, tushgan kundan), 27 (roʻyxat tanishtirish), 32 (vaqt haqida xabar), 35¹ (muddatidan oldin ovoz berish boshlanishi), 39 (yakunlarni eʼlon, koʻpi bilan), 41 (normativ hujjatlar roʻyxati)."],
+ ["3 kun — koʻp joyda","9 (yopiq uchastkaga borish — kamida 3 kun oldin), 14 (qarorni yuborish; Senat tayinlasa eʼlon — kechi bilan 3 kun), 24 (organlar javobi — koʻpi bilan 3 kun), 25 (shikoyatni koʻrish), 25¹ (murojaat), 26¹ (tekshirish), 30 (byulleten — kamida 3 kun qolganida), 35¹ (muddatidan oldin ovoz berish tugaydi)."],
+ ["Palata va Senat variantlari","Qonunchilik palatasida 3 variant (tayinlash / rad / referendumsiz qabul), Senatda 2 variant (tayinlash / rad)."],
+ ["Yosh: 18 va 21","Ovoz berish — 18 yosh (6). Uchastka komissiyasi aʼzoligi — 21 yosh (23)."],
+ ["Tashviqot taqiqi","10-modda: referendum kunida va referendumga bir kun qolganda. Qonunda «ish kuni» yoki «taqvim kuni» ajratilmagan; muddatlar «kun» deb yozilgan."],
+ ["Ovoz berish vaqti va quti","32-modda: erta tugatish faqat maxsus uchastkalarda, barcha fuqaro ovoz berib boʻlgan boʻlsa; Oʻzbekiston hududidagi uchastkalarda qutilarni 20.00 dan oldin ochish mumkin emas."]
+];
+
+const ODD=[
+ "15-modda matnda yoʻq: 14-moddadan keyin 16-modda keladi.",
+ "22-moddada bandlar 1, 2, 4, 5, 6, 7, 8, 9 — 3-band raqami yoʻq.",
+ "Qoʻshimcha moddalar: 25¹, 26¹, 35¹, 35². Jami 42 ta raqamli modda (1–43, 15-moddasiz) + 4 ta qoʻshimcha = 46.",
+ "30-modda: «roʻyxatdagilar sonining yarim foizidan koʻp boʻlishi mumkin emas» — ibora noaniq, rasmiy matn bilan solishtiring.",
+ "35-modda: belgi «+», «✓» yoki «x» (tasdiq belgisi PDF nashrida rasm koʻrinishida)."
+];
+
+const CMP=[
+ {t:"Qonunchilik palatasi va Senat (14-modda)",h:["","Qonunchilik palatasi","Senat"],r:[
+  ["Koʻrib chiqish muddati","2 hafta","2 hafta"],
+  ["Qaror variantlari","3 ta","2 ta"],
+  ["Referendumsiz qabul qilish","mumkin","yoʻq"],
+  ["Qarorni yuboradi (3 kun ichida)","Senatga va tashabbuskorlarga","Qonunchilik palatasiga va tashabbuskorlarga"],
+  ["Rad etilsa","shu mazmundagi masala 1 yildan keyin qayta kiritiladi","matnda alohida qoida yoʻq"]]},
+ {t:"Uchta komissiya",h:["","MSK","Hududiy","Uchastka"],r:[
+  ["Kim tuzadi","—","MSK (19)","hududiy komissiya (21)"],
+  ["Hudud","butun Oʻzbekiston","viloyat, Toshkent shahri (Qoraqalpogʻistonda — Q.R. MSK)","referendum uchastkasi"],
+  ["Vakolatlar soni (hisob)","19 (18-modda)","12 (20-modda)","8 band (22-modda)"],
+  ["Natija","referendum yakunlari (38)","hudud boʻyicha (37)","uchastka boʻyicha (36)"],
+  ["Tuzish muddati","—","—","25 kundan kechikmay"]]},
+ {t:"Muddatidan oldin ovoz berish va chet eldagi turgan joyda ovoz berish",h:["","35¹","35²"],r:[
+  ["Kim uchun","kunida yashash joyida boʻla olmaydiganlar","chet elda, aholi zich joylashgan hududlarda turgan fuqarolar"],
+  ["Muddat","10 kun qolganida boshlanadi, 3 kun qolganida tugaydi","muddatidan oldin; vaqt va joyni vakolatxona komissiyasi belgilaydi"],
+  ["Aʼzolar","ikki aʼzo hozirligida byulleten olinadi","kamida 2 aʼzo hozirligida"],
+  ["Byulleten","yopiq konvert, seyf, 2 aʼzo imzosi + muhr","koʻchma quti → sanamasdan qop → plomba → dalolatnoma"],
+  ["Sanash","uchastka komissiyasi (36)","qop uchastkaga olib boriladi, referendum kuni sanash boshlangunga qadar saqlanadi"]]},
+ {t:"Qaror chiqarish chegaralari",h:["Qayerda","Shart","Modda"],r:[
+  ["Komissiya majlisi vakolatli","shu kungi tarkibning kamida 2/3","24"],
+  ["Komissiya qarori","umumiy tarkibning koʻpchilik ovozi","24"],
+  ["Ovoz berish binosini ochish","aʼzolarning kamida 2/3 hozir","33"],
+  ["Qaror qabul qilingan","ishtirokchilarning >1/2 yoqlasa","38"],
+  ["Referendum oʻtmagan","roʻyxatdagilarning <1/2 ishtirok etsa","38"]]},
+ {t:"Referendum oʻtkazilmaydigan vaqtlar",h:["Holat","Muddat","Modda"],r:[
+  ["Harbiy vaqt / favqulodda holat","butun davr + tugagach 3 oy","3"],
+  ["Natijalar eʼlon qilingach","1 yil (shunday savolli referendum)","3"],
+  ["Konstitutsiyaviy sud: Konstitutsiyaga muvofiq emas","shu masala boʻyicha referendum yoʻq","3"],
+  ["Tashabbus rad etilsa (Qonunchilik palatasi)","1 yildan keyin qayta kiritiladi","14"]]}
+];
+
+const QUIZ=[
+ {q:"Referendumda ishtirok etish huquqi necha yoshdan boshlanadi?",o:["16 yosh","18 yosh","21 yosh","25 yosh"],a:1,e:"6-modda: referendum kuniga qadar yoki kunida 18 yoshga toʻlgan fuqaro."},
+ {q:"Uchastka komissiyasi aʼzosi boʻlish uchun eng kam yosh?",o:["18","25","21","30"],a:2,e:"23-modda: 21 yoshga toʻlgan fuqarolar."},
+ {q:"Fuqarolar tashabbuskor guruhi kamida necha kishidan iborat boʻladi?",o:["50","100","200","500"],a:1,e:"12-modda: kamida 100 kishidan iborat guruh."},
+ {q:"Fuqarolar tashabbusi uchun imzolar ishtirok etish huquqiga ega fuqarolar umumiy sonining kamida qancha foizi boʻlishi kerak?",o:["1 foiz","3 foiz","10 foiz","5 foiz"],a:3,e:"12-modda: kamida besh foiz, hududlar boʻyicha bir tekis va mutanosib."},
+ {q:"MSK tashabbuskor guruhni roʻyxatga olish yoki rad etish haqida qarorni qancha muddatda qabul qiladi?",o:["3 kun","5 kun","10 kun","15 kun"],a:1,e:"12-modda: hujjatlar tushgan kundan eʼtiboran 5 kun ichida."},
+ {q:"Roʻyxatdan oʻtganlik guvohnomasi qancha muddat haqiqiy?",o:["1 oy","6 oy","3 oy","1 yil"],a:2,e:"12-modda: uch oy mobaynida haqiqiy."},
+ {q:"MSK imzo varaqalari tushgan kundan necha kun ichida Qonunchilik palatasiga xulosa yuboradi?",o:["5 kun","10 kun","14 kun","30 kun"],a:1,e:"12-modda: 10 kun ichida; Prezident xabardor qilinadi."},
+ {q:"Qonunchilik palatasi tashabbus materiallarini qancha muddatda koʻrib chiqadi?",o:["3 kun","1 oy","2 hafta","1,5 oy"],a:2,e:"14-modda: ikki hafta ichida."},
+ {q:"Qonunchilik palatasi nechta qaror variantidan birini qabul qilishi mumkin?",o:["2","3","4","5"],a:1,e:"14-modda: tayinlash; rad etish; referendumsiz qabul qilish — jami 3 ta."},
+ {q:"Quyidagi qarorlardan qaysi birini Senat qabul qila olmaydi?",o:["Referendumni tayinlash","Tashabbusni rad etish","Taklif qilingan qonunni referendumsiz qabul qilish","Senat uchala qarorni ham qabul qila oladi"],a:2,e:"14-modda: Senat faqat 2 ta qarordan birini qabul qiladi (tayinlash yoki rad etish)."},
+ {q:"Ovoz berish sanasi palatalar qarorlari eʼlon qilingan kundan qancha davr ichida tayinlanadi?",o:["1 oydan 2 oygacha","1,5 oydan 3 oygacha","3 oydan 6 oygacha","2 oydan 4 oygacha"],a:1,e:"14-modda: bir yarim oydan uch oygacha boʻlgan davrda istalgan kunga."},
+ {q:"Qonunchilik palatasi tashabbusni rad etsa, shu mazmundagi masala qachondan keyin qayta kiritilishi mumkin?",o:["3 oydan keyin","6 oydan keyin","1 yildan keyin","2 yildan keyin"],a:2,e:"14-modda: bir yil oʻtganidan keyingina."},
+ {q:"Natijalar rasman eʼlon qilingach, shunday savolli referendum qancha vaqt oʻtkazilmaydi?",o:["3 oy","6 oy","1 yil","2 yil"],a:2,e:"3-modda: bir yil davomida."},
+ {q:"Favqulodda holat bekor qilingandan keyin qancha vaqt referendum oʻtkazilmaydi?",o:["1 oy","3 oy","6 oy","1 yil"],a:1,e:"3-modda: uch oy davomida."},
+ {q:"2-moddaga koʻra nechta masala referendum predmeti boʻlishi mumkin emas?",o:["4","5","6","7"],a:2,e:"2-modda: 6 ta masala."},
+ {q:"Quyidagilardan qaysi biri 2-moddadagi taqiqlangan masalalar roʻyxatiga kiradi?",o:["Davlat budjeti va soliqlar","Saylov tizimi","Taʼlim islohoti","Davlat tili"],a:0,e:"2-modda: Davlat budjeti va soliqlar roʻyxatda; qolganlari roʻyxatda yoʻq."},
+ {q:"Referendumda ovoz berish qaysi vaqtda oʻtkaziladi?",o:["7.00–19.00","8.00–20.00","8.00–22.00","9.00–21.00"],a:1,e:"32-modda: soat 8.00 dan 20.00 gacha."},
+ {q:"Ovoz berish vaqti va joyi haqida uchastka komissiyasi kamida necha kun oldin xabardor qiladi?",o:["3 kun","5 kun","7 kun","10 kun"],a:3,e:"32-modda: kamida 10 kun qolganda."},
+ {q:"Oddiy uchastkalarda roʻyxat hamma tanishishi uchun necha kun qolganda taqdim qilinadi?",o:["3 kun","5 kun","7 kun","10 kun"],a:3,e:"27-modda: ovoz berishga 10 kun qolganda."},
+ {q:"Kasalxona, qamoq, vakolatxona uchastkalarida roʻyxat necha kun qolganda taqdim qilinadi?",o:["7 kun","10 kun","5 kun","3 kun"],a:0,e:"27-modda: yetti kun qolganida."},
+ {q:"Roʻyxatga oʻzgartirish kiritish qachon toʻxtatiladi?",o:["10 kun qolganida","7 kun qolganida","5 kun qolganida","1 kun qolganida"],a:2,e:"27-modda: referendumga 5 kun qolganida."},
+ {q:"Roʻyxatdagi xato haqidagi arizani uchastka komissiyasi qancha vaqtda tekshirishi shart?",o:["24 soat","3 kun","48 soat","5 kun"],a:0,e:"28-modda: yigirma toʻrt soat ichida."},
+ {q:"Muddatidan oldin ovoz berish qachon boshlanadi va qachon tugaydi?",o:["15 kun qolganida boshlanib, 5 kun qolganida tugaydi","10 kun qolganida boshlanib, 3 kun qolganida tugaydi","10 kun qolganida boshlanib, 1 kun qolganida tugaydi","7 kun qolganida boshlanib, 3 kun qolganida tugaydi"],a:1,e:"35¹-modda: 10 kun qolganida boshlanadi, 3 kun qolganida tugaydi."},
+ {q:"Chet davlatda turgan fuqaro oʻzini roʻyxatga kiritish haqida referendumdan necha kun oldin murojaat qiladi?",o:["3 kun","10 kun","15 kun","30 kun"],a:2,e:"26¹-modda: referendumdan 15 kun oldin."},
+ {q:"Komissiya majlisi vakolatli hisoblanishi uchun nima kerak?",o:["Shu kungi tarkibning kamida 2/3 qismi ishtirok etishi","Umumiy tarkibning yarmidan koʻpi","Barcha aʼzolar","Rais va kotib"],a:0,e:"24-modda: shu kungi tarkibning kamida uchdan ikki qismi."},
+ {q:"Komissiya qarori qanday ovoz bilan qabul qilinadi?",o:["Hozir boʻlganlarning 2/3 ovozi","Umumiy tarkibning koʻpchilik ovozi","Hozir boʻlganlarning yarmi","Yakdillik bilan"],a:1,e:"24-modda: ochiq ovoz, komissiya umumiy tarkibining koʻpchilik ovozi."},
+ {q:"Referendumda qaror qabul qilingan hisoblanadi, agar…",o:["roʻyxatdagilarning yarmidan koʻprogʻi yoqlasa","ishtirok etganlarning yarmidan koʻprogʻi yoqlasa","ishtirok etganlarning 2/3 qismi yoqlasa","roʻyxatdagilarning 2/3 qismi ishtirok etsa"],a:1,e:"38-modda: ovoz berishda ishtirok etgan fuqarolarning yarmidan koʻprogʻi."},
+ {q:"MSK referendumni oʻtmagan deb topadi, agar…",o:["roʻyxatdagilarning yarmidan kami ishtirok etgan boʻlsa","ishtirok etganlarning yarmidan kami yoqlasa","roʻyxatdagilarning uchdan bir qismi ishtirok etmasa","ovozlar teng boʻlinsa"],a:0,e:"38-modda: roʻyxatga kiritilganlarning yarmidan kami ishtirok etgan boʻlsa."},
+ {q:"Yakunlar haqidagi qaror referendum oʻtkazilgandan keyin koʻpi bilan necha kun ichida eʼlon qilinadi?",o:["3 kun","5 kun","10 kun","15 kun"],a:2,e:"39-modda: koʻpi bilan 10 kun."},
+ {q:"Uchastka bayonnomasining koʻchirma nusxasi qancha muddatga osib qoʻyiladi?",o:["kamida 24 soat","kamida 48 soat","kamida 3 kun","kamida 7 kun"],a:1,e:"36-modda: kamida 48 (qirq sakkiz) soat; 37-moddada hududiy komissiya uchun ham shunday."},
+ {q:"Komissiya qarori ustidan shikoyat qilish muddati qancha?",o:["3 kun","5 kun","10 kun","1 oy"],a:1,e:"25-modda: qaror qabul qilinganidan keyin 5 kun ichida."},
+ {q:"MSK qarorlari ustidan qaysi sudga shikoyat qilinadi?",o:["Konstitutsiyaviy sud","Oliy sud","Tuman sudi","Iqtisodiy sud"],a:1,e:"25-modda: 5 kun ichida Oliy sudga."},
+ {q:"Tashviqot qachon taqiqlanadi?",o:["Faqat ovoz berish kuni","Ovoz berish kuni va 1 kun qolganda","Oxirgi 3 kun","Oxirgi 7 kun"],a:1,e:"10-modda: referendum kunida va referendumga bir kun qolganda."},
+ {q:"Kuzatuvchi harbiy qism yoki qamoq uchastkasiga borishi haqida kamida qancha oldin xabar beradi?",o:["1 kun","3 kun","5 kun","10 kun"],a:1,e:"9-modda: kamida uch kun oldin."},
+ {q:"Uchastka komissiyasi referendum tayinlash qarori eʼlon qilingach, necha kundan kechikmay tuziladi?",o:["10 kun","15 kun","25 kun","30 kun"],a:2,e:"21-modda: yigirma besh kundan kechikmay."},
+ {q:"Uchastka komissiyasi necha nafar aʼzodan iborat boʻladi?",o:["3–9","5–19","7–21","9–25"],a:1,e:"21-modda: besh — oʻn toʻqqiz nafar."},
+ {q:"Ovoz berish binosi qachon ochiladi?",o:["Aʼzolarning kamida 2/3 qismi hozir boʻlgandagina","Rais kelganda","Aʼzolarning yarmidan koʻpi hozir boʻlsa","Kuzatuvchilar kelgach"],a:0,e:"33-modda: kamida uchdan ikki qismi hozir boʻlgandagina."},
+ {q:"Qonunda qaysi modda raqami tushib qolgan?",o:["13","15","17","19"],a:1,e:"14-moddadan keyin 16-modda keladi: 15-modda yoʻq."},
+ {q:"22-moddada qaysi band raqami yoʻq?",o:["2","3","4","9"],a:1,e:"22-modda: bandlar 1, 2, 4, 5, 6, 7, 8, 9."},
+ {q:"Koʻchma quti bilan fuqaroning oldiga kamida nechta aʼzo yuboriladi?",o:["1","2","3","5"],a:1,e:"35-modda: kamida ikki nafar aʼzo."},
+ {q:"Qaror ijrosi uchun normativ hujjat zarur boʻlsa, davlat organi hujjatlar roʻyxati va muddatini qaror kuchga kirgandan necha kun ichida belgilaydi?",o:["5 kun","10 kun","15 kun","30 kun"],a:1,e:"41-modda: 10 kun ichida."},
+ {q:"Byulletenning oʻng yuqori burchagiga necha aʼzo imzo qoʻyadi?",o:["1","2","3","Barcha aʼzolar"],a:1,e:"30-modda: ikki aʼzo; imzolar muhr bilan tasdiqlanadi."},
+ {q:"Byulletenni haqiqiy emas deb topish sabablari yozilgan yozuvni kamida nechta aʼzo imzolaydi?",o:["2","3","5","Faqat rais"],a:1,e:"36-modda: kamida uch aʼzo."}
+];
+</script>
+
+<script id="logic">
+"use strict";
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+  function fmt(s){
+    return esc(s)
+      .replace(/\*\*(.+?)\*\*/g,'<b class="n">$1</b>')
+      .replace(/==(.+?)==/g,'<mark>$1</mark>')
+      .replace(/__(.+?)__/g,'<u class="doc">$1</u>');
+  }
+  function idOf(n){return "m-"+n.replace("¹","-1").replace("²","-2")}
+
+  /* storage */
+  var KEY="referendum-265-yodladim";
+  var DONE={};
+  try{var raw=localStorage.getItem(KEY);if(raw){var arr=JSON.parse(raw);if(Array.isArray(arr))arr.forEach(function(x){DONE[x]=1})}}catch(e){}
+  function saveDone(){try{localStorage.setItem(KEY,JSON.stringify(Object.keys(DONE)))}catch(e){}}
+
+  /* theme */
+  var root=document.documentElement;
+  try{var th=localStorage.getItem("referendum-theme");if(th)root.setAttribute("data-theme",th)}catch(e){}
+  $("#themeBtn").addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var nx=dark?"light":"dark";
+    root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("referendum-theme",nx)}catch(e){}
+  });
+
+  /* stats */
+  var STATS=[["18","ovoz berish yoshi","6"],["5%","imzo (tashabbus)","12"],["100","guruh, kamida kishi","12"],["8–20","ovoz berish soati","32"],
+    ["10→3","muddatidan oldin, kun qolganida","35¹"],["2/3","majlis va bino ochish kvorumi","24, 33"],[">1/2","ishtirokchilar yoqlasa — qabul","38"],["3 oy","favqulodda holatdan keyin","3"]];
+  $("#stats").innerHTML=STATS.map(function(s){return '<div class="stat"><div class="v">'+esc(s[0])+'</div><div class="l">'+esc(s[1])+'</div><span class="a">'+esc(s[2])+'-modda</span></div>'}).join("");
+  $("#formula").innerHTML=
+   '<div class="row"><b>Qaror qabul qilindi</b> = yoqlaganlar &gt; ½ × ishtirok etganlar (38)</div>'+
+   '<div class="row"><b>Referendum oʻtmadi</b> = ishtirok etganlar &lt; ½ × roʻyxatdagilar (38)</div>'+
+   '<div class="row"><b>Sana</b> = palatalar qarori eʼlonidan <b class="n">1,5 oy</b> … <b class="n">3 oy</b> (14)</div>'+
+   '<div class="row"><b>Tuzilma</b> = 42 raqamli modda (1–43, 15-moddasiz) + 4 ta qoʻshimcha (25¹, 26¹, 35¹, 35²) = <b class="n">'+MOD.length+'</b> modda</div>';
+  $("#oddBox").innerHTML='<div class="callout gold"><h3>Qonundagi gʻalati joylar</h3><ul>'+ODD.map(function(o){return "<li>"+esc(o)+"</li>"}).join("")+'</ul></div>';
+
+  /* structure */
+  var chSel=1;
+  function renderCh(){
+    $("#chbar").innerHTML=CH.map(function(c){return '<button type="button" class="chbtn" data-ch="'+c.id+'" aria-pressed="'+(c.id===chSel)+'">'+c.r+'. '+esc(c.t)+'<small>'+esc(c.a)+'-moddalar</small></button>'}).join("");
+    var c=CH.filter(function(x){return x.id===chSel})[0];
+    var arts=MOD.filter(function(m){return m.c===chSel});
+    var links=arts.map(function(m){return '<button type="button" class="lk" data-go="'+esc(m.n)+'">'+esc(m.n)+'</button>'}).join("");
+    if(chSel===2||chSel===3)links+='<span class="lk miss" title="Matnda yoʻq">15 yoʻq</span>';
+    $("#chpanel").innerHTML='<h3>'+c.r+'. '+esc(c.t)+'</h3><div>'+esc(c.d)+'</div><div class="progtxt">'+arts.length+' ta modda: '+esc(c.a)+'</div><div class="links">'+links+'</div>';
+  }
+  $("#chbar").addEventListener("click",function(e){var b=e.target.closest("[data-ch]");if(!b)return;chSel=+b.getAttribute("data-ch");renderCh()});
+  $("#chpanel").addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)goTo(b.getAttribute("data-go"))});
+
+  /* nums */
+  var nf="all";
+  function renderNumFilter(){
+    $("#numFilter").innerHTML=NUMCAT.map(function(c){return '<button type="button" class="fc" data-f="'+c[0]+'" aria-pressed="'+(c[0]===nf)+'">'+esc(c[1])+'</button>'}).join("");
+  }
+  function renderNums(){
+    var rows=NUMS.filter(function(r){return nf==="all"||r[0]===nf});
+    $("#numBody").innerHTML=rows.map(function(r){return '<tr><td>'+esc(r[1])+(r[4]==="h"?'<span class="hflag">hisob</span>':'')+'</td><td class="val">'+esc(r[2])+'</td><td class="art">'+esc(r[3])+'</td></tr>'}).join("");
+  }
+  $("#numFilter").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(!b)return;nf=b.getAttribute("data-f");renderNumFilter();renderNums()});
+  function renderNumCards(){
+    $("#numCards").innerHTML=NUMS.map(function(r,i){return '<button type="button" class="ncard" data-i="'+i+'" aria-pressed="false"><div class="q">'+esc(r[1])+'?</div><div class="hint">Bosing — javobni koʻring</div><div class="ans">'+esc(r[2])+'<small>'+esc(r[3])+'-modda'+(r[4]==="h"?' · hisob':'')+'</small></div></button>'}).join("");
+  }
+  $("#numCards").addEventListener("click",function(e){var b=e.target.closest(".ncard");if(!b)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")});
+
+  /* powers */
+  var org="msk";
+  function renderOrg(){
+    $("#otabs").innerHTML=Object.keys(ORG).map(function(k){return '<button type="button" class="fc" data-o="'+k+'" aria-pressed="'+(k===org)+'">'+esc(ORG[k].n)+' · '+ORG[k].items.length+'</button>'}).join("");
+    $("#olist").innerHTML=ORG[org].items.map(function(t,i){return '<li data-i="'+(i+1)+'">'+esc(t)+'</li>'}).join("");
+  }
+  $("#otabs").addEventListener("click",function(e){var b=e.target.closest("[data-o]");if(!b)return;org=b.getAttribute("data-o");renderOrg()});
+
+  /* path */
+  $("#pathList").innerHTML=PATH.map(function(p,i){
+    var b=p.b?'<div class="branch">'+p.b.map(function(x){return '<div class="br '+x[0]+'">'+esc(x[1])+'</div>'}).join("")+'</div>':"";
+    return '<li data-i="'+(i+1)+'"><h3>'+esc(p.t)+'</h3><div class="ar">'+esc(p.a)+'-modda</div><div>'+esc(p.d)+'</div>'+b+'</li>';
+  }).join("");
+
+  /* compare */
+  $("#warnBox").innerHTML='<div class="callout bad"><h3>Adashtiruvchi farqlar</h3><ul>'+WARN.map(function(w){return '<li><b>'+esc(w[0])+':</b> '+esc(w[1])+'</li>'}).join("")+'</ul></div>';
+  $("#cmpBox").innerHTML=CMP.map(function(t){
+    return '<div class="cmp"><h3>'+esc(t.t)+'</h3><div class="tscroll"><table><thead><tr>'+t.h.map(function(h){return '<th>'+esc(h)+'</th>'}).join("")+'</tr></thead><tbody>'+
+      t.r.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i===0?' style="font-weight:700"':'')+'>'+esc(c)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div></div>';
+  }).join("");
+
+  /* articles */
+  function ul(arr){return '<ul>'+arr.map(function(p){return '<li>'+fmt(p)+'</li>'}).join("")+'</ul>'}
+  function modHTML(m){
+    var chips=m.k&&m.k.length?'<div class="mchips">'+m.k.map(function(c){return '<span class="chip">'+esc(c)+'</span>'}).join("")+'</div>':"";
+    var body='';
+    if(m.ph)body+='<div class="h">'+esc(m.ph)+'</div>';
+    body+=ul(m.p);
+    if(m.x)body+='<div class="blk no"><b>'+esc(m.xh||"Taqiqlanadi")+'</b>'+ul(m.x)+'</div>';
+    if(m.p2){
+      var first=m.p2[0];
+      if(m.n==="14"){body+='<div class="h">Senat</div>'+ul(m.p2.slice(1))}
+      else body+=ul(m.p2);
+    }
+    if(m.w)body+='<div class="blk warn"><b>Adashtirmang:</b> '+esc(m.w)+'</div>';
+    if(m.g)body+='<div class="blk odd"><b>Gʻalati joy:</b> '+esc(m.g)+'</div>';
+    var done=!!DONE[m.n];
+    return '<details class="mod'+(done?' done':'')+'" id="'+idOf(m.n)+'" data-n="'+esc(m.n)+'">'+
+      '<summary><span class="mn">'+esc(m.n)+'</span><span class="mt">'+esc(m.t)+'</span><span class="mchev" aria-hidden="true">›</span></summary>'+
+      '<div class="mbody">'+chips+body+
+      '<div class="memo"><span>Yodlash:</span> '+esc(m.m)+'</div>'+
+      '<div class="mfoot"><button type="button" class="done-btn" data-done="'+esc(m.n)+'" aria-pressed="'+done+'">'+(done?'Yodlandi ✓':'Yodladim')+'</button></div>'+
+      '</div></details>';
+  }
+  function hay(m){return (m.n+" "+m.t+" "+m.p.join(" ")+" "+(m.p2||[]).join(" ")+" "+(m.x||[]).join(" ")+" "+(m.k||[]).join(" ")+" "+m.m+" "+(m.w||"")+" "+(m.g||"")).toLowerCase()}
+  function renderMods(){
+    var q=$("#q").value.trim().toLowerCase().replace(/-modda/g,"").replace(/ʻ|ʼ|'/g,"");
+    var list=MOD.filter(function(m){return !q||hay(m).replace(/ʻ|ʼ|'/g,"").indexOf(q)>-1});
+    var out="",last=0;
+    list.forEach(function(m){
+      if(m.c!==last){last=m.c;var c=CH.filter(function(x){return x.id===m.c})[0];out+='<h3 class="chh">'+c.r+'. '+esc(c.t)+' ('+esc(c.a)+')</h3>'}
+      out+=modHTML(m);
+    });
+    $("#modList").innerHTML=out||'<div class="empty">Hech narsa topilmadi</div>';
+    $("#found").textContent=list.length+" ta modda topildi";
+    updateProg();
+  }
+  function updateProg(){
+    var d=Object.keys(DONE).filter(function(k){return MOD.some(function(m){return m.n===k})}).length;
+    $("#progBar").style.width=(d/MOD.length*100)+"%";
+    $("#progTxt").textContent="Yodlangan: "+d+" / "+MOD.length+" modda";
+  }
+  $("#q").addEventListener("input",renderMods);
+  $("#openAll").addEventListener("click",function(){$$("details.mod").forEach(function(d){d.open=true})});
+  $("#closeAll").addEventListener("click",function(){$$("details.mod").forEach(function(d){d.open=false})});
+  $("#modList").addEventListener("click",function(e){
+    var b=e.target.closest("[data-done]");if(!b)return;
+    var n=b.getAttribute("data-done");
+    if(DONE[n])delete DONE[n];else DONE[n]=1;
+    saveDone();
+    var on=!!DONE[n];
+    b.setAttribute("aria-pressed",on);b.textContent=on?"Yodlandi ✓":"Yodladim";
+    b.closest("details").classList.toggle("done",on);
+    updateProg();
+  });
+  function goTo(n){
+    $("#q").value="";renderMods();
+    var el=document.getElementById(idOf(n));
+    if(el){el.open=true;el.scrollIntoView({behavior:"smooth",block:"start"})}
+  }
+
+  /* quiz */
+  var qs=[],qi=0,score=0,wrong=[],answered=false;
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function startQuiz(list){qs=shuffle(list);qi=0;score=0;wrong=[];renderQ()}
+  function renderQ(){
+    var box=$("#quizBox");
+    if(qi>=qs.length){
+      var pct=Math.round(score/qs.length*100);
+      box.innerHTML='<div class="res"><div class="big">'+pct+'%</div><div>'+score+' / '+qs.length+' toʻgʻri</div></div>'+
+        '<div class="qrow">'+(wrong.length?'<button type="button" class="btn pri" id="redo">Adashganlarni qayta ishlash ('+wrong.length+')</button>':'')+'<button type="button" class="btn" id="again">Qaytadan</button></div>';
+      return;
+    }
+    var q=qs[qi];answered=false;
+    var opts=shuffle(q.o.map(function(t,i){return {t:t,ok:i===q.a}}));
+    box.innerHTML='<div class="qmeta"><span>Savol '+(qi+1)+' / '+qs.length+'</span><span>Toʻgʻri: '+score+'</span></div>'+
+      '<p class="qq">'+esc(q.q)+'</p><div class="opts">'+opts.map(function(o,i){return '<button type="button" class="opt" data-ok="'+(o.ok?1:0)+'">'+esc(o.t)+'</button>'}).join("")+'</div><div id="ex"></div>';
+  }
+  $("#quizBox").addEventListener("click",function(e){
+    var t=e.target;
+    if(t.id==="again"){startQuiz(QUIZ);return}
+    if(t.id==="redo"){startQuiz(wrong);return}
+    if(t.id==="next"){qi++;renderQ();return}
+    var b=t.closest(".opt");if(!b||answered)return;
+    answered=true;
+    var q=qs[qi],ok=b.getAttribute("data-ok")==="1";
+    $$(".opt").forEach(function(x){x.disabled=true;if(x.getAttribute("data-ok")==="1")x.classList.add("ok")});
+    if(ok)score++;else{b.classList.add("bad");wrong.push(q)}
+    $("#ex").innerHTML='<div class="expl"><b>'+(ok?"Toʻgʻri.":"Notoʻgʻri.")+'</b> '+esc(q.e)+'</div><div class="qrow"><button type="button" class="btn pri" id="next">'+(qi+1>=qs.length?"Natijani koʻrish":"Keyingi")+'</button></div>';
+  });
+
+  /* init */
+  renderCh();renderNumFilter();renderNums();renderNumCards();renderOrg();renderMods();startQuiz(QUIZ);
+})();
+</script>
+</body>
+</html>

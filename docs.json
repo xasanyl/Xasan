@@ -508,5 +508,11 @@
   "size": 90239,
   "title": "qonunchilik-palatasi-qollanma",
   "parent": "mydx0ngbdmb6c"
+ },
+ {
+  "id": "mydx1cqbbqkxo",
+  "type": "folder",
+  "title": "Konstitutsiyaviy sud toʻgʻrisidagi qonun",
+  "parent": "qonunlar"
  }
 ]

@@ -290,5 +290,13 @@
   "type": "folder",
   "title": "Sudlar toʻgʻrisidagi qonun",
   "parent": "qonunlar"
+ },
+ {
+  "id": "mydwod6oe4654",
+  "file": "docs/mydwod6oe4654-mydwod91.pdf",
+  "type": "pdf",
+  "size": 420278,
+  "title": "Sudlar muddatlari qoʻllanma",
+  "parent": "mydwnxvasfdyr"
  }
 ]

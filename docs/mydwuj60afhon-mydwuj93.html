@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jamoat birlashmalari to'g'risida — qo'llanma</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ee;--card:#fbfdf9;--ink:#1a2620;--mut:#5a6a62;--ac:#8c1c2f;--tl:#0f5c5c;--gd:#c79a3b;--ln:#d6e0d4;--hl:#fbe9b7;--rm:#6d28d9;--rmb:#ede7fb;--no:#8c1c2f14}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1714;--card:#16211c;--ink:#e8efe9;--mut:#9db0a5;--ac:#ff8a98;--tl:#6fd0c8;--gd:#e0b653;--ln:#263a31;--hl:#3a3118;--rm:#c4b0ff;--rmb:#2a2147;--no:#ff8a9822}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Onest,system-ui,sans-serif}
+.hero{background:linear-gradient(160deg,#0f3d3d,#14513a 55%,#5e0f1f);color:#fff;padding:38px 20px 30px;text-align:center}
+.hero small{letter-spacing:.18em;text-transform:uppercase;color:#e9c874;font-size:12px}
+.hero h1{font:800 clamp(28px,8vw,46px)/1.1 Fraunces,Georgia,serif;margin:10px 0}
+.hero p{margin:0 auto;max-width:600px;opacity:.92}
+.meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.meta span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:99px;padding:5px 12px;font-size:13px}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;gap:6px;overflow-x:auto;padding:10px 12px}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:4px 11px;font-weight:700;font-size:14px}
+nav a.x{background:var(--tl);color:#fff;border-color:var(--tl)}
+main{max-width:800px;margin:auto;padding:16px 14px 40px}
+.key{background:var(--card);border:1px dashed var(--gd);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mut)}
+.a{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:18px 16px;margin:16px 0;position:relative;overflow:hidden}
+.a:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--tl),var(--gd))}
+.a h2{font:800 20px/1.25 Fraunces,Georgia,serif;margin:0 0 10px;display:flex;gap:12px;align-items:center}
+.a h2 span{flex:none;min-width:52px;height:52px;border-radius:14px;background:var(--tl);color:#fff;display:grid;place-items:center;font-size:23px;padding:0 6px}
+.a p{margin:8px 0}.a ul,.a ol{padding-left:20px;margin:8px 0}.a li{margin:5px 0}
+b{color:var(--ac);font-weight:800}
+mark{background:var(--hl);color:var(--ink);padding:1px 5px;border-radius:5px;font-weight:600}
+em{font-style:normal;color:var(--tl);font-weight:700;border-bottom:2px solid var(--tl)}
+.rem{color:var(--rm);font-weight:700;text-decoration:underline wavy var(--rm);text-decoration-thickness:2px;text-underline-offset:5px}
+.remb{background:var(--rmb);border-left:4px solid var(--rm);border-radius:10px;padding:8px 12px;margin:10px 0}
+.remb:before{content:"❗ Esda tut: ";color:var(--rm);font-weight:800}
+.no{background:var(--no);border-radius:10px;padding:6px 12px}
+.sh{background:var(--card);border:1px dashed var(--tl);border-radius:12px;padding:8px 12px;margin:12px 0;font-size:14.5px}
+.sh:before{content:"📖 Sharh";display:block;font-weight:800;color:var(--tl);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.sh p{margin:4px 0}
+.bns{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.bn{background:linear-gradient(160deg,var(--card),var(--hl));border:2px solid var(--gd);border-radius:16px;padding:10px 8px;text-align:center}
+.bn i{display:block;font:800 36px/1.05 Fraunces,Georgia,serif;color:var(--ac);font-style:normal}
+.bn span{display:block;font-size:13px;color:var(--ink);margin-top:3px;font-weight:600}
+.flow{list-style:none;padding:0!important;margin:12px 0}
+.flow li{position:relative;margin:0 0 10px!important;padding:8px 12px 8px 46px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;counter-increment:st}
+.flow{counter-reset:st}
+.flow li:before{content:counter(st);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.bob{font:800 22px Fraunces,Georgia,serif;margin:34px 0 4px;color:var(--tl);border-bottom:3px solid var(--gd);padding-bottom:4px}
+h3{font:800 24px Fraunces,Georgia,serif;margin:34px 0 8px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.cc{background:var(--card);border:1px solid var(--ln);border-top:5px solid var(--tl);border-radius:14px;padding:12px 13px}
+.cc.r{border-top-color:var(--ac)}.cc.g{border-top-color:var(--gd)}.cc.v{border-top-color:var(--rm)}
+.cc h4{margin:0 0 6px;font:800 17px Fraunces,Georgia,serif}
+.cc p{margin:6px 0;font-size:14.5px}.cc p small{display:block;color:var(--mut);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+.org{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.org div{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.gl div{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:9px 12px;font-size:14.5px}
+.gl div b{color:var(--tl)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 16px 30px}
+@media print{nav{display:none}.a{break-inside:avoid}}
+.dd{display:flex;background:var(--card);border:1px solid var(--ln);border-radius:14px;margin:10px 0;overflow:hidden}
+.dd .n{flex:none;width:108px;background:linear-gradient(160deg,var(--hl),var(--card));border-right:3px solid var(--gd);display:grid;place-content:center;text-align:center;padding:8px 6px}
+.dd .n i{font:800 30px/1.05 Fraunces,Georgia,serif;color:var(--ac);font-style:normal;display:block}
+.dd .n span{display:block;font-size:11.5px;color:var(--mut);margin-top:3px;font-weight:700}
+.dd .t{padding:10px 13px;font-size:14.5px}
+.dd .t h4{margin:0 0 5px;font:800 16.5px/1.25 Fraunces,Georgia,serif}
+.dd .t p{margin:4px 0}
+.dd .t p small{display:block;color:var(--tl);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:800}
+.dd .t a{color:var(--tl);font-weight:800}
+.dg{font:800 18px Fraunces,Georgia,serif;margin:18px 0 4px;color:var(--tl)}
+</style></head><body>
+<header class="hero"><small>O'zbekiston Respublikasining Qonuni</small>
+<h1>Jamoat birlashmalari to'g'risida</h1>
+<p>Qonunning har bir moddasi tushunchalar, muddatlar, organlar va tafovutlar bilan izohlangan qo'llanma.</p>
+<div class="meta"><span>№ <b style="color:#ffd97a">223-XII</b></span><span>Qabul qilingan: <b style="color:#ffd97a">15.02.1991</b></span><span>25 modda · 5 bob</span><span>Oxirgi qayd: <b style="color:#ffd97a">11.06.2026</b></span></div></header>
+<nav><a class="x" href="#tafovut">Tafovutlar</a><a class="x" href="#muddat">Muddatlar</a><a class="x" href="#organlar">Organlar</a><a class="x" href="#atama">Atamalar</a><a href="#m1">1</a><a href="#m2">2</a><a href="#m3">3</a><a href="#m4">4</a><a href="#m5">5</a><a href="#m6">6</a><a href="#m7">7</a><a href="#m8">8</a><a href="#m9">9</a><a href="#m10">10</a><a href="#m11">11</a><a href="#m12">12</a><a href="#m13">13</a><a href="#m14">14</a><a href="#m15">15</a><a href="#m16">16</a><a href="#m17">17</a><a href="#m18">18</a><a href="#m19">19</a><a href="#m20">20</a><a href="#m21">21</a><a href="#m22">22</a><a href="#m23">23</a><a href="#m24">24</a><a href="#m25">25</a></nav>
+<main>
+<div class="key"><b>Belgilar:</b> qizil qalin — <b>raqam, muddat, atama</b>; sariq — <mark>organ va mansabdor</mark>; yashil — <em>hujjat</em>; <span class="rem">binafsha to'lqinli chiziq</span> va binafsha quti — <b style="color:var(--rm)">esdan chiqadigan joy</b>; <b>katta raqamli kartalar</b> — asosiy muddat va sonlar; 📖 — qiyin atamaga sharh.</div>
+
+<section class="a" id="muqaddima"><h2><span>§</span>Qonun muqaddimasi</h2>
+<p>Qonun <em>Inson huquqlari umumiy deklaratsiyasi</em>ga va <em>Konstitutsiya</em>ga asoslanadi: fuqarolarning <b>jamoat birlashmalarini tuzish erkinligi</b> ularning <b>ajralmas huquqi</b> sifatida mustahkamlanadi.</p>
+<p class="remb">Qonun <b>5 bobdan</b> iborat: I — umumiy qoidalar (1–7); II — tuzilishi va faoliyatini to'xtatilishi (8–14); III — huquqlari va faoliyat shart-sharoitlari (15–19); IV — nazorat va javobgarlik (20–22); V — xalqaro aloqalar (23–25).</p></section>
+
+<h3 class="bob">I BOB. UMUMIY QOIDALAR</h3>
+
+<section class="a" id="m1"><h2><span>1</span>Jamoat birlashmasi tushunchasi</h2>
+<p>Jamoat birlashmasi — fuqarolarning <b>xohish-irodalarini erkin bildirishi</b> natijasida vujudga kelgan <b>ixtiyoriy tuzilma</b>.</p>
+<ul><li><b>Maqsadi:</b> o'z huquq, erkinliklari va qonuniy manfaatlarini <b>birgalikda ro'yobga chiqarish</b>.</li><li><b>Sohalar:</b> siyosat, iqtisodiyot, ijtimoiy rivojlanish, fan, madaniyat, ekologiya va hayotning boshqa sohalari.</li></ul>
+<p><b>Qonun e'tirof etgan turlar (11 ta):</b></p>
+<ol><li>siyosiy partiyalar;</li><li>ommaviy harakatlar;</li><li>kasaba uyushmalari;</li><li>xotin-qizlar tashkilotlari;</li><li>yoshlar va bolalar tashkilotlari;</li><li>veteranlar va nogironligi bo'lgan shaxslar tashkilotlari;</li><li>ilmiy-texnikaviy, madaniy-ma'rifiy, jismoniy tarbiya-sport va boshqa <b>ko'ngilli jamiyatlar</b>;</li><li>ijodiy uyushmalar;</li><li>yurtdoshlar uyushmalari;</li><li>assotsiatsiyalar;</li><li>fuqarolarning boshqa birlashmalari.</li></ol>
+<p class="no"><b>Qonun TATBIQ ETILMAYDI:</b> (1) tijorat maqsadlarini ko'zlaydigan yoki foyda orttirishga ko'maklashadigan <b>korxona va kooperativ tashkilotlarga</b>; (2) <b>diniy tashkilotlarga</b>; (3) <b>fuqarolarning o'zini o'zi boshqarish organlariga</b> (masalan, mahalla fuqarolar yig'ini); (4) tashkil etish va faoliyat tartibi <b>boshqa qonunchilik</b> bilan belgilanadigan o'zga organlarga.</p>
+<div class="sh"><p><b>Ixtiyoriy tuzilma</b> — hech kim majburlamagan, o'z xohishi bilan tuzilgan birlashma.</p><p><b>Ko'ngilli jamiyat</b> — a'zolari o'z xohishi bilan, odatda tekin ishtirok etadigan jamiyat (sport, ilm-fan, madaniyat va h.k.).</p><p><b>Assotsiatsiya</b> — umumiy maqsad uchun birlashgan tashkilot va shaxslar uyushmasi.</p><p><b>Yurtdoshlar uyushmasi</b> — bir yurt, hudud yoki millat vakillarining birlashmasi.</p></div></section>
+
+<section class="a" id="m2"><h2><span>2</span>Jamoat birlashmalari to'g'risidagi qonunchilik</h2>
+<p>Jamoat birlashmalarining huquqiy holati asoslari quyidagilardan iborat (<b>3 ta manba</b>):</p>
+<ol><li><em>ushbu Qonun</em> (asosiy);</li><li><em>Qoraqalpog'iston Respublikasining</em> jamoat birlashmalari to'g'risidagi <em>Qonuni</em>;</li><li><em>O'zbekiston Respublikasining boshqa qonunchilik hujjatlari</em>.</li></ol></section>
+
+<section class="a" id="m3"><h2><span>3</span>Jamoat birlashmalarini tuzishdagi maqsad</h2>
+<p><b>1-qism. Nima maqsadda tuziladi:</b></p>
+<ul><li>fuqarolik, siyosiy, iqtisodiy, ijtimoiy, madaniy huquq va erkinliklarni <b>ro'yobga chiqarish va himoya qilish</b>;</li><li>fuqarolarning faolligi va tashabbuskorligini, davlat va jamiyat ishlarini boshqarishda ishtirokini rivojlantirish;</li><li>kasb-kor va havaskorlik qiziqishlarini qondirish; ilmiy, texnikaviy va badiiy ijodkorlikni rivojlantirish;</li><li>sihat-salomatlikni saqlash; <b>xayriya</b> faoliyati; madaniy-ma'rifiy, jismoniy tarbiya-sog'lomlashtirish ishlari;</li><li>tabiat va madaniy meros obyektlarini muhofaza qilish; vatanparvarlik va insonparvarlik tarbiyasi;</li><li>respublikalararo va xalqaro aloqalarni kengaytirish; xalqlar o'rtasida tinchlik va do'stlikni mustahkamlash;</li><li>qonunda taqiqlanmagan boshqa faoliyat.</li></ul>
+<p class="no"><b>TAQIQLANADI</b> (qism raqamlari muhim — 22-modda ularga havola qiladi):</p>
+<ol style="list-style:none;padding-left:0"><li><b>2-qism.</b> Maqsadi: jamiyat axloqiy negizlarini, umuminsoniy qadriyatlarni buzish; <b>konstitutsion tuzumni zo'rlik bilan o'zgartirish</b> yoki Respublika hududining birligini buzish; urush, zo'ravonlik va shafqatsizlikni targ'ib qilish; jamiyatni parchalash (sinfiy, irqiy, milliy, diniy <b>adovatni avj oldirish</b>); qonun taqiqlagan boshqa harakatlar bo'lgan birlashmalar <b>tuzilishiga yo'l qo'yilmaydi</b>.</li><li><b>3-qism.</b> <b>Harbiylashtirilgan</b> jamoat birlashmalari va qurolli tuzilmalar, shuningdek <b>diniy xarakterdagi partiyalar</b>, ularning filiallari va boshqa struktura bo'laklarini tashkil etish <b>taqiqlanadi</b>.</li><li><b>4-qism.</b> Qonuniy va demokratik yo'l bilan shakllantirilgan <mark>hokimiyat va boshqaruv idoralari</mark> hamda mansabdorlarga nisbatan <b>g'ayridemokratik tarzda kuch ishlatib tazyiq o'tkazish</b> taqiqlanadi (bunga “demokratik usulda hal etish” bahonasi bilan urinish ham qonun bilan barham beriladi).</li><li><b>5-qism.</b> Aholi salomatligi va axloqiga, fuqarolarning huquqlari va qonun bilan qo'riqlanadigan manfaatlariga tajovuz qiladigan birlashmalarni tuzish va faoliyati <b>qonunga muvofiq ta'qib qilinadi</b>.</li></ol>
+<p class="remb"><span class="rem">3-moddaning 2-, 3- va 4-qismlari</span> buzilsa — <mark>sud</mark> birlashmani <b>tugatishi</b> mumkin (22-modda).</p>
+<div class="sh"><p><b>Konstitutsion tuzum</b> — Konstitutsiyada belgilangan davlat va jamiyat tuzilishi asoslari.</p><p><b>Avj oldirish</b> — qo'zg'atish, kuchaytirish.</p><p><b>Harbiylashtirilgan tuzilma</b> — harbiy tartib-intizom, qurol va harbiy tizimga o'xshash tarzda tuzilgan birlashma.</p><p><b>Tazyiq o'tkazish</b> — kuch yoki bosim ishlatib ta'sir qilish.</p><p><b>Ta'qib qilish</b> — qonuniy javobgarlikka tortish choralarini ko'rish.</p></div></section>
+
+<section class="a" id="m4"><h2><span>4</span>Tuzilishi va faoliyatining qoidalari</h2>
+<ol><li>Birlashma a'zolarning (qatnashchilarning) <b>ixtiyoriyligi, teng huquqliligi, o'zini o'zi boshqarish, qonuniylik va oshkoralik</b> asosida tuziladi va ishlaydi (<b>5 prinsip</b>).</li><li>Barcha birlashmalar ustav va boshqa hujjatlardagi vazifalarni <em>Konstitutsiya</em> va boshqa <em>qonunlar</em> doirasida bajaradi.</li><li>Fuqaroning birlashma faoliyatida <b>qatnashishi yoki qatnashmasligi</b> uning huquq va erkinliklarini cheklash yoki unga imtiyoz berish uchun (jumladan davlat tashkilotida lavozimni egallash sharti sifatida) yoki qonundagi majburiyatlarni bajarmaslik uchun <b>asos bo'lmaydi</b>.</li><li><em>Mehnat to'g'risidagi qonunlar</em>, ijtimoiy ta'minot va ijtimoiy sug'urta qonunchiligi birlashmalar <b>apparati xodimlariga</b> joriy etiladi.</li></ol>
+<p class="remb">Qatnashganlik uchun <b>imtiyoz ham</b>, qatnashmaganlik uchun <b>cheklash ham</b> mumkin emas — ikki tomonlama taqiq.</p></section>
+
+<section class="a" id="m5"><h2><span>5</span>Davlat va jamoat birlashmalari</h2>
+<ul><li><mark>Davlat</mark> birlashmalar huquqlari va qonuniy manfaatlariga rioya etilishini ta'minlaydi, <em>Konstitutsiyaga</em> muvofiq ularning ustavdagi vazifalarni bajarishi uchun <b>shart-sharoit yaratilishiga kafolat</b> beradi.</li><li><b>Yoshlar va bolalar tashkilotlariga:</b> moddiy va ma'naviy madad; <b>imtiyozli soliq siyosati</b>.</li><li><b>Bolalar tashkilotlariga</b> maktab, maktabdan tashqari muassasalar binolari, klublar, madaniyat saroylari va uylari, sport inshootlari va boshqa inshootlardan <b>bepul</b> foydalanish imkoni beriladi.</li><li><mark>Davlat idoralari</mark> va mansabdorlarning birlashmalar faoliyatiga, birlashmalarning esa davlat idoralari faoliyatiga <b>aralashishiga yo'l qo'yilmaydi</b> (qonunda ko'zda tutilgan hollar bundan mustasno).</li><li>Tadbirlar <b>asosan a'zolarning ishdan bo'sh vaqtida</b> va <b>birlashma mablag'i hisobidan</b> amalga oshiriladi.</li><li>Birlashmalar manfaatlariga daxldor masalalar tegishli birlashmalar <b>ishtirokida yoki ular bilan kelishilgan holda</b> hal qilinadi.</li></ul>
+<p class="remb">Aralashmaslik — <b>o'zaro</b>: davlat birlashmaga ham, birlashma davlat idorasiga ham aralashmaydi.</p></section>
+
+<section class="a" id="m6"><h2><span>6</span>Respublika va boshqa jamoat birlashmalari</h2>
+<p>Birlashmalar <b>faoliyat hududiga</b> qarab turlanadi (hudud ustavdagi vazifaga muvofiq belgilanadi):</p>
+<div class="cmp">
+<div class="cc"><h4>Jumhuriyat</h4><p><small>Faoliyat hududi</small>butun jumhuriyat</p></div>
+<div class="cc"><h4>Viloyat · Toshkent shahri</h4><p><small>Faoliyat hududi</small>butun viloyat yoki butun Toshkent shahri</p></div>
+<div class="cc"><h4>Nohiya (shahar)</h4><p><small>Faoliyat hududi</small>butun nohiya yoki shahar</p></div>
+<div class="cc"><h4>Posyolka, qishloq</h4><p><small>Faoliyat hududi</small>posyolka yoki qishloq</p></div>
+<div class="cc v"><h4>Viloyatlararo, nohiyalararo</h4><p><small>Qachon</small>zarur paydo bo'lgan hollarda tuziladi</p></div></div>
+<p><mark>Viloyat, nohiya, shahar, posyolka va qishloq</mark> birlashmalari — <b>mahalliy</b> birlashmalarga kiradi.</p>
+<p><b>Jumhuriyat darajasi uchun a'zolar sonining minimumi:</b></p>
+<div class="bns"><div class="bn"><i>20 000</i><span>siyosiy partiya a'zolari</span></div><div class="bn"><i>8</i><span>hududiy subyekt (viloyat), jumladan Qoraqalpog'iston va Toshkent sh.</span></div><div class="bn"><i>500</i><span>kasaba uyushmasi a'zolari</span></div></div>
+<p class="remb">Bu sonlar qonunda <b>faqat partiya va kasaba uyushmasi</b> uchun ko'rsatilgan; boshqa jamoat birlashmalari uchun a'zolar soni talabi (tashabbuskorlar 10 nafardan tashqari) qonunda yo'q.</p></section>
+
+<section class="a" id="m7"><h2><span>7</span>Jamoat birlashmalarining ittifoqlari</h2>
+<ul><li>Birlashmalar <b>ixtiyoriylik</b> asosida o'z <b>ittifoqlariga</b> uyushishga haqli.</li><li>Ittifoqlar shu Qonunda <b>birlashmalar uchun belgilangan tartibda</b> tuziladi, amal qiladi va faoliyatini to'xtatadi.</li><li>Ittifoq va unga kiruvchi birlashmalarning qarashli mol-mulkka egalik qilish, foydalanish va tasarruf etish vakolatlari <b>ittifoq ustavida</b> belgilanadi (18-modda).</li></ul>
+<div class="sh"><p><b>Ittifoq</b> — bir necha jamoat birlashmasining o'zaro uyushishidan hosil bo'lgan birlashma.</p></div></section>
+
+<h3 class="bob">II BOB. TUZILISHI VA FAOLIYATINING TO'XTATILISHI</h3>
+
+<section class="a" id="m8"><h2><span>8</span>Jamoat birlashmalarini tuzish</h2>
+<div class="bns"><div class="bn"><i>10</i><span>nafar fuqaro tashabbusi — kamida</span></div></div>
+<p>Tuzish bosqichlari:</p>
+<ol class="flow"><li><b>Tashabbus:</b> kamida <b>10 nafar</b> fuqaro tashabbuskor bo'ladi.</li><li>Tashabbuskorlar <em>ta'sis syezdi (konferensiyasi)</em> yoki <em>umumiy yig'ilish</em> chaqiradi.</li><li>Yig'ilishda <em>ustav</em> (nizom yoki o'zga asosiy hujjat) <b>qabul qilinadi</b> va <b>rahbar idoralar tuziladi</b>.</li><li>Ustav qabul qilingan kundan <b>1 oy ichida</b> ro'yxatga olish uchun ariza topshiriladi (11-modda).</li></ol>
+<div class="sh"><p><b>Ta'sis syezdi / konferensiya / umumiy yig'ilish</b> — birlashma tuzilayotganda yig'iladigan ta'sis majlisi: syezd va konferensiyada odatda vakillar, umumiy yig'ilishda esa barcha ishtirokchilar qatnashadi.</p><p><b>Ustav</b> — birlashmaning asosiy hujjati: maqsadi, tuzilishi, a'zolari, boshqaruvi, mol-mulki tartibi.</p><p><b>Rahbar idora</b> — birlashmani boshqaradigan saylangan organ.</p></div></section>
+
+<section class="a" id="m9"><h2><span>9</span>Jamoat birlashmasiga a'zolik</h2>
+<ul><li>A'zolar (qatnashchilar) — <b>O'zbekiston fuqarolari</b>.</li><li><b>Siyosiy partiyalardan tashqari</b> birlashmalarning ustavida <b>chet el fuqarolari va fuqaroligi bo'lmagan shaxslar</b>ning a'zo bo'lishi ko'zda tutilishi mumkin.</li><li><b>Partiya a'zosi bo'lish yoshi — 18.</b> Jumhuriyat partiyalariga faqat <b>18 yoshga to'lgan</b> fuqarolar a'zo bo'la oladi.</li><li>Bir siyosiy partiya a'zosi ayni vaqtda <b>boshqa partiyaga a'zo bo'la olmaydi</b>.</li><li><b>Partiyalar va kasaba uyushmalaridan tashqari</b> birlashmalarda ustavda nazarda tutilsa <b>jamoa a'zolari</b> ham ishtirok etadi: korxona, muassasa va tashkilotlarning <b>mehnat jamoalari</b>, <b>fuqarolarning birlashmalari</b>.</li></ul>
+<div class="bns"><div class="bn"><i>18</i><span>yosh — partiya a'zosi bo'lish uchun</span></div><div class="bn"><i>1</i><span>partiya — bir vaqtda faqat bittasiga a'zo</span></div></div>
+<p class="remb">Chet elliklar a'zo bo'la oladigan birlashmalar bor, lekin <b>siyosiy partiyalarda — yo'q</b>; jamoa a'zoligi <b>partiya va kasaba uyushmasida — yo'q</b>.</p></section>
+
+<section class="a" id="m10"><h2><span>10</span>Jamoat birlashmasining ustavi</h2>
+<p>Ustavda quyidagilar bo'lishi <b>shart (9 band)</b>:</p>
+<ol><li>nomi, maqsadi va vazifasi;</li><li>ichki tuzilishi va faoliyat hududi;</li><li>a'zolikka qabul qilish va (ro'yxatga olinadigan a'zolar bo'lsa) undan chiqish shartlari va tartibi;</li><li>a'zolarning huquq va burchlari;</li><li>birlashma va tashkilotlarning <b>rahbar idoralari vakolatlari</b>, ularni tuzish tartibi va <b>vakolat muddati</b>;</li><li>mablag'lari va mol-mulki hosil qilinishi, pul bilan ta'minlanish manbalari;</li><li>rahbar idora <b>qayerda joylashgani</b> (manzil);</li><li>ustavga o'zgartirish va qo'shimcha kiritish tartibi;</li><li>faoliyatni <b>to'xtatish tartibi</b>.</li></ol>
+<ul><li>Ustavda faoliyatga taalluqli <b>boshqa qoidalar</b> ham bo'lishi mumkin.</li><li class="remb" style="list-style:none">Ustav <b>amaldagi qonunchilikka zid bo'lmasligi</b> kerak.</li></ul></section>
+
+<section class="a" id="m11"><h2><span>11</span>Jamoat birlashmalari ustavlarini ro'yxatga olish</h2>
+<p><b>Kim ro'yxatga oladi?</b></p>
+<div class="cmp"><div class="cc r"><h4>Adliya vazirligi</h4><p><small>Qaysi birlashmalar</small>xalqaro, jumhuriyat, viloyatlararo birlashmalar</p></div>
+<div class="cc"><h4>Adliya boshqarmalari</h4><p><small>Qaysi birlashmalar</small>viloyat, nohiya, shahar, posyolka, qishloq hududida yoki ikki va undan ortiq nohiya, shahar, posyolka, qishloq hududida ishlaydiganlar — <mark>viloyat va Toshkent shahar hokimliklarining adliya boshqarmalari</mark></p></div>
+<div class="cc g"><h4>Qoraqalpog'iston</h4><p><small>Tartib</small>Qoraqalpog'iston Respublikasi qonunchiligi bilan belgilanadi</p></div></div>
+<div class="bns"><div class="bn"><i>1 oy</i><span>ustav qabul qilingandan ariza berishgacha</span></div><div class="bn"><i>1 oy</i><span>ariza ko'rib chiqilishi (topshirilgan kundan)</span></div></div>
+<p><b>Ariza:</b></p>
+<ul><li>ustav qabul qilingan kundan <b>1 oy ichida</b> topshiriladi;</li><li>birlashma rahbar idorasi a'zolari <b>imzolaydi</b>; har birining <b>familiyasi, ismi, otasining ismi, tug'ilgan yili, istiqomat joyi</b> ko'rsatiladi;</li><li><b>Ilova qilinadi:</b> <em>ustav</em>; <em>ta'sis syezdi (konferensiya) yoki umumiy yig'ilish protokoli</em>; 6- va 8-moddalar talablari bajarilganini tasdiqlovchi <em>boshqa materiallar</em>.</li></ul>
+<ul><li>Ariza topshirilgan kundan boshlab <b>1 oy muddatda</b> ko'rib chiqiladi.</li><li>Ustavga keyingi <b>o'zgartirish va qo'shimchalar</b> ham xuddi shu <b>tartib va muddatlar</b>da ro'yxatga olinadi.</li><li>Ro'yxatga oluvchi idoralar birlashmalarning <b>ro'yxatini yuritadi</b>.</li><li>Ro'yxatga olingan kundan birlashma <b>faoliyatini amalga oshiradi</b> va <b>yuridik shaxs</b> deb tan olinishi mumkin.</li><li>Ustavni (o'zgartirishlarni) ro'yxatga olish uchun <mark>Vazirlar Mahkamasi</mark> belgilaydigan miqdorda <b>davlat boji</b> undiriladi.</li></ul>
+<p class="remb"><span class="rem">Ro'yxatdan o'tmagan</span> xalqaro, jumhuriyat va mahalliy birlashmalar (ularning filiallari, tarmoq bo'linmalari ham) Respublika hududida <b>faoliyat ko'rsatishi mumkin emas</b>.</p>
+<div class="sh"><p><b>Ro'yxatga olish</b> — davlat organi tomonidan birlashmaning ustavini qayd etib, uning faoliyatiga qonuniy asos berish.</p><p><b>Yuridik shaxs</b> — mustaqil mulk, huquq va majburiyatga ega, sudda o'z nomidan qatnasha oladigan tashkilot.</p><p><b>Davlat boji</b> — davlat organi xizmati (ro'yxatga olish) uchun to'lanadigan majburiy yig'im. Miqdori qonunda yo'q — VM belgilaydi.</p><p><b>Filial, tarmoq bo'linma</b> — birlashmaning boshqa hududdagi yoki yo'nalishdagi tarkibiy qismi.</p></div></section>
+
+<section class="a" id="m12"><h2><span>12</span>Ustavni ro'yxatga olishni rad etish</h2>
+<p class="no"><b>Rad etish asoslari (2 ta):</b></p>
+<ol><li>ustav 3-, 4- yoki 10-moddalar qoidalariga <b>zid</b> bo'lsa;</li><li>ilgari <b>xuddi shu nomdagi</b> birlashma ro'yxatga olingan bo'lsa.</li></ol>
+<ul><li>Rad etilsa, ustavning <b>qaysi qonunchilik qoidalariga zidligi</b> ko'rsatilib, ariza beruvchiga <b>yozma</b> xabar qilinadi.</li><li>Rad etish ustidan <b>sudga shikoyat</b> qilish mumkin (<em>Fuqarolik protsessual qonunchiligi</em> tartibida).</li></ul>
+<div class="cmp"><div class="cc r"><h4>Oliy sud</h4><p><small>Shikoyat</small>xalqaro, jumhuriyat va viloyatlararo birlashmalar ustavini ro'yxatga olishni rad etish ustidan</p></div><div class="cc"><h4>Viloyat · Toshkent shahar sudi</h4><p><small>Shikoyat</small>mahalliy birlashmalar ustavini ro'yxatga olish ishi ustidan</p></div></div>
+<p class="remb">Shikoyat muddati bu qonunda <b>ko'rsatilmagan</b> — <em>Fuqarolik protsessual qonunchiligi</em>dagi muddat qo'llanadi (kodeksdan tekshiring).</p></section>
+
+<section class="a" id="m13"><h2><span>13</span>Jamoat birlashmalarining ramzlari</h2>
+<ul><li>Birlashma <b>timsol, bayroq va vimpel</b>ga ega bo'lishi mumkin (ramz).</li><li><b>Timsollar</b> ustavga muvofiq bo'ladi va <b>rahbar idoralar tasdiqlaydi</b>.</li><li>Timsol va vimpellar 3-moddaning <b>ikkinchi qismida</b> ko'rsatilgan maqsadlarni (axloqsizlik, zo'ravonlik, adovat va h.k.) <b>targ'ib qilishga xizmat qilmasligi</b> kerak.</li></ul>
+<p class="remb"><span class="rem">Bayroq va vimpellar</span> belgilangan tartibda <b>davlat ro'yxatidan o'tkazilishi</b> lozim.</p>
+<div class="sh"><p><b>Timsol</b> — birlashmaning belgisi (emblema).</p><p><b>Vimpel</b> — kichik ramziy bayroqcha.</p></div></section>
+
+<section class="a" id="m14"><h2><span>14</span>Jamoat birlashmalari faoliyatining to'xtatilishi</h2>
+<p>Faoliyat <b>ikki yo'l</b> bilan to'xtatiladi: <b>qayta tashkil etish</b> yoki <b>tugatish</b>.</p>
+<div class="cmp"><div class="cc"><h4>Qayta tashkil etish</h4><p><small>Shakllari</small>qo'shilish, birlashish, ajralish</p><p><small>Qaror</small>syezd (konferensiya) yoki umumiy yig'ilish qarori bilan</p><p><small>Keyin</small>yangi ustav 11-modda bo'yicha ro'yxatga olinadi</p></div>
+<div class="cc r"><h4>Tugatish (ixtiyoriy)</h4><p><small>Asos</small>syezd (konferensiya) yoki umumiy yig'ilish qarori, yoki <b>22-modda</b>dagi asoslar</p><p><small>Mol-mulk</small>ustavda ko'rsatilgan maqsadlar yo'lida <b>sarflanadi</b></p></div></div>
+<ul><li>Syezd qarori bilan tugatilganda birlashma mol-mulki ustavdagi <b>maqsad yo'lida</b> sarflanadi.</li><li>Siyosiy partiya faoliyatini tugatish yoki to'xtatib turish — <em>“Siyosiy partiyalar to'g'risida”gi Qonun</em>ga muvofiq.</li></ul>
+<div class="sh"><p><b>Qo'shilish</b> — bir birlashma boshqasiga qo'shilib, mustaqil faoliyatini to'xtatadi. <b>Birlashish</b> — ikki va undan ortiq birlashma yagona yangi birlashma hosil qiladi. <b>Ajralish</b> — birlashmadan yangi alohida birlashma ajralib chiqadi.</p></div></section>
+
+<h3 class="bob">III BOB. HUQUQLARI VA FAOLIYAT SHART-SHAROITLARI</h3>
+
+<section class="a" id="m15"><h2><span>15</span>Jamoat birlashmalarining huquqlari</h2>
+<ul><li>Birlashmalar <b>qonun oldida teng</b>.</li><li>Huquqlari <b>ustavlarida qayd etiladi</b>.</li><li>Maqsad va faoliyat to'g'risidagi <b>axborotni erkin tarqatadi</b>.</li></ul>
+<p><b>Qonunchilikda ko'zda tutilgan hollar va tartibda:</b></p>
+<ol><li><mark>davlat hokimiyati va boshqaruv idoralarini</mark> tuzishda qatnashadi;</li><li>davlat hokimiyati va boshqaruv idoralari <b>qarorlarini tayyorlashda</b> ishtirok etadi;</li><li>davlat va jamoat idoralarida a'zolari nomidan ish yuritadi va ularning <b>qonuniy manfaatlarini himoya qiladi</b>;</li><li>shu Qonunda va boshqa hujjatlarda (Qoraqalpog'istonda — uning qonunchiligida ham) ko'zda tutilgan <b>boshqa vakolatlarni</b> amalga oshiradi.</li></ol></section>
+
+<section class="a" id="m16"><h2><span>16</span>Siyosiy partiyalar, ommaviy jamoat harakatlari, kasaba uyushmalari</h2>
+<div class="cmp">
+<div class="cc r"><h4>Siyosiy partiyalar</h4><p><small>Maqsad</small>davlat hokimiyati organlarini shakllantirishda jamiyat muayyan qismining siyosiy irodasini ro'yobga chiqarish; o'z vakillari orqali davlat va jamoat ishlarida qatnashish</p><p><small>Huquq</small>deputatlikka nomzod ko'rsatish; saylovoldi tashviqot; Qonunchilik palatasida fraksiyalar; Jo'qorg'i Kenges va mahalliy vakillik organlarida partiya guruhlari tuzish</p><p><small>Hujjat</small><em>dasturiy hujjat</em> — matbuotda e'lon qilinadi</p><p><small>A'zolar</small>faqat <b>yakka tartibda</b> ro'yxatga olinadi</p></div>
+<div class="cc g"><h4>Ommaviy jamoat harakatlari</h4><p><small>Maqsad</small>siyosiy yoki o'zga maqsadlar</p><p><small>A'zolar</small>ro'yxatga olingan a'zolari <b>bo'lmaydi</b></p></div>
+<div class="cc"><h4>Kasaba uyushmalari</h4><p><small>Maqsad</small>a'zolarning ishlab chiqarish, ijtimoiy-iqtisodiy va madaniy sohadagi manfaatlarini ko'zlab ish olib boradi va himoya qiladi</p><p><small>Munosabat</small>davlat idoralari, xo'jalik tashkilotlari, kooperativlar va boshqa birlashmalar bilan — <em>kasaba uyushmalari to'g'risidagi qonunchilik</em>ka muvofiq</p><p><small>A'zolar</small>faqat <b>yakka tartibda</b> ro'yxatga olinadi</p></div></div>
+<p class="no"><mark>Harbiy xizmatchilar</mark> va <mark>huquqni muhofaza qilish idoralarida</mark> lavozimda turgan shaxslar xizmat faoliyatida <b>qonun talablariga</b> amal qiladi va partiyalar hamda siyosiy maqsadli ommaviy harakatlar <b>qarorlari bilan bog'liq bo'lmaydi</b>.</p>
+<div class="sh"><p><b>Ommaviy harakat</b> — a'zoligi qat'iy ro'yxatga olinmaydigan, keng ommaviy qo'llab-quvvatlashga tayanadigan birlashma.</p><p><b>Fraksiya</b> — Qonunchilik palatasida bir partiyadan saylangan deputatlar guruhi; <b>partiya guruhi</b> — mahalliy Kengashlardagi shunday guruh.</p><p><b>Saylovoldi tashviqot</b> — saylov oldidan nomzod yoki partiyaga ovoz berishga chaqiruvchi targ'ibot.</p></div></section>
+
+<section class="a" id="m17"><h2><span>17</span>Ishlab chiqarish va boshqa tadbirkorlik faoliyati</h2>
+<ul><li>Birlashmalar qonunchilikda belgilangan tartibda <b>ishlab chiqarish va tadbirkorlik</b> bilan shug'ullanadi — lekin <b>faqat ustavdagi vazifalarni bajarish maqsadida</b>, <b>yuridik shaxs</b> maqomiga ega <b>korxonalar</b> va <b>xo'jalik hisobidagi tashkilotlar</b> orqali.</li><li>Daromadlar a'zolar (qatnashchilar) o'rtasida <b>qayta taqsimlanmaydi</b>, faqat <b>ustav vazifalari</b> uchun ishlatiladi.</li><li>Birlashmalar o'z mablag'idan, ustavda ko'rsatilmagan bo'lsa ham, <b>xayriya</b> maqsadlarida foydalanishi mumkin.</li><li>Birlashma tuzgan korxona va tashkilotlar <b>budjetga</b> pul qonunda belgilangan <b>tartib va miqdorda</b> o'tkazadi.</li></ul>
+<p class="remb">Tadbirkorlik daromadi <b>a'zolarga bo'lib berilmaydi</b> — bu birlashmani tijorat tashkilotidan ajratuvchi asosiy farq.</p></section>
+
+<section class="a" id="m18"><h2><span>18</span>Jamoat birlashmalari mulki</h2>
+<p><b>Mulk (1-qism).</b> Birlashmalar va ularning tashkilotlari mulkida bo'lishi mumkin: binolar, inshootlar, uy-joy fondi, uskuna, asbob-anjom, madaniy-ma'rifiy va sog'lomlashtirish maqsadidagi mulk, <b>pul mablag'lari, aksiyalar, boshqa qimmatli qog'ozlar</b> hamda ustavdagi faoliyat uchun zarur boshqa mol-mulk; <b>intellektual mulk obyektlari</b>ga egalik qilish. Ularning mablag'i hisobidan barpo etilgan <b>nashriyotlar, korxonalar, xayriya muassasalari</b> ham birlashma mulki bo'lishi mumkin.</p>
+<p><b>2-qism.</b> Qonun hujjatlarida yoki xalqaro shartnomalarda birlashmalar mulki bo'la olmaydigan mol-mulk turlari <b>belgilab qo'yilishi mumkin</b>.</p>
+<p><b>Pul mablag'larining manbalari (3-qism):</b></p>
+<ol><li>kirish va a'zolik <b>badallari</b>;</li><li><b>ixtiyoriy</b> pul va xayriyalar;</li><li>ustavga muvofiq o'tkazilgan <b>leksiyalar, ko'rgazmalar, sport tadbirlari</b> va boshqa tadbirlar hamda <b>lotereya</b> tushumlari;</li><li><b>ishlab chiqarish, xo'jalik va noshirlik faoliyatidan</b> daromadlar;</li><li>qonun bilan taqiqlanmagan boshqa tushumlar.</li></ol>
+<p class="no"><b>4-qism. Faqat partiyalar va siyosiy maqsadli ommaviy harakatlar uchun man etiladi:</b> moliyaviy va o'zgacha moddiy yordamni quyidagilardan olish (9 ta manba):</p>
+<ol><li>chet davlatlardan;</li><li>xalqaro tashkilotlardan;</li><li>chet el yuridik shaxslaridan, ularning vakolatxonalari va filiallaridan;</li><li>chet el investitsiyalari ishtirokidagi korxonalardan;</li><li>chet el fuqarolaridan;</li><li>fuqaroligi bo'lmagan shaxslardan;</li><li>fuqarolarning o'zini o'zi boshqarish organlaridan;</li><li>diniy tashkilotlardan;</li><li>nomi yashirilgan yoki faqat taxallusi ko'rsatilgan shaxslardan.</li></ol>
+<p class="remb">Bunday yordam olingan bo'lsa <b>qaytariladi</b>; <b>qaytarish imkoni bo'lmasa — davlat daromadiga o'tkaziladi</b>. Bu qoidani buzish (4-qism) — <span class="rem">22-moddaga ko'ra</span> sud tomonidan <b>tugatish</b> asosi.</p>
+<ul><li>Partiyalarni moliyalashtirish — <em>“Siyosiy partiyalarni moliyalashtirish to'g'risida”gi Qonun</em>ga muvofiq.</li><li>Partiyalar <b>o'z budjetlarini har yili e'lon qiladi</b> (ommaning e'tibori uchun).</li><li>Birlashmalar mulki qonun bilan muhofaza qilinadi.</li><li>Ittifoqlar va ularga kiruvchi birlashmalarning mol-mulkka egalik, foydalanish va tasarruf vakolatlari — <b>ittifoq ustavida</b>.</li></ul>
+<div class="sh"><p><b>Intellektual mulk obyektlari</b> — ijodiy faoliyat natijalari (asar, dasturiy mahsulot, ixtiro, tovar belgisi va h.k.).</p><p><b>Badal</b> — a'zo tomonidan to'lanadigan pul to'lovi. <b>Lotereya</b> — sharti yutuqli o'yin, tushumlari ustav vazifalariga sarflanadi.</p><p><b>Vakolatxona</b> — chet el tashkilotining mamlakatdagi vakillik bo'limi. <b>Taxallus</b> — mustaqil nom (yashirin ism).</p></div></section>
+
+<section class="a" id="m19"><h2><span>19</span>Ommaviy axborot vositalari va noshirlik faoliyati</h2>
+<ul><li>Birlashmalar <b>OAV ta'sis etishga</b> haqli.</li><li>Amaldagi <em>matbuot va boshqa OAV to'g'risidagi qonunchilik</em>ka muvofiq <b>noshirlik faoliyati</b> bilan shug'ullanadi.</li></ul>
+<div class="sh"><p><b>Ta'sis etish</b> — OAVni (gazeta, sayt, kanal) tashkil qilib, uning egasi bo'lish. <b>Noshirlik</b> — kitob, gazeta va boshqa nashrlarni tayyorlab chiqarish.</p></div></section>
+
+<h3 class="bob">IV BOB. NAZORAT. JAVOBGARLIK</h3>
+
+<section class="a" id="m20"><h2><span>20</span>Jamoat birlashmalari faoliyatini nazorat qilish va kuzatib borish</h2>
+<div class="org">
+<div><mark>Moliya idoralari</mark> — birlashmalarning <b>mablag' bilan ta'minlanishi</b>, daromad manbalari, olingan mablag' miqdori va <b>soliqlar to'lanishi</b> ustidan nazorat.</div>
+<div><mark>Prokuratura idoralari</mark> — birlashmalarning <b>qonunlarni bajarishi</b> ustidan nazorat.</div>
+<div><mark>Adliya vazirligi</mark> va uning <mark>joylardagi idoralari</mark> (ustavni ro'yxatga olgan idora) — faoliyat maqsadlariga taalluqli <b>ustav qoidalariga rioya etilishi</b> ustidan nazorat.</div></div>
+<p><b>Ro'yxatga oluvchi idoraning huquqlari (3 ta):</b></p>
+<ol><li>rahbar organdan qabul qilingan <b>qarorlarni taqdim etishni</b> talab qilish;</li><li>birlashma o'tkazadigan <b>tadbirlarda qatnashish</b> uchun o'z vakillarini yuborish;</li><li>ustavga rioya qilish bilan bog'liq masalalar yuzasidan birlashma a'zolaridan va boshqa fuqarolardan <b>tushuntirish</b> olish.</li></ol></section>
+
+<section class="a" id="m21"><h2><span>21</span>Javobgarlik asoslari</h2>
+<ol><li>Qonunchilikni buzish — <b>jinoiy, ma'muriy, moddiy yoki o'zga javobgarlik</b>ka sabab bo'ladi.</li><li>Aybdor <mark>davlat va jamoat idoralarining mansabdor shaxslari</mark> hamda <b>fuqarolar</b> javobgar bo'ladi.</li><li><b>Ustavini ro'yxatdan o'tkazmagan</b> birlashma ham qonunni buzsa <b>qonunga muvofiq javobgar</b> bo'ladi.</li></ol>
+<p class="remb"><b>Yozma ogohlantirish (4-qism).</b> Birlashma ustavda belgilangan maqsad va vazifalardan <b>chetga chiqsa</b> yoki qonunni buzadigan harakat qilsa, uning rahbar idorasi <b>yozma ravishda ogohlantirilishi</b> mumkin — ogohlantiruvchi: ustavni <mark>ro'yxatga olgan idora</mark> yoki <mark>prokuror</mark>.</p></section>
+
+<section class="a" id="m22"><h2><span>22</span>Ustav yoki qonun talablarini buzganda tugatish</h2>
+<p><b>Sud tugatishi mumkin bo'lgan 2 asos:</b></p>
+<div class="cmp"><div class="cc r"><h4>1-asos · darhol</h4><p>3-moddaning <b>2-, 3-, 4-qismlari</b> yoki 18-moddaning <b>4-qismi</b>da ko'zda tutilgan harakatlar sodir etilsa — <mark>sud</mark> qaroriga binoan tugatiladi.</p></div>
+<div class="cc v"><h4>2-asos · takror</h4><p>21-moddaning <b>4-qismi</b>dagi harakatlar <b>bir yil davomida takror</b> sodir etilgan bo'lsa — <mark>sud</mark> tugatadi.</p></div></div>
+<div class="bns"><div class="bn"><i>1 yil</i><span>ichida takroran buzish — tugatish asosi</span></div></div>
+<ol class="flow"><li><b>Yozma ogohlantirish</b> (21-modda): ro'yxatga olgan idora yoki prokuror.</li><li><b>1 yil</b> ichida buzishlar <b>takrorlansa</b> — sudga murojaat.</li><li><mark>Sud</mark> birlashmani tugatadi.</li><li>Mol-mulk <b>qaytarib bermaslik sharti bilan davlat mulkiga</b> aylantiriladi.</li></ol>
+<p class="remb"><span class="rem">Sud qarori bilan tugatilsa</span> mol-mulk <b>davlat mulkiga</b> o'tadi; <b>syezd qarori</b> bilan tugatilsa — <b>ustavdagi maqsadga</b> sarflanadi (14-modda). Farqni eslab qol!</p>
+<p><b>Kim va qaysi sud tugatadi:</b></p>
+<div class="cmp"><div class="cc r"><h4>Oliy sud</h4><p><small>Kimni</small>xalqaro birlashmalar, ularning bo'linmalari va filiallari, jumhuriyat va viloyatlararo birlashmalar</p><p><small>Kim murojaat qiladi</small>matnda: O'zbekiston Respublikasi <mark>prokurori</mark>, <mark>Adliya vazirligi</mark>, <mark>Bosh Davlat soliq boshqarmasi</mark> (matndagi nomi) va vakolat berilgan boshqa idoralar/mansabdorlar</p><p><small>Qaror</small>ustidan <b>shikoyat qilinmaydi</b></p></div>
+<div class="cc"><h4>Viloyat · Toshkent shahar sudi</h4><p><small>Kimni</small>mahalliy birlashmalar</p><p><small>Qaror</small>ustidan <b>Oliy sudga shikoyat</b> qilish mumkin</p></div></div>
+<p class="remb">Matndagi bu band tahriri biroz noaniq (kim <b>talab</b> bilan chiqishi) — rasmiy matnni lex.uz dan tekshiring.</p></section>
+
+<h3 class="bob">V BOB. XALQARO ALOQALAR. XALQARO JAMOAT BIRLASHMALARI. XALQARO SHARTNOMALAR</h3>
+
+<section class="a" id="m23"><h2><span>23</span>Jamoat birlashmalarining xalqaro aloqalari</h2>
+<p>Birlashmalar <em>O'zbekiston qonunchiligi</em> va o'z <em>ustavlari</em>ga muvofiq:</p>
+<ol><li>xalqaro (<b>nohukumat</b>) birlashmalarga <b>qo'shilishi</b>;</li><li><b>bevosita xalqaro aloqalar</b> o'rnatishi;</li><li>tegishli <b>bitimlar tuzishi</b> mumkin.</li></ol>
+<div class="sh"><p><b>Nohukumat (nodavlat) birlashma</b> — hukumat organi emas, fuqarolar tomonidan tuzilgan birlashma.</p></div></section>
+
+<section class="a" id="m24"><h2><span>24</span>Xalqaro jamoat birlashmalari</h2>
+<ul><li><b>Xalqaro</b> deb e'tirof etiladi: O'zbekistonda tuzilgan birlashmaning faoliyati ustavga muvofiq <b>O'zbekiston hududida va bitta yoki undan ko'p xorijiy davlat hududida</b> amal qilsa.</li><li>Chet elda tuzilgan xalqaro birlashma tarkibiga respublika birlashmasi <b>kollektiv a'zo</b> sifatida kirsa — respublika birlashmasining ustavi ham shu Qonunga muvofiq <b>ro'yxatga olinishi kerak</b>.</li><li>Faoliyatini chet elda ham amalga oshiradigan birlashma ustavga <b>o'zgartirish va qo'shimcha</b> kiritgach, uni qayta ro'yxatdan o'tkazish uchun <mark>Adliya vazirligi</mark>ga taqdim etadi.</li><li>Tinchlikni mustahkamlash, xalqaro hamkorlikni rivojlantirish, insonparvarlik faoliyati va boshqa maqsadli birlashmalar qonunchilikda belgilangan <b>imtiyozlardan</b> foydalanishi mumkin.</li><li>Shu qoidalar <b>chet el birlashmalarining O'zbekistonda tuzilgan bo'limlari</b> (filiallar, boshqa tarkibiy bo'linmalar) faoliyatiga ham qo'llanadi.</li></ul>
+<div class="sh"><p><b>Kollektiv a'zo</b> — jismoniy shaxs emas, balki tashkilot sifatida a'zo bo'lish.</p></div></section>
+
+<section class="a" id="m25"><h2><span>25</span>Xalqaro shartnomalar</h2>
+<p>O'zbekiston <b>xalqaro shartnomasida</b> shu Qonundagidan <b>boshqa qoidalar</b> belgilangan bo'lsa — <b>xalqaro shartnomadagi qoidalar qo'llanadi</b>.</p>
+<p class="remb">Xalqaro shartnoma bilan qonun farq qilsa — <b>shartnoma ustun</b>.</p></section>
+
+<!-- ========== TAFOVUTLAR ========== -->
+<h3 id="tafovut">⚖️ Tafovutlar: nima nimadan farq qiladi</h3>
+
+<section class="a"><h2><span>1</span>Birlashma turlari o'rtasida</h2>
+<div class="cmp">
+<div class="cc r"><h4>Siyosiy partiya</h4>
+<p><small>Maqsad</small>hokimiyat organlarini shakllantirishda siyosiy irodani ro'yobga chiqarish</p>
+<p><small>Minimal a'zo (jumhuriyat)</small>20 000 · 8 hududiy subyekt</p>
+<p><small>Chet elliklar a'zo bo'ladimi</small>yo'q (faqat O'zbekiston fuqarolari, 18 yosh)</p>
+<p><small>Jamoa a'zoligi</small>yo'q</p>
+<p><small>A'zolik tartibi</small>yakka tartibda ro'yxatga olinadi</p>
+<p><small>Saylovdagi huquqi</small>nomzod ko'rsatadi, tashviqot qiladi, fraksiya va partiya guruhlari tuzadi</p>
+<p><small>Chet eldan moliya</small>man etiladi (18-m. 4-qism)</p></div>
+<div class="cc g"><h4>Ommaviy harakat</h4>
+<p><small>Maqsad</small>siyosiy yoki o'zga maqsadlar</p>
+<p><small>Minimal a'zo</small>qonunda ko'rsatilmagan</p>
+<p><small>Chet elliklar a'zo bo'ladimi</small>ustavda ko'zda tutilsa — ha</p>
+<p><small>Jamoa a'zoligi</small>ustavda ko'zda tutilsa — ha</p>
+<p><small>A'zolik tartibi</small>ro'yxatga olingan a'zolari bo'lmaydi</p>
+<p><small>Chet eldan moliya</small>siyosiy maqsadli bo'lsa — man etiladi</p></div>
+<div class="cc"><h4>Kasaba uyushmasi</h4>
+<p><small>Maqsad</small>a'zolarning ishlab chiqarish, ijtimoiy-iqtisodiy va madaniy manfaatlarini himoya qilish</p>
+<p><small>Minimal a'zo (jumhuriyat)</small>500</p>
+<p><small>Chet elliklar a'zo bo'ladimi</small>ustavda ko'zda tutilsa — ha</p>
+<p><small>Jamoa a'zoligi</small>yo'q</p>
+<p><small>A'zolik tartibi</small>yakka tartibda ro'yxatga olinadi</p>
+<p><small>Chet eldan moliya</small>18-moddadagi taqiq kasabaga alohida qo'yilmagan</p></div>
+<div class="cc v"><h4>Boshqa jamoat birlashmasi</h4>
+<p><small>Maqsad</small>xotin-qizlar, yoshlar, veteranlar, ijod, sport, madaniyat va boshqa ko'ngilli faoliyat</p>
+<p><small>Minimal a'zo</small>faqat 10 nafar tashabbuskor (8-m.)</p>
+<p><small>Chet elliklar a'zo bo'ladimi</small>ustavda ko'zda tutilsa — ha</p>
+<p><small>Jamoa a'zoligi</small>ustavda ko'zda tutilsa — ha</p>
+<p><small>Chet eldan moliya</small>18-moddadagi taqiq alohida qo'yilmagan (boshqa qonunlarga qarang)</p></div></div>
+<p class="remb">Chet elliklar a'zoligi qonunda <b>faqat siyosiy partiyalar</b> uchun chiqarib tashlangan («siyosiy partiyalardan tashqari»); <b>jamoa a'zoligi</b> esa partiya va kasaba uyushmasida bo'lmaydi. Kasaba uyushmasi bo'yicha aniq amaliyotni uning maxsus qonunidan tekshiring.</p></section>
+
+<section class="a"><h2><span>2</span>Hudud darajalari o'rtasida</h2>
+<div class="cmp">
+<div class="cc r"><h4>Xalqaro · jumhuriyat · viloyatlararo</h4><p><small>Ustavni ro'yxatga oladi</small><mark>Adliya vazirligi</mark></p><p><small>Rad etilsa shikoyat</small><mark>Oliy sud</mark></p><p><small>Tugatadi</small><mark>Oliy sud</mark> (qarori ustidan shikoyat qilinmaydi)</p></div>
+<div class="cc"><h4>Mahalliy (viloyat, nohiya, shahar, posyolka, qishloq)</h4><p><small>Ustavni ro'yxatga oladi</small><mark>viloyat va Toshkent shahar hokimliklarining adliya boshqarmalari</mark></p><p><small>Rad etilsa shikoyat</small><mark>viloyat · Toshkent shahar sudi</mark></p><p><small>Tugatadi</small><mark>viloyat · Toshkent shahar sudi</mark> (qaror ustidan <b>Oliy sudga</b> shikoyat mumkin)</p></div>
+<div class="cc g"><h4>Qoraqalpog'iston</h4><p><small>Ro'yxatga olish tartibi</small>Qoraqalpog'iston Respublikasi qonunchiligi bilan belgilanadi</p></div></div></section>
+
+<section class="a"><h2><span>3</span>Jamoat birlashmasi va qonun tatbiq etilmaydigan tashkilotlar</h2>
+<div class="cmp">
+<div class="cc"><h4>Jamoat birlashmasi</h4><p><small>Maqsad</small>a'zolar manfaati, jamiyat ishlari; <b>foyda emas</b></p><p><small>Daromad</small>a'zolarga <b>taqsimlanmaydi</b></p></div>
+<div class="cc r"><h4>Tijorat tashkiloti, kooperativ</h4><p><small>Maqsad</small>foyda (daromad) orttirish</p><p><small>Qonun</small>bu Qonun <b>tatbiq etilmaydi</b></p></div>
+<div class="cc g"><h4>Diniy tashkilot</h4><p><small>Qonun</small>bu Qonun <b>tatbiq etilmaydi</b>; diniy xarakterdagi <b>partiya</b> tuzish esa 3-moddaga ko'ra <b>taqiqlangan</b></p></div>
+<div class="cc v"><h4>Fuqarolarning o'zini o'zi boshqarish organi</h4><p><small>Qonun</small>bu Qonun <b>tatbiq etilmaydi</b> (tartibi boshqa qonunchilikda)</p></div></div></section>
+
+<section class="a"><h2><span>4</span>Javobgarlik zinapoyasi</h2>
+<ol class="flow"><li><b>Yozma ogohlantirish</b> — maqsad doirasidan chetga chiqish yoki qonunni buzish (21-m. 4-qism); ogohlantiradi: ro'yxatga olgan idora yoki prokuror.</li><li><b>Takroran buzish — 1 yil ichida</b> (22-m. 2-qism) — sud tugatishi mumkin.</li><li><b>Og'ir buzish</b> (3-m. 2, 3, 4-qismlar; 18-m. 4-qism — taqiqlangan chet el yordami) — <b>ogohlantirishsiz</b> sud tugatadi.</li><li>Sud qarori bilan tugatilsa mol-mulk <b>davlat mulkiga</b> o'tadi.</li></ol></section>
+
+<section class="a"><h2><span>5</span>Siyosiy partiyalar qonuni bilan umumiy va farqli joylar</h2>
+<div class="cmp">
+<div class="cc"><h4>Bir xil</h4><p>Ustavni <b>1 oy ichida</b> ro'yxatga olishga topshirish; ariza <b>1 oy</b>da ko'rib chiqiladi; <mark>Adliya vazirligi</mark> ro'yxatga oladi; takror buzish — <b>1 yil</b> (partiyada: to'xtatilgach 1 yil ichida takror); rad etish ustidan <mark>Oliy sud</mark>ga shikoyat.</p></div>
+<div class="cc r"><h4>Partiyalar qonunida bor, bu qonunda yo'q</h4><p>20 000 imzo to'plash; <b>7 kun</b> ichida Adliyaga xabar; tashkiliy qo'mita (3 oygacha); faoliyatni <b>6 oygacha to'xtatib turish</b> (Oliy sud); partiya ustavi <b>10 band</b> — bu qonunda jamoat birlashmasi ustavi <b>9 band</b>.</p></div>
+<div class="cc g"><h4>Muhim bog'lanish</h4><p>Partiya faoliyatini tugatish yoki to'xtatib turish — <em>«Siyosiy partiyalar to'g'risida»gi Qonun</em>ga muvofiq (14-modda); partiyani moliyalashtirish — alohida qonun (18-modda).</p></div></div></section>
+
+<!-- ========== MUDDATLAR ========== -->
+<h3 id="muddat">⏱ Muddat va sonlar: esdan chiqmasin</h3>
+<section class="a"><h2><span>!</span>Muddat va sonlar: nima uchun, kim, qachondan</h2><p>Har bir kartada: <b>chap tomonda</b> son yoki muddat, <b>o'ngda</b> u nima uchun kerakligi, kim bajarishi, qaysi kundan hisoblanishi va qaysi moddada ekani yozilgan.</p><h4 class="dg">⏱ A. Vaqt muddatlari</h4><div class="dd"><div class="n"><i>1 oy</i><span>ARIZA BERISH</span></div><div class="t"><h4>Ustav qabul qilingandan keyin ro'yxatga olish uchun ariza topshirish</h4><p><small>Nima</small>Birlashma ustavini ro'yxatga olish uchun ariza berish muddati.</p><p><small>Kim</small>Birlashma rahbar idorasining a'zolari (arizani ular imzolaydi).</p><p><small>Qayerga</small>Xalqaro, jumhuriyat, viloyatlararo bo'lsa — Adliya vazirligi; mahalliy bo'lsa — viloyat yoki Toshkent shahar adliya boshqarmasi.</p><p><small>Qachondan</small>Ta'sis syezdi (konferensiya) yoki umumiy yig'ilishda <b>ustav qabul qilingan kundan</b>.</p><p><small>Oqibat</small>Ro'yxatdan o'tmagan birlashma faoliyat ko'rsata olmaydi (11-modda). Muddat o'tkazib yuborilsa nima bo'lishi qonunda alohida yozilmagan.</p><p><small>Modda</small><a href="#m11">11-modda</a></p></div></div><div class="dd"><div class="n"><i>1 oy</i><span>KO'RIB CHIQISH</span></div><div class="t"><h4>Arizaning ko'rib chiqilishi</h4><p><small>Nima</small>Ro'yxatga oluvchi idora arizani ko'rib chiqib, ro'yxatga olish yoki rad etish to'g'risida qaror qiladi.</p><p><small>Kim</small>Ro'yxatga oluvchi idora (Adliya vazirligi yoki adliya boshqarmasi).</p><p><small>Qachondan</small>Ariza <b>topshirilgan kundan</b> boshlab.</p><p><small>Ham shunday</small>Ustavga keyingi <b>o'zgartirish va qo'shimchalar</b> ham xuddi shu tartib va muddatlarda ro'yxatga olinadi.</p><p><small>Rad etilsa</small>Sababi yozma xabar qilinadi, sudga shikoyat qilinadi (shikoyat muddati qonunda yo'q — FPK bo'yicha).</p><p><small>Modda</small><a href="#m11">11-modda</a>, <a href="#m12">12-modda</a></p></div></div><div class="dd"><div class="n"><i>1 yil</i><span>TAKROR BUZISH</span></div><div class="t"><h4>Takroran buzgani uchun sud tomonidan tugatish</h4><p><small>Nima</small>Birlashma 21-moddaning 4-qismidagi harakatlarni (ustavdagi maqsaddan chetga chiqish yoki qonunni buzish) <b>bir yil davomida takroran</b> sodir etsa, sud uni tugatishi mumkin.</p><p><small>Kim</small>Tugatadi sud: xalqaro, jumhuriyat, viloyatlararo — Oliy sud; mahalliy — viloyat yoki Toshkent shahar sudi.</p><p><small>Oldingi bosqich</small>Birlashma rahbar idorasi yozma ravishda ogohlantirilishi mumkin (ogohlantiradi — ro'yxatga olgan idora yoki prokuror).</p><p><small>Oqibat</small>Sud qarori bilan tugatilgan birlashmaning mol-mulki qaytarib berilmaydi, davlat mulkiga o'tadi.</p><p><small>Modda</small><a href="#m21">21-modda</a>, <a href="#m22">22-modda</a></p></div></div><div class="dd"><div class="n"><i>Har yili</i><span>PARTIYA BUDJETI</span></div><div class="t"><h4>Siyosiy partiyalarning budjetni e'lon qilishi</h4><p><small>Nima</small>Partiya o'z budjetini <b>ommaning e'tibori uchun</b> e'lon qiladi.</p><p><small>Kim</small>Faqat siyosiy partiyalar.</p><p><small>Qachon</small>Har yili (aniq kuni qonunda ko'rsatilmagan).</p><p><small>Modda</small><a href="#m18">18-modda</a></p></div></div><h4 class="dg">👥 B. Sonlar va yosh</h4><div class="dd"><div class="n"><i>10</i><span>NAFAR</span></div><div class="t"><h4>Jamoat birlashmasini tuzish uchun tashabbuskorlar</h4><p><small>Nima</small>Birlashma <b>kamida 10 nafar</b> fuqaroning tashabbusi bilan tuziladi.</p><p><small>Keyin</small>Tashabbuskorlar ta'sis syezdi (konferensiya) yoki umumiy yig'ilish chaqiradi, ustav qabul qilinadi va rahbar idoralar tuziladi.</p><p><small>Modda</small><a href="#m8">8-modda</a></p></div></div><div class="dd"><div class="n"><i>18</i><span>YOSH</span></div><div class="t"><h4>Siyosiy partiya a'zosi bo'lish yoshi</h4><p><small>Nima</small>Jumhuriyat siyosiy partiyalariga <b>18 yoshga to'lgan</b> fuqarolar a'zo bo'la oladi.</p><p><small>Qo'shimcha</small>Bir partiya a'zosi ayni vaqtda boshqa partiyaga a'zo bo'la olmaydi.</p><p><small>Modda</small><a href="#m9">9-modda</a></p></div></div><div class="dd"><div class="n"><i>20 000</i><span>PARTIYA A'ZOSI</span></div><div class="t"><h4>Jumhuriyat siyosiy partiyasining a'zolar soni</h4><p><small>Nima</small>Jumhuriyat partiyasining <b>kamida 20 000</b> a'zosi bo'lishi kerak.</p><p><small>Qayerlardan</small>Kamida <b>8 hududiy subyektda</b> (viloyatlarda) yashovchilar, shu jumladan <b>Qoraqalpog'iston</b> va <b>Toshkent shahri</b>dagilar.</p><p><small>Modda</small><a href="#m6">6-modda</a></p></div></div><div class="dd"><div class="n"><i>8</i><span>HUDUDIY SUBYEKT</span></div><div class="t"><h4>Partiya a'zolari yashashi kerak bo'lgan hududlar soni</h4><p><small>Nima</small>20 000 a'zo kamida <b>8 ta hududiy subyekt</b>dan bo'lishi shart; Qoraqalpog'iston va Toshkent shahri ular orasida bo'lishi kerak.</p><p><small>Modda</small><a href="#m6">6-modda</a></p></div></div><div class="dd"><div class="n"><i>500</i><span>KASABA A'ZOSI</span></div><div class="t"><h4>Jumhuriyat kasaba uyushmasining a'zolar soni</h4><p><small>Nima</small>Jumhuriyat kasaba uyushmasining <b>kamida 500 a'zosi</b> bo'lishi kerak.</p><p><small>Boshqalar</small>Boshqa jamoat birlashmalari uchun a'zolar soni talabi qonunda yo'q (faqat 10 nafar tashabbuskor).</p><p><small>Modda</small><a href="#m6">6-modda</a></p></div></div><div class="dd"><div class="n"><i>9</i><span>USTAV BANDI</span></div><div class="t"><h4>Ustavda bo'lishi shart bo'lgan bandlar</h4><p><small>Nima</small>Nomi va maqsadi; tuzilishi va hududi; a'zolikka qabul va chiqish; a'zolar huquq va burchlari; rahbar idoralar va <b>vakolat muddati</b>; mablag' manbalari; manzil; ustavni o'zgartirish tartibi; faoliyatni to'xtatish tartibi.</p><p><small>Modda</small><a href="#m10">10-modda</a></p></div></div><div class="dd"><div class="n"><i>9</i><span>TAQIQLANGAN MANBA</span></div><div class="t"><h4>Partiyalar chet eldan va boshqa manbalardan moliyaviy yordam ololmaydi</h4><p><small>Kimga</small>Siyosiy partiyalar va siyosiy maqsadli ommaviy harakatlarga.</p><p><small>Nima</small>Chet davlatlar, xalqaro tashkilotlar, chet el yuridik shaxslari va filiallari, chet el investitsiyali korxonalar, chet el fuqarolari, fuqaroligi bo'lmagan shaxslar, o'zini o'zi boshqarish organlari, diniy tashkilotlar, nomi yashirilgan yoki taxallusli shaxslar.</p><p><small>Oqibat</small>Olingan yordam <b>qaytariladi</b>, qaytarib bo'lmasa — <b>davlat daromadiga</b>; buzilsa — sud tugatishi mumkin (22-modda).</p><p><small>Modda</small><a href="#m18">18-modda</a></p></div></div><h4 class="dg">🧭 C. Jarayon: boshidan oxirigacha</h4><ol class="flow"><li><b>Tashabbus:</b> kamida 10 fuqaro (8-modda).</li><li><b>Ta'sis syezdi yoki yig'ilish:</b> ustav qabul qilinadi, rahbar idoralar tuziladi (8-modda).</li><li><b>Ustav qabul qilingan kundan 1 oy ichida:</b> ro'yxatga olish uchun ariza topshiriladi (11-modda).</li><li><b>Ariza topshirilgan kundan 1 oy ichida:</b> idora ko'rib chiqadi (11-modda).</li><li><b>Ro'yxatga olingach:</b> birlashma faoliyat boshlaydi; ustavga keyingi o'zgartirishlar ham 1 oylik tartibda ro'yxatdan o'tadi.</li><li><b>Ro'yxatga olish rad etilsa:</b> sudga shikoyat (Oliy sud yoki viloyat/Toshkent shahar sudi) (12-modda).</li><li><b>Qonunni buzsa:</b> yozma ogohlantirish (21-modda); bir yil davomida takror — sud tugatadi (22-modda).</li></ol><p class="remb">Qonunda <b>ko'rsatilmagan</b> muddatlar: rad etish ustidan shikoyat berish muddati (FPK bo'yicha), ogohlantirishda bartaraf etish muddati, sud ishini ko'rish muddati. Davlat boji miqdori ham qonunda yo'q — Vazirlar Mahkamasi belgilaydi.</p></section>
+
+<section class="a"><h2><span>📅</span>Qonun tarixi</h2>
+<p>Qonun <b>1991-yil 15-fevral</b>da (<b>223-XII</b>) Prezident <mark>I. Karimov</mark> tomonidan imzolangan (Toshkent sh.). O'zgartirish va qo'shimchalar qayd etilgan yillar: <b>1991, 1992, 1997, 1998, 2004, 2008, 2009, 2014, 2018, 2021, 2022, 2026</b>. Matn oxiridagi izohda: <b>19.04.2018</b> (03/18/476/1087), <b>21.04.2021</b> (O'RQ-683, 03/21/683/0375), <b>18.05.2022</b> (03/22/770/0424), <b>11.06.2026</b> (03/26/1150/0587-son) — oxirgi qayd.</p>
+<p class="remb">Qaysi modda qaysi qonun bilan o'zgartirilganini bu nusxadan aniqlab bo'lmaydi — modda izohlarini lex.uz dagi tahrirdan ko'ring.</p></section>
+
+<!-- ========== ORGANLAR ========== -->
+<h3 id="organlar">🏛 Organlar: kim nima qiladi</h3>
+<div class="org">
+<div><mark>Adliya vazirligi</mark><br>Xalqaro, jumhuriyat, viloyatlararo birlashmalar ustavini ro'yxatga oladi (11); ro'yxat yuritadi; ustav qoidalariga rioyani nazorat qiladi (20); ogohlantiradi (21); xalqaro birlashma qayta ro'yxatdan o'tkazish (24); Oliy sudga tugatish bo'yicha murojaat qiladi (22).</div>
+<div><mark>Viloyat va Toshkent shahar adliya boshqarmalari</mark><br>Mahalliy birlashmalar ustavini ro'yxatga oladi (11); ustav nazorati (20).</div>
+<div><mark>Prokuratura</mark><br>Qonunga rioya nazorati (20); ogohlantirish (21); Oliy sudga tugatish bo'yicha murojaat (22).</div>
+<div><mark>Moliya idoralari</mark><br>Mablag', daromad va soliq to'lovi nazorati (20).</div>
+<div><mark>Oliy sud</mark><br>Rad etish ustidan shikoyatni ko'radi (12); xalqaro, jumhuriyat va viloyatlararo birlashmalarni tugatadi — qarori ustidan shikoyat qilinmaydi (22); mahalliy birlashmalar bo'yicha qarorga shikoyatni ko'radi (22).</div>
+<div><mark>Viloyat va Toshkent shahar sudlari</mark><br>Mahalliy birlashmalar ustavini ro'yxatga olish ishi ustidan shikoyatni ko'radi (12); mahalliy birlashmalarni tugatadi (22).</div>
+<div><mark>Vazirlar Mahkamasi</mark><br>Ustavni ro'yxatga olish uchun davlat boji miqdorini belgilaydi (11).</div>
+<div><mark>Rahbar idora (birlashmaning o'zi)</mark><br>Timsollarni tasdiqlaydi (13); syezd/konferensiya/yig'ilish qayta tashkil yoki tugatish qarorini qabul qiladi (14).</div></div>
+
+<!-- ========== ATAMALAR ========== -->
+<h3 id="atama">📖 Qiyin atamalarga sharh</h3>
+<div class="gl">
+<div><b>Ixtiyoriy tuzilma</b> — majburlamasdan, xohish bilan tuzilgan birlashma.</div>
+<div><b>Ta'sis syezdi (konferensiya), umumiy yig'ilish</b> — birlashma tuzilishida ustav qabul qiladigan va rahbar idoralarni saylaydigan majlis.</div>
+<div><b>Ustav</b> — birlashmaning asosiy hujjati.</div>
+<div><b>Rahbar idora</b> — birlashmani boshqaruvchi saylangan organ.</div>
+<div><b>Ro'yxatga olish</b> — davlat organida ustavni rasman qayd etish.</div>
+<div><b>Yuridik shaxs</b> — mustaqil mulk va huquqqa ega, sudda o'z nomidan ishtirok etuvchi tashkilot.</div>
+<div><b>Davlat boji</b> — ro'yxatga olish uchun to'lanadigan majburiy davlat yig'imi.</div>
+<div><b>Qayta tashkil etish</b> — qo'shilish, birlashish yoki ajralish.</div>
+<div><b>Tugatish</b> — birlashma faoliyatini batamom to'xtatish.</div>
+<div><b>Ittifoq</b> — bir necha birlashmaning uyushmasi.</div>
+<div><b>Ommaviy harakat</b> — ro'yxatga olingan a'zolari bo'lmaydigan keng ijtimoiy harakat.</div>
+<div><b>Kasaba uyushmasi</b> — xodimlarning mehnat va ijtimoiy-iqtisodiy manfaatlarini himoya qiluvchi birlashma.</div>
+<div><b>Fraksiya / partiya guruhi</b> — bir partiyadan saylangan deputatlar guruhi.</div>
+<div><b>Harbiylashtirilgan birlashma</b> — harbiy tizim va intizomga o'xshash qurolli yoki yarim harbiy tuzilma.</div>
+<div><b>Konstitutsion tuzum</b> — Konstitutsiyada belgilangan davlat va jamiyat asoslari.</div>
+<div><b>Tazyiq</b> — bosim, kuch ishlatib ta'sir qilish.</div>
+<div><b>Avj oldirish</b> — qo'zg'atish.</div>
+<div><b>Timsol / vimpel</b> — birlashma belgisi / kichik ramziy bayroqcha.</div>
+<div><b>Filial, vakolatxona</b> — tashkilotning tarkibiy bo'limi / chet el tashkiloti vakillik bo'limi.</div>
+<div><b>Intellektual mulk</b> — ijodiy faoliyat natijalariga huquq.</div>
+<div><b>Nohukumat birlashma</b> — davlat organi bo'lmagan, fuqarolar tuzgan birlashma.</div>
+<div><b>Kollektiv a'zo</b> — tashkilot sifatida a'zo bo'lish.</div>
+<div><b>Taxallus</b> — haqiqiy ismdan boshqa yashirin ism.</div>
+<div><b>Moddiy javobgarlik</b> — yetkazilgan zararni pul bilan qoplash majburiyati.</div>
+<div><b>Ta'qib qilish</b> — qonuniy javobgarlikka tortish.</div>
+</div>
+</main>
+<footer>Qo'llanma o'quv maqsadida tayyorlangan. 223-XII qonuni matni va uning izohlari asosida (moddalar bo'yicha). Amaldagi tahrirni lex.uz dan tekshiring.</footer>
+</body></html>

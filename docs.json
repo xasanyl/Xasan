@@ -168,5 +168,11 @@
   "type": "folder",
   "title": "Milliy markaz toʻgʻrisidagi nizom",
   "parent": "qonunlar"
+ },
+ {
+  "id": "mydw8jdzlw2u4",
+  "type": "folder",
+  "title": "Mualliflik huquqi va turdosh huquqlar toʻgʻrisidagi qonun",
+  "parent": "qonunlar"
  }
 ]

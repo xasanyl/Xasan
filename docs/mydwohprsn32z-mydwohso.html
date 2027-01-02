@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sudlar toʻgʻrisida qonun qoʻllanmasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1d2327;--mut:#5d686e;--line:#e2dbd0;--pri:#7a1f3d;--pri2:#0f6b6b;--gold:#b7851c;--soft:#f3e9d6;--ok:#17784a;--bad:#b3261e;--mark:#fff0a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121416;--card:#1b1f22;--ink:#e9e6e0;--mut:#9da7ad;--line:#2e3438;--pri:#e58aa6;--pri2:#5cc4c0;--gold:#e2b45a;--soft:#2b2619;--ok:#5fd199;--bad:#ff8a80;--mark:#5a4d0c}}
+:root[data-theme=dark]{--bg:#121416;--card:#1b1f22;--ink:#e9e6e0;--mut:#9da7ad;--line:#2e3438;--pri:#e58aa6;--pri2:#5cc4c0;--gold:#e2b45a;--soft:#2b2619;--ok:#5fd199;--bad:#ff8a80;--mark:#5a4d0c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom);overflow-wrap:anywhere}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 14px}
+.eye{color:var(--gold);font-weight:700;font-size:16px}
+h1{font:800 clamp(30px,8vw,52px)/1.08 Fraunces,serif;color:var(--pri);margin:6px 0 12px}
+h2{font:800 26px/1.2 Fraunces,serif;margin:22px 0 12px;color:var(--pri)}
+h3{font:600 19px/1.3 Fraunces,serif;margin:18px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tag{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 12px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 0 0}
+.row{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:42px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--bg);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;white-space:normal}
+.stat b{display:block;font:800 30px/1.1 Fraunces,serif;color:var(--pri2);font-variant-numeric:tabular-nums}
+.box{background:var(--soft);border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px;margin:10px 0}
+details{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--pri2);border-radius:14px;margin:10px 0}
+summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center;list-style:none;min-height:48px}
+summary::-webkit-details-marker{display:none}
+.no{min-width:44px;text-align:center;background:var(--pri);color:var(--bg);border-radius:9px;padding:3px 6px;font-weight:700;font-variant-numeric:tabular-nums}
+.cnt{margin-left:auto;background:var(--gold);color:var(--bg);border-radius:99px;padding:2px 11px;font-weight:700;white-space:nowrap}
+.ttl{flex:1;font-weight:700}
+.in{padding:0 14px 14px}
+.in ul,.in ol{padding-left:26px}
+li{margin:5px 0}
+ol li::marker{color:var(--pri2);font-weight:700}
+.in h4{margin:12px 0 4px;color:var(--pri2)}
+.n{color:var(--bad);font-weight:700}
+.o{background:var(--mark);border-radius:4px;padding:0 3px}
+.hide li span{filter:blur(6px);cursor:pointer;user-select:none}
+.hide li.show span{filter:none}
+.done{border-left-color:var(--ok)}
+.done .no{background:var(--ok)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:520px}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--pri2)}
+.fc{white-space:normal;text-align:left;min-height:96px}
+.fc b{color:var(--bad);font-size:20px;display:block;margin-top:8px}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+.opt{display:block;width:100%;text-align:left;white-space:normal;margin:8px 0}
+.opt.ok{border:2px solid var(--ok);color:var(--ok);font-weight:700}
+.opt.bad{border:2px solid var(--bad);color:var(--bad)}
+footer{color:var(--mut);border-top:1px solid var(--line);margin-top:30px;padding:18px 0 30px}
+section[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eye">Oʻzbekiston Respublikasining Qonuni</div>
+<h1>Sudlar toʻgʻrisida</h1>
+<div class="tags"><span class="tag">OʻRQ-703</span><span class="tag">28.07.2021</span><span class="tag">14 bob</span><span class="tag">101 modda</span><span class="tag">3 ilova (44 modda)</span></div>
+<p>Barcha sanaladigan roʻyxatlar, raqamlar, muddatlar, vakolatlar va modda-modda tushuntirish.</p>
+<button type="button" id="theme">🌓 Mavzu</button>
+</header>
+</div>
+<nav><div class="wrap row" id="tabs"></div></nav>
+<main class="wrap">
+<section id="s0">
+<h2>Bir qarashda</h2>
+<div class="grid" id="stats"></div>
+<h3>Eng muhim roʻyxatlar soni</h3>
+<p>Bosing: roʻyxat ochiladi.</p>
+<div class="grid" id="keys"></div>
+<h3>Sud tizimi pogʻonalari</h3>
+<div class="box"><b>Konstitutsiyaviy sud</b> (alohida qonun bilan)<br><b>Oliy sud</b><br>↓ Harbiy sud · QR, viloyat, Toshkent sh. sudlari · QR, viloyat, Toshkent sh. maʼmuriy sudlari<br>↓ Hududiy harbiy sudlar · fuqarolik (tumanlararo, tuman, shahar) · jinoyat (tuman, shahar) · tumanlararo iqtisodiy · tumanlararo maʼmuriy</div>
+<div class="box"><b>Yodlash:</b> sudya muddati <span class="n">5 → 10 → muddatsiz</span>. Yosh chegarasi <span class="n">70 / 65 (+5 gacha)</span>. Staj <span class="n">15(7) → 10(2) → 7</span>. Sugʻurta <span class="n">50 → 25 → 5</span> oylik.</div>
+<h3>Tuzilma: sudni bosing</h3>
+<div class="row" id="org"></div>
+<div class="box" id="orgx" aria-live="polite"></div>
+<h3>Jarayon yoʻllari</h3>
+<div id="flow"></div>
+</section>
+<section id="s1" hidden>
+<h2>Sanaladigan joylar</h2>
+<p id="linfo"></p>
+<input id="lq" type="search" placeholder="Qidirish: plenum, taqiq, 79..." aria-label="Roʻyxatlardan qidirish">
+<select id="lc" aria-label="Bob tanlash"></select>
+<div class="row"><button type="button" id="lo">Hammasini ochish</button><button type="button" id="lx">Yopish</button><button type="button" id="lh" aria-pressed="false">🙈 Oʻzimni sinash</button></div>
+<div id="lists"></div>
+</section>
+<section id="s2" hidden>
+<h2>Raqamlar markazi</h2>
+<div class="row" id="nf"></div>
+<div class="scroll"><table><thead><tr><th>Nima</th><th>Raqam</th><th>Modda</th></tr></thead><tbody id="nb"></tbody></table></div>
+<h3>Raqam kartalari (bosib javobni oching)</h3>
+<div class="grid" id="fc"></div>
+</section>
+<section id="s3" hidden>
+<h2>Kim nima qiladi</h2>
+<div id="who"></div>
+<h2>Adashtiruvchi farqlar</h2>
+<div id="diff"></div>
+</section>
+<section id="s4" hidden>
+<h2>Modda-modda</h2>
+<div class="bar"><i id="pb"></i></div><p id="pt" aria-live="polite"></p>
+<input id="mq" type="search" placeholder="Modda raqami yoki soʻz" aria-label="Moddalardan qidirish">
+<select id="mc" aria-label="Bob tanlash"></select>
+<div class="row"><button type="button" id="mo">Hammasini ochish</button><button type="button" id="mx">Yopish</button></div>
+<div id="arts"></div>
+</section>
+<section id="s5" hidden>
+<h2>Test</h2>
+<div id="quiz" aria-live="polite"></div>
+</section>
+<footer>
+Manba: “Sudlar toʻgʻrisida”gi Qonun matni (OʻRQ-703, 28.07.2021; Qonunchilik palatasi 15.06.2021 da qabul qilgan, Senat 26.06.2021 da maʼqullagan). Berilgan nusxada <b>11 ta oʻzgartirish manbasi</b> qayd etilgan: 02.03.2024, 14.08.2024, 21.09.2024, 29.01.2025, 10.06.2025, 15.08.2025, 30.12.2025, 14.07.2026, 14.08.2026, 12.09.2026, 15.10.2026. Qaysi modda qaysi qonun bilan oʻzgargani matnda koʻrsatilmagan. Rasmiy matn (lex.uz) bilan solishtiring.
+</footer>
+</main>
+<script>
+"use strict";
+const RAW=`
+=1-bob. Umumiy qoidalar
+@1|Sud hokimiyati
+- Qonun chiqaruvchi va ijro hokimiyatidan, siyosiy partiyalardan, fuqarolik jamiyatining boshqa institutlaridan mustaqil.
+- Odil sudlovni **faqat sud** amalga oshiradi. Boshqa hech kim sud vakolatini oʻzlashtira olmaydi.
+#Sud hokimiyati kimlardan mustaqil
+*Qonun chiqaruvchi hokimiyat
+*Ijro etuvchi hokimiyat
+*Siyosiy partiyalar
+*Fuqarolik jamiyatining boshqa institutlari
+@2|Sud tizimi
+#Sud tizimi tarkibi
+*[[Konstitutsiyaviy sud]]
+*[[Oliy sud]]
+*Harbiy sudlar
+*QR sudi, viloyatlar va Toshkent shahar sudlari
+*QR maʼmuriy sudi, viloyatlar va Toshkent shahar maʼmuriy sudlari
+*Fuqarolik ishlari boʻyicha tumanlararo, tuman, shahar sudlari
+*Jinoyat ishlari boʻyicha tuman, shahar sudlari
+*Tumanlararo iqtisodiy sudlar
+*Tumanlararo maʼmuriy sudlar
+- Ish toifalariga koʻra ixtisoslashuv boʻlishi mumkin.
+- Konstitutsiyaviy Qonun bilan maxsus huquqiy rejim oʻrnatilgan hududdagi ixtisoslashgan sud **bu tizimga kirmaydi**, qoidalari boshqacha.
+- **Favqulodda sudlar tuzish taqiqlanadi.**
+@3|Sudlar toʻgʻrisidagi qonunchilik
+- Ushbu Qonun va boshqa qonun hujjatlari.
+- Konstitutsiyaviy sud **alohida qonun** bilan tartibga solinadi.
+@4|Sudning asosiy vazifalari
+#Sud nimani himoya qiladi
+*Fuqarolarning huquq va erkinliklari
+*Davlat va jamoat manfaatlari
+*Yuridik shaxslar va yakka tartibdagi tadbirkorlarning huquq va manfaatlari
+#Huquqlar qaysi hujjatlarda kafolatlangan
+*Konstitutsiya
+*Boshqa qonunlar
+*Xalqaro shartnomalar
+*Inson huquqlari toʻgʻrisidagi xalqaro hujjatlar
+#Sud faoliyati nimani taʼminlashga qaratilgan
+*Qonun ustuvorligi
+*Ijtimoiy adolat
+*Fuqarolar tinchligi va totuvligi
+@5|Sudyalar korpusini shakllantirish
+- [[Sudyalar oliy kengashi]] shakllantiradi, sudyalar mustaqilligi prinsipiga qatʼiy amal qiladi.
+- Kengash faoliyati alohida qonun bilan belgilanadi.
+@6|Oliy sudning qonunchilik tashabbusi
+- [[Oliy sud]] oʻz vakolatidagi masalalar boʻyicha qonun loyihasini [[Qonunchilik palatasi]]ga kiritadi.
+@7|Sudlarda davlat ramzlari
+#Davlat ramzlari qayerda boʻladi
+*Davlat bayrogʻi sud binosida koʻtariladi
+*Davlat gerbi binoning old tomonida
+*Davlat gerbi sud majlislari zalida
+@8|Qonuniylik
+- Odil sudlov Konstitutsiya va qonunlarga qatʼiy muvofiq amalga oshiriladi.
+@9|Sudyalarning mustaqilligi
+- Faqat Konstitutsiya va qonunlarga boʻysunadi. Faoliyatiga aralashish javobgarlikka sabab boʻladi.
+- Muayyan ishlar boʻyicha **hisobdor emas**.
+- Odil sudlovga aloqasiz vazifa yuklanmaydi.
+#Faqat qonun asosida va tartibida mumkin boʻlgan choralar
+*Sudyani ish muhokamasidan chetlashtirish
+*Vakolatini toʻxtatib turish
+*Boshqa lavozimga oʻtkazish
+@10|Sud hujjatlarining majburiyligi
+- Qonuniy kuchga kirgan sud hujjati butun respublika hududida ijro etilishi shart. Ijro etmaslik javobgarlikka sabab boʻladi.
+#Sud hujjati kimlar uchun majburiy
+*Davlat organlari
+*Jamoat birlashmalari
+*Korxona, muassasa va tashkilotlar
+*Mansabdor shaxslar
+*Fuqarolar
+@11|Qonun va sud oldida tenglik
+#Qaysi belgilardan qatʼi nazar teng
+*Jinsi
+*Irqi
+*Millati
+*Tili
+*Dini
+*Eʼtiqodi
+*Ijtimoiy kelib chiqishi
+*Ijtimoiy mavqeyi
+- Korxona, muassasa va tashkilotlar ham teng.
+@12|Oshkoralik
+- Ishlar **ochiq** koʻriladi. Yopiq majlis faqat qonunda belgilangan hollarda.
+- Zaldagilar va OAV vakillari qonun tartibida suratga olishi, video va audio yozishi mumkin.
+@13|Sud ishlari tili
+#Sud ishlari qaysi tillarda
+*Oʻzbek tili
+*Qoraqalpoq tili
+*Shu joydagi koʻpchilik aholi tili
+*Qonunga muvofiq boshqa til
+#Tilni bilmaydigan ishtirokchining huquqlari
+*Tarjimon orqali ish materiallari bilan toʻla tanishish
+*Tarjimon orqali sud harakatlarida qatnashish
+*Sudda ona tilida yoki biladigan tilida soʻzlash
+@14|Sud himoyasida boʻlish huquqi
+#Kimlar sud himoyasiga ega
+*Oʻzbekiston fuqarolari
+*Chet el fuqarolari
+*Fuqaroligi boʻlmagan shaxslar
+*Yuridik shaxslar
+#Nimalardan himoya qilinadi
+*Davlat organlari, tashkilotlar va mansabdorlarning qonunga xilof qaror, harakat, harakatsizligi
+*Qarindoshlari sudlanganligi sababli huquqlarning cheklanishi
+*Hayot va sogʻliqqa tajovuz
+*Shaʼn va qadr-qimmatga tajovuz
+*Shaxsiy erkinlikka tajovuz
+*Mol-mulkka tajovuz
+*Boshqa huquq va erkinliklarga tajovuz
+@15|Malakali yuridik yordam
+- Har kimga kafolatlanadi.
+- Gumon qilinuvchi, ayblanuvchi, sudlanuvchiga **har qanday bosqichda** himoyalanish huquqi.
+- Qonundagi hollarda yordam **davlat hisobidan**.
+@16|Aybsizlik prezumpsiyasi
+- Aybi oshkora sud muhokamasida isbotlanib, qonuniy kuchga kirgan hukm bilan aniqlanmaguncha shaxs aybsiz.
+- Bartaraf etib boʻlmagan shubha gumon qilinuvchi, ayblanuvchi, sudlanuvchi, mahkum foydasiga.
+- Aybsizligini isbotlashi shart emas, istalgan vaqtda **sukut saqlashi** mumkin.
+- Faqat oʻz aybini tan olishi yagona dalil boʻlsa, aybdor deb topilmaydi yoki jazoga tortilmaydi.
+- Hech kim qonunga asoslanmagan holda hibsga olinishi, ushlab turilishi, qamoqqa olinishi, qamoqda saqlanishi yoki ozodligi boshqacha tarzda cheklanishi mumkin emas.
+- Hibsga olish, qamoqqa olish, qamoqda saqlash **faqat sud qarori** bilan. Sud qarorisiz **48 soatdan** ortiq ushlab turib boʻlmaydi.
+#Taqiqlangan muomala va jazo
+*Qiynoq
+*Zoʻravonlik
+*Boshqa shafqatsiz yoki gʻayriinsoniy muomala, jazo
+*Qadr-qimmatni kamsituvchi muomala, jazo
+@17|Shikoyat qilish huquqi
+- Taraflar (qonundagi hollarda boshqa shaxslar ham) sud hujjati ustidan shikoyat qiladi.
+=2-bob. Oliy sud
+@18|Oliy sudning vakolatlari
+- Fuqarolik, jinoiy, iqtisodiy va maʼmuriy sud ishlarida **sud hokimiyatining oliy organi**.
+- Quyi sudlarning sudlov faoliyatini nazorat qiladi.
+#Oliy sudning vakolatlari
+*Ishlarni birinchi, apellyatsiya yoki kassatsiya va taftish instansiyasida, yangi ochilgan holatlar boʻyicha koʻradi
+*Plenumda amaliyotning dolzarb masalalarini koʻrib, tushuntirish beradi
+*Harbiy, viloyat, maʼmuriy va tuman sudlarining tashkiliy faoliyatini oʻrganadi
+*Plenum tushuntirishlari bajarilishini nazorat qiladi
+*Sud amaliyoti va statistikasini tizimli tahlil qiladi
+*Sudyalar va apparat xodimlari malakasini oshirishni tashkil etadi
+@19|Oliy sud tarkibi
+#Oliy sudda kimlar bor
+*Rais
+*Birinchi oʻrinbosar
+*Oʻrinbosarlar, yaʼni sudlov hayʼatlari raislari
+*Sudyalar
+#Oliy sud qaysi tarkiblarda ishlaydi
+*Plenum
+*Rayosat
+*Maʼmuriy ishlar boʻyicha hayʼat
+*Fuqarolik ishlari boʻyicha hayʼat
+*Jinoyat ishlari boʻyicha hayʼat
+*Iqtisodiy ishlar boʻyicha hayʼat
+- Hayʼatlarda ixtisoslashtirilgan tarkiblar tuzilishi mumkin.
+- Sudyalar sonini rais taqdimnomasi bilan [[Prezident]] belgilaydi.
+!Plenum + Rayosat + 4 hayʼat = 6.
+@20|Plenum tarkibi
+#Plenum aʼzolari (3 toifa)
+*Oliy sud sudyalari
+*QR sudi raisi
+*QR maʼmuriy sudi raisi
+#Plenum majlisida qatnashishi mumkin boʻlganlar
+*Konstitutsiyaviy sud raisi
+*Sudyalar oliy kengashi raisi
+*Bosh prokuror
+*Adliya vaziri
+*Advokatlar palatasi raisi
+*Sudyalar
+*Inson huquqlari boʻyicha vakil (ombudsman)
+*Bolalar ombudsmani
+*Tadbirkorlar huquqlarini himoya qilish boʻyicha vakil
+*Ilmiy-maslahat kengashi aʼzolari
+@21|Plenumni chaqirish
+- **4 oyda kamida 1 marta**.
+- **Qonunchilikni qoʻllash masalalariga doir** qaror loyihalari majlisdan **20 kun** oldin aʼzolar va manfaatdor tashkilotlarga yuboriladi.
+@22|Plenum vakolatlari
+- Aʼzolarning **kamida 2/3 qismi** hozir boʻlsa vakolatli. Qarorlar qabul qiladi.
+#Plenum vakolatlari
+*Amaliyot umumlashmalarini koʻradi, qonun qoʻllash boʻyicha tushuntirish beradi
+*Qonun loyihalarini Qonunchilik palatasiga kiritish masalasini koʻradi
+*Normativ hujjatlarni rasmiy sharhlash va sudlar tashabbusi bilan koʻrilayotgan ishda Konstitutsiyaga muvofiqligi masalasida Konstitutsiyaviy sudga murojaat qilish haqidagi rais taqdimnomasini koʻradi
+*Oliy sud raisi taqdimnomasiga binoan ilmiy-maslahat kengashi tarkibini tasdiqlaydi
+*Oliy sud raisi taqdimnomalariga binoan Rayosat va hayʼatlar tarkibini, Plenum kotibini tasdiqlaydi
+*Rayosat axboroti va hayʼatlar maʼruzalarini eshitadi
+*Harbiy, QR, viloyat sud va maʼmuriy sud raislarining qonunchilikni qoʻllash amaliyoti va Plenum tushuntirishlari bajarilishi haqidagi maʼruzalarini eshitadi
+*Oliy sud raisi taqdimnomasiga binoan apparat rahbarini tasdiqlaydi va uning hisobotini eshitadi
+*Matbuot organi tahrir hayʼati tarkibini tasdiqlaydi
+*Plenum va Rayosat reglamentlarini tasdiqlaydi
+@23|Plenum qarori
+- Majlisda **ishtirok etayotgan** aʼzolarning koʻpchiligi bilan, **ochiq ovozda**.
+- Qabul qilingan kundan kuchga kiradi va Oliy sud rasmiy nashrlarida eʼlon qilinadi.
+#Plenum qarorini imzolovchilar
+*Oliy sud raisi
+*Plenum kotibi
+@24|Plenum bayonnomasi
+#Bayonnomani imzolovchilar
+*Oliy sud raisi
+*Plenum kotibi
+@25|Plenumda masalalarni koʻrish
+- Masalalarni [[Oliy sud raisi]] kiritadi.
+- Koʻrish Oliy sud sudyasi yoki vakolatli shaxs maʼruzasidan boshlanadi. Taklif etilganlar muhokamada qatnashishi mumkin.
+#Tushuntirish berishni taklif qila oladiganlar
+*Sudyalar oliy kengashi
+*Bosh prokuror
+#Plenum tushuntirishi kimlar uchun majburiy
+*Sudlar
+*Shu qonunchilikni qoʻllayotgan davlat organlari va boshqa organlar
+*Korxona, muassasa, tashkilotlar
+*Mansabdor shaxslar
+@26|Plenum kotibi
+- Sudyalik vazifasi bilan birga bajaradi.
+#Plenum kotibining vazifalari
+*Majlisni tayyorlashni taʼminlash
+*Bayonnoma yuritishni taʼminlash
+*Plenum qarori ijrosini tashkil etish harakatlari
+@27|Rayosat tarkibi
+- Aʼzolar sonini [[Plenum]] belgilaydi.
+- **Har oyda kamida 1 marta**, aʼzolarning **koʻpchiligi** hozir boʻlsa vakolatli.
+#Rayosatga lavozimi boʻyicha kiradiganlar
+*Oliy sud raisi
+*Birinchi oʻrinbosar
+*Oʻrinbosarlar
+@28|Rayosat vakolatlari
+#Oliy sud Rayosati vakolatlari
+*Amaliyot umumlashmalarini koʻradi
+*Harbiy, QR, viloyat sud va maʼmuriy sud raislari maʼruzalarini eshitadi
+*Hayʼatlar va apparat ishini tashkil etish masalalarini koʻradi
+*Ishlarni taftish tartibida koʻradi
+@29|Oliy sud hayʼatlari
+#Oliy sud hayʼatlari vazifalari
+*Ishlarni birinchi instansiya, apellyatsiya yoki kassatsiya va taftish tartibida koʻrish
+*Amaliyotni oʻrganish va umumlashtirish
+*Amaliyot obzorlarini tayyorlash
+*Qonunchilikni takomillashtirish takliflari
+*Sud statistikasini tahlil qilish
+@30|Oliy sud raisi
+#Oliy sud raisining vakolatlari
+*Oliy sudga tashkiliy rahbarlik
+*Taftish masalasini hal qilish uchun ishlarni talab qilib olish
+*Taftish tartibida koʻrish uchun protest kiritish
+*Sud hujjatlari ijrosini toʻxtatib turish
+*Plenum va Rayosatni chaqirish, raislik qilish
+*Plenum va Rayosat qarorlari ijrosi nazoratini tashkil etish
+*Ishni bir suddan boshqasiga oʻtkazish masalasini hal qilish
+*Plenum va Rayosatga masala kiritish
+*Plenum tushuntirishi qonunga mos boʻlmasa, Plenumga taqdimnoma
+*Konstitutsiyaviy sudga murojaat boʻyicha Plenumga taqdimnoma
+*Rayosat va hayʼatlar tarkibi boʻyicha Plenumga taqdimnoma
+*Sudyalar oliy malaka hayʼati qarorlari ustidan Sudyalar oliy kengashiga taqdimnoma
+*Oʻrinbosarlar oʻrtasida vazifa taqsimlash
+*Apparat xodimlari bilan mehnat shartnomalari
+*Kengash bilan kelishib sudlar tuzilmasiga oʻzgartirish (boshqaruv xodimlari soni doirasida)
+*Oliy sud shtat jadvalini tasdiqlash
+*Buyruq va farmoyishlar qabul qilish
+*Shaxsan qabul qilish va murojaatlar ishini tashkil etish
+@31|Birinchi oʻrinbosar va oʻrinbosarlar
+#Oliy sud raisi oʻrinbosarlari vakolatlari
+*Taftish masalasi uchun ishlarni talab qilib olish
+*Tegishli hayʼatga rahbarlik
+*Plenumga hayʼat faoliyati haqida maʼruza
+*Hayʼat majlislarida raislik
+*Quyi sudlar faoliyatiga koʻmaklashish
+*Umumlashtirish, obzor va statistikani tashkil etish
+*Sud hujjatlari ijrosini toʻxtatib turish
+*Malaka oshirishni tashkil etish
+*Shaxsan qabul qilish
+- Rais yoʻqligida: avval **birinchi oʻrinbosar**, u ham yoʻq boʻlsa **oʻrinbosarlardan biri**.
+?Protest kiritish faqat rais vakolatlari roʻyxatida bor. Oʻrinbosarlar roʻyxatida yoʻq.
+=3-bob. QR, viloyat va Toshkent shahar sudlari
+@32|Tarkibi
+#Sud kimlardan iborat
+*Rais
+*Rais oʻrinbosarlari (hayʼat raislari)
+*Sudyalar
+*Xalq maslahatchilari
+#Qaysi tarkiblarda ishlaydi
+*Rayosat
+*Fuqarolik ishlari hayʼati
+*Jinoyat ishlari hayʼati
+*Iqtisodiy ishlar hayʼati
+?Bu yerda maʼmuriy hayʼat yoʻq, maʼmuriy sudlar alohida.
+@33|Vakolatlari
+#Viloyat sudi vakolatlari
+*Ishlarni birinchi, apellyatsiya yoki kassatsiya va taftish instansiyasida koʻradi
+*Tumanlararo, tuman, shahar sudlarini nazorat qiladi
+*Amaliyot va statistikani umumlashtiradi, tahlil qiladi
+*Amaliyot obzorlarini tayyorlaydi
+*Malaka oshirishni tashkil qiladi
+@34|Rayosat
+- Shu sud sudyalaridan. **Har oyda kamida 1 marta**, **koʻpchilik** hozir boʻlsa vakolatli.
+- Qaror **ovoz berishda ishtirok etgan** aʼzolar koʻpchiligi bilan, **sud raisi** imzolaydi.
+@35|Rayosat vakolatlari
+#Viloyat sudi rayosati vakolatlari
+*Umumlashtirish, obzor, statistika materiallarini koʻrish
+*Oʻrinbosarlarning hayʼatlar haqidagi maʼruzalarini eshitish
+*Quyi sud raislarining maʼruzalarini eshitish
+@36|Sudlov hayʼatlari
+#Viloyat sudi hayʼatlari vazifalari
+*Ishlarni birinchi instansiyada koʻradi
+*Apellyatsiya yoki kassatsiya va taftish tartibida koʻradi
+*Amaliyotni oʻrganadi va umumlashtiradi
+*Obzorlar tayyorlaydi
+*Statistikani tahlil qiladi
+@37|Viloyat sudi raisi
+#Viloyat sudi raisi vakolatlari
+*Tashkiliy rahbarlik
+*Rayosatni chaqirish va raislik
+*Rayosat qarorlari ijrosi nazoratini tashkil etish
+*Sud majlislarida raislik
+*Quyi sudlarga koʻmaklashish
+*Sudyalar, apparat va xalq maslahatchilari malakasini oshirish
+*Umumlashtirish, obzor, statistika ishini tashkil etish
+*Shaxsan qabul va murojaatlar
+*Malaka hayʼati qarorlari ustidan Sudyalar oliy malaka hayʼatiga taqdimnoma
+*Aholi bilan uchrashuvlar, har **chorakda** OAV orqali xabar berish
+*Apparatga rahbarlik, mehnat shartnomalari
+- Rais yoʻqligida vakolatni [[Oliy sud raisi]] oʻrinbosarlardan biriga yuklashi mumkin.
+@38|Rais oʻrinbosari
+#Viloyat sudi raisi oʻrinbosari vakolatlari
+*Tegishli hayʼat ishini tashkil etish
+*Hayʼat majlislarida raislik
+*Rayosatga hayʼat haqida maʼruza
+*Shaxsan qabul qilish
+- Oʻrinbosar yoʻqligida [[sud raisi]] boshqa oʻrinbosarga yuklashi mumkin.
+=4-bob. Tuman, shahar, tumanlararo sudlar
+@39|Tarkibi
+#Fuqarolik sudi tarkibi
+*Rais
+*Sudyalar
+#Jinoyat sudi tarkibi
+*Rais
+*Sudyalar
+*Tergov sudyalari
+*Xalq maslahatchilari
+#Tumanlararo iqtisodiy sud tarkibi
+*Rais
+*Sudyalar
+- Sudyalar **6 tadan ortiq** boʻlsa, rais oʻrinbosari lavozimi joriy etiladi.
+- Bir tarkibli sud **raisdan** iborat.
+@40|Vakolatlari
+#Fuqarolik sudi koʻradigan ishlar
+*Fuqarolik ishlari
+*Maʼmuriy huquqbuzarlik ishlari
+#Jinoyat sudi koʻradigan asosiy ish turlari
+*Jinoyat ishlari
+*Maʼmuriy huquqbuzarlik ishlari
+*Iltimosnomalar
+*Qonun bilan berilgan boshqa ishlar
+#Jinoyat sudi koʻradigan iltimosnomalar
+*Qamoqqa olish yoki uy qamogʻi chorasini qoʻllash
+*Qamoq yoki uy qamogʻi muddatini uzaytirish
+*Pasport (harakatlanish hujjati) amalini toʻxtatib turish
+*Respublikadan chiqishni vaqtincha cheklash
+*Ayblanuvchini lavozimidan chetlashtirish
+*Shaxsni tibbiy muassasaga joylashtirish
+*Tibbiy muassasada boʻlish muddatini uzaytirish
+*Murdani eksgumatsiya qilish
+*Pochta-telegraf joʻnatmalarini xatlash
+*Tintuv oʻtkazish
+*Soʻzlashuvlarni eshitish, uzatiladigan axborotni olish
+*Mol-mulkni xatlash
+*Amnistiya boʻyicha mahkumni jazodan ozod qilish
+#Tumanlararo iqtisodiy sud ishlari
+*Xoʻjalik subyektlari oʻrtasidagi fuqarolik-huquqiy nizolar
+*Korporativ nizolar
+*Vakolatidagi maʼmuriy huquqbuzarlik ishlari
+@41|Sud raisi
+#Tuman sudi raisi vakolatlari
+*Sud majlislarida raislik
+*Shaxsan qabul va murojaatlar
+*Aholi bilan uchrashuvlar, har **chorakda** OAV orqali xabar
+*Apparatga rahbarlik, mehnat shartnomalari
+- Rais yoʻq: **oʻrinbosar**. U ham yoʻq: [[viloyat sudi raisi]] sudyalardan biriga yuklashi mumkin.
+@42|Rais oʻrinbosari
+#Tuman sudi raisi oʻrinbosari vakolatlari
+*Taqsimotga koʻra apparatga rahbarlik
+*Sud majlislarida raislik
+*Shaxsan qabul qilish
+*Rais yoʻqligida vazifasini bajarish
+=5-bob. Harbiy sudlar
+@43|Harbiy sudlar tizimi
+#Harbiy sudlar tizimi
+*Oʻzbekiston Respublikasi Harbiy sudi
+*Hududiy harbiy sudlar
+@44|Tarkibi
+- Harbiy sud **viloyat sudi** huquqida, hududiy harbiy sud **tuman sudi** huquqida.
+#Harbiy sud tarkibi
+*Rais
+*Rais oʻrinbosari
+*Sudyalar
+*Xalq maslahatchilari
+#Hududiy harbiy sud tarkibi (44-modda boʻyicha)
+*Rais
+*Xalq maslahatchilari
+?1-ilovaning 2-moddasida hududiy sud “sudyalar, shu jumladan rais, va xalq maslahatchilari” deb yozilgan. Ikki matn farq qiladi.
+@45|Harbiy sudlarga taalluqli ishlar
+#Harbiy sudlar koʻradigan ishlar
+*Harbiy xizmatchilar va oʻquv yigʻinidagi harbiy xizmatga majburlarning jinoyatlari
+*Qoʻmondonlikka nisbatan harbiy xizmatchilarning daʼvolari boʻyicha fuqarolik ishlari; harbiy boshqaruv organlari qarorlari va mansabdorlarning harbiy xizmatchilar huquqini buzuvchi xatti-harakatlari (harakatsizligi) ustidan shikoyatlar
+*Alohida holatlarda sudlar ishlamayotgan joylardagi barcha fuqarolik va jinoyat ishlari
+*Vakolatidagi maʼmuriy huquqbuzarlik ishlari
+*Davlat sirlariga oid ishlar
+#Harbiy xizmatchilari harbiy sudda sudlanadigan tuzilmalar
+*Mudofaa vazirligi
+*Davlat xavfsizlik xizmati
+*Prezident davlat xavfsizlik xizmati
+*Milliy gvardiya
+*Favqulodda vaziyatlar vazirligi
+*Ichki ishlar vazirligi qoʻshinlari
+*Qonunchilikka muvofiq boshqa harbiy tuzilmalar
+@46|Faoliyatini tashkil etish
+- Qonun bilan tasdiqlanadigan nizomda (1-ilova).
+=6-bob. Viloyat maʼmuriy sudlari
+@47|Tarkibi
+#Maʼmuriy sud tarkibi
+*Rais
+*Rais oʻrinbosari
+*Sudyalar
+- Rayosat va sudlov hayʼatlari tarkibida ishlaydi.
+?47-moddada “hayʼatlar” (koʻplik), 51 va 53-moddalarda “hayʼat” (birlik).
+@48|Vakolatlari
+#Viloyat maʼmuriy sudi vakolatlari
+*Birinchi, apellyatsiya yoki kassatsiya va taftish instansiyasida koʻradi
+*Tumanlararo maʼmuriy sudlarni nazorat qiladi
+*Amaliyot va statistikani umumlashtiradi, tahlil qiladi
+*Obzorlar tayyorlaydi
+*Malaka oshirishni tashkil etadi
+@49|Rayosat
+- Shu sud sudyalaridan. **Oyiga kamida 1 marta**, **koʻpchilik** hozir boʻlsa vakolatli.
+- Qaror ovoz berishda ishtirok etganlar koʻpchiligi bilan, **sud raisi** imzolaydi.
+@50|Rayosat vakolatlari
+#Maʼmuriy sud rayosati vakolatlari
+*Umumlashtirish, obzor, statistika materiallari
+*Hayʼat faoliyati haqidagi maʼruzalar
+*Tumanlararo maʼmuriy sud raislari maʼruzalari
+@51|Sudlov hayʼati
+#Maʼmuriy sud hayʼati vazifalari
+*Birinchi instansiyada koʻradi
+*Apellyatsiya yoki kassatsiya va taftish tartibida koʻradi
+*Amaliyotni oʻrganadi va umumlashtiradi
+*Obzorlar tayyorlaydi
+*Statistikani tahlil qiladi
+@52|Maʼmuriy sud raisi
+#Viloyat maʼmuriy sudi raisi vakolatlari
+*Tashkiliy rahbarlik
+*Rayosatni chaqirish va raislik
+*Rayosat qarorlari ijrosi nazorati
+*Sud majlislarida raislik
+*Quyi sudlarga koʻmaklashish
+*Sudyalar va apparat malakasini oshirish
+*Umumlashtirish, obzor, statistika
+*Shaxsan qabul va murojaatlar
+*Malaka hayʼati qarorlari ustidan Sudyalar oliy malaka hayʼatiga taqdimnoma
+*Aholi bilan uchrashuvlar, chorakda OAV orqali xabar
+*Apparatga rahbarlik, mehnat shartnomalari
+- Rais yoʻqligida [[Oliy sud raisi]] vakolatni oʻrinbosarga yuklashi mumkin.
+@53|Rais oʻrinbosari
+#Maʼmuriy sud raisi oʻrinbosari vakolatlari
+*Hayʼat ishini tashkil etish
+*Hayʼat majlislarida raislik
+*Rayosatga maʼruza
+*Shaxsan qabul qilish
+*Rais yoʻqligida vakolatini bajarish
+- Oʻrinbosar yoʻqligida [[Oliy sud raisi]] sudyalardan biriga yuklashi mumkin.
+=7-bob. Tumanlararo maʼmuriy sud
+@54|Tarkibi
+- Rais va sudyalar. Sudyalar **6 nafardan ortiq** boʻlsa rais oʻrinbosari joriy etiladi.
+@55|Vakolatlari
+- Ommaviy-huquqiy munosabatlardan kelib chiqqan maʼmuriy nizolar va qonundagi boshqa ishlar.
+#Nima ustidan shikoyat va ariza koʻradi
+*Davlat organlari qarorlari
+*Fuqarolar oʻzini oʻzi boshqarish organlari qarorlari
+*Ularning mansabdorlari harakati (harakatsizligi)
+@56|Rais
+#Tumanlararo maʼmuriy sud raisi vakolatlari
+*Sud majlislarida raislik
+*Shaxsan qabul va murojaatlar
+*Aholi bilan uchrashuvlar, chorakda OAV orqali xabar
+*Apparatga rahbarlik, mehnat shartnomalari
+- Rais yoʻq: **oʻrinbosar**. U ham yoʻq: [[viloyat maʼmuriy sudi raisi]] sudyalardan biriga yuklashi mumkin.
+@57|Rais oʻrinbosari
+#Tumanlararo maʼmuriy sud raisi oʻrinbosari vakolatlari
+*Taqsimotga koʻra apparatga rahbarlik
+*Sud majlislarida raislik
+*Shaxsan qabul qilish
+*Rais yoʻqligida vakolatini bajarish
+=8-bob. Sudyalar maqomi
+@58|Sudyalar
+- Odil sudlovni amalga oshirishga vakolatli shaxslar. Barchasi **bir xil maqomda**.
+- Raislar va oʻrinbosarlar ham sudya.
+- Malaka darajalari beriladi (2-ilova).
+@59|Xalq maslahatchilari
+- **35 yoshdan** kichik boʻlmagan fuqaro, yashash yoki ish joyi yigʻilishida **ochiq ovozda**, **2,5 yilga** saylanadi.
+- Harbiy sud uchun: haqiqiy harbiy xizmatdagi, saylov kuni 35 ga toʻlgan fuqaro, harbiylar yigʻilishida.
+- Sonini tegishli [[malaka hayʼati]] belgilaydi. Odil sudlovda **sudya huquqlaridan** foydalanadi.
+- Yiliga **koʻpi bilan 2 haftaga** navbatma-navbat chaqiriladi (boshlangan ish choʻzilishi mustasno). Oʻrtacha ish haqi saqlanadi.
+@60|Qasamyod
+- Birinchi marta saylangan yoki tayinlangan sudya Davlat bayrogʻi oldida (QRda QR bayrogʻi oldida ham) qasamyod qiladi.
+- Sudyalar [[Oliy sud Plenumi]]da; QR sudyalari QR sudi yoki maʼmuriy sudi **rayosatida**.
+- Vakolatga qasamyoddan keyin kirishadi.
+#Qasamyoddagi vaʼdalar
+*Vazifalarni halol va vijdonan bajarish
+*Faqat Konstitutsiya va qonunlarga boʻysunib odil sudlov
+*Begʻaraz, xolis va adolatli boʻlish
+@61|Sudyaning huquqlari
+#Sudyaning huquqlari
+*Farmoyishlari bajarilishini talab qilish
+*Zarur axborotni olish
+*Axborot tizimlaridan maʼlumotni bepul olish, shaxsga doir maʼlumotli tizimlardan (masofadan ham) foydalanish
+*Shaxsga doir maʼlumotni fuqaroning yozma roziligisiz bepul olish
+*Sudyalar hamjamiyati organlarida qatnashish
+*Uyushmalarga birlashish
+- Sudya talabi va farmoyishini barcha soʻzsiz bajarishi shart.
+@62|Majburiyat va taqiqlar
+#Sudyaning majburiyatlari
+*Konstitutsiya va qonunlarga rioya etish
+*Huquq va manfaatlar himoyasini taʼminlash
+*Sudyalik odobi kodeksiga xizmatda va xizmatdan tashqarida rioya etish
+*Korrupsiya va aralashuvga qarshilik, Sudyalar oliy kengashiga xabar berish
+*Protsess ishtirokchilarini hurmat qilish
+*Malakasini saqlab turish
+*Manfaatlar toʻqnashuvida oʻzini rad qilish va ishtirokchilarni xabardor qilish
+#Sudyaga taqiqlanadi
+*Maslahatlashuv siri va yopiq majlis maʼlumotini oshkor qilish
+*Senator yoki vakillik organi deputati boʻlish
+*Partiyaga aʼzolik, moddiy yordam, tadbirlarida qatnashish, siyosiy faoliyat
+*Haq toʻlanadigan boshqa faoliyat (vazifalarni bajarishga toʻsqinlik qilmaydigan pedagogik, ilmiy, ijodiy faoliyat mustasno)
+*Tadbirkorlik, xoʻjalik subyektini boshqarishda qatnashish
+*Chet el bankida hisob ochish, naqd pul va qimmatliklar saqlash (er/xotin va voyaga yetmagan bolalarga ham)
+*Sudda vakil boʻlish (qonuniy vakillik mustasno)
+*Sud hujjati kuchga kirguncha ish boʻyicha oshkora fikr bildirish
+*Maxfiy maʼlumotni boshqa maqsadda oshkor qilish yoki ishlatish
+=9-bob. Mustaqillik kafolatlari
+@63|Mustaqillikni taʼminlash
+#Sudyalar mustaqilligi nimalar bilan taʼminlanadi
+*Qonuniy tartibda saylash, tayinlash, vakolatni toʻxtatish va tugatish
+*Daxlsizlik
+*Odil sudlovning qatʼiy tartib-taomili
+*Maslahatlashuv siri, uni oshkor etishni talab qilish taqiqi
+*Hurmatsizlik, aralashish va daxlsizlikni buzish uchun javobgarlik
+*Davlat hisobidan munosib moddiy va ijtimoiy taʼminot
+- Mustaqillikni cheklaydigan hujjat qabul qilinmaydi. Sudya, oilasi va mulki **alohida himoyada**.
+@64|Daxlsizlik
+#Daxlsizlik shaxsdan tashqari nimalarga taalluqli
+*Turar joy
+*Xizmat xonasi
+*Transport vositasi
+*Aloqa vositalari
+*Xat-xabarlar
+*Ashyolar
+*Hujjatlar
+- Xizmat quroli va himoya vositalari [[Oliy sud raisi]] belgilagan roʻyxat boʻyicha. Zarur boʻlsa sud raisi qarori bilan IIO qurolli soqchi ajratadi.
+- Jinoyat ishini **faqat** [[Bosh prokuror]] qoʻzgʻatadi.
+- Jinoiy javobgarlik va qamoq: [[Sudyalar oliy kengashi]] **xulosasi** + [[Oliy sud Plenumi]] **roziligi**.
+- Maʼmuriy javobgarlik: [[malaka hayʼati]] **xulosasi**.
+- Guvoh yoki gumon qilinuvchi sifatida soʻroqqa chaqirish: malaka hayʼati **roziligi**.
+- Kengash raisining daxlsizlik buzilishi haqidagi taqdimnomasi prokuraturada **1 oyda** koʻriladi; Bosh prokuratura natijani Kengashga xabar qiladi.
+- Ushlansa, Kengashga **3 soatdan** kechiktirmay xabar beriladi.
+- Kirish, tintuv, eshitish, olib qoʻyish: **sud qarori yoki Bosh prokuror ruxsati**.
+- Qamoq chorasi haqidagi qoida sudyalik davridagi jinoyatda ayblanayotgan **sobiq sudyaga** ham qoʻllanadi.
+- Sudyaga oid jinoyat ishi **Oliy sud** sudlovida.
+- Vazifa bajarayotgan xalq maslahatchisiga ham barcha kafolatlar.
+#Sudyaga qamoq chorasi qaysi jinoyatlarda
+*Ogʻir jinoyat
+*Oʻta ogʻir jinoyat
+*Odam oʻlimiga sabab boʻlgan boshqa qasddan jinoyat
+!Qoʻzgʻatadi: Bosh prokuror. Xulosa: Kengash. Rozilik: Plenum.
+@65|Hurmatsizlik uchun javobgarlik
+- Hamma sudyani hurmat qilishi shart. Hurmatsizlik va ochiq mensimaslik javobgarlikka sabab boʻladi.
+@66|Aralashishga yoʻl qoʻyilmasligi
+- Ishni har tomonlama, toʻla va xolisona koʻrib chiqishga toʻsqinlik qilish yoki gʻayriqonuniy sud hujjati chiqarilishiga erishish maqsadida sudyalarga qanday boʻlmasin taʼsir koʻrsatish — **jinoiy** javobgarlik.
+- Ishlar mohiyati boʻyicha tushuntirish talab qilish, ishlarni tanishishga berish (qonundagi hollardan tashqari) taqiq.
+- OAV sud natijasini oldindan hal qilib qoʻyishi yoki sudga taʼsir qilishi mumkin emas.
+=10-bob. Saylash va tayinlash
+@67|Nomzodga talablar
+#Nomzodga asosiy talablar
+*35 yoshga toʻlgan
+*Oliy yuridik maʼlumotli
+*Oʻzbekiston fuqarosi
+#Nomzod boʻla olmaydiganlar
+*Jinoyatda ayblanayotgan
+*Ilgari sudlangan yoki ishi reabilitatsiya qilmaydigan asosda tugatilgan
+*Chet davlat fuqaroligi yoki doimiy yashash huquqi hujjati bor
+*Muomalaga layoqatsiz yoki layoqati cheklangan
+*Psixiatriya yoki narkologiya hisobida turgan
+*Sudyalikka toʻsqinlik qiladigan boshqa kasalligi bor
+@68|Staj talablari
+- Oliy sud: yuridik staj **15 yil**, qoida tariqasida sudyalik **7 yil**.
+- Harbiy, QR, viloyat sud va maʼmuriy sud: **10 yil**, sudyalik **2 yil**.
+- Tumanlararo, tuman, shahar, hududiy harbiy: **35 yosh** va **7 yil**.
+- Birinchi marta tayinlanadiganlar [[Sudyalar oliy maktabi]]da majburiy oʻqiydi. Ish haqi saqlanmaydi, ish joyi saqlanadi.
+!15(7) → 10(2) → 7.
+@69|Sudyalarni saylash va tayinlash
+- Oliy sud sudyasi: Kengash tavsiyasi → Prezident taqdimnomasi → [[Senat]] saylaydi.
+- Viloyat, harbiy, maʼmuriy, tuman sudyalari: [[Sudyalar oliy kengashi]] tayinlaydi.
+- QR sudyalari: Kengash taqdimnomasi bilan [[Joʻqorgʻi Kenges]] tayinlaydi.
+- Istisno: Prezident tayinlaydigan yoki kelishiladigan lavozimdagi benuqson obroʻli shaxslar Oliy maktabsiz tayinlanishi mumkin.
+- Tayinlashda malaka hayʼati xulosasi inobatga olinadi.
+@70|Raislarni saylash va tayinlash
+- Oliy sud raisi, birinchi oʻrinbosar, oʻrinbosarlar: Prezident taqdimnomasi bilan **Senat saylaydi**.
+- Viloyat, harbiy, viloyat maʼmuriy sud raisi va oʻrinbosari: Kengash taqdimnomasi bilan **Prezident tayinlaydi**.
+- QR sudi va maʼmuriy sudi raisi, oʻrinbosari: Prezident bilan kelishilgan Kengash xulosasi asosida Joʻqorgʻi Kenges Raisi taqdimnomasi bilan **Joʻqorgʻi Kenges saylaydi**.
+- QR tuman sudlari raisi va oʻrinbosari: Kengash taqdimnomasi bilan **Joʻqorgʻi Kenges tayinlaydi**.
+- Tuman va hududiy harbiy sud raisi va oʻrinbosari: **Sudyalar oliy kengashi tayinlaydi**.
+@71|Vakolat muddati
+- **5 yil → 10 yil → muddatsiz**. Umumiy sudyalik stajidan hisoblanadi.
+- Eng yuqori yosh: Oliy sud **70**, boshqa sudlar **65**.
+- Roziligi bilan **5 yilgacha** uzaytirish: Oliy sud sudyasi uchun **Prezident**, boshqalar uchun **Kengash**.
+- Pensiyaga chiqish huquqi saqlanadi.
+@72|Rais muddati
+- **5 yil**. Ayni bir sudda ketma-ket **2 muddatdan** ortiq emas.
+- Muddat tugasa yoki oʻz arizasi bilan ketsa, sudyaligi saqlanadi. Boʻsh oʻrin boʻlmasa, roziligi bilan qolgan muddatga boshqa sudga oʻtadi.
+@73|Boshqa lavozimga oʻtkazish
+- Roziligi bilan [[Sudyalar oliy kengashi]]; QRda Kengash taqdimnomasi bilan Joʻqorgʻi Kenges.
+- Bir sudda, qoida tariqasida, **kamida 2 yil**.
+- Masala Sudyalar oliy malaka hayʼati xulosasi bilan Kengashga kiritiladi.
+=11-bob. Intizomiy javobgarlik
+@74|Asoslar
+- Faqat tegishli [[malaka hayʼati]] qarori bilan.
+#Intizomiy javobgarlik asoslari
+*Odil sudlovda qonuniylikni buzish
+*Beparvolik yoki intizomsizlik tufayli ishni tashkil etishdagi kamchilik
+*Sudyalik shaʼni va sud obroʻsini tushiradigan xatti-harakat
+*Sudyalar odobi kodeksini buzish
+- Qaror bekor boʻlishi yoki oʻzgarishining oʻzi javobgarlik emas (ataylab buzish yoki jiddiy oqibatlarga olib kelgan vijdonsizlik boʻlmasa).
+- **1 yil** ichida yana buzmasa, javobgarlikka tortilmagan hisoblanadi.
+- Tortish tartibi qonun bilan tasdiqlanadigan **nizomda** belgilanadi.
+@75|Intizomiy ish qoʻzgʻatish
+- Ariza yoki xabar boʻyicha **xizmat tekshiruvi** natijasiga koʻra malaka hayʼati qoʻzgʻatadi.
+@76|Intizomiy jazolar
+#Intizomiy jazo choralari
+*Ogohlantirish
+*Hayfsan
+*Oʻrtacha oylik ish haqining 30 foizidan oshmaydigan jarima
+*Malaka darajasini 1 pogʻona pasaytirish
+*Vakolatni muddatidan ilgari tugatish
+#Jazo tanlashda nima inobatga olinadi
+*Qoidabuzarlik xususiyati va oqibatlari
+*Harakatning ogʻir-yengilligi
+*Sudyaning shaxsi
+*Aybdorlik darajasi
+@77|Shikoyat
+#Shikoyat bosqichlari
+*Malaka hayʼati qarori → Sudyalar oliy malaka hayʼati
+*Sudyalar oliy malaka hayʼati qarori → Sudyalar oliy kengashi
+=12-bob. Vakolatni toʻxtatish va tugatish
+@78|Vakolatni toʻxtatib turish
+#Toʻxtatib turish asoslari
+*Lavozimiga zid faoliyat
+*Tibbiy yoʻsindagi majburlov chorasi qoʻllanilishi
+*Sud qarori bilan bedarak yoʻqolgan deb topilishi
+*Jinoyat ishi qoʻzgʻatilishi
+*Vakillik organiga deputatlikka nomzod boʻlishi
+- Malaka hayʼati qarori bilan, asos yoʻqolguncha. Shikoyat qilish mumkin.
+- Ish haqi, taʼminot va daxlsizlik saqlanadi (qamoq tanlangan hol mustasno).
+- Tiklashni toʻxtatgan hayʼatning oʻzi hal qiladi.
+@79|Vakolatni muddatidan ilgari tugatish
+#Muddatidan ilgari tugatish asoslari
+*Qasamyodni buzish
+*Yozma ariza
+*Ogohlantirish yoki toʻxtatishdan keyin ham zid faoliyatni davom ettirish
+*Muomalaga layoqatsiz yoki cheklangan deb topilish
+*Fuqarolikdan chiqish yoki uni yoʻqotish
+*Ayblov hukmining kuchga kirishi
+*Vafot etish yoki vafot etgan deb eʼlon qilinish
+*Sogʻliq yoki uzrli sabab bilan uzoq vaqt vazifani bajara olmaslik
+*Raislik muddati tugab, boshqa sudyalikka rozi boʻlmaslik
+*Tugatish tarzidagi intizomiy jazoga sabab boʻlgan harakat
+#Malaka hayʼati qarori asosida tugatishga yoʻl qoʻyiladigan bandlar
+*1-band: qasamyodni buzish
+*3-band: zid faoliyatni davom ettirish
+*8-band: uzoq vaqt bajara olmaslik
+*10-band: intizomiy jazo
+#Xalq maslahatchisiga QOʻLLANADIGAN asoslar
+*2-band: ariza
+*4-band: muomala layoqati
+*5-band: fuqarolik
+*6-band: ayblov hukmi
+*7-band: vafot
+*8-band: bajara olmaslik
+- Oliy sud sudyasi: Prezident taqdimnomasi → **Senat**.
+- Viloyat, maʼmuriy, harbiy sud raisi va oʻrinbosari: Kengash taqdimnomasi → **Prezident**.
+- Ularning sudyalari, tuman va harbiy sud raisi, sudyasi: hayʼat xulosasi → **Kengash**.
+- QR sudyalari: Kengash xulosasi, Joʻqorgʻi Kenges Raisi taqdimnomasi → **Joʻqorgʻi Kenges**.
+- Sudya malaka hayʼati qarori ustidan **shikoyat qilishga haqli**.
+- Sudni qayta tashkil etish yoki tugatish ozod qilishga asos **emas**.
+?Xalq maslahatchisiga 1, 3, 9, 10-bandlar qoʻllanmaydi. 8-band esa qoʻllanadi.
+@80|Malaka hayʼatlari
+#Malaka hayʼati koʻradigan masalalar
+*Intizomiy javobgarlik
+*Vakolatni toʻxtatish yoki tugatish
+*Daxlsizlikni taʼminlash
+*Malaka darajasi berish
+*Xalq maslahatchilarini tanlash va saylovini tashkil qilish
+*Qasamyod va odob kodeksiga rioya nazorati
+- Hayʼatlar Sudyalar oliy kengashiga koʻmaklashadi.
+- **Oliy** malaka hayʼatini sudyalar **qurultoyi**, boshqalarini sudyalar **konferensiyalari** **5 yilga** saylaydi.
+=13-bob. Moddiy va ijtimoiy taʼminot
+@81|Moddiy taʼminot
+#Sudya ish haqi tarkibi
+*Oylik lavozim maoshi
+*Malaka darajasi ustamasi
+*Koʻp yillik xizmat ustamasi
+*Faxriy unvon ustamasi
+- Boshqa toʻlovlar, mukofot va moddiy yordam mumkin.
+#Xizmat safarida joy va chiptani navbatsiz olish
+*Havo transporti
+*Temir yoʻl transporti
+*Avtomobil yoʻlovchi transporti (taksi va shahar transporti mustasno)
+@82|Taʼtil
+- Yiliga **30 kalendar kun**.
+- Sudyalik staji **10 yildan ortiq** boʻlsa, xohishiga koʻra **6 kalendar kungacha** qoʻshimcha.
+@83|Uy-joy
+- Muhtoj sudyaga mahalliy ijro hokimiyati xizmat turar joyi beradi (tartibni Vazirlar Mahkamasi belgilaydi).
+- Doimiy uy berilguncha ijara xarajati kompensatsiyasi.
+@84|Ijtimoiy himoya
+- Hayot va sogʻliq respublika budjetidan **majburiy sugʻurta** qilinadi. Sugʻurta summalarini sugʻurta kompaniyalari (sugʻurtalovchilar) toʻlaydi.
+#Sugʻurta summasi (oylik ish haqi hisobida)
+*50 oylik: sudya ishlayotgan davrida yoki vakolati muddati tugaganidan keyin xizmat bilan bogʻliq shikast oqibatida vafot etsa (merosxoʻrlarga)
+*25 oylik: kasbiy faoliyatni istisno etadigan mayiblik
+*5 oylik: istisno etmaydigan, doimiy mehnat qobiliyati yoʻqolmagan shikast
+#Sugʻurtadan tashqari qoplamalar
+*Ogʻir mayiblikda: ish haqi va pensiya farqi har oyda (majburiy sugʻurta toʻlovlarini hisobga olmagan holda)
+*Vafotda: qaramogʻidagi mehnatga qobiliyatsiz oila aʼzolariga ish haqi ulushi va pensiya farqi har oyda (majburiy sugʻurta toʻlovlarini hisobga olmagan holda)
+*Mol-mulkka yetgan zarar toʻliq qoplanadi
+- Qoplamalar budjetdan, keyin aybdorlardan undiriladi.
+@85|Muddat tugagandan keyingi kafolatlar
+- Oʻrtacha ish haqi qayta saylash masalasi hal boʻlguncha yoki ish berilguncha, **koʻpi bilan 3 oy**.
+- Avvalgi ishi, boʻlmasa teng ish beriladi.
+@86|Mehnat qonunchiligi
+- Ushbu Qonunda tartibga solinmagan qismida qoʻllanadi.
+@87|Pensiya
+- Qonunchilikda belgilanadi.
+=14-bob. Yakunlovchi qoidalar
+@88|Sud apparati
+#Sud apparati taʼminlaydigan ishlar
+*Odil sudlovni amalga oshirish
+*Amaliyotni umumlashtirish
+*Statistikani tahlil qilish
+*Sudning boshqa vazifalari
+- Attestatsiya tartibini Oliy sud raisi belgilaydi. Mansab darajalari 3-ilovada.
+@89|Tuzilma va shtatlar
+- Tuzilma va shtat birligini [[Prezident]] tasdiqlaydi.
+- Shtatlar jadvalini [[Oliy sud raisi]] va [[Departament]] tasdiqlaydi.
+- Zarur boʻlsa rais shtat birligi va haq fondi doirasida oʻzgartiradi.
+@90|Moliyalashtirish
+- Tartibi alohida qonun bilan.
+#Har bir sud nima bilan taʼminlanadi
+*Alohida bino
+*Qoʻriqlash
+*Avtotransport
+@91|Departament
+- Oliy sud huzuridagi Sudlar faoliyatini taʼminlash departamenti. Nizomini [[Prezident]] tasdiqlaydi.
+#Departamentning asosiy vazifalari
+*Moddiy-texnika va moliya taʼminotini tashkil etish, takliflar
+*Bino qurish-taʼmirlash mablagʻlari samaradorligi, sharoit yaratish
+*Mehnat, moddiy, ijtimoiy taʼminotni yaxshilash takliflari
+*Holatni tahlil qilish, uzoq muddatli dasturlar
+*Sudyalar va sud protsesslari xavfsizligi
+@92|Matbuot organlari
+- Oliy sud oʻz matbuot organlariga ega.
+@93|Ilmiy-maslahat kengashi
+- Oliy sud huzurida, maslahat organi, **jamoatchilik asosida**. Ilmiy asoslangan tavsiyalar ishlab chiqadi.
+@94|Muhr
+- Davlat gerbi tasviri va sud nomi bilan.
+@95|Maxsus kiyim
+- Tavsifi va namunalarini [[Senat]] tasdiqlaydi.
+@96|Guvohnoma
+- Oliy sud raisi, oʻrinbosarlari, sudyalariga [[Prezident]], boshqalarga [[Oliy sud raisi]] beradi.
+@97|Nizomlarni tasdiqlash
+#Qonun bilan tasdiqlangan nizomlar
+*1-ilova: Harbiy sudlar faoliyatini tashkil etish
+*2-ilova: Sudyalarning malaka darajalari
+*3-ilova: Sud tizimi xodimlarining mansab darajalari
+@98|Kuchini yoʻqotgan hujjatlar
+- Eng asosiysi: **1993-yil 2-sentabr, 924-XII** eski “Sudlar toʻgʻrisida” Qonun.
+#Kuchini yoʻqotgan hujjatlar
+*02.09.1993, 924-XII: “Sudlar toʻgʻrisida” Qonun
+*02.09.1993, 925-XII: uni amalga kiritish qarori
+*02.09.1993, 927-XII: nizomlarni tasdiqlash qarori
+*31.08.1995, 118-I: XIV boʻlim
+*27.12.1996, 357-I: VIII, XX, XXI boʻlimlar
+*14.12.2000, 162-II qonun
+*14.12.2000, 164-II qaror
+*07.12.2001, 320-II: V boʻlim
+*12.12.2003, 568-II: IV, XXVII boʻlimlar
+*03.12.2004, 714-II: I boʻlim 20, 47-bandlar
+*11.07.2007, OʻRQ-100: 2-modda
+*20.07.2007, OʻRQ-103: 1, 2-moddalar
+*07.04.2009, OʻRQ-207
+*22.12.2009, OʻRQ-238: 3, 13-moddalar
+*21.04.2011, OʻRQ-288: 1-modda
+*18.09.2012, OʻRQ-335: 2-modda
+*20.01.2014, OʻRQ-365: 3, 4-moddalar
+*29.03.2017, OʻRQ-421: 2-modda
+*12.04.2017, OʻRQ-428
+*06.06.2017, OʻRQ-435
+*14.09.2017, OʻRQ-446: 48, 49-moddalar
+*23.07.2018, OʻRQ-486: 11-modda
+*11.10.2018, OʻRQ-496: 1-modda
+*18.02.2019, OʻRQ-522: 9-modda
+*10.05.2019, OʻRQ-536: 3, 4-moddalar
+*05.09.2019, OʻRQ-564: 4-modda
+*10.09.2019, OʻRQ-566: 3-modda
+*10.03.2020, OʻRQ-607: 1-modda
+*09.11.2020, OʻRQ-646: 1-modda
+*21.04.2021, OʻRQ-683: 33-modda
+@99|Ijroni taʼminlash
+#Qonun boʻyicha taʼminlanadigan ishlar
+*Ijrosi
+*Ijrochilarga yetkazilishi
+*Mohiyatini aholiga tushuntirish
+- Masʼullar: Oliy sud, Sudyalar oliy kengashi, manfaatdor tashkilotlar.
+@100|Qonunchilikni muvofiqlashtirish
+#Vazirlar Mahkamasi vazifalari
+*Hukumat qarorlarini muvofiqlashtirish
+*Davlat boshqaruvi organlari zid hujjatlarini qayta koʻrib, bekor qilishini taʼminlash
+@101|Kuchga kirishi
+- Rasman **eʼlon qilingan kundan**.
+=1-ilova. Harbiy sudlar nizomi
+@I1-1|Tizimdagi oʻrni
+- Sud tizimiga kiradi: Harbiy sud va hududiy harbiy sudlar. Qaror va hukmlar **Respublika nomidan** eʼlon qilinadi.
+@I1-2|Tarkibi
+- Harbiy sud (viloyat huquqida): sudyalar, shu jumladan rais, oʻrinbosar, va xalq maslahatchilari.
+- Hududiy (tuman huquqida): sudyalar, shu jumladan rais, va xalq maslahatchilari.
+@I1-3|Sudyalar maqomi
+- Tayinlash va maqom “Sudlar toʻgʻrisida”gi Qonun bilan.
+@I1-4|Koʻriladigan ishlar
+#1-ilova: harbiy sudlar ishlari
+*Harbiy xizmatchilar jinoyatlari va oʻquv yigʻinlarida boʻlgan davrda harbiy xizmatga majburlar sodir etgan jinoyatlar
+*Qoʻmondonlikka nisbatan harbiy xizmatchilarning daʼvolari boʻyicha fuqarolik ishlari; harbiy boshqaruv organlari qarorlari va mansabdorlarning harbiy xizmatchilar huquqini buzuvchi xatti-harakatlari (harakatsizligi) ustidan shikoyatlar
+*Sudlar ishlamayotgan joylardagi barcha fuqarolik va jinoyat ishlari
+*Davlat sirlariga oid ishlar
+*Maʼmuriy huquqbuzarlik ishlari
+- Xizmat davrida qilingan jinoyat: xizmatdan boʻshagan boʻlsa ham **harbiy sud**.
+- Xizmatgacha qilingan jinoyat va huquqbuzarlik: **jinoyat sudi**.
+@I1-5|Harbiy sud sudlovi
+#Respublika Harbiy sudi sudlovi
+*Generallar jinoyatlari va ularga oid ishlar
+*Umrbod ozodlikdan mahrum qilish mumkin boʻlgan jinoyatlar
+*Polkovnik, 1-darajali kapitan, brigada komandiri va tenglari
+@I1-6|Hududiy harbiy sud sudlovi
+- **Podpolkovnik, 2-darajali kapitandan yuqori boʻlmagan** unvondagilar ishlari.
+@I1-7|Guruh va bir necha jinoyat
+#Fuqarolar ishi ham harbiy sudga oʻtadigan holatlar
+*Guruhdan kamida biri harbiy sudga taalluqli va ishni ajratib boʻlmasa
+*Bir necha jinoyatdan kamida biri harbiy sudga taalluqli boʻlsa, hammasi
+@I1-8|Fuqarolik daʼvosi
+- Jinoyatdan yetgan moddiy zarar daʼvolari jinoyat ishi bilan birga koʻriladi.
+@I1-9|Harbiy sud vakolatlari
+#Harbiy sud vakolatlari (1-ilova)
+*Birinchi instansiya, apellyatsiya yoki kassatsiya va taftish
+*Hududiy sudlarni nazorat qilish
+*Ish tashkil etilishini tekshirish
+*Amaliyot va statistikani umumlashtirish, tahlil
+*Obzorlar tayyorlash
+*Sudyalar malakasini oshirish
+*Mustaqillikni mustahkamlash choralari
+- [[Oliy sud raisi]] harbiy sudlar ishini tashkil etish boʻyicha buyruq va farmoyish chiqaradi.
+@I1-10|Harbiy sud rayosati
+- Mazkur sud sudyalaridan. **Har oyda kamida 1 marta**, koʻpchilik bilan vakolatli.
+- Qaror **majlisda ishtirok etayotganlar** koʻpchiligi bilan, rais imzolaydi.
+@I1-11|Rayosat vakolatlari
+#Harbiy sud rayosati vakolatlari
+*Umumlashtirish va statistika natijalari
+*Hayʼat maʼruzalari
+*Hududiy sud raislari maʼruzalari
+@I1-12|Sudlov hayʼati
+#Harbiy sud hayʼati vazifalari
+*Birinchi instansiyada koʻrish
+*Apellyatsiya yoki kassatsiya va taftish
+*Amaliyotni oʻrganish, umumlashtirish
+*Statistikani tahlil qilish
+@I1-13|Harbiy sud raisi
+#Harbiy sud raisi vakolatlari
+*Tashkiliy rahbarlik
+*Rayosatni chaqirish va raislik
+*Rayosat qarorlari nazorati
+*Sud majlislarida raislik
+*Quyi sudlarga koʻmaklashish
+*Malaka oshirish
+*Umumlashtirish, obzor, statistika
+*Shaxsan qabul va murojaatlar
+*Sudyalar oliy malaka hayʼatiga taqdimnoma
+*Apparatga rahbarlik, mehnat shartnomalari
+@I1-14|Rais oʻrinbosari
+#Harbiy sud raisi oʻrinbosari vakolatlari
+*Hayʼat ishini tashkil etish
+*Hayʼatda raislik
+*Rayosatga maʼruza
+*Shaxsan qabul
+*Rais yoʻqligida uning vakolatlari
+- Oʻrinbosar yoʻqligida sud raisi sudyalardan biriga yuklashi mumkin.
+@I1-15|Hududiy sud raisi
+#Hududiy harbiy sud raisi vakolatlari
+*Sud majlislarida raislik
+*Shaxsan qabul va murojaatlar
+*Apparatga rahbarlik, mehnat shartnomalari
+- Yoʻqligida vakolatini **Harbiy sud sudyalaridan biri** bajaradi.
+@I1-16|Tarkib va shtatlar
+- Oliy sud raisi taqdimnomasi bilan [[Prezident]] tasdiqlaydi.
+@I1-17|Intizomiy javobgarlik
+- “Sudlar toʻgʻrisida”gi Qonun boʻyicha.
+@I1-18|Apparat xodimlari
+- Mehnat kodeksiga muvofiq tegishli harbiy sud raisi qabul qiladi va boʻshatadi.
+@I1-19|Taʼminot
+- [[Departament]]: moddiy-texnik taʼminot, moliyalashtirish, transport, aloqa.
+@I1-20|Qoʻriqlash
+- Ushlangan, qamoqqa olingan, gauptvaxtalarda saqlanayotganlar: harbiy qism yoki garnizon **komendaturasi**.
+- Boshqa joydagilar: **IIV soqchilik qoʻshinlari**.
+@I1-21|Muhr
+- Davlat gerbi va sud nomi bilan.
+=2-ilova. Malaka darajalari nizomi
+@I2-1|Maqsad
+- Sudyalarga malaka darajalarini joriy etish va berish tartibi.
+@I2-2|Darajalar
+#Sudyalar malaka darajalari
+*Oliy
+*Birinchi
+*Ikkinchi
+*Uchinchi
+*Toʻrtinchi
+*Beshinchi
+@I2-3|Kimga qaysi daraja
+- Oliy sud va Sudyalar oliy kengashi sudyalari: **oliy, 1, 2**.
+- QR, viloyat, harbiy, maʼmuriy sud sudyalari: **1, 2, 3**.
+- Tuman va hududiy harbiy sudyalari: **3, 4, 5**.
+@I2-4|Kim beradi
+- Oliy sud raisiga oliy daraja: [[Prezident]].
+- Rais oʻrinbosarlari, Oliy sud va Kengash sudyalariga oliy daraja: Prezident (taqdimnomani tegishincha Oliy sud raisi va Kengash raisi kiritadi + oliy malaka hayʼati xulosasi).
+- Boshqa darajalar: hayʼat xulosasi bilan [[Sudyalar oliy malaka hayʼati]].
+- Birinchi marta sudyaga dastlabki **3 oy** ichida, oldingi unvon va darajalar hisobga olinib.
+- Sudyalar orasidan saylangan yoki Prezident qarori bilan tayinlangan shaxslarga: tegishli organ rahbarlari taqdimnomasi bilan **Sudyalar oliy malaka hayʼati**.
+@I2-5|Darajada boʻlish muddati
+- Muddatlar **ijobiy malaka attestatsiyasi** boʻlganda; egallab turgan lavozimidan qatʼi nazar.
+- 5-daraja **2 yil**, 4-daraja **3 yil**, 3-daraja **4 yil**, 2-daraja **5 yil**, 1-daraja **muddatsiz**.
+- Yuqori malakaliga navbatsiz, lekin **2 darajadan** yuqori emas.
+!5→2, 4→3, 3→4, 2→5: yigʻindisi doim 7.
+@I2-6|Mahrum etish
+- Qonuniylikni qoʻpol buzganda. Daraja bergan organ yoki mansabdor mahrum etadi va pasaytiradi.
+@I2-7|Ustama
+- Lavozim maoshiga ustama.
+@I2-8|Attestatsiya
+- Tartibi qonun bilan tasdiqlanadigan nizomda.
+=3-ilova. Mansab darajalari nizomi
+@I3-1|Qamrovi
+#Mansab darajasi beriladigan tuzilmalar xodimlari
+*Sudlar apparati
+*Konstitutsiyaviy sud
+*Sudyalar oliy kengashi
+*Sudyalar oliy maktabi
+*Departament va hududiy boʻlimlari
+@I3-2|Darajalar
+#Xodimlar mansab darajalari
+*1-darajali Davlat adliya maslahatchisi
+*2-darajali Davlat adliya maslahatchisi
+*3-darajali Davlat adliya maslahatchisi
+*1-darajali adliya maslahatchisi
+*2-darajali adliya maslahatchisi
+*3-darajali adliya maslahatchisi
+*1-darajali yurist
+*2-darajali yurist
+*3-darajali yurist
+@I3-3|Berish asoslari
+- Oliy yuridik yoki boshqa oliy maʼlumotli xodimga; lavozim, malaka, stajga qarab ketma-ket yoki oldingi unvonlari hisobga olinib.
+@I3-4|Lavozim va daraja
+#1-DAM va 2-DAM, 3-DAM kimga
+*1-DAM: Sudyalar oliy kengashi raisi
+*2-DAM: Oliy maktab direktori, Departament direktori
+*3-DAM: Oliy maktab direktor oʻrinbosari, Oliy sud apparati rahbari
+#1-darajali adliya maslahatchisi
+*KS devoni mudiri, ekspertlar guruhi rahbari, boʻlim boshliqlari, matbuot xizmati rahbari
+*Oliy sud boshqarma boshliqlari
+*Sudyalar oliy kengashi kotibi
+*Oliy maktab kafedra mudiri, professori, dotsenti
+*Departament direktori oʻrinbosari
+#2-darajali adliya maslahatchisi
+*KS katta ekspert, bosh konsultant, bosh mutaxassis, birinchi boʻlim mudiri, rais yordamchisi
+*Oliy sud boshqarma boshligʻi oʻrinbosari, boʻlim boshligʻi, rais maslahatchisi
+*Kengash yetakchi inspektori, birinchi boʻlim mudiri
+*Oliy maktab boʻlim boshligʻi, kafedra oʻqituvchisi
+*Departament boʻlim va hududiy boʻlim boshliqlari
+#3-darajali adliya maslahatchisi
+*KS ekspert, katta konsultant, katta mutaxassis, devonxona mudiri
+*Oliy sud Plenum va Rayosat kotibiyati boshligʻi, boʻlim boshligʻi oʻrinbosari, bosh va katta konsultant
+*Kengash arxiv va devonxona mudiri
+*Oliy maktab yuriskonsulti, bosh va yetakchi mutaxassis
+*Departament bosh mutaxassisi, kadrlar bosh inspektori, yuriskonsulti
+#Yurist darajalari
+*1-yurist: viloyat darajasidagi sudlarning boʻlim boshligʻi, bosh mutaxassisi, sudya katta yordamchisi; Oliy maktab devonxona va arxiv mudiri
+*2-yurist: shu sudlarning katta mutaxassisi, devonxona mudiri, malaka hayʼati kotibi; Departament hududiy boʻlim bosh mutaxassisi
+*3-yurist: tuman va hududiy harbiy sud sudya yordamchisi, devonxona mudiri
+@I3-5|Kim beradi
+- Davlat adliya maslahatchisi (1, 2, 3): [[Prezident]].
+- Kengash va Oliy maktab xodimlariga: Kengash raisi.
+- KS devoniga: KS raisi.
+- Sud apparati va Departamentga: Oliy sud raisi.
+- Uch rais nizomda yoʻq lavozimni tenglashtirib, **1-darajali adliya maslahatchisigacha** bera oladi.
+@I3-6|Boʻlish muddati
+- Ijobiy attestatsiya boʻlganda: Davlat adliya maslahatchisi — **muddatsiz**. Adliya maslahatchisi: **4 yil**. Yurist: **2,5 yil**.
+@I3-7|Navbatsiz berish
+- 1-darajali Davlat adliya maslahatchisigacha boʻlgan darajani lavozim, ketma-ketlik va muddatga qaramay berishga yoʻl qoʻyiladi.
+@I3-8|Boshqa joydan oʻtganlar
+- Lavozim, bilim, tajriba va oldingi unvonlar hisobga olinadi.
+@I3-9|Raislar huquqi
+#Uch rais qachon alohida tartibda daraja bera oladi
+*Namunali xizmat uchun muddat tugamasdan
+*Yuqori lavozimga koʻtarilganda navbatsiz, 2 darajadan oshmay
+*Birinchi attestatsiyada belgilanganidan 1 pogʻona past
+@I3-10|Stajsizlar
+- Tayinlangandan **kamida 6 oy** oʻtgach.
+@I3-11|Koʻtarilmaslik
+- Jiddiy kamchiligi bor xodim darajasi koʻtarilmaydi.
+@I3-12|Umrbodlik
+- Daraja **umrbod**. Noloyiq xatti-harakat uchun mehnat shartnomasi bekor qilinganda mahrum etilishi mumkin.
+@I3-13|Pasaytirish
+- Burchni qoʻpol buzish yoki muttasil bajarmaslik uchun **2 darajadan** ortiq boʻlmagan pasaytirish.
+- Berish huquqiga ega mansabdorlar amalga oshiradi.
+@I3-14|Attestatsiya tartibi
+- KS raisi, Oliy sud raisi, Kengash raisi oʻz vakolati doirasida belgilaydi.
+@I3-15|Ustama
+- Lavozim maoshiga ustama.
+`;
+const NUMS=[
+["Yosh","Sudyalikka nomzod","35 yosh","67"],["Yosh","Tuman sudi sudyasi","35 yosh","68"],["Yosh","Xalq maslahatchisi","35 yosh","59"],["Yosh","Oliy sud sudyasi eng yuqori yoshi","70","71"],["Yosh","Boshqa sudyalar eng yuqori yoshi","65","71"],["Yosh","Yoshni uzaytirish","5 yilgacha","71"],
+["Muddat","Sudyalik muddatlari","5 → 10 → muddatsiz","71"],["Muddat","Rais va oʻrinbosar muddati","5 yil","72"],["Muddat","Ayni sudda ketma-ket raislik","2 muddat","72"],["Muddat","Bir sudda sudyalik (qoida)","kamida 2 yil","73"],["Muddat","Xalq maslahatchisi saylanadi","2,5 yil","59"],["Muddat","Maslahatchi chaqirilishi","yiliga 2 haftagacha","59"],["Muddat","Malaka hayʼatlari","5 yil","80"],["Muddat","Intizomiy jazo amali","1 yil","74"],
+["Majlis","Oliy sud Plenumi","4 oyda kamida 1","21"],["Majlis","Qonun qoʻllashga doir qaror loyihalari yuboriladi","20 kun oldin","21"],["Majlis","Plenum kvorumi","kamida 2/3","22"],["Majlis","Oliy sud Rayosati","oyda kamida 1","27"],["Majlis","Viloyat sudi rayosati","oyda kamida 1","34"],["Majlis","Maʼmuriy sud rayosati","oyda kamida 1","49"],["Majlis","Harbiy sud rayosati","oyda kamida 1","1-ilova 10"],["Majlis","Jamoatchilikni xabardor qilish","har chorakda","37, 41, 52, 56"],
+["Daxlsizlik","Sud qarorisiz ushlab turish","48 soatgacha","16"],["Daxlsizlik","Ushlangani haqida Kengashga xabar","3 soat ichida","64"],["Daxlsizlik","Prokuratura taqdimnomani koʻradi","1 oy","64"],
+["Staj","Oliy sud sudyasi","15 yil (7 sudyalik)","68"],["Staj","Viloyat darajasi sudyasi","10 yil (2 sudyalik)","68"],["Staj","Tuman darajasi sudyasi","7 yil","68"],["Staj","Qoʻshimcha taʼtil sharti","10 yildan ortiq","82"],
+["Taʼminot","Mehnat taʼtili","30 kalendar kun","82"],["Taʼminot","Qoʻshimcha taʼtil","6 kungacha","82"],["Taʼminot","Vafot sugʻurtasi","50 oylik","84"],["Taʼminot","Ogʻir mayiblik","25 oylik","84"],["Taʼminot","Yengilroq shikast","5 oylik","84"],["Taʼminot","Muddat tugagach ish haqi","3 oygacha","85"],["Taʼminot","Intizomiy jarima","30% gacha","76"],
+["Tarkib","Oʻrinbosar lavozimi (tuman)","6 sudyadan ortiq","39, 54"],
+["Daraja","Ilk bor sudya boʻlganga daraja berish","3 oy ichida","2-ilova 4"],["Daraja","5 / 4 / 3 / 2-darajada boʻlish","2 / 3 / 4 / 5 yil","2-ilova 5"],["Daraja","Adliya maslahatchisi muddati","4 yil","3-ilova 6"],["Daraja","Yurist darajasi muddati","2,5 yil","3-ilova 6"],["Daraja","Stajsizga daraja","6 oydan keyin","3-ilova 10"],["Daraja","Mansab darajasini pasaytirish","2 darajagacha","3-ilova 13"]];
+const WHO=[["Saylash va tayinlash",["Lavozim","Kim taqdim qiladi","Kim hal qiladi"],[["Oliy sud sudyasi","Prezident (Kengash tavsiyasi asosida)","Senat saylaydi"],["Oliy sud raisi va oʻrinbosarlari","Prezident","Senat saylaydi"],["Viloyat, harbiy, maʼmuriy sud raisi, oʻrinbosari","Sudyalar oliy kengashi","Prezident"],["Viloyat, tuman, harbiy sudyalari","—","Sudyalar oliy kengashi"],["Tuman, hududiy harbiy sud raisi va oʻrinbosari","—","Sudyalar oliy kengashi"],["QR sudyalari","Sudyalar oliy kengashi","Joʻqorgʻi Kenges tayinlaydi"],["QR sudi raisi, oʻrinbosari","Joʻqorgʻi Kenges Raisi","Joʻqorgʻi Kenges saylaydi"],["QR tuman sudi raisi va oʻrinbosari","Sudyalar oliy kengashi","Joʻqorgʻi Kenges tayinlaydi"]]],
+["Tasdiqlash va berish",["Nima","Kim","Modda"],[["Oliy sud sudyalari soni","Prezident","19"],["Sudlar tuzilmasi va shtat birligi","Prezident","89"],["Shtatlar jadvali","Oliy sud raisi va Departament","89"],["Maxsus kiyim","Senat","95"],["Oliy sud sudyalari guvohnomasi","Prezident","96"],["Boshqa sudyalar guvohnomasi","Oliy sud raisi","96"],["Departament nizomi","Prezident","91"],["Harbiy sudlar shtati","Prezident","1-ilova 16"],["Ilmiy-maslahat kengashi tarkibi","Plenum","22"],["Xalq maslahatchilari soni","Malaka hayʼati","59"]]],
+["Yoʻqligida kim oʻrnini bosadi",["Kim yoʻq","Kim bajaradi / yuklaydi","Modda"],[["Oliy sud raisi","Birinchi oʻrinbosar, keyin oʻrinbosarlardan biri","31"],["Viloyat sudi raisi","Oliy sud raisi oʻrinbosarlardan biriga yuklaydi","37"],["Viloyat sudi raisi oʻrinbosari","Sud raisi boshqa oʻrinbosarga","38"],["Tuman sudi raisi","Oʻrinbosar; u yoʻqda viloyat sudi raisi sudyaga","41"],["Maʼmuriy sud raisi","Oliy sud raisi oʻrinbosarga","52"],["Maʼmuriy sud raisi oʻrinbosari","Oliy sud raisi sudyaga","53"],["Tumanlararo maʼmuriy sud raisi","Oʻrinbosar; u yoʻqda viloyat maʼmuriy sudi raisi sudyaga","56"],["Harbiy sud raisi oʻrinbosari","Sud raisi sudyaga","1-ilova 14"],["Hududiy harbiy sud raisi","Harbiy sud sudyalaridan biri","1-ilova 15"]]]];
+const DIFF=[["Yopiq emas","Vakolat roʻyxatlari oxirida “qonunga muvofiq boshqa vakolatlarni ham amalga oshirishi mumkin” deyilgan: roʻyxatlar yopiq emas."],["Kvorum","Plenum: <b>kamida 2/3</b> (22). Rayosatlar: <b>koʻpchilik</b> (27, 34, 49)."],["Ovoz","Plenum: <b>ishtirok etayotgan</b>lar koʻpchiligi, ochiq (23). Viloyat va maʼmuriy rayosat: <b>ovoz berishda ishtirok etgan</b>lar (34, 49). Harbiy rayosat: <b>majlisda ishtirok etayotgan</b>lar (1-ilova 10)."],["Xulosa va rozilik","Jinoiy javobgarlik: Kengash xulosasi <b>va</b> Plenum roziligi. Maʼmuriy: hayʼat <b>xulosasi</b>. Soʻroq: hayʼat <b>roziligi</b> (64)."],["Toʻxtatish va tugatish","Toʻxtatish: 5 asos, vaqtincha, ish haqi saqlanadi (78). Tugatish: 10 asos (79). Jinoyat <b>ishi qoʻzgʻatilsa</b> toʻxtatiladi, <b>ayblov hukmi</b> kuchga kirsa tugatiladi."],["Qurultoy va konferensiya","Oliy malaka hayʼati: <b>qurultoy</b>. Boshqa hayʼatlar: <b>konferensiya</b> (80)."],["Daraja pasaytirish","Sudya intizomiy jazosi: <b>1 pogʻona</b> (76). Xodim mansab darajasi: <b>2 tagacha</b> (3-ilova 13)."],["Malaka va mansab darajasi","Malaka darajasi <b>sudyalarga</b> (6 ta). Mansab darajasi <b>xodimlarga</b> (9 ta)."],["Matndagi farqlar","62-moddada “Sudyalik odobi kodeksi”, 74 va 80-moddalarda “Sudyalar odobi kodeksi”. 44-modda va 1-ilova 2-moddasi hududiy harbiy sud tarkibini turlicha yozgan."]];
+const QUIZ=[
+["Sud tizimi 2-moddada nechta banddan iborat?",["9","7","8","10"],"2"],["Qaysi sudlarni tuzish taqiqlanadi?",["Favqulodda","Ixtisoslashgan","Harbiy","Maʼmuriy"],"2"],["Sud qarorisiz eng koʻp ushlab turish muddati?",["48 soat","24 soat","72 soat","3 soat"],"16"],["Oliy sudda nechta sudlov hayʼati bor?",["4","3","5","6"],"19"],["Oliy sud Plenumi qancha vaqtda kamida 1 marta chaqiriladi?",["4 oyda","3 oyda","Har oyda","6 oyda"],"21"],["Plenumga qonunchilikni qoʻllash masalalariga doir qaror loyihalari necha kun oldin yuboriladi?",["20","10","15","30"],"21"],["Plenum vakolatli boʻlishi uchun?",["Kamida 2/3","Koʻpchilik","Yarmi","3/4"],"22"],["Plenum qarori qachon kuchga kiradi?",["Qabul qilingan kundan","Eʼlon qilingan kundan","10 kundan keyin","1 oydan keyin"],"23"],["Plenumga tushuntirish berishni kim taklif qila oladi?",["Sudyalar oliy kengashi va Bosh prokuror","Adliya vaziri va ombudsman","Senat va Prezident","Advokatlar palatasi"],"25"],["Viloyat sudida qaysi hayʼat YOʻQ?",["Maʼmuriy","Iqtisodiy","Jinoyat","Fuqarolik"],"32"],["Tuman sudida oʻrinbosar lavozimi qachon joriy etiladi?",["Sudyalar 6 tadan ortiq boʻlsa","5 tadan ortiq","10 tadan ortiq","3 tadan ortiq"],"39"],["Tergov sudyalari qaysi sudda?",["Jinoyat ishlari sudida","Fuqarolik sudida","Iqtisodiy sudda","Maʼmuriy sudda"],"39"],["Korporativ nizolarni kim koʻradi?",["Tumanlararo iqtisodiy sud","Fuqarolik sudi","Maʼmuriy sud","Jinoyat sudi"],"40"],["Oʻzbekiston Respublikasi Harbiy sudi qaysi sud huquqida ishlaydi?",["Viloyat sudi","Tuman sudi","Oliy sud","Tumanlararo sud"],"44"],["Xalq maslahatchisi necha yilga saylanadi?",["2,5","5","2","3"],"59"],["Sudyalar qayerda qasamyod qiladi?",["Oliy sud Plenumida","Senatda","Kengashda","Prezident huzurida"],"60"],["Sudyaga qaysi faoliyat mumkin?",["Pedagogik va ilmiy","Tadbirkorlik","Partiyaviy","Deputatlik"],"62"],["Sudyaga nisbatan jinoyat ishini kim qoʻzgʻatadi?",["Bosh prokuror","Viloyat prokurori","Kengash raisi","Oliy sud raisi"],"64"],["Sudya ushlansa, Kengashga qancha vaqtda xabar beriladi?",["3 soat","1 soat","24 soat","48 soat"],"64"],["Oliy sud sudyasi uchun umumiy yuridik staj?",["15 yil","10 yil","7 yil","12 yil"],"68"],["Oliy sud sudyasini kim saylaydi?",["Senat","Prezident","Sudyalar oliy kengashi","Qonunchilik palatasi"],"69"],["Viloyat sudi raisini kim tayinlaydi?",["Prezident","Senat","Kengash","Oliy sud raisi"],"70"],["Sudyaning birinchi vakolat muddati?",["5 yil","10 yil","3 yil","Muddatsiz"],"71"],["Boshqa sudlar sudyasining eng yuqori yoshi?",["65","70","60","63"],"71"],["Intizomiy jarimaning yuqori chegarasi?",["30%","20%","50%","25%"],"76"],["Quyidagilardan qaysi intizomiy jazo EMAS?",["Qattiq hayfsan","Ogohlantirish","Hayfsan","Daraja pasaytirish"],"76"],["Vakolatni toʻxtatib turish asoslari nechta?",["5","4","6","10"],"78"],["Muddatidan ilgari tugatish asoslari nechta?",["10","8","9","12"],"79"],["Qaysi bandlar uchun hayʼat qarori asos boʻladi?",["1, 3, 8, 10","1, 3, 9, 10","2, 4, 6, 8","1, 2, 3, 4"],"79"],["Sudyaning yillik taʼtili?",["30 kalendar kun","24 ish kuni","36 kalendar kun","28 kalendar kun"],"82"],["Xizmat bilan bogʻliq vafotda sugʻurta?",["50 oylik","25 oylik","100 oylik","5 oylik"],"84"],["Sudya maxsus kiyimi namunasini kim tasdiqlaydi?",["Senat","Prezident","Oliy sud raisi","Kengash"],"95"],["Qonun qachon kuchga kiradi?",["Rasman eʼlon qilingan kundan","3 oydan keyin","Imzolangan kundan 10 kun oʻtib","Senat maʼqullagan kundan"],"101"],["Sudyalar malaka darajalari nechta?",["6","5","9","3"],"2-ilova 2"],["Xodimlar mansab darajalari nechta?",["9","6","8","12"],"3-ilova 2"],["3-malaka darajasida boʻlish muddati?",["4 yil","3 yil","2 yil","5 yil"],"2-ilova 5"]];
+
+const MEM={"1": "Odil sudlov = faqat sud", "2": "KS, Oliy sud + 7 guruh sud = 9; favqulodda sud yoʻq", "3": "KS alohida qonun bilan", "4": "Huquq, davlat-jamoat, biznes himoyasi", "5": "Korpus = Kengash ishi", "6": "Tashabbus → Qonunchilik palatasi", "7": "Bayroq binoda, gerb old tomonda va zalda", "8": "Konstitutsiya + qonun", "9": "Mustaqil, hisobdor emas", "10": "Kuchga kirgan hujjat hammaga majburiy", "11": "8 belgi: jins, irq, millat, til, din, eʼtiqod, kelib chiqish, mavqe", "12": "Ochiq — qoida, yopiq — istisno", "13": "Oʻzbek, qoraqalpoq, mahalliy + tarjimon", "14": "Fuqaro, chet ellik, fuqaroligi yoʻq, yuridik shaxs", "15": "Har bosqichda himoya", "16": "48 soat; shubha ayblanuvchi foydasiga", "17": "Taraf shikoyat qiladi", "18": "Oliy organ + nazorat", "19": "Plenum, Rayosat, 4 hayʼat", "20": "Plenum = Oliy sud sudyalari + 2 QR raisi", "21": "4 oy, 20 kun", "22": "2/3 kvorum, 10 vakolat", "23": "Koʻpchilik, ochiq, shu kundan kuchda", "24": "Rais + kotib", "25": "Taklif: Kengash va Bosh prokuror", "26": "Kotib = sudya + 3 vazifa", "27": "Rayosat: har oy, koʻpchilik", "28": "Taftish — Rayosatda ham", "29": "5 vazifa", "30": "Rais: 18 vakolat", "31": "Birinchi oʻrinbosar → boshqa oʻrinbosar", "32": "Rayosat + 3 hayʼat", "33": "Tuman sudlari nazorati", "34": "Raisi imzolaydi", "35": "Material + 2 xil maʼruza", "36": "5 vazifa", "37": "11 vakolat, har chorak", "38": "4 vakolat", "39": "6 dan ortiq → oʻrinbosar", "40": "Iltimosnomalar jinoyat sudida", "41": "4 vakolat", "42": "4 vakolat", "43": "2 boʻgʻin", "44": "Harbiy = viloyat; hududiy = tuman", "45": "5 toifa ish", "46": "Nizom = 1-ilova", "47": "Rais, oʻrinbosar, sudyalar", "48": "5 vakolat", "49": "Oyiga 1, koʻpchilik", "50": "3 vakolat", "51": "5 vazifa", "52": "11 vakolat", "53": "5 vakolat", "54": "6 nafardan ortiq → oʻrinbosar", "55": "Ommaviy-huquqiy nizolar", "56": "4 vakolat", "57": "4 vakolat", "58": "Maqom bir xil", "59": "35 yosh, 2,5 yil, 2 hafta", "60": "Plenumda qasamyod", "61": "6 huquq", "62": "7 majburiyat, 9 taqiq", "63": "6 kafolat", "64": "Qoʻzgʻatadi Bosh prokuror; 3 soat; 1 oy", "65": "Hurmat — majburiy", "66": "Taʼsir — jinoiy javobgarlik", "67": "35 + yuridik + fuqaro; 6 toʻsiq", "68": "15(7), 10(2), 7", "69": "Oliy sud — Senat; QR — Joʻqorgʻi Kenges; qolgani — Kengash", "70": "Senat, Prezident, Joʻqorgʻi Kenges, Kengash", "71": "5-10-muddatsiz; 70/65", "72": "5 yil, 2 muddat", "73": "Rozilik + 2 yil", "74": "4 asos, 1 yil", "75": "Avval xizmat tekshiruvi", "76": "5 jazo, jarima 30%", "77": "Hayʼat → Oliy hayʼat → Kengash", "78": "5 asos, ish haqi saqlanadi", "79": "10 asos; 1-3-8-10 hayʼat qarori bilan", "80": "6 masala, 5 yil", "81": "Maosh + 3 ustama", "82": "30 + 6 kun", "83": "Xizmat uyi yoki ijara puli", "84": "50-25-5", "85": "Koʻpi bilan 3 oy", "86": "Qonunda yoʻq joyda mehnat qonunchiligi", "87": "Pensiya qonunchilikda", "88": "Apparat — yordamchi boʻgʻin", "89": "Tuzilma Prezident; jadval rais + Departament", "90": "Bino, qoʻriqlash, transport", "91": "Departament: 5 vazifa", "92": "Oʻz matbuoti bor", "93": "Jamoatchilik asosida", "94": "Gerb + nom", "95": "Kiyim — Senat", "96": "Oliy sud — Prezident; boshqalar — rais", "97": "3 ta nizom", "98": "30 ta hujjat; asosiysi 924-XII", "99": "Oliy sud + Kengash", "100": "Vazirlar Mahkamasi", "101": "Eʼlon qilingan kundan", "I1-1": "Respublika nomidan", "I1-2": "Viloyat va tuman huquqi", "I1-3": "Maqom Qonun boʻyicha", "I1-4": "Xizmatda — harbiy, xizmatgacha — jinoyat sudi", "I1-5": "General, umrbod, polkovnik", "I1-6": "Podpolkovnikkacha", "I1-7": "Bittasi harbiy boʻlsa, birga", "I1-8": "Daʼvo jinoyat ishi bilan birga", "I1-9": "7 vakolat", "I1-10": "Oyiga 1", "I1-11": "3 vakolat", "I1-12": "4 vazifa", "I1-13": "10 vakolat", "I1-14": "5 vakolat", "I1-15": "3 vakolat", "I1-16": "Prezident tasdiqlaydi", "I1-17": "Umumiy tartib", "I1-18": "Sud raisi qabul qiladi", "I1-19": "Departament", "I1-20": "Komendatura yoki IIV", "I1-21": "Gerbli muhr", "I2-1": "Malaka darajasi nizomi", "I2-2": "Oliy + 1–5 = 6", "I2-3": "Yuqori: O-1-2; oʻrta: 1-2-3; quyi: 3-4-5", "I2-4": "Oliy daraja — Prezident", "I2-5": "2-3-4-5 yil", "I2-6": "Bergan organ oladi", "I2-7": "Ustama bor", "I2-8": "Attestatsiya nizomi", "I3-1": "5 tuzilma", "I3-2": "3 + 3 + 3 = 9", "I3-3": "Oliy maʼlumot", "I3-4": "Lavozimga qarab daraja", "I3-5": "DAM — Prezident", "I3-6": "Muddatsiz, 4, 2,5", "I3-7": "Navbatsiz ham mumkin", "I3-8": "Oldingi unvon hisobga olinadi", "I3-9": "3 holat", "I3-10": "6 oy", "I3-11": "Kamchilik boʻlsa koʻtarilmaydi", "I3-12": "Umrbod", "I3-13": "2 darajagacha", "I3-14": "3 rais belgilaydi", "I3-15": "Ustama bor"};
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/\*\*(.+?)\*\*/g,'<span class="n">$1</span>').replace(/\[\[(.+?)\]\]/g,'<span class="o">$1</span>');
+const norm=s=>s.toLowerCase().replace(/[ʻʼ'‘’`*\[\]]/g,"");
+const CH=[],ART=[],LISTS=[];
+let cur=null,lst=null;
+RAW.split("\n").forEach(line=>{
+ const k=line[0],v=line.slice(1);
+ if(k==="=")CH.push(v);
+ else if(k==="@"){const[id,t]=v.split("|");cur={id,t,ch:CH.length-1,b:[]};ART.push(cur);lst=null}
+ else if(k==="#"){lst={title:v,items:[],art:cur};cur.b.push(["l",lst]);LISTS.push(lst)}
+ else if(k==="*")lst.items.push(v);
+ else if(k==="-"||k==="?"||k==="!")cur.b.push([k,v.trim()]);
+});
+const label=id=>id[0]==="I"?id[1]+"-ilova, "+id.slice(3)+"-modda":id+"-modda";
+const short=id=>id[0]==="I"?id[1]+"i·"+id.slice(3):id;
+const ol=l=>"<ol>"+l.items.map(i=>"<li><span>"+esc(i)+"</span></li>").join("")+"</ol>";
+
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e}
+function btn(text,fn,cls){const b=el("button",cls,text);b.type="button";b.onclick=fn;return b}
+
+const TABS=["Bir qarashda","Sanaladigan","Raqamlar","Kim nima qiladi","Moddalar","Test"];
+function go(i){TABS.forEach((_,j)=>{$("#s"+j).hidden=i!==j;$("#tabs").children[j].setAttribute("aria-pressed",String(i===j))});$("#tabs").children[i].scrollIntoView({block:"nearest",inline:"nearest"});window.scrollTo(0,0)}
+TABS.forEach((t,i)=>$("#tabs").append(btn(t,()=>go(i))));
+
+[["101","modda"],["14","bob"],["3","ilova"],[String(LISTS.length),"sanaladigan roʻyxat"],[String(LISTS.reduce((a,l)=>a+l.items.length,0)),"roʻyxat bandi"],["9","sud tizimi bandi"]].forEach(([a,b])=>$("#stats").append(el("div","stat","<b>"+a+"</b>"+b)));
+
+const listEls=LISTS.map(l=>{
+ const d=el("details","",'<summary><span class="no">'+short(l.art.id)+'</span><span class="ttl">'+esc(l.title)+'</span><span class="cnt">'+l.items.length+' ta</span></summary><div class="in">'+ol(l)+"</div>");
+ $("#lists").append(d);return d;
+});
+["Sud tizimi tarkibi","Oliy sud qaysi tarkiblarda ishlaydi","Plenum vakolatlari","Oliy sud raisining vakolatlari","Jinoyat sudi koʻradigan iltimosnomalar","Sudyaning huquqlari","Sudyaning majburiyatlari","Sudyaga taqiqlanadi","Nomzod boʻla olmaydiganlar","Intizomiy jazo choralari","Toʻxtatib turish asoslari","Muddatidan ilgari tugatish asoslari","Sudyalar malaka darajalari","Xodimlar mansab darajalari"].forEach(t=>{
+ const i=LISTS.findIndex(l=>l.title===t);if(i<0)return;
+ $("#keys").append(btn("<b>"+LISTS[i].items.length+"</b>"+t,()=>{$("#lq").value="";$("#lc").value="";filterLists();go(1);listEls[i].open=true;listEls[i].scrollIntoView({block:"center"})},"stat"));
+});
+["#lc","#mc"].forEach(s=>{$(s).add(new Option("Barcha boblar va ilovalar",""));CH.forEach((c,i)=>$(s).add(new Option(c,i)))});
+function filterLists(){
+ const q=norm($("#lq").value.trim()),c=$("#lc").value;let n=0;
+ LISTS.forEach((l,i)=>{const ok=(c===""||l.art.ch===+c)&&(!q||(/^\d+$/.test(q)?l.art.id===q:norm(l.title+" "+l.items.join(" ")+" "+l.art.t).includes(q)));listEls[i].hidden=!ok;if(ok)n++});
+ $("#linfo").textContent=n?n+" ta roʻyxat koʻrsatilyapti. Oʻng tomondagi son — bandlar soni.":"Hech narsa topilmadi";
+}
+$("#lq").oninput=$("#lc").onchange=filterLists;filterLists();
+$("#lo").onclick=()=>listEls.forEach(d=>d.open=!d.hidden);
+$("#lx").onclick=()=>listEls.forEach(d=>d.open=false);
+$("#lh").onclick=e=>{const on=$("#lists").classList.toggle("hide");e.currentTarget.setAttribute("aria-pressed",String(on));document.querySelectorAll("#lists li.show").forEach(x=>x.classList.remove("show"))};
+$("#lists").onclick=e=>{const li=e.target.closest("li");if(li&&$("#lists").classList.contains("hide"))li.classList.toggle("show")};
+
+function nums(cat){
+ const rows=NUMS.filter(r=>!cat||r[0]===cat);
+ $("#nb").innerHTML=rows.map(r=>"<tr><td>"+r[1]+'</td><td class="n">'+r[2]+"</td><td>"+r[3]+"</td></tr>").join("");
+ $("#fc").innerHTML="";
+ rows.forEach(r=>{const b=btn(r[1]+"<b>?</b>",()=>{const x=b.querySelector("b");x.textContent=x.textContent==="?"?r[2]:"?"},"stat fc");$("#fc").append(b)});
+ [...$("#nf").children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===cat)));
+}
+["",...new Set(NUMS.map(r=>r[0]))].forEach(c=>{const b=btn(c||"Hammasi",()=>nums(c));b.dataset.c=c;$("#nf").append(b)});
+nums("");
+
+WHO.forEach(([t,h,rows])=>$("#who").append(el("div","","<h3>"+t+'</h3><div class="scroll"><table><tr>'+h.map(x=>"<th>"+x+"</th>").join("")+"</tr>"+rows.map(r=>"<tr>"+r.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</table></div>")));
+DIFF.forEach(([t,x])=>$("#diff").append(el("div","box","<b>⚠ "+t+".</b> "+x)));
+
+const ORG=[["Oliy sud","Fuqarolik, jinoiy, iqtisodiy, maʼmuriy ishlarda oliy organ. Plenum, Rayosat, 4 hayʼat (18–31)."],["Viloyat sudi","Rayosat va 3 hayʼat: fuqarolik, jinoyat, iqtisodiy. Xalq maslahatchilari bor (32–38)."],["Maʼmuriy sud","Viloyat darajasi: rayosat va hayʼat (47–53). Tumanlararo: ommaviy-huquqiy nizolar (54–57)."],["Tuman sudlari","Fuqarolik, jinoyat (tergov sudyalari bor), tumanlararo iqtisodiy (39–42)."],["Harbiy sudlar","Harbiy sud (viloyat huquqida) va hududiy harbiy sudlar (tuman huquqida) (43–46, 1-ilova)."],["Konstitutsiyaviy sud","Sud tizimiga kiradi, faoliyati alohida qonun bilan (2, 3)."]];
+ORG.forEach(([n,t])=>$("#org").append(btn(n,e=>{[...$("#org").children].forEach(b=>b.setAttribute("aria-pressed",String(b===e.currentTarget)));$("#orgx").innerHTML="<b>"+n+".</b> "+t})));
+$("#org").firstChild.click();
+[["Oliy sud sudyasini saylash (69)",["Sudyalar oliy kengashi tavsiyasi","Prezident taqdimnomasi","Senat saylaydi"]],["Intizomiy ish (74–77)",["Ariza yoki xabar","Xizmat tekshiruvi","Malaka hayʼati ish qoʻzgʻatadi","Jazo choralaridan biri","Shikoyat: Sudyalar oliy malaka hayʼati","Keyin: Sudyalar oliy kengashi"]],["Sudyani jinoiy javobgarlikka tortish (64)",["Ishni faqat Bosh prokuror qoʻzgʻatadi","Sudyalar oliy kengashi xulosasi","Oliy sud Plenumi roziligi","Ishni Oliy sud koʻradi"]],["Plenum qarori (21–23, 25)",["Rais masalani kiritadi","Qonun qoʻllashga doir loyiha 20 kun oldin yuboriladi","Kvorum kamida 2/3","Maʼruza va muhokama","Koʻpchilik, ochiq ovoz","Rais va kotib imzolaydi, shu kundan kuchga kiradi"]]].forEach(([t,a])=>$("#flow").append(el("details","",'<summary><span class="ttl">'+t+'</span><span class="cnt">'+a.length+' qadam</span></summary><div class="in"><ol>'+a.map(x=>"<li>"+x+"</li>").join("")+"</ol></div>")));
+const KEY="sudlar703";
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
+function progress(){const n=ART.filter(a=>done.has(a.id)).length;$("#pb").style.width=(n/ART.length*100)+"%";$("#pt").textContent="Yodlandi: "+n+" / "+ART.length+" (101 modda + 44 ilova moddasi)"}
+const artEls=[];let last=-1;
+ART.forEach(a=>{
+ if(a.ch!==last){last=a.ch;const h=el("h3","",CH[last]);h.dataset.ch=last;$("#arts").append(h)}
+ const nl=a.b.filter(x=>x[0]==="l").reduce((s,x)=>s+x[1].items.length,0);
+ let html='<summary><span class="no">'+short(a.id)+'</span><span class="ttl">'+a.t+"</span>"+(nl?'<span class="cnt">'+nl+" band</span>":"")+'</summary><div class="in"><p><b>'+label(a.id)+"</b></p>";
+ a.b.forEach(([k,v])=>{
+  if(k==="l")html+="<h4>"+esc(v.title)+" — "+v.items.length+" ta</h4>"+ol(v);
+  else if(k==="-")html+="<ul><li>"+esc(v)+"</li></ul>";
+  else html+='<div class="box">'+(k==="?"?"⚠ ":"<b>Yodlash:</b> ")+esc(v)+"</div>";
+ });
+ if(!a.b.some(x=>x[0]==="!"))html+='<div class="box"><b>Yodlash:</b> '+MEM[a.id]+"</div>";
+ const chips=[...new Set(a.b.filter(x=>x[0]==="-").flatMap(x=>(x[1].match(/\*\*[^*]*\d[^*]*\*\*/g)||[]).map(m=>m.slice(2,-2))))];
+ if(chips.length)html+='<div class="tags">'+chips.map(c=>'<span class="tag n">'+c+"</span>").join("")+"</div>";
+ const d=el("details",done.has(a.id)?"done":"",html+"</div>");
+ const b=btn(done.has(a.id)?"✓ Yodlandi":"Yodladim",()=>{
+  const on=!done.has(a.id);if(on)done.add(a.id);else done.delete(a.id);
+  d.classList.toggle("done",on);b.textContent=on?"✓ Yodlandi":"Yodladim";b.setAttribute("aria-pressed",String(on));
+  try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}
+  progress();
+ });
+ b.setAttribute("aria-pressed",String(done.has(a.id)));
+ d.querySelector(".in").append(b);$("#arts").append(d);
+ artEls.push([a,d,norm(a.t+" "+a.b.map(x=>x[0]==="l"?x[1].title+" "+x[1].items.join(" "):x[1]).join(" "))]);
+});
+progress();
+const none=el("p","","Hech narsa topilmadi");none.hidden=true;$("#arts").append(none);
+function filterArts(){
+ const q=norm($("#mq").value.trim()),c=$("#mc").value,vis=new Set();
+ artEls.forEach(([a,d,t])=>{const ok=(c===""||a.ch===+c)&&(!q||(/^\d+$/.test(q)?a.id===q:t.includes(q)));d.hidden=!ok;if(ok)vis.add(a.ch)});
+ document.querySelectorAll("#arts h3").forEach(h=>h.hidden=!vis.has(+h.dataset.ch));
+ none.hidden=vis.size>0;
+}
+$("#mq").oninput=$("#mc").onchange=filterArts;
+$("#mo").onclick=()=>artEls.forEach(([,d])=>d.open=!d.hidden);
+$("#mx").onclick=()=>artEls.forEach(([,d])=>d.open=false);
+
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function quiz(set){
+ let i=0,score=0;const wrong=[],box=$("#quiz");
+ function show(){
+  box.innerHTML="";
+  if(i>=set.length){
+   box.append(el("div","stat","<b>"+Math.round(score/set.length*100)+"%</b>"+score+" / "+set.length+" toʻgʻri"));
+   if(wrong.length)box.append(btn("Adashganlarni qayta ishlash ("+wrong.length+")",()=>quiz(mix(wrong)),"opt"));
+   box.append(btn("Testni boshidan boshlash",()=>quiz(mix(QUIZ)),"opt"));return;
+  }
+  const q=set[i];
+  box.append(el("p","","Savol "+(i+1)+" / "+set.length),el("h3","",q[0]));
+  const opts=mix(q[1]).map(o=>{const b=btn(o,()=>{
+   opts.forEach(x=>{x.disabled=true;if(x.textContent===q[1][0])x.classList.add("ok")});
+   const ok=o===q[1][0];if(ok)score++;else{b.classList.add("bad");wrong.push(q)}
+   box.append(el("div","box",(ok?"✅ Toʻgʻri. ":"❌ Xato. Javob: <b>"+q[1][0]+"</b>. ")+"Manba: "+(q[2].includes("ilova")?q[2]+"-modda":q[2]+"-modda")),btn("Keyingisi →",()=>{i++;show()},"opt"));
+  },"opt");box.append(b);return b});
+ }
+ show();
+}
+quiz(mix(QUIZ));
+$("#theme").onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+go(0);
+</script>
+</body>
+</html>

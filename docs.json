@@ -438,5 +438,11 @@
   "size": 68207,
   "title": "Mahalliy davlat hokimiyati qo'llanmasi",
   "parent": "mydwv2l725m7c"
+ },
+ {
+  "id": "mydww5ky4gm8x",
+  "type": "folder",
+  "title": "Dxx toʻgʻrisidagi qonun",
+  "parent": "qonunlar"
  }
 ]

@@ -36,18 +36,12 @@
   "parent": "jk"
  },
  {
-  "id": "jk-maxsus",
-  "type": "folder",
-  "title": "Maxsus qism",
-  "parent": "jk"
- },
- {
   "id": "my1bsrjag890p",
   "file": "docs/my1bsrjag890p-my2ozauo.html",
   "type": "html",
   "size": 72921,
   "title": "JK mundarijasi",
-  "parent": "jk-maxsus"
+  "parent": "jk"
  },
  {
   "id": "my1bt7qz13jeg",
@@ -55,7 +49,7 @@
   "type": "pdf",
   "size": 210506,
   "title": "Jinoyat kodeksi 14-15-moddalar qollanma",
-  "parent": "jk-maxsus"
+  "parent": "jk"
  },
  {
   "id": "my8gf7uo71lwl",

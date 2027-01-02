@@ -240,5 +240,13 @@
   "type": "folder",
   "title": "Ombudsman toʻgʻrisidagi qonun",
   "parent": "qonunlar"
+ },
+ {
+  "id": "mydwdcw0146ig",
+  "file": "docs/mydwdcw0146ig-mydwdcxs.pdf",
+  "type": "pdf",
+  "size": 388212,
+  "title": "Ombudsman to'g'risida qoʻllanma (1)",
+  "parent": "mydwcwhaxz2r6"
  }
 ]

@@ -40,7 +40,10 @@
   {
    "id": "bmye0ajzv1c8je",
    "label": "Bosh sahifa",
-   "icon": null
+   "icon": {
+    "t": "tb",
+    "v": "home"
+   }
   },
   {
    "id": "social",

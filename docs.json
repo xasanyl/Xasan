@@ -494,5 +494,11 @@
   "size": 67429,
   "title": "Senat qonuni qoʻllanmasi",
   "parent": "mydwzrakbiqsr"
+ },
+ {
+  "id": "mydx0ngbdmb6c",
+  "type": "folder",
+  "title": "Qonunchilik palatasida toʻgʻrisidagi qonun",
+  "parent": "qonunlar"
  }
 ]

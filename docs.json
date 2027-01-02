@@ -486,5 +486,13 @@
   "type": "folder",
   "title": "Senat toʻgʻrisidagi qonun",
   "parent": "qonunlar"
+ },
+ {
+  "id": "mydx02hx8ccmm",
+  "file": "docs/mydx02hx8ccmm-mydx02jz.html",
+  "type": "html",
+  "size": 67429,
+  "title": "Senat qonuni qoʻllanmasi",
+  "parent": "mydwzrakbiqsr"
  }
 ]

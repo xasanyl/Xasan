@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabiatni muhofaza qilish to'g'risidagi Qonun — Yuridik qo'llanma</title>
+<style>
+:root{--bg:#f4f7f3;--card:#fff;--ink:#1d2a22;--mut:#5c6b62;--pri:#1f7a4d;--pri2:#e3f2e9;--acc:#9a5b00;--acc2:#fff3e0;--red:#b91c1c;--red2:#fdecec;--blue:#1d4ed8;--blue2:#e8efff;--bd:#d8e2da;--sh:0 1px 3px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1713;--card:#17231c;--ink:#e6efe9;--mut:#9fb2a6;--pri:#4ade80;--pri2:#173a26;--acc:#fbbf24;--acc2:#3a2a0e;--red:#f87171;--red2:#3a1616;--blue:#8fb0ff;--blue2:#17264a;--bd:#2a3b31;--sh:none}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+header{background:linear-gradient(135deg,#145a38,#1f7a4d 60%,#3b9a68);color:#fff;padding:26px 16px 20px}
+header .w{max-width:1000px;margin:auto}
+header h1{margin:0 0 6px;font-size:clamp(1.25rem,4vw,1.9rem)}
+header p{margin:0;opacity:.93;font-size:.93rem}
+.w{max-width:1000px;margin:auto;padding:0 14px}
+nav{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--bd);box-shadow:var(--sh)}
+nav .w{display:flex;gap:4px;overflow-x:auto;padding:6px 10px}
+nav button{border:0;background:none;color:var(--mut);font:inherit;font-weight:600;padding:9px 13px;border-radius:9px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--pri2);color:var(--pri)}
+main{padding:18px 0 60px}
+section.tab{display:none}section.tab.on{display:block}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.panel h2,.panel h3{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--pri2);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.3rem;color:var(--pri)}
+.stat span{font-size:.85rem;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.tools input[type=search]{flex:1 1 220px;padding:11px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--ink);font:inherit}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
+.btn:hover,.btn.on{border-color:var(--pri)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--mut);border-radius:20px;padding:5px 11px;font-size:.82rem;cursor:pointer}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.bob{margin:22px 0 8px;font-size:1.05rem;color:var(--pri);border-left:4px solid var(--pri);padding-left:10px}
+.grp{margin:24px 0 6px;font-size:1.1rem;color:var(--pri)}
+.grpn{margin:0 0 10px;color:var(--mut);font-size:.92rem}
+details.art{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:9px;box-shadow:var(--sh)}
+details.art[open]{border-color:var(--pri)}
+details.art>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+details.art>summary::-webkit-details-marker{display:none}
+.num{flex:none;min-width:46px;text-align:center;background:var(--pri);color:#fff;border-radius:9px;padding:3px 6px;font-weight:700;font-size:.9rem}
+.ttl{flex:1}
+.ttl .s{font-weight:700;display:block}
+.ttl .o{font-size:.8rem;color:var(--mut);display:block;margin-top:2px}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.tag{font-size:.7rem;font-weight:700;border-radius:6px;padding:1px 7px}
+.t-vm{background:var(--blue2);color:var(--blue)}.t-sx{background:var(--red2);color:var(--red)}.t-kn{background:var(--acc2);color:var(--acc)}
+.body{padding:0 14px 14px}
+.body p{margin:8px 0}
+.body h4{margin:14px 0 6px;font-size:.86rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+ol.items{list-style:none;counter-reset:it;margin:0;padding:0}
+ol.items>li{counter-increment:it;position:relative;padding:8px 10px 8px 44px;margin:6px 0;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+ol.items>li::before{content:counter(it);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.off{display:block}
+.ex{display:block;margin-top:5px;padding:6px 9px;border-left:3px solid var(--pri);background:var(--pri2);border-radius:0 8px 8px 0;font-size:.92rem}
+.ex b{color:var(--pri)}
+.box{border-radius:10px;padding:10px 12px;margin-top:12px}
+.box.vm{background:var(--blue2)}.box.sx{background:var(--red2);border:1px solid var(--red)}.box.kn{background:var(--acc2)}.box.tm{background:var(--pri2)}.box.pr{background:var(--acc2);border:1px dashed var(--acc)}
+.box b.h{display:block;margin-bottom:4px}
+.box .big{display:block;font-size:1.08rem;font-weight:800;color:var(--red);margin:4px 0}
+.box p{margin:5px 0}
+.verb{display:inline-block;font-size:.72rem;font-weight:800;background:var(--blue);color:#fff;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:middle}
+.rd{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:.88rem;color:var(--mut)}
+a.go{color:var(--pri);cursor:pointer;font-weight:700;text-decoration:underline}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.dl div{background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:10px 12px}
+.dl b{color:var(--pri)}
+.pg{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:6px}
+.pg i{display:block;height:100%;background:var(--pri);width:0}
+.note{font-size:.88rem;color:var(--mut)}
+.hide{display:none!important}
+.step{border-left:3px solid var(--pri);padding:2px 0 2px 12px;margin:0 0 12px}
+.step b.dt{display:block;color:var(--pri)}
+@media print{nav,.tools,.chips,header p,.rd{display:none}details.art{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>🌿 «Tabiatni muhofaza qilish to'g'risida»gi Qonun — yuridik qo'llanma</h1>
+<p>O'zbekiston Respublikasining Qonuni · 1992-yil 9-dekabr · 754-XII-son · Matn 04.05.2026 holatidagi o'zgartirishlar bilan, amaliyotdagi yangiliklar tekshirilgan (19.11.2026)</p>
+</div></header>
+<nav><div class="w" id="nav"></div></nav>
+<main><div class="w">
+
+<section class="tab on" id="t-home">
+ <div class="panel">
+  <h2>Qonun pasporti</h2>
+  <div class="grid">
+   <div class="stat"><b>754-XII</b><span>Qonun raqami</span></div>
+   <div class="stat"><b>09.12.1992</b><span>Qabul qilingan sana (Toshkent sh.)</span></div>
+   <div class="stat"><b>XII bob</b><span>Qonun tuzilishi (boblar)</span></div>
+   <div class="stat"><b id="cnt">—</b><span>Matndagi modda soni</span></div>
+   <div class="stat"><b>04.05.2026</b><span>Oxirgi o'zgartirish (O'RQ-1143)</span></div>
+   <div class="stat"><b>440 000 so'm</b><span>BHM (01.09.2026 dan)</span></div>
+  </div>
+  <p>Qonun tabiiy muhitni saqlash va tabiiy resurslardan oqilona foydalanishning <b>huquqiy, iqtisodiy va tashkiliy asoslarini</b> belgilaydi. Maqsadi — inson va tabiat o'rtasidagi munosabat muvozanatda rivojlanishi, ekologiya tizimlari, tabiat komplekslari va ayrim obyektlarning muhofaza qilinishi hamda fuqarolarning <b>qulay atrof-muhitga ega bo'lish huquqi</b>ning kafolatlanishi.</p>
+  <div class="pg"><i id="pgbar"></i></div>
+  <p class="note" id="pgtxt"></p>
+ </div>
+ <div class="panel">
+  <h3>Qonun tuzilishi (boblar)</h3>
+  <div id="boblist"></div>
+ </div>
+ <div class="panel">
+  <h3>Qo'llanma tuzilishi</h3>
+  <ol>
+   <li><b>Moddalar</b> — har bir modda: rasmiy nomi, oddiy tildagi nomi, mazmuni; moddadagi barcha sanoqlar (obyektlar, hududlar, shartlar, holatlar) tartib raqami bilan to'liq yozilgan va har bir band izohlangan.</li>
+   <li><b>Sanksiyalar</b> — sanksiyali moddalar alohida: modda tushuntirilgan, pastida sanksiya va uning izohi.</li>
+   <li><b>Vazirlar Mahkamasi</b> — VM qatnashgan har bir modda alohida: nimani tasdiqlaydi, belgilaydi, qaror qiladi.</li>
+   <li><b>Muddat va sanalar</b> — kun, oy, o'lcham va sanalar moddalar tartibida, so'ng qonun tarixi.</li>
+   <li><b>Yangilanishlar</b> — rasmiy manbalar bo'yicha tekshirilgan o'zgarishlar va amaliyotdagi holat.</li>
+   <li><b>Lug'at</b> — qiyin atamalar ta'rifi.</li>
+  </ol>
+ </div>
+ <div class="panel">
+  <h3>⚠️ Muhim eslatmalar</h3>
+  <ul>
+   <li>Taqdim etilgan matnda <b>7-, 26- va 32-moddalar yo'q</b> — ular qonunchilik bilan kuchini yo'qotgan (tafsiloti «Yangilanishlar» bo'limida).</li>
+   <li>Qonun matni 11-moddada hali «Ekologiya, atrof-muhitni muhofaza qilish va iqlim o'zgarishi vazirligi» deb yuritiladi, 61-moddada esa «Ekologiya va iqlim o'zgarishi milliy qo'mitasi» yozilgan. <b>2025-yil 19-noyabrdan</b> vazirlik negizida Milliy qo'mita ishlaydi — «Yangilanishlar» bo'limiga qarang.</li>
+   <li>Bu o'quv-yuridik qo'llanma; rasmiy matn <b>lex.uz</b> da. Muayyan ish bo'yicha yuridik maslahat o'rnini bosmaydi.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="tab" id="t-art">
+ <div class="tools">
+  <input type="search" id="q" placeholder="Qidirish: modda raqami, nom, so'z (masalan: 10 ish kuni, jarima, qo'riqxona)…">
+  <button class="btn" id="oall">Hammasini ochish</button>
+  <button class="btn" id="call">Yopish</button>
+  <button class="btn" id="onlyvm">Faqat VM</button>
+  <button class="btn" id="onlysx">Faqat sanksiya</button>
+ </div>
+ <div class="chips" id="chips"></div>
+ <div id="arts"></div>
+ <p class="note hide" id="none">Hech narsa topilmadi.</p>
+</section>
+
+<section class="tab" id="t-sx">
+ <div class="panel">
+  <h2>⚖️ Sanksiyali moddalar</h2>
+  <p>Bu bo'limda javobgarlik, taqiq, faoliyatni to'xtatish va jarima nazarda tutilgan moddalar <b>raqami bo'yicha guruhlab</b> berilgan. Har bir moddada avval modda tushuntiriladi, pastida <b>sanksiya</b> va uning izohi yoziladi.</p>
+  <p class="note">Moliyaviy sanksiyalar (54–60 va 50¹-moddalar) <b>faqat yuridik shaxslarga</b> qo'llanadi. «Kompensatsiya to'lovi» — atrof-muhitni ifloslantirganlik uchun to'lanishi shart bo'lgan pul; jarima shu summaning necha baravari etib belgilangani har bir moddada yozilgan. Hisob-kitoblarda BHM = <b>440 000 so'm</b> (2026-yil 1-sentyabrdan; avval 412 000 so'm) olingan — joriy qiymatni lex.uz dan tekshiring.</p>
+ </div>
+ <div id="sxbody"></div>
+</section>
+
+<section class="tab" id="t-vm">
+ <div class="panel">
+  <h2>🏛 Vazirlar Mahkamasi (VM)</h2>
+  <p>«Vazirlar Mahkamasi» atamasi qonunda <b>8, 9, 11, 28, 30, 34, 35, 41 va 46-moddalarda</b> uchraydi. VM — tabiatni muhofaza qilish sohasida <b>yagona davlat siyosati</b>ni amalga oshirishni ta'minlaydigan oliy ijro organi: tartib va miqdorlarni belgilaydi, hujjatlarni tasdiqlaydi, yirik obyektlar bo'yicha qaror chiqaradi.</p>
+  <p class="note">Quyida har bir modda alohida beriladi. Har bir harakat qonun fe'li bilan belgilangan: <span class="verb">TA'MINLAYDI</span> <span class="verb">BELGILAYDI</span> <span class="verb">TASDIQLAYDI</span> <span class="verb">QAROR QABUL QILADI</span></p>
+ </div>
+ <div id="vmbody"></div>
+</section>
+
+<section class="tab" id="t-md">
+ <div class="panel">
+  <h2>⏱ Muddat, o'lcham va sanalar</h2>
+  <p>Qonundagi barcha muddat, o'lcham va sanalar <b>moddalar tartibida</b> yozilgan. Oxirida qonunning qabul qilinishi va o'zgartirilishi tarixi (xronologiya) berilgan.</p>
+ </div>
+ <div id="mdbody"></div>
+</section>
+
+<section class="tab" id="t-up">
+ <div class="panel">
+  <h2>🔎 Yangilanishlar va amaliyotdagi holat</h2>
+  <p>Qonun matni rasmiy manbalar (lex.uz, rasmiy e'lon qilingan yangiliklar) bilan solishtirildi. Natijalar quyida, har biri alohida bandda.</p>
+ </div>
+ <div id="upbody"></div>
+</section>
+
+<section class="tab" id="t-gl">
+ <div class="tools"><input type="search" id="gq" placeholder="Atama qidirish…"></div>
+ <div class="dl" id="gl"></div>
+</section>
+
+</div></main>
+<script>
+/* ---------- LUG'AT ---------- */
+var G={
+qonunchilik:["Qonunchilik","Qonunlar va boshqa normativ-huquqiy hujjatlar (farmon, qaror, nizom va h.k.) yig'indisi."],
+ekologiya:["Ekologiya","Tirik organizmlarning o'zaro va tabiiy muhit bilan munosabatini o'rganuvchi fan; kundalik tilda — atrof-muhit holati."],
+ekotizim:["Ekologiya tizimi (ekosistema)","Tirik organizmlar va ular yashaydigan muhit (suv, tuproq, havo) o'zaro bog'langan yaxlit tizim, masalan ko'l yoki o'rmon."],
+biosfera:["Biosfera","Yer yuzidagi hayot tarqalgan qobiq: quruqlik, suv va atmosferaning quyi qismi."],
+genofond:["Genetik fond (genofond)","Biror tur (o'simlik, hayvon, inson) tarkibidagi barcha irsiy xususiyatlar yig'indisi."],
+bioxil:["Biologik xilma-xillik","Yer yuzidagi turlar, ularning genlari va ekotizimlarning turli-tumanligi."],
+landshaft:["Landshaft","Muayyan hududning tabiiy majmuasi va umumiy ko'rinishi (tog', vodiy, daryo bo'yi va h.k.)."],
+qoriqxona:["Davlat qo'riqxonasi","Tabiat majmuasi tabiiy holda saqlanadigan va o'rganiladigan, xo'jalik faoliyati odatda butunlay taqiqlangan hudud — eng qat'iy rejim."],
+buyurtma:["Buyurtma qo'riqxona","Muayyan tur yoki tabiiy majmuani saqlash uchun ajratilgan, faoliyat qisman cheklangan hudud (qo'riqxonadan yumshoqroq rejim)."],
+yodgorlik:["Davlat tabiat yodgorligi","Noyob yoki o'ziga xos alohida tabiiy obyekt (g'or, buloq, qadimiy daraxt, qoya va h.k.) — davlat muhofazasida."],
+rezervat:["Biosfera rezervati","Tabiatni saqlash, ilmiy kuzatuv va barqaror foydalanishni birlashtiruvchi keng hudud; xalqaro maqomga ega bo'lishi mumkin."],
+milliybogh:["Milliy bog'","Tabiat va madaniyat qimmatiga ega, muhofaza, ilm, ta'lim va dam olish birga amalga oshiriladigan hudud."],
+umummilliy:["Umummilliy boylik","Butun xalqqa tegishli boylik: yer, suv, yer osti boyliklari va boshqalar; davlat ularni muhofaza qiladi."],
+yerosti:["Yer osti boyliklari","Yer qobig'ining ichidagi foydali qazilmalar, yer osti suvlari va bo'shliqlar."],
+qazilma:["Foydali qazilmalar","Qazib olinadigan boyliklar: neft, gaz, ko'mir, rudalar, qurilish materiallari va boshqalar."],
+rekult:["Rekultivatsiya","Qazish yoki qurilish natijasida buzilgan yerni qayta foydalanishga yaroqli holatga keltirish."],
+tuproq:["Tuproq","Yer po'stining o'simlik o'sadigan unumdor yuza qatlami."],
+gumus:["Gumusli qatlam","Tuproqning chirindiga boy, eng unumdor yuqori qatlami."],
+atmosfera:["Atmosfera havosi","Respublika hududi ustidagi havo bo'shlig'i."],
+ozon:["Ozon qatlami","Atmosferadagi, Quyoshning zararli nurlaridan saqlaydigan qatlam; ayrim kimyoviy moddalar uni yemiradi."],
+jonli:["Jonli tabiat","Tabiiy o'simliklar (o'rmon ham), erkin yashovchi hayvonlar va boshqa tirik organizmlar."],
+chiqindi:["Chiqindi","Foydalanishga yaroqsiz bo'lib qolgan, tashlab yuboriladigan yoki qayta ishlanishi kerak bo'lgan material va qoldiqlar."],
+chqish:["Chiqindi bilan bog'liq ishlar","Chiqindini to'plash, tashish, joylashtirish, zararsizlantirish, saqlash, utilizatsiya, qayta ishlash va sotish faoliyati."],
+mulkdor:["Mulkdor","Narsaga egalik qiluvchi shaxs; bu yerda — chiqindi egasi, u ish xavfsizligi uchun javob beradi."],
+ekspertiza:["Davlat ekologiya ekspertizasi","Loyiha yoki qarorning atrof-muhitga ta'sirini xo'jalik qarori qabul qilinishidan oldin davlat tomonidan tekshirish; ijobiy xulosasiz loyiha amalga oshirilmaydi."],
+jamekspertiza:["Jamoatchilik ekspertizasi","Jamoat birlashmalari yoki mustaqil mutaxassislar o'tkazadigan ekspertiza; xulosasi faqat tavsiya xarakterida."],
+monitoring:["Monitoring","Atrof-muhit holatini muntazam kuzatish, hisobga olish va baholash tizimi."],
+kadastr:["Kadastr","Resurs miqdori, sifati va foydalanish hajmi yozilgan davlat hisob-kitob tizimi (reyestr)."],
+nazorat:["Ekologik nazorat","Ekologiya talablariga rioya etilishini tekshirish va buzilishlarni aniqlab, to'xtatish faoliyati."],
+normativ:["Ekologik normativ","Atrof-muhitga ta'sirning ruxsat etilgan eng yuqori darajasi (masalan, havodagi zararli modda chegarasi)."],
+limit:["Limit","Resursdan foydalanish yoki chiqindi joylashtirishning belgilangan eng ko'p miqdori."],
+kompens:["Kompensatsiya to'lovi","Atrof-muhitni ifloslantirgan (modda chiqargan, oqizgan, chiqindi joylashtirgan, issiqxona gazi chiqargan) shaxs to'laydigan to'lov. 54–60-moddalardagi jarimalar ko'pincha shu summaning baravarida hisoblanadi."],
+zarar:["Atrof-muhitga yetkazilgan zarar","Muhitga yetkazilgan zararning pul baholari; 54- va 56-moddalarda jarima shu zararning baravarida belgilanadi."],
+utiliz:["Utilizatsiya yig'imi","Transport vositalari, shinalar kabi mahsulotlar eskirgach, ularni zararsiz qayta ishlash xarajati uchun undiriladigan yig'im."],
+issiqxona:["Issiqxona gazlari","Atmosferada issiqlikni ushlab, iqlim isishiga olib keladigan gazlar (CO₂, metan va boshqalar)."],
+jamgharma:["Ekologiya jamg'armasi","Ekologiya organi qoshidagi maxsus pul fondi; ekologik tadbirlar, ilmiy ish, targ'ibot va kadrlar tayyorlashni moliyalashtiradi."],
+sugurta:["Ekologiya sug'urtasi","Ifloslanish natijasida mulk, daromad, hayot va salomatlikka zarar yetganda qoplash uchun ixtiyoriy yoki majburiy sug'urta."],
+favqulodda:["Favqulodda ekologiya vaziyati mintaqasi","Inson salomatligi va tabiatga tahdid soluvchi barqaror salbiy o'zgarishlar yuz berayotgan hudud."],
+ofat:["Ekologiya ofati mintaqasi","Tabiat muvozanati buzilib, o'zgarishlar barqaror yoki tuzatib bo'lmas holga kelgan hudud."],
+sertifikat:["Ekologik sertifikat","Mahsulot yoki texnologiya ekologiya (va gigiyena) talablariga mos ekanini tasdiqlovchi hujjat."],
+bhm:["BHM (bazaviy hisoblash miqdori)","Jarima va to'lovlarni hisoblash uchun davlat belgilaydigan hisob birligi. 2026-yil 1-sentyabrdan 440 000 so'm (oldin 412 000 so'm)."],
+yurshaxs:["Yuridik shaxs","Korxona, tashkilot yoki muassasa — mustaqil mulk, huquq va majburiyatga ega tashkilot."],
+mansabdor:["Mansabdor shaxs","Tashkilotda boshqaruv yoki ma'muriy-xo'jalik vakolatiga ega xodim (rahbar)."],
+sanksiya:["Moliyaviy sanksiya","Huquqbuzarlik uchun yuridik shaxsdan undiriladigan pul jarimasi."],
+javob:["Intizomiy / ma'muriy / jinoiy javobgarlik","Intizomiy — ish joyidagi jazo; ma'muriy — Ma'muriy javobgarlik kodeksi bo'yicha jazo; jinoiy — Jinoyat kodeksi bo'yicha jazo."],
+tovon:["Tovon va boy berilgan foyda","Tovon — yetkazilgan zararning puldagi o'rni; boy berilgan foyda — zarar bo'lmaganda olinishi mumkin bo'lgan daromad."],
+oshkora:["Oshkoralik","Axborotning ochiqligi: aholi atrof-muhit holati haqida bilishga haqli."],
+radio:["Radioaktiv moddalar","Nurlanish chiqaradigan moddalar; saqlash, tashish va ko'mish qat'iy qoidalar bilan."],
+tannarx:["Tannarx","Mahsulot yoki xizmatni ishlab chiqarishga ketgan jami xarajat."],
+toifa:["Ta'sir toifasi (I–IV)","Faoliyatning atrof-muhitga ta'sir darajasi bo'yicha guruhi. Qonunda I toifa uchun eng katta koeffitsient belgilangan (eng yuqori ta'sir); toifalarni belgilash tartibi boshqa normativ hujjatlarda."],
+mahalliy:["Mahalliy hokimiyat organlari","Vakillik organi — hududdagi Kengashlar (dasturni tasdiqlaydi); ijro etuvchi organ — hokimlik (dasturni ishlab chiqadi va amalga oshiradi)."],
+geoaxb:["Yagona geoaxborot ma'lumotlar bazasi","Atrof-muhit monitoringi ma'lumotlari jamlanadigan yagona elektron baza."],
+pestitsid:["Kimyoviy dori-darmonlar (agrokimyo)","Qishloq xo'jaligida zararkunanda va kasalliklarga qarshi qo'llanadigan kimyoviy vositalar; faqat qonunchilik asosida ruxsat etiladi."],
+biozarar:["Zararli biologik ta'sir","Mikroorganizm, virus va boshqa biologik omillarning tabiatga zarar yetkazishi."],
+fizik:["Zararli fizik ta'sir","Shovqin, tebranish, elektromagnit maydon kabi omillarning zarari."],
+mahsulot:["Mahsulot taqsimoti bitimi","Davlat va investor o'rtasida yer qa'ridan foydalanish evaziga olingan mahsulotni bo'lishish shartnomasi."],
+ishkuni:["Ish kuni","Dam olish va bayram kunlaridan tashqari kunlar; qonundagi «10 ish kuni» shu bo'yicha hisoblanadi."],
+xalqaro:["Xalqaro shartnoma","O'zbekiston tuzgan xalqaro kelishuv; ekologiyada u milliy qonundan farq qilsa, u qo'llanadi (qattiqroq milliy talab bundan mustasno)."],
+qomita:["Milliy qo'mita","Ekologiya va iqlim o'zgarishi milliy qo'mitasi — 2025-yil 19-noyabrda ekologiya vazirligi negizida tashkil etilgan, Vazirlar Mahkamasi tizimidan chiqarilgan organ."],
+oshirilgan:["Oshirilgan soliq","Me'yor va limitdan ortiq foydalanish/chiqarish uchun odatdagidan yuqori stavkada solinadigan soliq (50-modda)."],
+takror:["Takroran sodir etish","Ma'muriy jazo qo'llanganidan keyin belgilangan muddat (88-modda bo'yicha — bir yil) ichida o'sha huquqbuzarlikni yana sodir etish."],
+ixtiyoriy:["Ixtiyoriy to'lash","Sudsiz, qaror olingach o'z xohishi bilan to'lash; belgilangan muddatda to'lanmasa masala sudga o'tadi."]
+};
+
+/* ---------- BOBLAR ---------- */
+var B=[
+"I. Umumiy qoidalar (1–6-moddalar)",
+"II. Davlat hokimiyati va ijro etuvchi organlarning vakolatlari (8–11)",
+"III. Aholining huquq va majburiyatlari (12–13)",
+"IV. Atrof muhit sifatini normativlar bilan tartibga solish (14–15)",
+"V. Tabiiy resurslardan foydalanishni tartibga solish (16–23)",
+"VI. Ekologiya ekspertizasi (24, 25, 27)",
+"VII. Ekologik nazorat (28–31)",
+"VIII. Iqtisodiy chora-tadbirlar (33–37)",
+"IX. Favqulodda ekologiya vaziyatlari (38–40)",
+"X. Xo'jalik faoliyatiga doir ekologiya talablari (41–46)",
+"XI. Javobgarlik va nizolarni hal qilish (47–53)",
+"XII. Moliyaviy sanksiyalar (54–61)"
+];
+var A=[];
+</script>
+<script>
+A=A.concat([
+{n:"1",b:0,t:"Oʻzbekiston Respublikasining tabiatni muhofaza qilishga doir qonunchiligi",s:"Tabiatni qaysi hujjatlar tartibga soladi?",
+p:["Modda qonunning «huquqiy chegarasi»ni belgilaydi: tabiatni muhofaza qilish va tabiiy resurslardan oqilona foydalanish sohasidagi munosabatlar qaysi hujjatlar bilan tartibga solinadi.","Qoraqalpog'iston Respublikasida bu munosabatlar Qoraqalpog'iston qonunchiligi bilan ham tartibga solinadi, ya'ni respublika qonunchiligi bilan birga qo'llanadi."],
+L:[{h:"Munosabatlarni tartibga soluvchi hujjatlar",i:[
+["Ushbu Qonun","Asosiy (umumiy) qonun: tamoyillar, organlar vakolati, javobgarlik shu yerda belgilangan."],
+["Yer, suv, o'rmon, yer osti boyliklari to'g'risidagi qonunchilik","Har bir resurs bo'yicha batafsil qoidalarni alohida kodeks va qonunlar beradi."],
+["Atmosfera havosini, o'simlik va hayvonot dunyosini muhofaza qilish hamda ulardan foydalanish to'g'risidagi qonunchilik","Havo, o'simlik va hayvonot dunyosiga oid maxsus qonunlar."],
+["Boshqa qonunchilik hujjatlari","Masalan, ma'muriy va jinoiy javobgarlik, chiqindi, ekspertiza bo'yicha hujjatlar."]]}],
+g:["qonunchilik"]},
+
+{n:"2",b:0,t:"Tabiatni muhofaza qilish obyektlari va muhofaza etiladigan tabiiy hududlar",s:"Nima muhofaza qilinadi va qaysi hududlar maxsus himoyada?",
+p:["Modda ikki narsani belgilaydi: (1) nimalar muhofaza qilinadi — <b>muhofaza obyektlari</b>; (2) qanday hududlar <b>maxsus muhofaza</b>ga ega.","Muhofaza obyektlari <b>ifloslanish, buzilish, zararlanish, oriqlab ketish, vayron bo'lish, yo'q bo'lib ketish va nooqilona foydalanishdan</b> himoya qilinishi lozim."],
+L:[{h:"A. Tabiatni muhofaza qilish obyektlari (5 ta)",i:[
+["Yer","Quruqlik, tuproq qatlami va yer yuzasi."],
+["Yer osti boyliklari","Yer qa'ridagi foydali qazilmalar, yer osti suvlari va bo'shliqlar."],
+["Suv","Daryo, ko'l, suv omborlari, yer osti va boshqa suv obyektlari."],
+["O'simlik va hayvonot dunyosi","Tabiiy o'simliklar (o'rmon ham) va erkin yashovchi hayvonlar."],
+["Atmosfera havosi","Respublika hududi ustidagi havo bo'shlig'i."]]},
+{h:"B. Muhofaza etiladigan tabiiy hududlar (10 tur)",i:[
+["Davlat qo'riqxonalari","Tabiat majmuasi tabiiy holda saqlanadigan va o'rganiladigan hudud; xo'jalik faoliyati odatda butunlay taqiqlanadi. Eng qat'iy rejim."],
+["Majmua (landshaft) buyurtma qo'riqxonalari","Muayyan tur yoki tabiiy majmuani saqlash uchun ajratilgan hudud; faoliyat qisman cheklanadi (qo'riqxonadan yumshoqroq rejim)."],
+["Tabiat bog'lari","Tabiatni muhofaza qilish bilan birga dam olish, ekologik tarbiya va turizm uchun foydalaniladigan hudud."],
+["Davlat tabiat yodgorliklari","Noyob yoki o'ziga xos alohida tabiiy obyekt: g'or, buloq, qadimiy daraxt, geologik qoya va shu kabilar."],
+["Ayrim tabiiy obyektlar hamda majmualarni saqlab qolish, takror ko'paytirish va tiklash uchun mo'ljallangan hududlar","Kamayib ketgan yoki zarar ko'rgan obyekt/majmuani asrash, ko'paytirish va qayta tiklash uchun maxsus ajratilgan joylar."],
+["Muhofaza etiladigan landshaftlar","Ekologik va estetik qimmatga ega landshaft; unda qurilish va xo'jalik faoliyati belgilangan tartibda cheklanadi."],
+["Ayrim tabiiy resurslarni boshqarish uchun mo'ljallangan hududlar","Bitta resurs (masalan, suv yoki o'simlik zaxirasi) rejali boshqariladigan hudud."],
+["Davlat biosfera rezervatlari","Tabiatni saqlash, ilmiy kuzatuv va barqaror foydalanishni birlashtiruvchi keng hudud; xalqaro maqomga ega bo'lishi mumkin."],
+["Milliy bog'lar","Tabiiy va madaniy qimmatga ega keng hudud: muhofaza, ilmiy ish, ta'lim va dam olish birga amalga oshiriladi."],
+["Davlatlararo muhofaza etiladigan tabiiy hududlar","Bir necha davlat hududini qamrab oluvchi yoki ular birgalikda muhofaza qiladigan hudud."]]}],
+vm:[["BELGILAYDI","Muhofaza etiladigan hududlarning chegaralari va rejimlarini Vazirlar Mahkamasi tasdiqlaydi (9-modda, 9-band)."]],
+pr:["Har bir hudud turining batafsil huquqiy rejimi «alohida muhofaza etiladigan tabiiy hududlar» to'g'risidagi maxsus qonunchilikda belgilanadi; 2-modda faqat ro'yxatni beradi."],
+g:["qoriqxona","buyurtma","yodgorlik","rezervat","milliybogh","landshaft"]},
+
+{n:"3",b:0,t:"Tabiatni muhofaza qilishdan maqsad",s:"Tabiatni nima uchun muhofaza qilamiz?",
+p:["Modda tabiatni muhofaza qilishning <b>5 ta maqsadini</b> sanaydi. Boshqa moddalardagi har bir qoida shu maqsadlarga xizmat qiladi."],
+L:[{h:"Maqsadlar",i:[
+["inson salomatligi uchun, ekologik muvozanatni saqlash uchun, respublikani samarali va barqaror ijtimoiy-iqtisodiy rivojlantirish manfaatlari yo'lida tabiatdan oqilona va uni ishdan chiqarmaydigan qilib foydalanish uchun qulay shart-sharoitlar yaratish","Iqtisodiy rivojlanish tabiatni tugatmasdan, uning tiklanish imkonini saqlagan holda borishi kerak."],
+["jonli tabiatning turlari va genetik fondi boyligini saqlab qolish","Hayvon va o'simlik turlari hamda ularning irsiy xilma-xilligi yo'qolib ketmasligi."],
+["ekologiya tizimlari, landshaftlar va noyob tabiat obyektlari xilma-xilligini saqlab qolish","Tog', cho'l, o'rmon, suv ekotizimlari va noyob joylarning barchasini asrash."],
+["ekologiya xavfsizligini ta'minlash","Aholi va tabiatni ekologik xavfdan himoya qilish."],
+["tabiat obyektlari bilan bog'liq moddiy madaniy meros obyektlarini asrab qolish","Tabiat bilan bog'liq tarixiy-madaniy obyektlar ham muhofaza ostida."]]}],
+g:["genofond","ekotizim","landshaft"]},
+
+{n:"4",b:0,t:"Tabiatni muhofaza qilish maqsadlariga erishish",s:"Tabiatni muhofaza qilishning 10 ta tamoyili",
+p:["Maqsadlarga erishish uchun xo'jalik, boshqaruv va boshqa faoliyat jarayonida quyidagi qoidalarga amal qilish majburiy."],
+L:[{h:"A. Kim amal qilishi shart (7 subyekt)",i:[
+["Mahalliy davlat hokimiyati organlari","Hokimliklar va Kengashlar."],
+["Vazirliklar va idoralar","Davlat boshqaruv organlari."],
+["Korxonalar","Ishlab chiqarish va xizmat ko'rsatuvchi tashkilotlar."],
+["Muassasalar","Davlat yoki jamoat muassasalari."],
+["Tashkilotlar","Boshqa barcha tashkilotlar."],
+["Fermer va kooperativ xo'jaliklar","Qishloq xo'jaligi subyektlari."],
+["Ayrim shaxslar","Fuqarolar ham."]]},
+{h:"B. Tamoyillar (10 ta)",i:[
+["insonning yashash muhiti bo'lmish biosfera va ekologiya tizimlari barqarorligini saqlab qolish, odamlarning ekologik jihatdan xavfsizligi, inson va uning kelgusi avlodlari genetik fondi haqida g'amxo'rlik qilish","Faoliyat biosferaga va kelgusi avlodlar salomatligiga zarar yetkazmasligi kerak."],
+["fuqarolarning hayot uchun qulay tabiiy muhitga ega bo'lish huquqini ta'minlash, barcha turdagi ta'lim muassasalarida ekologiya o'quvining majburiyligi","Qulay muhit — fuqaro huquqi; ekologiya fani barcha ta'lim muassasalarida o'qitilishi shart."],
+["jamiyatning ekologik, iqtisodiy va ijtimoiy manfaatlarini ilmiy asoslangan holda uyg'unlashtirish","Qaror qabul qilishda uchala manfaat ham ilmiy ma'lumotlarga tayanib muvozanatlanadi."],
+["tabiatdan maxsus foydalanganlik uchun haq to'lash va umumiy asoslarda foydalanganlik uchun haq to'lamaslik","Ishlab chiqarish uchun resurs — pullik, fuqaroning hayotiy ehtiyoji uchun — tekin (6-modda)."],
+["ekologiya ekspertizasi o'tkazishning majburiyligi","Loyiha amalga oshirilishidan oldin ekspertizadan o'tadi (24–25-moddalar)."],
+["tabiatdan oqilona foydalanishni va tabiatni muhofaza qilishni rag'batlantirish","Soliq, kredit va boshqa imtiyozlar (33 va 37-moddalar)."],
+["tabiiy resurslarni tiklash zarurligi, atrof tabiiy muhit va inson sihat-salomatligi uchun zararli, tiklab bo'lmas oqibatlarga yo'l qo'ymaslik","Resurs ishlatilgan bo'lsa, uni tiklash choralari ham ko'riladi; qaytarib bo'lmaydigan zarar yo'l qo'yilmaydi."],
+["tabiatni muhofaza qilish vazifalarini hal etishda oshkoralik","Muhit holati va qarorlar haqida axborot ochiq bo'lishi kerak (12, 30-moddalar)."],
+["tabiatni muhofaza qilish sohasida milliy, regional va xalqaro manfaatlarni uyg'unlashtirish","Mamlakat, hudud va xalqaro majburiyatlar birgalikda hisobga olinadi (53-modda)."],
+["tabiatni muhofaza qilish qonunchiligi talablarini buzganlik uchun javobgar bo'lish","Buzgan shaxs javob beradi (XI–XII boblar)."]]}],
+g:["biosfera","genofond","ekspertiza","oshkora"]},
+
+{n:"5",b:0,t:"Tabiiy resurslarga nisbatan mulkchilik",s:"Tabiiy resurslar kimniki?",
+p:["Konstitutsiyaga muvofiq <b>yer, yer osti boyliklari, suv, o'simlik va hayvonot dunyosi hamda boshqa tabiiy resurslar umummilliy boylikdir</b>: ulardan oqilona foydalanish zarur va ular <b>davlat muhofazasida</b>.","Resurslarni berish, ulardan foydalanish va ularni muhofaza qilish shartlari va tartibi O'zbekiston Respublikasi qonunchiligi bilan belgilanadi."],
+g:["umummilliy"]},
+
+{n:"6",b:0,t:"Tabiatdan umumiy tarzda va maxsus yoʻsinda foydalanish",s:"Tabiatdan foydalanishning ikki turi: tekin va pullik",
+p:["Respublikada tabiatdan <b>ikki xil</b> foydalaniladi."],
+L:[{h:"Foydalanish turlari",i:[
+["Umumiy tarzda foydalanish: fuqarolar tomonidan hayotiy zarur ehtiyojlarni qondirish uchun tekinga, tabiiy resurslarni ayrim foydalanuvchilarga biriktirmay va hech qanday ruxsatnomalar bermay turib amalga oshiriladi","Shaxsiy hayotiy ehtiyoj darajasidagi foydalanish. Pul to'lanmaydi, ruxsatnoma kerak emas; ishlab chiqarish yoki tijorat maqsadi bu tarzga kirmaydi."],
+["Maxsus yo'sinda foydalanish: korxonalar, muassasalar, tashkilotlar va fuqarolarga ishlab chiqarish va o'zga faoliyatni amalga oshirish uchun tabiiy resurslar haq olib, maxsus ruxsatnomalar asosida egalik qilishga, foydalanish yoki ijaraga beriladi","Faoliyat uchun resurs — pullik va ruxsatnoma asosida; 34-moddadagi to'lovlar shu foydalanish turiga tegishli."]]}],
+g:["umummilliy"]},
+
+{n:"8",b:1,t:"Ekologiya va atrof-muhitni muhofaza qilish sohasida davlat boshqaruvi",s:"Tabiatni davlat nomidan kim boshqaradi?",
+p:["Davlat boshqaruvi qonunlar va normativ-huquqiy hujjatlarga muvofiq <b>uch tomon</b> tomonidan amalga oshiriladi."],
+L:[{h:"Boshqaruvni amalga oshiruvchilar (3 ta)",i:[
+["O'zbekiston Respublikasi Vazirlar Mahkamasi","Yagona siyosatni ta'minlovchi va tartib-miqdorlarni belgilovchi oliy ijro organi (9-modda)."],
+["O'zbekiston Respublikasi Ekologiya, atrof-muhitni muhofaza qilish va iqlim o'zgarishi vazirligi","Sohaga ixtisoslashgan davlat organi (11-modda). Amaliyotda uning o'rnida Milliy qo'mita — «Yangilanishlar» bo'limiga qarang."],
+["Mahalliy davlat hokimiyati organlari","Viloyat, tuman, shahar darajasidagi Kengash va hokimliklar (10-modda)."]]}],
+vm:[["TA'MINLAYDI","Boshqaruvni amalga oshiruvchi uch subyektdan biri; batafsil vakolatlari 9-moddada."]],
+pr:["8-modda 30.08.2024 dagi O'RQ-951 bilan yangilangan."],
+g:["mahalliy","qomita"]},
+
+{n:"9",b:1,t:"Oʻzbekiston Respublikasi Vazirlar Mahkamasining tabiatni muhofaza qilish sohasidagi vakolatlari",s:"Vazirlar Mahkamasi nima qiladi? (asosiy modda)",
+p:["Modda VM ning tabiatni muhofaza qilish sohasidagi <b>11 ta vakolatini</b> sanaydi. Quyida har biri rasmiy ifodada yozilgan va oddiy tilda izohlangan."],
+L:[{h:"Vazirlar Mahkamasi vakolatlari (11 ta)",i:[
+["atrof-muhitni muhofaza qilish, tabiiy boyliklarni va biologik xilma-xillikni saqlash, iqlim o'zgarishiga qarshi kurashish hamda uning oqibatlarini yumshatish sohasida yagona davlat siyosati amalga oshirilishini ta'minlash","Butun mamlakatda bitta umumdavlat yo'nalish bo'lishini ta'minlash: vazirlik va hududlar o'zboshimchalik bilan emas, shu siyosat asosida ishlaydi."],
+["fuqarolarning qulay atrof-muhitga, uning holati to'g'risidagi ishonchli axborotga ega bo'lish huquqlarini amalga oshirish, shuningdek ekologik osoyishtalikni ta'minlash choralarini ko'rish","Ekologik osoyishtalik — aholi ifloslanish va shovqin kabi xavflardan xotirjam yashashi."],
+["tabiiy resurslarni muhofaza qilish va ulardan oqilona foydalanish hamda tabiatdan foydalanishni tartibga solishga doir faoliyatni tashkil etish","Resursdan foydalanish va muhofaza ishlarini tashkil qilish (mas'ul organlar o'rtasida vazifalarni taqsimlash)."],
+["tabiiy resurslarning davlat kadastrlari yuritilishi tartibini belgilash va ushbu kadastrlarning yuritilishini ta'minlash, respublika ahamiyatiga molik tabiiy resurslarning zaxiralarini tasdiqlash","Kadastr — resurslarning davlat hisobi. VM yuritish tartibini belgilaydi va ijrosini ta'minlaydi; respublika ahamiyatidagi resurs zaxiralarini (masalan, yirik konlar zaxirasini) tasdiqlaydi."],
+["favqulodda ekologik vaziyatlarning va ekologik ofatlarning, ekologik jihatdan xavf tug'diradigan vaziyatlarning oldini olish yuzasidan chora-tadbirlar ishlab chiqish","39–40-moddalardagi holatlar yuz bermasligi uchun oldindan choralar rejasi tuziladi."],
+["tabiiy ofatlar va yirik avariyalarning oldini olish hamda ularning oqibatlarini tugatish chora-tadbirlarini amalga oshirish","Ofat va avariya bo'lsa, oqibatlarini bartaraf etish ishlarini tashkil etish."],
+["tabiiy resurslardan maxsus foydalanganlik uchun haq to'lash, atrof-muhitni ifloslantirganlik va chiqindilarni joylashtirganlik uchun kompensatsiya to'lovlarini hisoblash tartibini, shuningdek tabiiy resurslardan foydalanish, chiqindilarni joylashtirish limitlarini belgilash","Bu yerda to'lov miqdori emas, uni <b>hisoblash tartibi</b> va <b>limitlar</b> (eng ko'p ruxsat etilgan miqdor) belgilanadi. Kompensatsiya miqdorlarini esa 34-moddaga ko'ra VM Vazirlik/qo'mita taqdimiga binoan tasdiqlaydi."],
+["ekologik ta'lim va tarbiya tizimini yaratish, shuningdek uning amalga oshirilishini ta'minlash","4-moddadagi «ekologiya o'quvi majburiy» tamoyilini amalga oshiradigan tizim."],
+["muhofaza etiladigan tabiiy hududlarning chegaralarini, tabiatni muhofaza qilish va xo'jalik faoliyati rejimlarini tasdiqlash","2-moddadagi qo'riqxona, milliy bog' va boshqa hududlar qayerdan qayergacha ekanini va ularda nima mumkin/mumkin emasligini VM tasdiqlaydi."],
+["tabiatni muhofaza qilish va tabiatdan foydalanish sohasida xalqaro hamkorlikni rivojlantirish","Xalqaro tashkilotlar va davlatlar bilan hamkorlik."],
+["O'zbekiston Respublikasining qonunchilik hujjatlarida nazarda tutilgan boshqa tadbirlarni amalga oshirish","Boshqa qonunlarda VM zimmasiga yuklangan qo'shimcha vazifalar ham shu vakolatga kiradi."]]}],
+vm:[["TA'MINLAYDI","1–3-bandlar: siyosat va faoliyatni tashkil etish."],["BELGILAYDI","4- va 7-bandlar: kadastr yuritish tartibi; to'lov hisoblash tartibi va limitlar."],["TASDIQLAYDI","4-band: respublika ahamiyatidagi zaxiralar; 9-band: hudud chegaralari va rejimlari."]],
+pr:["9-modda 30.08.2024 dagi O'RQ-951 bilan yangilangan."],
+g:["kadastr","limit","kompens","genofond"]},
+
+{n:"10",b:1,t:"Mahalliy davlat hokimiyati organlarining tabiatni muhofaza qilish sohasidagi vakolatlari",s:"Kengashlar va hokimlik nima qiladi?",
+p:["Mahalliy organlar ikkiga bo'linadi: <b>vakillik organlari</b> (Kengashlar) dasturni tasdiqlaydi, <b>ijro etuvchi organlar</b> (hokimliklar) uni ishlab chiqadi va amalga oshiradi.","Tadbirkorlik subyektlarining faoliyatini to'xtatish, tugatish yoki qayta ixtisoslashtirish <b>sud tartibida</b> amalga oshiriladi. Istisno: favqulodda vaziyat, epidemiya yoki aholi hayoti va sog'lig'iga normadan ortiq ifloslanish xavfi bo'lsa, faoliyatni <b>10 ish kunidan ko'p bo'lmagan muddatga</b> to'xtatib qo'yish mumkin."],
+L:[{h:"A. Vakillik organlari (Kengashlar)",i:[
+["o'z hududida mintaqaning (hududning) ekologiya dasturini tasdiqlaydi","Hokimlik tayyorlagan hudud ekologiya dasturi Kengashda tasdiqlanadi."],
+["uning bajarilishi ustidan nazoratni amalga oshiradi","Kengash dastur ijrosini tekshiradi."]]},
+{h:"B. Mahalliy ijro etuvchi organlar (hokimlik) — 5 ta vakolat",i:[
+["hududning ekologiya dasturini ishlab chiqadi va vakillik organiga tasdiqlash uchun kiritadi hamda uning amalga oshirilishini ta'minlaydi","Dastur loyihasini tayyorlaydi, Kengashga taqdim etadi, tasdiqlangach ijrosini ta'minlaydi."],
+["tabiiy resurslarni hisobga oladi va ularning holatiga baho beradi, ekologiya jihatidan zararli bo'lgan obyektlarni ro'yxatga oladi","Hududdagi resurslar hisobi va zararli obyektlar reyestrini yuritadi."],
+["tabiatni muhofaza qilishga doir tadbirlarni moddiy-texnika jihatidan ta'minlaydi","Muhofaza tadbirlari uchun uskuna, material va mablag' ajratish."],
+["tabiiy resurslardan foydalanganlik uchun to'lovlar undirish tadbirlarini amalga oshirishda ko'maklashadi","To'lovlarni undirishda vakolatli organlarga yordam beradi."],
+["tabiatning muhofaza qilinishi ustidan nazorat o'rnatish, atrof-muhitga zarar yetkazayotgan mahalliy ahamiyatga molik davlat obyektlari faoliyatini vaqtincha yoki butunlay to'xtatish va qayta ixtisoslashtirish to'g'risida ekologik nazorat to'g'risidagi qonunchilikka muvofiq maxsus vakolatli davlat organlariga takliflar kiritadi","Hokimlik o'zi to'xtata olmaydi — vakolatli ekologik organga <b>taklif kiritadi</b>."]]}],
+d:[["10 ish kunidan ko'p bo'lmagan muddat","Tadbirkorlik subyekti faoliyatini sudsiz vaqtincha to'xtatib qo'yishning eng ko'p muddati (faqat favqulodda vaziyat, epidemiya yoki hayot/sog'liqqa xavf bo'lganda)."]],
+x:{h:"Faoliyatni to'xtatish (tadbirkorlar uchun)",t:"Sud tartibida; istisno — 10 ish kunigacha",e:"Zarar yetkazayotgan tadbirkorlik subyektining faoliyatini to'xtatish, tugatish yoki qayta ixtisoslashtirish faqat sud orqali. Hayot va sog'liqqa tezkor xavf bo'lsa, 10 ish kunidan oshmagan holda to'xtatib turish mumkin; undan uzoq to'xtatish uchun sud qarori kerak."},
+pr:["10-modda 30.12.2025 dagi O'RQ-1109 bilan yangilangan (10 ish kuni qoidasi shu tahrirda mustahkamlangan)."],
+g:["mahalliy","ishkuni"]},
+
+{n:"11",b:1,t:"Oʻzbekiston Respublikasi Ekologiya, atrof-muhitni muhofaza qilish va iqlim oʻzgarishi vazirligining vakolatlari",s:"Ekologiya vazirligi (qo'mitasi) nima qiladi?",
+p:["Modda ixtisoslashgan davlat organining vakolatlarini belgilaydi. Vazirlik qonunchilikka muvofiq boshqa vakolatlarni ham amalga oshirishi mumkin.","Vazirlikning o'z vakolati doirasida qabul qilgan qarorlari <b>mulk shakli va idoraviy bo'ysunuvidan qat'i nazar</b> respublika ijro etuvchi hokimiyat organlari va xo'jalik boshqaruvi organlari, mahalliy ijro etuvchi organlar, xo'jalik yurituvchi subyektlar hamda fuqarolar tomonidan ijro etilishi uchun <b>majburiydir</b>.","Vazirlik o'z faoliyatida Vazirlar Mahkamasiga hisobdor (qonun matni bo'yicha)."],
+L:[{h:"Vakolatlar (4 ta yo'nalish)",i:[
+["ekologiya, atrof-muhitni muhofaza qilish, tabiiy resurslardan oqilona foydalanish va ularni qayta tiklash sohasida davlat boshqaruvini","Soha bo'yicha umumiy boshqaruv."],
+["chiqindilar bilan bog'liq ishlarni amalga oshirish to'g'risidagi qonunchilikka rioya etilishi ustidan davlat nazoratini","Chiqindi bilan ishlovchi tashkilotlarni tekshirish."],
+["yer, yer osti boyliklarini, suv, o'rmon, muhofaza etiladigan tabiiy hududlarni, hayvonot va o'simlik dunyosini muhofaza qilish hamda ulardan foydalanish, atmosfera havosini muhofaza qilish to'g'risidagi qonunchilikka rioya etilishi ustidan davlat ekologik nazoratini","Barcha tabiat obyektlari bo'yicha qonunga rioya etilishini tekshirish."],
+["ekologiya va atrof-muhitni muhofaza qilishga doir ishlarni muvofiqlashtirishni, tabiatni muhofaza qilish va resurslarni tejash bo'yicha yagona siyosatni ishlab chiqish hamda ro'yobga chiqarishda idoralararo hamkorlikni ta'minlashni amalga oshiradi","Turli vazirlik va idoralar ishini kelishtirib boradi."]]}],
+vm:[["HISOBDOR","Qonun matniga ko'ra vazirlik Vazirlar Mahkamasiga hisobdor. Amaliyotda 2025-yil 19-noyabrdan Milliy qo'mita Prezidentga hisobdor — «Yangilanishlar» bo'limiga qarang."]],
+pr:["11-modda 30.08.2024 (O'RQ-951) va 30.12.2025 (O'RQ-1109) qonunlari bilan yangilangan.","Qonun matni hali vazirlik nomini saqlab qolgan; amaldagi tashkilot — Ekologiya va iqlim o'zgarishi milliy qo'mitasi."],
+g:["nazorat","qomita"]},
+
+{n:"12",b:2,t:"Insonning yashash uchun qulay atrof tabiiy muhitga ega boʻlish huquqi va bu muhitni saqlab qolish borasidagi burchi",s:"Fuqaroning huquqi va burchi",
+p:["Modda fuqaroning ekologik huquqlari va burchlarini belgilaydi. Huquqlar ham, burchlar ham ro'yxat tartibida yozilgan."],
+L:[{h:"A. Aholining huquqlari",i:[
+["o'z salomatligi va kelajak avlodning salomatligi uchun qulay tabiiy muhitda yashash huquqi","Konstitutsiyaviy darajadagi asosiy ekologik huquq."],
+["o'z salomatligini atrof muhitning zararli ta'siridan muhofaza qilish huquqi","Zararli ta'sirdan himoya qilishni talab qilish imkoni."],
+["tabiatni muhofaza qilish bo'yicha jamoat tashkilotlariga birlashish huquqi","Ekologik NNT va uyushmalar tuzish yoki ularga a'zo bo'lish."],
+["atrof tabiiy muhitning ahvoli hamda uni muhofaza qilish yuzasidan ko'rilayotgan chora-tadbirlarga doir axborotlarni talab qilish va olish huquqi","Davlat organlaridan muhit holati va ko'rilayotgan choralar haqida ma'lumot so'rash."]]},
+{h:"B. Aholining burchlari",i:[
+["tabiiy resurslardan oqilona foydalanish","Isrof qilmay, me'yorida ishlatish."],
+["tabiat boyliklariga ehtiyotlik bilan munosabatda bo'lish","Tabiatga zarar yetkazmaslik."],
+["ekologiya talablariga rioya etish","Qonun va qoidalarga amal qilish."]]}],
+g:["oshkora"]},
+
+{n:"13",b:2,t:"Tabiatni muhofaza qilish jamoat birlashmalarining vakolatlari",s:"Ekologik jamoat tashkilotlarining vakolatlari",
+p:["Tabiatni muhofaza qilish sohasida faoliyat ko'rsatuvchi jamoat birlashmalarining vakolatlari O'zbekiston Respublikasi qonunchiligiga muvofiq qabul qilingan <b>ustavlarida</b> belgilanadi. Ya'ni qonun ularning vakolatini bevosita sanamaydi, ustavga havola qiladi."]},
+
+{n:"14",b:3,t:"Atrof tabiiy muhit sifatining normativlari va standartlari",s:"Xo'jalik faoliyatiga ekologik «chegara»",
+p:["Xo'jalik faoliyatining muhitga zararli ta'siri aholining ekologik xavfsizligini, resurslarni tiklash va muhofaza qilishni kafolatlovchi <b>normativ va standartlar</b> bilan cheklab qo'yiladi."],
+L:[{h:"Ta'sirning yo'l qo'yiladigan me'yorlari qaysi holatlarda belgilanadi (4 ta)",i:[
+["hududiy-ishlab chiqarish majmualarini tarkib toptirishda","Bir hududda ko'plab korxonalar joylashtirilganda ularning umumiy ta'siri chegaralanadi."],
+["sanoat, qishloq xo'jaligi va qurilishni rivojlantirishda","Yangi sanoat, dehqonchilik va qurilish rejalarida me'yorlar hisobga olinadi."],
+["shaharlar va boshqa aholi punktlarini qayta qurishda","Aholi punktlarini qayta qurishda ham."],
+["aholi punktlarini ta'mirlashda","Ta'mirlash ishlarida ham."]]}],
+g:["normativ"]},
+
+{n:"15",b:3,t:"Ekologik normativlarni ishlab chiqish va tasdiqlash",s:"Normativlarni kim yozadi va kim tasdiqlaydi?",
+p:["Korxona, tashkilot va muassasalar atrof muhitga ta'sirning <b>yo'l qo'yilishi mumkin bo'lgan eng yuqori darajalarini</b> tartibga soluvchi ekologik va boshqa mezonlarni ishlab chiqishi shart.","Kimyoviy dori-darmonlarni (agrokimyoni) qishloq xo'jaligida ishlatishga O'zbekiston qonunchiligiga muvofiq ruxsat etiladi."],
+L:[{h:"Ekologik normativlarni tasdiqlovchi organlar (o'z vakolati doirasida, 3 ta)",i:[
+["Ekologiya, atrof-muhitni muhofaza qilish va iqlim o'zgarishi vazirligi","Havo, suv, tuproq va chiqindi bo'yicha ekologik me'yorlar."],
+["Sog'liqni saqlash vazirligi","Inson salomatligiga ta'sir bo'yicha sanitariya-gigiena me'yorlari."],
+["Tog'-kon sanoati va geologiya vazirligi","Yer qa'ridan foydalanish va tog'-kon ishlari bilan bog'liq me'yorlar."]]}],
+vm:[["ESLATMA","Normativlarni VM emas, shu uch vazirlik o'z vakolati doirasida tasdiqlaydi; VM bu moddada qatnashmaydi."]],
+pr:["15-modda 30.08.2024 dagi O'RQ-951 bilan yangilangan."],
+g:["normativ","pestitsid"]},
+
+{n:"16",b:4,t:"Tabiiy resurslardan foydalanish shartlari",s:"Resursdan foydalanishning umumiy shartlari",
+p:["Tabiiy resurslardan foydalanishga quyidagi shartlar bilan yo'l qo'yiladi (4 ta shart)."],
+L:[{h:"Shartlar",i:[
+["tabiatni muhofaza qilish to'g'risidagi qonunchilikka rioya etish","Qonun talablariga amal qilish."],
+["tabiat majmualari yaxlitligini saqlab qolish","Tabiiy majmua bo'laklarga bo'linib, buzilib ketmasligi."],
+["jonli tabiat obyektlarining yashash va o'sish muhiti buzilishiga yo'l qo'ymaslik","O'simlik va hayvonlar yashash joyi saqlanishi."],
+["boshqa tabiiy resurslardan foydalanuvchilarning huquqlarini buzmaslik","Bir foydalanuvchi boshqasining huquqiga zarar yetkazmasligi."]]}]},
+
+{n:"17",b:4,t:"Tuproqdan foydalanish shartlari",s:"Tuproqdan qanday foydalaniladi?",
+p:["<b>Tuproq</b> deganda yer po'stining tiriklik uchun foydalaniladigan va o'simliklar bilan birga amal qiladigan yuzadagi unumdor qatlami tushuniladi.","Tuproqdan uning unumdorligini pasaytirmagan holda tabiiy va madaniy o'simliklardan hosil olish uchun foydalaniladi."],
+L:[{h:"Qoidalar",i:[
+["Tuproqdan unumdorligini pasaytirmagan holda foydalanish","Hosildorlikni kamaytiradigan usullar (tuproqni oriqlantirish, sho'rlantirish) yo'l qo'yilmaydi."],
+["Inshoot ostida qoladigan gumusli qatlam boshqa joylarda hosildorlikni oshirish uchun olib ketilishi kerak","Qurilish ostida qoladigan eng unumdor yuqori qatlam chiqarib, boshqa yerlarni boyitish uchun ishlatiladi — behuda yo'qolmasin."]]}],
+g:["tuproq","gumus"]},
+
+{n:"18",b:4,t:"Yer osti boyliklari va foydali qazilmalardan foydalanish shartlari",s:"Foydali qazilma qazib olishning 7 sharti",
+p:["Yer osti boyliklari va foydali qazilmalardan foydalanishga quyidagi shartlar <b>birgalikda</b> bajarilsa yo'l qo'yiladi."],
+L:[{h:"Shartlar (7 ta)",i:[
+["qazib olishda yer osti boyliklari va foydali qazilmalar hamda ularga qo'shilib chiqadigan boshqa tabiiy resurslardan kompleks va tejamli foydalanish ta'minlansa, shuningdek atrof-muhit va yer qa'ri ifloslanishining oldi olinsa","Konda qazib olinayotgan asosiy moddadan tashqari, u bilan birga chiqadigan boshqa foydali moddalar ham isrof qilinmaydi."],
+["foydali qazilmalarni qazib olish chog'ida holati o'zgargan yerlar rekultivatsiya qilinsa","Qazishdan keyin yer tiklanadi (qayta foydalanishga yaroqli qilinadi)."],
+["qayta tiklanadigan foydali qazilmalardan tabiiy qayta tiklanishiga erishiladigan darajadagina foydalanilsa","Tiklanadigan resurs tiklanish tezligidan ortiq ishlatilmaydi."],
+["yer osti boyliklaridan va keng tarqalgan foydali qazilmalardan foydalanish sohasida belgilangan qoidalarga rioya etilsa","Maxsus qoidalar (masalan, qurilish materiallari qazib olish qoidalari) bajariladi."],
+["foydali qazilma konlarini ishga solish loyihalari bo'yicha, shuningdek mineral xom ashyoni qazib olish va qayta ishlash korxonalarini qurish, rekonstruksiya qilish hamda kengaytirish loyihalari yuzasidan davlat ekologik ekspertizasining ijobiy xulosasi mavjud bo'lsa","Loyiha bo'yicha ekspertiza <b>ijobiy</b> xulosa bergan bo'lishi shart (24–25-moddalar)."],
+["yer qa'ri uchastkalaridan foydalanish huquqini beruvchi ruxsatnoma mavjud bo'lsa yoki yer qa'ri uchastkalarini foydalanishga berish nazarda tutilgan mahsulot taqsimoti to'g'risidagi bitim mavjud bo'lsa","Yer qa'rini ishlatishga huquq berilgan hujjat (ruxsatnoma yoki mahsulot taqsimoti bitimi) bo'lishi kerak."],
+["foydali qazilmalarning yuzasini olishda hosil bo'ladigan va sig'diradigan jinslar ag'darmalari, saqlagichlar, terrikonlar ularning atrof-muhitga eng kam darajada zararli ta'sir ko'rsatishi ta'minlangan holda joylashtirilsa","Chiqindi jinslar uyumi (ag'darma, terrikon) muhitga minimal zarar bilan joylashtiriladi."]]}],
+pr:["18-modda 12.10.2021 dagi O'RQ-721 bilan o'zgartirilgan."],
+g:["yerosti","qazilma","rekult","ekspertiza","mahsulot"]},
+
+{n:"19",b:4,t:"Suvlar va suv havzalaridan foydalanish shartlari",s:"Suvdan foydalanish shartlari",
+p:["Yer usti, yer osti va dengiz suvlaridan foydalanishga quyidagi shartlar bilan yo'l qo'yiladi.","Bundan tashqari <b>mahalliy ijro etuvchi organlar, ekologiya organlari va suv xo'jaligi organlari</b> daryo irmoqlari hosil bo'ladigan joylarda va suv havzalari sohili mintaqalarida daraxtzorlarni tiklashi, dov-daraxtni ko'paytirishi va saqlanishini ta'minlashi shart."],
+L:[{h:"Shartlar (6 ta)",i:[
+["zarur miqdordagi suvning tabiiy aylanishini saqlash","Suv tabiatda aylanib turishi uchun yetarli miqdor qoldiriladi."],
+["uning normativda ko'rsatilgan darajada tozaligini ta'minlash","Suv sifati normativdan yomon bo'lmasligi."],
+["suv o'simliklari va hayvonlarini asrash","Suvdagi tirik organizmlar saqlanadi."],
+["suv havzalarining ifloslanishiga yo'l qo'ymaslik","Oqova va chiqindi tashlanmaydi."],
+["ularda ekologiya muvozanatini saqlash","Suv ekotizimi muvozanati buzilmaydi."],
+["suv havzasiga landshaft elementi sifatida ziyon yetkazmaslik","Suv havzasi manzara va tabiiy muhitning bir qismi sifatida ham asraladi."]]}],
+pr:["19-modda 30.12.2025 dagi O'RQ-1109 bilan yangilangan."],
+g:["landshaft","normativ","ekotizim"]},
+
+{n:"20",b:4,t:"Atmosfera havosidan foydalanish shartlari",s:"Havodan foydalanish",
+p:["<b>Atmosfera havosi</b> deganda O'zbekiston Respublikasi hududi ustidagi havo bo'shlig'i tushuniladi.","Havodan foydalanishga muayyan hudud havosining sifatini o'zgartirmaslik, uni belgilangan normativlardan ortiq darajada ifloslantirmaslik yoki siyraklashtirmaslik sharti bilan yo'l qo'yiladi.","Xalqaro bitimga muvofiq vazirliklar, korxonalar, muassasalar, tashkilotlar va xususiy shaxslar <b>ozon qatlamiga zararli ta'sir etuvchi kimyoviy moddalarni</b> ishlab chiqarish hamda ishlatishni <b>qisqartirishlari va kelgusida batamom to'xtatishlari shart</b>."],
+L:[{h:"Havodan foydalanish shartlari (3 ta)",i:[
+["hudud havosining sifatini o'zgartirmaslik","Havo tarkibi yomonlashmasligi."],
+["belgilangan normativlardan ortiq darajada ifloslantirmaslik","Zararli modda miqdori ruxsat etilgan chegaradan oshmasligi."],
+["havoni siyraklashtirmaslik","Havo tarkibini (kislorod va boshqalarni) kamaytirib yubormaslik."]]}],
+g:["atmosfera","ozon","normativ"]},
+
+{n:"21",b:4,t:"Jonli tabiat obyektlaridan foydalanish shartlari",s:"O'simlik va hayvonlardan foydalanish",
+p:["<b>Jonli tabiat</b> deganida tabiiy o'simliklar (jumladan o'rmon), tabiatda erkin yashaydigan hayvonlar va boshqa jonli organizmlar tushuniladi."],
+L:[{h:"Foydalanish shartlari (3 ta)",i:[
+["ularning qayta tiklanish qobiliyatini saqlash","Populyatsiya o'z-o'zidan tiklanadigan darajada foydalanish."],
+["ularning xilma-xil turini va to'dalarining barqarorligini saqlash","Turlar xilma-xilligi va to'dalar yo'qolib ketmasligi."],
+["atrof tabiiy muhitning biologik jihatdan ifloslanishiga yo'l qo'ymaslik","Zararli yot turlar yoki biologik ifloslanish kiritilmasligi."]]}],
+g:["jonli","bioxil"]},
+
+{n:"22",b:4,t:"Chiqindi bilan bogʻliq ishlarni amalga oshirish shartlari",s:"Chiqindi bilan ishlash: kim javobgar?",
+p:["Chiqindi bilan bog'liq ishlar qonunchilikda belgilangan tartibda olib boriladi.","Chiqindi bilan bog'liq ishlarni amalga oshirishning <b>atrof muhitga xavfsizligi uchun chiqindilarning mulkdorlari javob beradilar</b>.","Chiqindi bilan bog'liq ishlarni amalga oshirish obyektlarini tegishli hududga joylashtirish masalalarini <b>mahalliy ijro etuvchi hokimiyat organlari</b> hal qiladi."],
+pr:["22-modda 30.12.2025 dagi O'RQ-1109 bilan yangilangan."],
+g:["chiqindi","chqish","mulkdor"]},
+
+{n:"23",b:4,t:"Tabiiy resurslardan foydalanish huquqidan mahrum etish",s:"Qoida buzgan foydalanuvchi huquqdan mahrum bo'lishi mumkin",
+p:["Tabiiy resurslardan foydalanish talablarini <b>muttasil buzadigan</b> foydalanuvchi tabiiy resurslardan foydalanish huquqidan mahrum etilishi mumkin.","«Muttasil» — bir martalik emas, takroran va tizimli buzish."],
+x:{h:"Foydalanish huquqidan mahrum etish",t:"Resursdan foydalanish huquqi bekor qilinadi",e:"Eng og'ir ma'muriy-huquqiy chora: foydalanuvchi resursdan foydalanish huquqini yo'qotadi. Qonunda «muttasil buzish»ning aniq soni belgilanmagan — vakolatli organ yoki sud har bir holatda baholaydi."}}
+]);
+</script>
+<script>
+A=A.concat([
+{n:"24",b:5,t:"Davlat ekologiya ekspertizasi",s:"Qaror qabul qilishdan OLDIN ekologik tekshiruv",
+p:["Davlat ekologiya ekspertizasi — xo'jalik qarori qabul qilinishidan <b>oldin o'tkazilishi shart</b> bo'lgan atrof tabiiy muhitni muhofaza qilish tadbiri.","U O'zbekiston Respublikasi qonunchiligida belgilangan tartibda o'tkaziladi.","Mazmuni: yangi korxona, qurilish yoki boshqa loyiha tabiatga qanday ta'sir qilishi oldindan davlat tomonidan baholanadi."],
+g:["ekspertiza"]},
+
+{n:"25",b:5,t:"Davlat ekologiya ekspertizasining obyektlari",s:"Ekspertizaga nimalar tortiladi?",
+p:["Davlat ekologiya ekspertizasi obyektlari qonunchilik bilan belgilanadi (ya'ni ro'yxat alohida hujjatlarda).","<b>Davlat ekologiya ekspertizasining ijobiy xulosasisiz loyihalarni ro'yobga chiqarish man etiladi.</b>"],
+x:{h:"Loyihani amalga oshirishni taqiqlash",t:"Ijobiy xulosasiz loyiha — taqiq",e:"Ekspertiza ijobiy xulosa bermagan loyihani boshlash va davom ettirish taqiqlanadi. Bu qoidani buzish 47-modda (davlat ekologiya ekspertizasi talablarini bajarmaslik) bo'yicha javobgarlik asosi bo'ladi."},
+g:["ekspertiza"]},
+
+{n:"27",b:5,t:"Jamoatchilik asosidagi ekologiya ekspertizasi",s:"Jamoatchilik ekspertizasi",
+p:["Jamoatchilik asosidagi ekologiya ekspertizasi jamoat birlashmalarining tashabbusiga ko'ra ularning mablag'lari hisobidan yoki jamoatchilik asosida mutaxassislarning mustaqil guruhlari tomonidan amalga oshiriladi.","Xulosalari <b>tavsiya</b> tamoyiliga ega bo'ladi: majburiy kuchga ega emas, lekin davlat organlari uchun mulohaza va dalil bo'lishi mumkin."],
+g:["jamekspertiza"]},
+
+{n:"28",b:6,t:"Atrof-muhit monitoringi",s:"Atrof-muhit holatini kuzatish tizimi",
+p:["Atrof tabiiy muhitning holati va uning resurslarini kuzatish, hisobga olish, ularga baho berish va istiqbolini belgilashni ta'minlash maqsadida <b>atrof-muhitning davlat monitoringi tizimi</b> tashkil etiladi.","Kuzatuvni maxsus vakolat berilgan idoralar, shuningdek faoliyati muhit holatini yomonlashtiradigan yoki yomonlashtirishi mumkin bo'lgan korxona, tashkilot va muassasalar amalga oshiradi. Ular kuzatuv materiallarini tegishli davlat idoralariga <b>bepul</b> berishi shart.","Monitoringni amalga oshirish tartibi Ekologiya organi tomonidan ishlab chiqiladi va <b>Vazirlar Mahkamasi tomonidan tasdiqlanadi</b>."],
+L:[{h:"Monitoringning asosiy qoidalari",i:[
+["Davlat monitoringi tizimi tashkil etiladi","Muhitni muntazam kuzatish, hisobga olish va baholash uchun yagona tizim."],
+["Kuzatuvni vakolatli idoralar va faoliyati muhitni yomonlashtirishi mumkin bo'lgan korxonalar amalga oshiradi","Ifloslantirishi mumkin bo'lgan tashkilotlar o'z kuzatuvini ham yuritadi."],
+["Kuzatuv materiallari davlat idoralariga bepul beriladi","Ma'lumot uchun haq undirilmaydi."],
+["I va II toifa yuridik shaxslar avtomatik monitoring stansiyalari ma'lumotini yagona geoaxborot bazasiga real vaqt rejimida kiritadi","Ta'siri eng yuqori toifadagi korxonalar o'lchov ma'lumotlarini kechiktirmasdan, avtomatik tarzda bazaga uzatadi."],
+["Monitoringni amalga oshirish tartibini Ekologiya organi ishlab chiqadi, VM tasdiqlaydi","Tartibning o'zi VM hujjati bilan tasdiqlanadi."]]}],
+vm:[["TASDIQLAYDI","Atrof-muhit monitoringini amalga oshirish tartibini tasdiqlaydi (loyihani ekologiya organi tayyorlaydi)."]],
+d:[["Real vaqt rejimi","I va II toifa yuridik shaxslar ma'lumotni avtomatik stansiyalardan bazaga kechiktirmasdan kiritadi."]],
+pr:["28-modda 30.08.2024 dagi O'RQ-951 bilan yangilangan; real vaqt rejimi haqidagi qism 25.03.2026 dagi O'RQ-1124 bilan kiritilgan (2026-yil iyul boshidan kuchda).","Bu majburiyatni buzish 50¹-modda bo'yicha 100–300 BHM jarimaga olib keladi."],
+g:["monitoring","toifa","geoaxb"]},
+
+{n:"29",b:6,t:"Ekologik nazoratning asosiy vazifalari",s:"Ekologik nazorat nima uchun kerak? (6 vazifa)",
+p:["Ekologik nazoratning 6 ta asosiy vazifasi quyidagilardan iborat."],
+L:[{h:"Vazifalar",i:[
+["atrof muhitni muhofaza qilish va tabiiy resurslardan oqilona foydalanish sohasidagi qonunchilik talablari buzilishining oldini olish, uni aniqlash va unga chek qo'yish","Buzilishni oldindan to'sish, topish va to'xtatish."],
+["atrof muhit holatini kuzatib borish, atrof muhitning ifloslanishiga, tabiiy resurslardan nooqilona foydalanishga olib kelishi, fuqarolarning hayoti va sog'lig'iga tahdid solishi mumkin bo'lgan vaziyatlarni aniqlash","Xavfli vaziyatni erta aniqlash."],
+["mo'ljallanayotgan yoki amalga oshirilayotgan xo'jalik faoliyatining va boshqa faoliyatning ekologik talablarga muvofiqligini aniqlash","Reja bosqichida ham, ish jarayonida ham talabga muvofiqlikni tekshirish."],
+["yuridik va jismoniy shaxslarning atrof muhitni muhofaza qilish hamda tabiiy resurslardan oqilona foydalanish sohasidagi huquqlari va qonuniy manfaatlariga rioya etilishini, ular tomonidan majburiyatlarning bajarilishini ta'minlash","Huquqlar himoyasi va majburiyatlar ijrosi."],
+["atrof muhitdagi o'zgarishlar, uning prognoz qilinayotgan holati, tabiiy resurslardan foydalanilishi va ko'rilayotgan tegishli chora-tadbirlar to'g'risida davlat tashkilotlarini va boshqa tashkilotlarni hamda fuqarolarni xabardor qilish","Axborotni ochiq berish."],
+["tabiatni muhofaza qilish faoliyatining samaradorligini oshirish hamda davlat ekologik dasturlari va boshqa ekologik dasturlarning amalga oshirilishida fuqarolarning o'zini o'zi boshqarish organlari, nodavlat notijorat tashkilotlari va fuqarolarning ishtirokini ta'minlash","Mahalla, NNT va fuqarolarni jalb qilish."]]}],
+g:["nazorat"]},
+
+{n:"30",b:6,t:"Davlat atrof tabiiy muhit holatini kuzatib borish xizmati",s:"Davlat kuzatuv xizmati, kadastr va ochiq axborot",
+p:["Xizmat tabiiy muhitdagi <b>fizik, kimyoviy va biologik jarayonlarni</b>, atmosfera havosi, tuproq, yer usti va yer osti suvlarining ifloslanish darajasini, ifloslanishning o'simlik va hayvonot dunyosiga ta'siri oqibatlarini kuzatib borish, manfaatdor tashkilot va aholini muhitdagi o'zgarishlar haqida joriy va shoshilinch axborot hamda prognozlar bilan ta'minlash maqsadida tashkil etiladi.","Muhit holati haqidagi axborot <b>ochiq-oshkora</b>; uning asosiy ko'rsatkichlari ekologiya organlari tomonidan e'lon qilish uchun muntazam berib boriladi.","Falokat va boshqa hodisalar natijasida muhit normativdagidan ortiqroq ifloslansa, ekologiya organlari bu haqda <b>jamoatchilikni darhol xabardor etishi shart</b>.","Tabiiy resurslarning miqdor va sifat ko'rsatkichlarini, ulardan foydalanish hajmini hisobga olib borish uchun <b>davlat tabiiy resurslar kadastrlari</b> yuritiladi. Muhitga zararli ta'sir qiluvchi obyektlar, zararli moddalarning turi va miqdori, chiqindi hajmi va tarkibi ham nazorat etilib, davlat hisobiga olinadi."],
+vm:[["BELGILAYDI","Davlat kuzatuv xizmatining tarkibi, uni tashkil etish va faoliyat tartibini hamda davlat tabiiy resurslar kadastrlarini va zararli obyektlarning davlat hisobini yuritish tartibini belgilaydi."]],
+d:[["Darhol","Normadan ortiq ifloslanish bo'lsa, jamoatchilik darhol xabardor qilinadi."]],
+pr:["30-modda 30.08.2024 dagi O'RQ-951 bilan yangilangan."],
+g:["kadastr","oshkora","normativ"]},
+
+{n:"31",b:6,t:"Ekologik nazorat sohasidagi munosabatlarni huquqiy jihatdan tartibga solish",s:"Nazorat munosabatlari qaysi hujjatlar bilan tartibga solinadi?",
+p:["Ekologik nazoratni amalga oshirish, ekologik nazorat subyektlarining vakolatlarini ro'yobga chiqarishi munosabati bilan yuzaga keladigan huquqiy munosabatlar <b>qonunchilik</b> bilan tartibga solinadi (batafsil qoidalar alohida hujjatlarda)."],
+g:["nazorat"]},
+
+{n:"33",b:7,t:"Tabiatni muhofaza qilishni taʼminlashning iqtisodiy tartiboti",s:"Iqtisodiy vositalar: 11 ta mexanizm",
+p:["Modda tabiatni muhofaza qilishning iqtisodiy mexanizmlarini sanaydi. Ular «tayoq» (to'lov, soliq, jazo) va «sabzi» (imtiyoz, rag'bat) ga bo'linadi. Tartib raqami bo'yicha 11 ta."],
+L:[{h:"Iqtisodiy tartibot tarkibi",i:[
+["tabiiy resurslardan maxsus foydalanganlik uchun, atrof tabiiy muhitni ifloslantirganlik (shu jumladan chiqindilarni joylashtirganlik) va atrof tabiiy muhitga boshqacha tarzda zararli ta'sir ko'rsatganlik uchun to'lov undirish","Resurs va ifloslantirish uchun to'lovlar (34-modda)."],
+["g'ildirakli transport vositalari, o'ziyurar mashinalar va ularning tirkamalari, pnevmatik rezinali shinalar va pokrishkalar o'z iste'mol xususiyatlarini yo'qotganidan keyin hosil bo'ladigan chiqindilarning zararli ta'sirini bartaraf etish uchun utilizatsiya yig'imi undirish","Eskirgan transport va shinalarni zararsiz qayta ishlash uchun yig'im."],
+["kamchiqitli va resurslarni tejaydigan texnologiyalar joriy etilganida, tabiatni muhofaza qilish va tabiiy resurslarni qayta tiklashda samara beruvchi faoliyat amalga oshirilganida soliq, kredit imtiyozlari va o'zga imtiyozlar berish","Yaxshi ishlaganlar uchun rag'bat."],
+["ekologiya nuqtai nazaridan xavfli texnologiyalarni qo'llanganlik va o'zga faoliyatni amalga oshirganlik uchun maxsus soliqlar joriy etish","Xavfli texnologiya qo'llaganlarga qo'shimcha soliq."],
+["atrof tabiiy muhitni ifloslantiruvchi moddalarni chiqarish, oqizish yoxud ekologiya nuqtai nazaridan o'zga zararli faoliyatni amalga oshirish huquqini beruvchi litsenziyalar (ruxsatnomalar) olish","Ifloslantiruvchi modda chiqarish uchun ruxsatnoma talab qilinadi."],
+["tabiiy muhitning qulay holatini buzgan korxonalar, muassasalar, tashkilotlar va fuqarolar zimmasiga uni tiklash vazifasini yuklash","Buzgan shaxs muhitni o'z hisobidan tiklaydi."],
+["tabiat obyektlarini buzish yoki yo'q qilib yuborish oqibatida yetkazilgan zarar uchun belgilangan tartibda tovon puli undirish","Zarar puli undiriladi (49-modda)."],
+["tabiatni muhofaza qilish borasidagi rejalar va chora-tadbirlar bajarilmagan, qonunchilikning normativ-texnik va boshqa talablari buzilgan hollarda mansabdor shaxslar yoki boshqa xodimlarni asosiy ishlab chiqarish faoliyatida erishilgan natijalar bo'yicha beriladigan pul mukofotlari yoki boshqa mukofotlardan to'liq yoki qisman mahrum etish","Mas'ul rahbar va xodimlar mukofotdan to'liq yoki qisman mahrum etiladi."],
+["ekologik sof mahsulot chiqarganlik uchun rag'batlantiruvchi narxlar va ustama haqlar belgilash","Ekologik toza mahsulotga yuqori narx yoki ustama."],
+["tabiatdan oqilona foydalanmaslik, me'yorda belgilanganidan ortiqcha foydalanganlik uchun tabiatdan foydalanuvchilarga nisbatan iqtisodiy jazo choralarini hamda tabiiy resurslardan tejab-tergab va oqilona foydalanganlik uchun iqtisodiy rag'batlantirishni qo'llash","Ortiqcha ishlatganga jazo, tejaganga rag'bat."],
+["tabiiy muhitni saqlash sohasida va ekologik sof mahsulot ishlab chiqarishda hammadan yuqori ko'rsatkichlarga erishgan korxona, muassasa, tashkilot jamoalarini va ayrim xodimlarini, shuningdek ayrim shaxslarni moddiy rag'batlantirish","Eng yaxshi natija ko'rsatganlarga moddiy mukofot."]]}],
+x:{h:"Iqtisodiy jazo choralari (8- va 10-bandlar)",t:"Mukofotdan mahrum etish; iqtisodiy jazo",e:"8-bandga ko'ra mas'ul mansabdor/xodim mukofotdan to'liq yoki qisman mahrum bo'ladi. 10-bandga ko'ra me'yordan ortiq foydalangan foydalanuvchiga iqtisodiy jazo choralari qo'llanadi (masalan, 50-moddadagi oshirilgan soliq). Aniq miqdorlar boshqa hujjatlarda belgilanadi."},
+pr:["Boshqa rag'batlantirish turlarini qonunchilik va mahalliy hokimiyat qarorlari ham belgilashi mumkin. 33-modda 28.12.2023 dagi O'RQ-891 va 30.12.2025 dagi O'RQ-1109 bilan o'zgartirilgan."],
+g:["utiliz","kompens","limit"]},
+
+{n:"34",b:7,t:"Tabiatdan maxsus foydalanganlik va atrof muhitni ifloslantirganlik uchun toʻlovlar",s:"To'lovlar: nima, kim belgilaydi, pul qayerga tushadi?",
+p:["Modda tabiatdan maxsus foydalanish va ifloslantirish uchun to'lovlarni, ularning miqdorini kim belgilashini va pul qayerga tushishini belgilaydi."],
+L:[{h:"A. To'lovlar tarkibi (4 guruh)",i:[
+["tabiiy resurslardan foydalanganlik uchun soliqlar hamda boshqa majburiy to'lovlar","Resurs ishlatganlik uchun soliq va majburiy to'lovlar (jumladan ijara to'lovi)."],
+["utilizatsiya yig'imi","Eskirgan transport va shinalarni zararsiz qayta ishlash yig'imi."],
+["atrof muhitni ifloslantirganlik (ifloslantiruvchi moddalarni chiqarganlik, oqizganlik va chiqindilarni joylashtirganlik) hamda issiqxona gazlari ajratmalari uchun kompensatsiya to'lovlari","Ifloslantirgan yoki issiqxona gazi chiqargan shaxs to'laydi. 54–60-moddalardagi jarimalar ko'pincha shu summaga bog'lab hisoblanadi."],
+["tabiiy resurslarni muhofaza qilganlik va qayta tiklaganlik uchun to'lovlar","Resursni asrash va tiklash xarajatlari uchun to'lovlar."]]},
+{h:"B. Miqdorlarni kim belgilaydi",i:[
+["Soliq stavkalari va boshqa majburiy to'lovlar (ijara to'lovi ham) miqdori — resursning tarqalganligi, sifati, qayta tiklash imkoniyatlari, foydalanish qulayligi, kompleksligi, samaradorligi, joylashgan yeri, chiqindini qayta ishlash va ulardan foydalanish imkoniyatlari hamda boshqa jihatlarni inobatga olgan holda, tegishli limitlar bilan birga qonunchilikda belgilangan tartibda aniqlanadi va tasdiqlanadi","Stavka resurs sifati va qulayligiga qarab farqlanadi."],
+["Atrof muhitni ifloslantirganlik uchun kompensatsiya to'lovlarining miqdorlari Ekologiya organining taqdimiga binoan <b>Vazirlar Mahkamasi tomonidan tasdiqlanadi</b>","Ekologiya organi taklif beradi, VM tasdiqlaydi."],
+["Tabiiy resurslarni muhofaza qilganlik va qayta tiklaganlik uchun to'lovlarning miqdorlari <b>Vazirlar Mahkamasi tomonidan belgilanadi</b>","Bu to'lovlar miqdorini VM o'zi belgilaydi."]]},
+{h:"C. To'lovlar qayerga tushadi va qanday hisoblanadi",i:[
+["Resursdan foydalanish to'lovlari mahsulot (ish, xizmat) <b>tannarxiga qo'shiladi</b>","Bu to'lov ishlab chiqarish xarajati hisoblanadi."],
+["Ifloslantirganlik va limitdan ortiq nooqilona foydalanganlik uchun kompensatsiya to'lovlari <b>yuridik shaxsning daromadidan (foydasidan)</b> undiriladi","Foydadan to'lanadi — mahsulot narxiga qo'shilmaydi."],
+["Resursdan foydalanish, ularni muhofaza qilish va qayta tiklash uchun to'lovlar <b>Davlat byudjetiga</b> tushadi","Umumdavlat byudjet daromadi."],
+["Ifloslantiruvchi modda chiqarish va oqizish, chiqindi joylashtirish hamda issiqxona gazlari ajratmalari uchun kompensatsiya to'lovlari summasi <b>Ekologiya jamg'armasiga</b> tushadi","Ekologik tadbirlarni moliyalashtirish fondi."],
+["Utilizatsiya yig'imi summalari daromadlar bo'yicha <b>shaxsiy g'azna hisobvarag'iga</b> kelib tushadi","Maxsus hisobvaraq."]]},
+{h:"D. Imtiyozlar va ozod etish qoidalari",i:[
+["Tabiatdan maxsus foydalanganlik uchun to'lovlar bo'yicha imtiyozlar qonunchilik bilan belgilanadi; istisno: atrof-muhitni ifloslantirganlik uchun kompensatsiya to'lovlari hamda davlat o'rmon fondiga kirmaydigan daraxt va butalarni kesganlik uchun to'lovlar va ularni ko'chirib o'tqazish bilan bog'liq majburiyatlardan ozod qilish bo'yicha imtiyozlar berilmaydi","Kompensatsiya to'lovi va daraxt kesish to'lovidan imtiyoz yo'q."],
+["Ifloslantiruvchi moddalarni chiqarganlik va oqizganlik hamda chiqindilarni joylashtirganlik, issiqxona gazlari ajratmalari uchun kompensatsiya to'lovlaridan hamda daraxt va butalarni kesganlik, ko'chirib o'tqazganlik uchun kompensatsiya tarzida ekishdan ozod qilish qonun bilan belgilanadi","Bunday ozod qilish faqat qonun bilan belgilanadi."],
+["Resursdan foydalanish va ifloslantirganlik uchun to'lovlarni to'laganlik, shuningdek yuridik shaxslarga nisbatan moliyaviy sanksiyalar qo'llanilganlik yuridik va jismoniy shaxslarni ekologiya tadbirlarini bajarishdan va yetkazilgan zararning o'rnini qoplash majburiyatidan <b>ozod etmaydi</b>","To'lov yoki jarima to'lagan shaxs zararni qoplashdan ham, ekologik tadbirlardan ham qutulmaydi."]]}],
+vm:[["TASDIQLAYDI","Atrof-muhitni ifloslantirganlik uchun kompensatsiya to'lovlari miqdorlarini (Ekologiya organi taqdimiga binoan)."],["BELGILAYDI","Tabiiy resurslarni muhofaza qilganlik va qayta tiklaganlik uchun to'lovlar miqdorlarini."]],
+x:{h:"Yuridik shaxslarga moliyaviy sanksiya qo'llash (12-qism)",t:"To'lov va sanksiya zararni qoplashdan ozod etmaydi",e:"To'lovlar (yoki moliyaviy sanksiya) to'langanligi sababli shaxs yetkazilgan zararni qoplash va ekologik tadbirlarni bajarish majburiyatidan qutulmaydi."},
+pr:["34-modda bir necha qonun bilan o'zgartirilgan: O'RQ-584 (14.11.2019, utilizatsiya yig'imi), O'RQ-683 (2021), O'RQ-951 (2024), O'RQ-1124 (25.03.2026; 1, 8, 10, 11-qismlar — 28.06.2026 dan) va O'RQ-1143 (04.05.2026; 12-qism — 05.08.2026 dan)."],
+g:["kompens","utiliz","issiqxona","tannarx","jamgharma","yurshaxs"]},
+
+{n:"35",b:7,t:"Ekologiya jamgʻarmasi",s:"Ekologiya jamg'armasi",
+p:["Ekologiya organi qoshida <b>Ekologiya jamg'armasi</b> tashkil etiladi. U quyidagi 6 ta yo'nalishni moliyalashtirish uchun mo'ljallangan.","Jamg'armani shakllantirish va undan foydalanish tartibini <b>Vazirlar Mahkamasi belgilaydi</b>."],
+L:[{h:"Jamg'arma mablag'i moliyalashtiradigan yo'nalishlar",i:[
+["ekologiya va atrof-muhitni muhofaza qilish, shu jumladan chiqindilar bilan bog'liq ishlarni amalga oshirish","Muhofaza tadbirlari va chiqindi bilan ishlash."],
+["bioresurslarni saqlash va qayta tiklash","Biologik resurslarni asrash va tiklash."],
+["ekologiya, atrof-muhitni muhofaza qilish va uning monitoringi sohasida ilmiy-tadqiqot faoliyatini olib borish","Ilmiy tadqiqot."],
+["targ'ibot va ma'rifiy ishlarni tashkil etish","Aholi ma'rifati va targ'ibot."],
+["ekologiya va atrof-muhitni muhofaza qilish sohasida mutaxassislarni tayyorlash","Kadrlar tayyorlash."],
+["mutaxassislarni qayta tayyorlash va ularning malakasini oshirish","Qayta tayyorlash va malaka oshirish."]]}],
+vm:[["BELGILAYDI","Ekologiya jamg'armasini shakllantirish va undan foydalanish tartibini belgilaydi."]],
+g:["jamgharma","qomita"]},
+
+{n:"36",b:7,t:"Ekologiya sugʻurtasi",s:"Ekologik sug'urta",
+p:["Atrof tabiiy muhitning ifloslanishi va tabiiy resurslar sifatining yomonlashuvi oqibatida zarar yetishi holatlarini nazarda tutib, korxona, muassasa va tashkilotlarning mol-mulki hamda daromadlari, fuqarolarning hayoti, salomatligi va mol-mulki <b>ixtiyoriy hamda majburiy</b> sug'urta qilinadi.","Ekologiya sug'urtasining tartibi va shartlari qonunchilikda belgilab qo'yiladi."],
+g:["sugurta"]},
+
+{n:"37",b:7,t:"Tabiatni muhofaza qilish tizimidagi ragʻbatlantirish",s:"Tabiatni asrovchilar uchun rag'bat",
+p:["Tabiatdan oqilona foydalanish va atrof tabiiy muhitni muhofaza qilish quyidagi 4 usul bilan rag'batlantiriladi."],
+L:[{h:"Rag'batlantirish usullari",i:[
+["korxonalar, muassasalar, tashkilotlar va fuqarolar tabiiy resurslardan oqilona foydalanish va tabiatni muhofaza qilish chora-tadbirlarini amalga oshirganlari taqdirda ularga soliq solishda imtiyozlar berish","Soliq imtiyozi."],
+["tabiiy resurslardan oqilona foydalanish va tabiat muhofazasini ta'minlash borasidagi chora-tadbirlarni ro'yobga chiqarish uchun imtiyozli shartlarda qisqa muddatli va uzoq muddatli kreditlar (ssudalar) berish","Arzon kredit."],
+["asosiy ishlab chiqarish fondlari uchun yuqori amortizatsiya normalari belgilash","Uskunaning eskirish xarajatini tezroq hisobga olish imkoni (tezlashtirilgan amortizatsiya)."],
+["Ekologiya jamg'armasi mablag'larining bir qismini ifloslantiruvchi moddalar chiqarish va oqizishni kamaytirish chora-tadbirlarini ro'yobga chiqarish maqsadida korxonalar, muassasalar, tashkilotlar va ayrim shaxslarga foizli qarzlar sifatida shartnoma asosida berish","Jamg'armadan foizli qarz."]]}],
+g:["jamgharma"]},
+
+{n:"38",b:8,t:"Falokatlarni va ularning ekologiyaga zararli oqibatlarini bartaraf etish",s:"Falokat bo'lsa nima qilish kerak?",
+p:["Falokat sodir bo'lgan taqdirda korxona, muassasa yoki tashkilot favqulodda ekologiya vaziyatlariga mo'ljallangan o'z harakat rejalariga muvofiq falokatni bartaraf etishga <b>darhol</b> kirishishi shart.","Ayni vaqtda ular falokat haqida va uni bartaraf etish yuzasidan ko'rilayotgan chora-tadbirlar to'g'risida darhol xabar qiladilar. Kimga xabar beriladi — 3 ta manzil:"],
+L:[{h:"Xabar beriladigan organlar",i:[
+["mahalliy ijro etuvchi hokimiyat organlari","Hokimlik."],
+["ekologiya, atrof-muhitni muhofaza qilish va iqlim o'zgarishi organlari","Ekologiya organi."],
+["bunday falokatlarning ekologiyaga zararli oqibatlarini bartaraf etishga ixtisoslashgan xizmatlar","Tezkor ixtisoslashgan xizmatlar."]]}],
+d:[["Darhol","Bartaraf etishga kirishish va xabar berish — kechiktirmasdan."]]},
+
+{n:"39",b:8,t:"Favqulodda ekologiya vaziyati va ekologiya ofati mintaqalari",s:"Ikki turdagi og'ir ekologik hudud",
+p:["Xo'jalik va boshqa faoliyat, tabiat stixiyali kuchlarining vayron etuvchi ta'siri yoxud falokat yoki halokat natijasida hududlarda salbiy o'zgarishlar yuz bersa, ular ikki turdagi mintaqalardan biri deb e'lon qilinadi. E'lon qilish qarori qonunchilikda belgilangan tartibda qabul qilinadi."],
+L:[{h:"A. Mintaqa turlari",i:[
+["Favqulodda ekologiya vaziyati mintaqasi — muayyan hududning (suv va havo bo'shlig'i ham) atrof tabiiy muhitida inson salomatligiga, tabiiy ekologiya tizimlari, o'simlik va hayvonlar genetik fondlarining holatiga tahdid soluvchi barqaror salbiy o'zgarishlar sodir bo'layotgan qismi","Tahdid bor, lekin vaziyatni hali yaxshilash mumkin."],
+["Ekologiya ofati mintaqasi — muayyan hududning tabiat muvozanati, tabiiy ekologiya tizimlari buzilishi bilan bog'liq holda tabiiy muhitda barqaror yoki tuzatib bo'lmas o'zgarishlar ro'y bergan yoki ro'y berayotgan qismi","Eng og'ir daraja: o'zgarishlar tuzatib bo'lmas darajaga yetgan."]]},
+{h:"B. Mintaqalarda qo'llanadigan choralar (3 ta)",i:[
+["shu vaziyatni keltirib chiqargan ishlar to'xtatib qo'yiladi","Aybdor faoliyat to'xtatiladi."],
+["atrof tabiiy muhitga zararli ta'sir etuvchi faoliyat taqiqlanadi (aholiga xizmat ko'rsatish bilan bog'liq faoliyat bundan mustasno)","Zararli faoliyat taqiqlanadi; aholi xizmati davom etadi."],
+["tabiiy muhitni tiklash va sog'lomlashtirish chora-tadbirlari ko'riladi","Tiklash ishlari boshlanadi."]]}],
+x:{h:"Faoliyatni to'xtatish va taqiqlash",t:"Zararli faoliyat to'xtatiladi va taqiqlanadi",e:"Mintaqa e'lon qilingach, vaziyatni keltirib chiqargan ishlar to'xtatiladi, zarar yetkazuvchi faoliyat taqiqlanadi (aholiga xizmat ko'rsatish bundan mustasno)."},
+g:["favqulodda","ofat","genofond"]},
+
+{n:"40",b:8,t:"Ekologiya nuqtai nazaridan xavf tugʻdiradigan vaziyatlar",s:"Xavfli moddalar bilan bog'liq xavfli vaziyat",
+p:["Bu vaziyatlar Ekologiya organi tomonidan <b>birinchi darajali xavfli moddalar</b> jumlasiga kiritilgan o'ta zaharli, kuchli ta'sir etuvchi zaharli, radioaktiv va boshqa moddalarni saqlash, tashish va ulardan foydalanish chog'ida muhitning ortiqcha ifloslanishi, tabiat tizimlarining shikast topishi, inson salomatligi va hayotiga ziyon yetishi tahdidi bilan bog'liq vaziyatlardir.","Bunday vaziyat yuzaga kelganda ekologiya organi idoralari tegishli ishlab chiqarish obyektlari atrofida va transport magistral yo'llari bo'ylab <b>alohida huquqiy tartib</b> o'rnatadi."],
+g:["radio"]},
+
+{n:"41",b:9,t:"Korxonalar, inshootlar va boshqa obyektlarni joylashtirish, loyihalash, qurish, rekonstruksiyalash, ulardan foydalanish va ularni tugatishga doir ekologiya talablari",s:"Qurilish va korxonalarga ekologik talablar",
+p:["Korxona, inshoot va boshqa obyektlarni joylashtirish, loyihalash, qurish, rekonstruksiyalash, kengaytirish, texnika bilan qayta uskunalash, ulardan foydalanish va ularni tugatish chog'ida ekologik xavfsizlik talablari bajarilishi, tabiatni muhofaza qilish chora-tadbirlari nazarda tutilishi lozim."],
+L:[{h:"Talablar",i:[
+["Korxona, tashkilot, muassasa va ayrim shaxslar chiqitsiz va kamchiqit texnologiyalarni joriy etishlari, chiqindilarning hosil bo'lishini kamaytirishlari, ularni zararsizlantirishlari va qayta ishlashlari, chiqindilarni navlarga ajratish, to'plash, ko'mib tashlash va ulardan foydalanish qoidalariga rioya etishlari shart","Chiqindi kam hosil bo'ladigan texnologiya va qoidalar bo'yicha ishlash majburiy."],
+["Faoliyati atrof tabiiy muhitga ancha zararli ekologik ta'sir etishi mumkin bo'lgan yirik xalq xo'jaligi obyektlarini rivojlantirish va joylashtirish to'g'risidagi qarorlar davlat ekologiya ekspertizasi xulosasiga asosan <b>Vazirlar Mahkamasi tomonidan qabul qilinadi</b>","Eng xavfli yirik loyihalar bo'yicha yakuniy qarorni VM qiladi, faqat ekspertiza xulosasiga tayanib."],
+["Ekologiya talablariga javob bermaydigan obyektlarni foydalanishga topshirish <b>man etiladi</b>","Talabga mos kelmaydigan obyekt ishga tushirilmaydi."]]}],
+vm:[["QAROR QABUL QILADI","Yirik xalq xo'jaligi obyektlarini rivojlantirish va joylashtirish to'g'risida, davlat ekologiya ekspertizasi xulosasiga asosan."]],
+x:{h:"Foydalanishga topshirishni taqiqlash",t:"Talabga javob bermaydigan obyekt — foydalanishga topshirish man etiladi",e:"Ekologiya talablariga javob bermaydigan obyektni ishga tushirib bo'lmaydi. Buzilsa 47-modda bo'yicha javobgarlik, zarar yetsa 49-modda bo'yicha zararni qoplash majburiyati paydo bo'ladi."},
+g:["ekspertiza","chiqindi"]},
+
+{n:"42",b:9,t:"Radioaktiv va kimyoviy moddalarni ishlatish paytidagi ekologiya talablari",s:"Radioaktiv va kimyoviy moddalar bilan ishlash",
+p:["Korxona, muassasa, tashkilot va ayrim fuqarolar radioaktiv va kimyoviy moddalarni ishlab chiqarish, saqlash, tashish, qo'llash, zararsizlantirish hamda ko'mib tashlash chog'ida ekologiya talablariga, belgilangan normativlar va qoidalarga rioya qilishlari, ularni qo'llashning zararli oqibatlari oldini olish va bartaraf etish choralarini ko'rishlari shart.","Normativlardan oshib ketilsa, radiatsiya va kimyoviy xavfsizlikni ta'minlash idoralarini <b>darhol</b> xabardor etish shart."],
+L:[{h:"Radioaktiv chiqindi va kimyoviy moddalarni ko'mib tashlash uchun zarur shartlar (3 ta)",i:[
+["davlat ekologik ekspertizasining ijobiy xulosasi","Ekspertiza ijobiy bo'lishi kerak."],
+["davlat sanitariya va konchilik nazorati organlari bilan kelishilishi","Sanitariya va konchilik nazorati organlari roziligi."],
+["Qoraqalpog'iston Respublikasi Joʻqorgʻi Kengesining, xalq deputatlari viloyatlar va Toshkent shahar Kengashlarining roziligi","Hududiy vakillik organlari ruxsat berishi shart (Vazirlar Mahkamasi emas)."]]}],
+d:[["Darhol","Normativ oshib ketsa, radiatsiya va kimyoviy xavfsizlik idoralariga darhol xabar beriladi."]],
+vm:[["ESLATMA","Ko'mishga ruxsat VM emas, hududiy Kengash roziligi bilan beriladi."]],
+g:["radio","normativ","ekspertiza"]},
+
+{n:"43",b:9,t:"Tabiatni shovqin, tebranish, elektrmagnit maydonlari va boshqa zararli fizik taʼsirlardan muhofaza qilish",s:"Shovqin, tebranish, elektromagnit nurlanishdan himoya",
+p:["Mahalliy ijro etuvchi organlar, korxona, muassasa, tashkilot va ayrim shaxslar zararli ishlab chiqarish shovqinlari, tebranish, elektrmagnit maydonlarining va zararli fizik ta'sir ko'rsatuvchi boshqa omillarning oldini olish hamda ularni bartaraf etish choralarini ko'rishlari shart."],
+g:["fizik"]},
+
+{n:"44",b:9,t:"Tabiatni nazorat etilmaydigan va zararli biologik taʼsirlardan muhofaza qilish",s:"Biologik ta'sirdan himoya",
+p:["Tabiatga zararli biologik ta'sir o'tkazayotgan yoki o'tkazishi mumkin bo'lgan korxona, muassasa va tashkilotlar bunday ta'sir oqibatlarining oldini olish va ularni bartaraf etish tadbirlarini amalga oshirishlari shart.","Yangi mikroorganizm, virus va shakllarni hosil qilish va foydalanishga, shuningdek ularni O'zbekiston Respublikasiga olib kelishga <b>faqat davlat sanitariya nazorati organlarining ijobiy xulosasi</b> bo'lganidagina ruxsat etiladi."],
+g:["biozarar"]},
+
+{n:"45",b:9,t:"Tabiatni chiqindilar bilan ifloslanishdan muhofaza qilish",s:"Chiqindini qayerga qo'yish mumkin emas?",
+p:["Chiqindilarni quyidagi joylarda <b>saqlash va ko'mib tashlash taqiqlanadi</b>.","Alohida hollarda maxsus tadqiqotlar natijalariga ko'ra, fuqarolarning hayoti va sog'lig'i, atrof muhit xavfsizligini, tabiiy resurslar saqlanishini ta'minlash talablariga rioya etgan holda chiqindilarni yer ostiga ko'mib tashlashga yo'l qo'yiladi.","Chiqindilarni qayta ishlash, ularni poligonlarda ko'mib tashlash va saqlash <b>davlat ekologik ekspertizasining ijobiy xulosasi</b> bo'lgan taqdirdagina amalga oshiriladi."],
+L:[{h:"Chiqindi saqlash va ko'mish taqiqlangan joylar (5 ta)",i:[
+["aholi punktlari yerlarida","Shahar, qishloq va mahalla yerlari."],
+["tabiatni muhofaza qilish, sog'lomlashtirish, rekreatsiya maqsadlariga mo'ljallangan yerlarda","Qo'riqxona, sanatoriy, dam olish zonalari."],
+["moddiy madaniy meros obyektlari joylashgan yerlarda","Tarixiy va madaniy yodgorliklar yerlari."],
+["fuqarolarning hayoti va sog'lig'iga zarar yetkazish tahdidi kelib chiqishi mumkin bo'lgan boshqa joylarda","Odamlar xavf ostida qolishi mumkin bo'lgan har qanday joy."],
+["tabiatni muhofaza qilish obyektlariga hamda muhofaza etiladigan tabiiy hududlarga zarar yetkazish tahdidi kelib chiqishi mumkin bo'lgan boshqa joylarda","Muhofaza obyektlari va hududlariga zarar tahdidi bo'lgan joylar."]]}],
+x:{h:"Taqiqlangan joylarda chiqindi saqlash va ko'mish",t:"60-modda: kompensatsiya to'lovining 5 baravari",e:"Chiqindini taqiqlangan joyda saqlagan yoki ko'mgan yuridik shaxsga 60-modda bo'yicha chiqindi joylashtirish kompensatsiyasining 5 baravari miqdorida moliyaviy sanksiya qo'llanadi. Jismoniy shaxslar uchun javobgarlik 47-modda va boshqa kodekslar bo'yicha."},
+g:["chiqindi","ekspertiza"]},
+
+{n:"46",b:9,t:"Ekologik sertifikatlash",s:"Ekologik sertifikat talabi",
+p:["<b>Ekologik yoki gigiyenik sertifikatlarga ega bo'lmagan</b>, shuningdek ularda belgilangan talab ko'rsatkichlaridan chetlangan holda xom ashyo va materiallardan foydalanish, texnologiya jarayonlarini joriy etish hamda tayyor mahsulotlar (shu jumladan oziq-ovqat mahsulotlari) chiqarish <b>taqiqlanadi</b>.","Ekologik sertifikatlash qonunchilikda nazarda tutilgan hollarda ham o'tkaziladi. Sertifikatlash tartibini <b>Vazirlar Mahkamasi tasdiqlaydi</b>."],
+vm:[["TASDIQLAYDI","Ekologik sertifikatlash tartibini."]],
+x:{h:"Sertifikatsiz ishlab chiqarishni taqiqlash",t:"Sertifikatsiz ishlab chiqarish — taqiq",e:"Sertifikatsiz xom ashyo, texnologiya yoki mahsulotdan foydalanish taqiqlanadi. Buzilsa 47-modda bo'yicha intizomiy, ma'muriy, jinoiy va boshqa javobgarlik kelib chiqishi mumkin."},
+g:["sertifikat"]}
+]);
+</script>
+<script>
+A=A.concat([
+{n:"47",b:10,t:"Tabiatni muhofaza qilishga doir qonunchilikni buzganlik uchun javobgarlik",s:"Qaysi buzilishlar javobgarlikka olib keladi? (12 holat)",
+p:["Tabiatni muhofaza qilishga doir qonunchilikni buzishda aybdor bo'lgan mansabdor shaxslar va fuqarolar <b>intizomiy, ma'muriy, jinoiy va boshqa</b> javobgarlikka tortiladilar. Javobgarlik quyidagi 12 holat uchun nazarda tutilgan."],
+L:[{h:"Javobgarlikka sabab bo'luvchi holatlar",i:[
+["atrof tabiiy muhit sifati standartlari, normativlari, qoidalari va boshqa talablarni buzish; ekologik xavfsizlikni, shu jumladan obyektlarni rejalashtirish, qurish, rekonstruksiya qilish, foydalanish va tugatishda, xavfli mahsulotlarni olib kirish va chiqarishda ekologiya sig'imini buzish","Belgilangan me'yor, standart va qoidalarni bajarmaslik."],
+["tabiiy resurslardan o'zboshimchalik bilan foydalanish; davlat ekologiya ekspertizasi talablarini bajarmaslik","Ruxsatsiz foydalanish va ekspertiza talabini buzish."],
+["tabiiy resurslardan foydalanganlik uchun haq to'lash yoki atrof-muhitni ifloslantirganlik uchun kompensatsiya to'lovini to'lashdan bosh tortish","To'lovdan qochish."],
+["tabiatni muhofaza qilish obyektlarini qurish rejalarini va boshqa tadbirlarni bajarmaslik","Reja va tadbirlarni bajarmaslik."],
+["atrof tabiiy muhitni tiklash va zararli ta'sir oqibatlarini bartaraf etish choralarini ko'rmaslik","Tiklash va bartaraf etish choralarini ko'rmaslik."],
+["davlat nazorat idoralarining ko'rsatmalarini bajarmaslik","Ko'rsatmaga bo'ysunmaslik."],
+["tabiatni muhofaza qilish obyektlari va hududlarining huquqiy rejimini buzish","Qo'riqxona, milliy bog' va boshqa hududlar rejimini buzish."],
+["atrof tabiiy muhitga zararli ta'sirni hisobga olish qoidalarini buzish","Hisob yuritish qoidalarini buzish."],
+["chiqindilar, kimyolashtirish vositalari, radioaktiv va zaharli moddalar bilan ishlash qoidalarini buzish","Xavfli moddalar bilan ishlash qoidalarini buzish."],
+["ekologik nazoratni amalga oshiruvchi mansabdor shaxslarning obyektga borishiga yoki jamoat tashkilotlarining o'z vazifalarini bajarishiga to'sqinlik qilish","Tekshiruvchilarga to'sqinlik qilish."],
+["atrof-muhit monitoringi tizimining yagona geoaxborot ma'lumotlar bazasidan foydalanish talablarini buzish","Monitoring bazasi talablarini buzish (28 va 50¹-moddalarga qarang)."],
+["atrof tabiiy muhitning holati va tabiiy resurslardan foydalanish haqida o'z vaqtida va to'g'ri axborot berishdan bosh tortish","Axborot bermaslik yoki noto'g'ri berish."]]}],
+x:{h:"Intizomiy, ma'muriy, jinoiy va boshqa javobgarlik",t:"Javobgarlik turi buzilish og'irligiga qarab",e:"Qaysi javobgarlik qo'llanishi buzilishning xarakteriga bog'liq: intizomiy — mehnat qonunchiligi bo'yicha; ma'muriy — Ma'muriy javobgarlik kodeksi bo'yicha (masalan, 88-modda); jinoiy — Jinoyat kodeksining ekologiya sohasidagi moddalari bo'yicha. Yuridik shaxslarga moliyaviy sanksiyalar esa 54–60-moddalarda belgilangan."},
+pr:["47-modda 2003, 2011, 2021-yillarda o'zgartirilgan; 2026-yilgi (O'RQ-1124) qo'shimcha xatboshi 2026-yil 1-iyuldan kuchga kirgan."],
+g:["javob","nazorat","geoaxb","mansabdor"]},
+
+{n:"48",b:10,t:"Atrof tabiiy muhitga zararli taʼsir koʻrsatayotgan obyektlar faoliyatini cheklash, toʻxtatib qoʻyish, tugatish va oʻzgartirish",s:"Zararli obyekt faoliyatini cheklash yoki to'xtatish",
+p:["Korxona, inshoot yoki boshqa obyektning faoliyati inson salomatligiga, yashash sharoitiga, tabiiy resurslarga yoki muhofaza etiladigan hududlarga zarar yetkazgan yoki zarar yetkazish xavfini tug'dirgan bo'lsa, u <b>cheklanishi, to'xtatib qo'yilishi</b>, zarar sabablarini bartaraf etish imkoni bo'lmasa — <b>tugatilishi yoki o'zgartirilishi</b> mumkin.","Qarorni davlat hokimiyati va ijro etuvchi organlar, shuningdek ekologiya organlari o'z vakolati doirasida chiqaradi. Moliyalashtirishni to'xtatish ham mumkin.","<b>Tadbirkorlik subyektlariga nisbatan — faqat sud tartibida.</b> Istisno: favqulodda vaziyat, epidemiya yoki hayot va sog'liqqa normadan ortiq ifloslanish xavfi bo'lsa, faoliyat <b>10 ish kunidan ko'p bo'lmagan muddatga</b> to'xtatib qo'yilishi mumkin."],
+L:[{h:"Qo'llanishi mumkin bo'lgan choralar (4 ta)",i:[
+["faoliyatni cheklash","Faoliyat hajmi yoki shakli qisqartiriladi."],
+["faoliyatni to'xtatib qo'yish","Muayyan muddatga to'xtatiladi."],
+["faoliyatni tugatish","Zarar sababini bartaraf etib bo'lmasa — butunlay yopiladi."],
+["faoliyatni o'zgartirish (qayta ixtisoslashtirish)","Zararsiz faoliyat turiga o'tkaziladi."]]}],
+d:[["10 ish kunidan ko'p bo'lmagan muddat","Tadbirkorlik subyektining faoliyatini sudsiz to'xtatib turishning eng ko'p muddati; faqat favqulodda vaziyat, epidemiya yoki hayot/sog'liqqa xavf bo'lganda. 48-modda 2-qismi 30.12.2025 dagi O'RQ-1109 bilan tahrir qilingan."]],
+x:{h:"Faoliyatni cheklash, to'xtatish, tugatish yoki o'zgartirish",t:"Tadbirkorlar uchun — sud tartibida; istisno — 10 ish kuni",e:"Oddiy tartibda tadbirkorlik subyektining faoliyatini to'xtatish yoki tugatish uchun sud qarori kerak. Hayot va sog'liqqa tezkor xavf bo'lsa, vakolatli organ 10 ish kunigacha vaqtincha to'xtatishi mumkin; muddat tugagach to'xtatishni davom ettirish uchun sud qarori zarur."},
+g:["ishkuni"]},
+
+{n:"49",b:10,t:"Tabiatni muhofaza qilish qonunchiligini buzish oqibatida yetkazilgan zararning oʻrnini qoplash majburiyati",s:"Yetkazilgan zararni qoplash",
+p:["Atrof tabiiy muhitga zarar yetkazgan korxona, muassasa, tashkilot va fuqarolar yetkazilgan zararni, shu jumladan <b>boy berilgan foydani</b> qonunchilikda belgilangan tartibda qoplashlari shart.","Ma'muriy yoki jinoiy javobgarlikka tortilish va yuridik shaxsga moliyaviy sanksiya qo'llanilishi atrof-muhitga yetkazilgan zararning o'rnini qoplash majburiyatidan <b>ozod etmaydi</b>."],
+L:[{h:"Qoidalar (2 qism)",i:[
+["Zarar yetkazgan shaxs zararni, shu jumladan boy berilgan foydani qoplaydi (1-qism)","Haqiqiy zarar va boy berilgan daromad ikkalasi ham qoplanadi."],
+["Jazo qo'llanishi zararni qoplashdan ozod qilmaydi (2-qism)","Jarima/jazo va zarar qoplash — alohida, ikkalasi ham bajariladi."]]}],
+pr:["1-qism 21.04.2021 dagi O'RQ-683 bilan, 2-qism 04.05.2026 dagi O'RQ-1143 bilan o'zgartirilgan (2-qism 05.08.2026 dan kuchda)."],
+g:["tovon","sanksiya"]},
+
+{n:"50",b:10,t:"Tabiatni muhofaza qilish toʻgʻrisidagi qonunchilikni buzganlik uchun javobgarlik",s:"Oshirilgan soliq va moliyalashtirishni to'xtatish",
+p:["Tabiiy resurslardan maxsus foydalanishni oqilona amalga oshirmaganlik, ifloslantiruvchi moddalarni chiqarish va oqizish hamda chiqindilarni joylashtirishni belgilangan normativlar va limitlardan <b>ko'paytirib yuborganlik</b> uchun korxona, tashkilot va ayrim shaxslarga <b>oshirilgan soliq</b> solinadi.","Tegishli hollarda mahalliy ijro etuvchi organlar yoki ekologiya organlarining qaroriga ko'ra buzilish sabablari bartaraf etilgunga qadar xo'jalik faoliyatini <b>moliyalashtirish to'xtatib qo'yilishi</b> mumkin.","Tadbirkorlik subyektlariga nisbatan — <b>sud tartibida</b>. Istisno: favqulodda vaziyat, epidemiya yoki hayot/sog'liqqa normadan ortiq ifloslanish xavfi bo'lsa — <b>10 ish kunidan ko'p bo'lmagan muddatga</b>."],
+d:[["10 ish kunidan ko'p bo'lmagan muddat","Istisno holatda faoliyatni (moliyalashtirishni) to'xtatib turishning eng ko'p muddati. 50-modda 2-qismi 30.12.2025 dagi O'RQ-1109 bilan tahrir qilingan."]],
+x:{h:"Oshirilgan soliq va moliyalashtirishni to'xtatish",t:"Oshirilgan soliq + moliyalashtirishni to'xtatish",e:"Me'yor va limitdan ortiq foydalanish yoki ifloslantirish uchun odatdagidan yuqori soliq undiriladi; qoidabuzarlik sabablari bartaraf etilguncha faoliyat moliyalashtirilmaydi. Tadbirkorlar uchun bu chora sud orqali; istisno — 10 ish kunigacha."},
+g:["oshirilgan","limit","normativ","ishkuni"]},
+
+{n:"50¹",b:10,t:"Atrof-muhit davlat monitoringi tizimining yagona geoaxborot maʼlumotlar bazasidan foydalanish talablarini buzganlik uchun moliyaviy sanksiyalar",s:"Monitoring bazasiga ma'lumot kiritmaslik jarimasi",
+p:["Atrof-muhit davlat monitoringi tizimining yagona geoaxborot ma'lumotlar bazasiga ma'lumotlarni kiritmagan, to'liq kiritmagan yoki noto'g'ri kiritgan <b>I va II toifadagi yuridik shaxslarga</b> moliyaviy sanksiya qo'llanadi.","Yuridik shaxs aybini tan olgan taqdirda sanksiyani qonun matnida ko'rsatilgan <b>Ekologiya vazirligi</b> (amaldagi tuzilma — Milliy qo'mita) qo'llaydi. Nizo bo'lsa yoki yuridik shaxs sanksiya to'g'risidagi qaror qabul qilingan kundan boshlab <b>1 oy</b> ichida ixtiyoriy to'lamasa — masalani <b>sud</b> hal qiladi."],
+L:[{h:"Sanksiya qo'llanadigan 3 holat",i:[
+["ma'lumotni bazaga kiritmaslik","Hech narsa kiritmagan."],
+["ma'lumotni to'liq kiritmaslik","Qisman, yetarli bo'lmagan hajmda kiritgan."],
+["noto'g'ri ma'lumot kiritish","Haqiqatga mos kelmaydigan ma'lumot kiritgan."]]}],
+d:[["1 oy","Sanksiya qarori qabul qilingan kundan boshlab ixtiyoriy to'lash muddati; o'tsa — sud."],["Kuchga kirish: 2026-yil iyul boshi","50¹-modda O'RQ-1124 (25.03.2026) bilan kiritilgan; lex.uz izohida 1-iyul ko'rsatilgan (matbuotda 28-iyun ham uchraydi)."]],
+x:{h:"Moliyaviy sanksiya (jarima) — faqat I va II toifa yuridik shaxslarga",t:"100 dan 300 baravargacha BHM",e:"Hozirgi BHM 440 000 so'm bo'lganda: eng kam 100 × 440 000 = 44 000 000 so'm; eng ko'p 300 × 440 000 = 132 000 000 so'm. Aniq summa sanksiya qo'llangan paytdagi BHM bo'yicha hisoblanadi."},
+g:["bhm","geoaxb","toifa","yurshaxs","ixtiyoriy"]},
+
+{n:"51",b:10,t:"Tabiatni muhofaza qilishga doir qonunchilikni buzish oqibatida zarar yetkazilishida aybdor boʻlgan mansabdor shaxslar va boshqa xodimlarning javobgarligi",s:"Rahbar va xodimlarning moddiy javobgarligi",
+p:["Tabiatni muhofaza qilish qonunchiligini buzish oqibatida atrof muhitga zarar yetkazilishida, shuningdek korxona, muassasa yoki tashkilot zararni qoplash bo'yicha chiqimdor bo'lishida aybdor mansabdor shaxslar va boshqa xodimlar O'zbekiston qonunchiligiga muvofiq <b>moddiy javobgar</b> bo'ladilar.","Ya'ni tashkilot to'lagan zarar uchun aybdor rahbar yoki xodim tashkilot oldida ham mablag' bilan javob berishi mumkin."],
+x:{h:"Moddiy javobgarlik",t:"Aybdor xodimdan zararni undirish",e:"Tashkilot yetkazilgan zararni qoplash uchun chiqim qilgan bo'lsa, aybdor mansabdor yoki xodimdan qonunchilikka muvofiq (mehnat qonunchiligi qoidalari bo'yicha) summa undirilishi mumkin."},
+g:["mansabdor"]},
+
+{n:"52",b:10,t:"Ekologiya nuqtai nazaridan zararli faoliyatni toʻxtatish xususidagi daʼvo talablari",s:"Zararli faoliyatni to'xtatish uchun sudga murojaat",
+p:["Yuridik va jismoniy shaxslar atrof tabiiy muhitga, inson salomatligiga va fuqarolarning mol-mulkiga zarar yetkazayotgan faoliyatni to'xtatish haqida <b>sudga da'vo bilan murojaat qilishga haqli</b>.","Sudning bunday qarori mazkur faoliyatni moliyalashtirishni to'xtatish uchun asos bo'ladi."],
+L:[{h:"Moddada nazarda tutilgan huquq va oqibat",i:[
+["Har qanday yuridik va jismoniy shaxs zararli faoliyatni to'xtatish haqida sudga da'vo qilishi mumkin","Aholi va tashkilotlar sud orqali himoya talab qilishi mumkin."],
+["Sud qarori faoliyatni moliyalashtirishni to'xtatish uchun asos bo'ladi","Qaror ijrosida pul ajratish to'xtaydi."]]}]},
+
+{n:"53",b:10,t:"Tabiatni muhofaza qilish sohasidagi xalqaro shartnomalar",s:"Xalqaro shartnoma va milliy qonun farqi",
+p:["Agar O'zbekiston Respublikasining xalqaro shartnomasida O'zbekiston qonunchiligida nazarda tutilganidan boshqacha qoidalar belgilangan bo'lsa, <b>xalqaro shartnoma qoidalari</b> qo'llaniladi.","Istisno: O'zbekiston qonunchiligida <b>qattiqroq ekologik talablar</b> belgilangan hollar — bunda qattiqroq milliy talab qo'llanadi."],
+L:[{h:"Qoida va istisno",i:[
+["Qoida: xalqaro shartnoma qoidalari qo'llaniladi","Shartnoma va qonun farq qilsa, shartnoma ustun."],
+["Istisno: milliy qonunchilikda qattiqroq talablar bo'lsa","Tabiatni ko'proq himoya qiladigan milliy talab saqlanadi."]]}],
+g:["xalqaro"]},
+
+{n:"54",b:11,t:"Daryolarning oʻzanlarini tozalashga va qirgʻoqlarini mustahkamlashga doir ishlarni amalga oshirish tartibini buzganlik",s:"Daryo o'zani va qirg'oq ishlari tartibini buzish",
+p:["Daryolarning o'zanlarini tozalash va qirg'oqlarini mustahkamlashga doir ishlarni amalga oshirish tartibini buzganlik uchun yuridik shaxslarga moliyaviy sanksiya qo'llanadi.","Sanksiya <b>atrof-muhitga yetkazilgan zararning miqdoriga bog'liq</b> belgilanadi."],
+x:{h:"Moliyaviy sanksiya (yuridik shaxslarga)",t:"Atrof-muhitga yetkazilgan zararning 3 baravari",e:"Masalan, buzilish natijasida atrof-muhitga 100 mln so'm zarar yetkazilgan bo'lsa, jarima 3 × 100 = 300 mln so'm. Zararning o'zi esa 49-modda bo'yicha alohida qoplanadi."},
+g:["sanksiya","yurshaxs","zarar"]},
+
+{n:"55",b:11,t:"Suvlarni ifloslantirganlik, shuningdek suv obyektlariga oqova suvlarni oqizishga yoʻl qoʻyish shartlari toʻgʻrisidagi talablarni buzganlik",s:"Suvni ifloslantirish va oqova suv oqizish",
+p:["Suvlarni ifloslantirganlik, shuningdek suv obyektlariga oqova suvlarni oqizishga yo'l qo'yish shartlari to'g'risidagi talablarni buzganlik uchun yuridik shaxslarga moliyaviy sanksiya qo'llanadi.","Sanksiya ifloslantirganlik uchun to'lanishi lozim bo'lgan <b>kompensatsiya to'lovi</b> asosida hisoblanadi."],
+x:{h:"Moliyaviy sanksiya (yuridik shaxslarga)",t:"Kompensatsiya to'lovining 10 baravari",e:"Masalan, ifloslantirish uchun kompensatsiya to'lovi 50 mln so'm bo'lsa, jarima 10 × 50 = 500 mln so'm."},
+g:["kompens","sanksiya"]},
+
+{n:"56",b:11,t:"Daraxtlarni va butalarni qonunga xilof ravishda kesganlik, kundakov qilganlik, shikastlantirganlik, yoʻq qilganlik yoki boshqa joyga koʻchirib oʻtkazganlik, shuningdek ularni muhofaza qilish choralarini koʻrmaganlik",s:"Daraxtni noqonuniy kesish yoki saqlamaslik",
+p:["Modda daraxt va butalar bilan bog'liq 3 ta qoidani belgilaydi (3 qism).","<b>Kundakov qilish</b> — daraxtning po'stlog'i yoki tanasini shikastlab, uni qurib qolishga olib borish."],
+L:[{h:"Moddaning qismlari",i:[
+["1-qism: daraxtlarni va butalarni qonunga xilof ravishda kesish, kundakov qilish, shikastlantirish, yo'q qilish yoki boshqa joyga ko'chirib o'tkazish — yuridik shaxslarga zararning 5 baravari miqdorida moliyaviy sanksiya","Noqonuniy kesish, shikastlash, ko'chirish."],
+["2-qism: yuridik shaxsga tegishli yoki biriktirilgan hududlarda daraxtlar va butalarni muhofaza qilish hamda saqlash choralarini ko'rmaganlik — zararning 5 baravari","Faqat harakat emas, <b>harakatsizlik</b> ham jazolanadi: o'z hududidagi daraxtni asramagan."],
+["3-qism: 1- va 2-qismlarda ko'rsatilgan harakatlar daraxt va butalarning qimmatbaho navlariga nisbatan sodir etilgan bo'lsa — zararning 10 baravari","Qimmatbaho navlar uchun og'irlashtirilgan jarima."]]}],
+x:{h:"Moliyaviy sanksiya (yuridik shaxslarga)",t:"5 baravar; qimmatbaho navlar uchun — 10 baravar (yetkazilgan zarar bo'yicha)",e:"Masalan, zarar 20 mln so'm bo'lsa: oddiy daraxt — 5 × 20 = 100 mln so'm; qimmatbaho nav — 10 × 20 = 200 mln so'm. Daraxt kesish uchun kompensatsiya to'lovidan imtiyoz berilmaydi (34-modda)."},
+g:["sanksiya","yurshaxs","zarar"]},
+
+{n:"57",b:11,t:"Ifloslantiruvchi moddalarni yoʻl qoʻyiladigan normativdan ortiq darajada atmosfera havosiga chiqarib tashlaganlik",s:"Havoga normadan ortiq zararli modda chiqarish",
+p:["Ifloslantiruvchi moddalarni yo'l qo'yiladigan normativdan ortiq darajada atmosfera havosiga chiqarib tashlaganlik uchun yuridik shaxslarga moliyaviy sanksiya qo'llanadi.","Sanksiya miqdori <b>atrof-muhitga ta'sir toifasiga</b> bog'liq: ta'sir qanchalik yuqori bo'lsa, koeffitsient shunchalik katta."],
+L:[{h:"Toifalar bo'yicha sanksiya (4 ta)",i:[
+["IV toifa","Eng past ta'sir toifasi: kompensatsiya to'lovining 2 baravari."],
+["III toifa","Kompensatsiya to'lovining 4 baravari."],
+["II toifa","Kompensatsiya to'lovining 6 baravari."],
+["I toifa","Eng yuqori ta'sir toifasi: kompensatsiya to'lovining 10 baravari."]]}],
+x:{h:"Moliyaviy sanksiya (yuridik shaxslarga)",t:"IV toifa — 2×; III — 4×; II — 6×; I — 10× kompensatsiya to'lovi",e:"Masalan, kompensatsiya to'lovi 10 mln so'm bo'lsa: IV toifada 20 mln, III toifada 40 mln, II toifada 60 mln, I toifada 100 mln so'm."},
+g:["toifa","kompens","normativ"]},
+
+{n:"58",b:11,t:"Qurilish maydonlarida atmosfera havosini muhofaza qilish talablariga rioya etmaslik",s:"Qurilish maydonida chang va qum havoga ko'tarilishi",
+p:["Qurilish maydonlarida (maydoni <b>500 kvadrat metr va undan ortiq</b>), shuningdek unga tutash hududda va chiqish yo'llarida chang va qum zarrachalarining havoga ko'tarilishini bartaraf etish bo'yicha majburiy talablarga rioya etmagan yoki me'yordan ortiq ifloslantiruvchi moddalar chiqishiga yo'l qo'ygan yuridik shaxslarga moliyaviy sanksiya qo'llanadi."],
+d:[["500 m² va undan ortiq","Qurilish maydonining shu o'lchamidan boshlab talab qo'llanadi."]],
+x:{h:"Moliyaviy sanksiya (yuridik shaxslarga)",t:"Kompensatsiya to'lovining 3 baravari",e:"Masalan, kompensatsiya to'lovi 8 mln so'm bo'lsa, jarima 3 × 8 = 24 mln so'm."},
+g:["kompens","sanksiya"]},
+
+{n:"59",b:11,t:"Yoqilgʻini, moddalarni, materiallarni va chiqindilarni yoqishda atmosfera havosini muhofaza qilish talablariga rioya etmaslik",s:"Noqonuniy yoqish (shina, rezina, mazut va h.k.)",
+p:["Atmosfera havosini muhofaza qilish talablariga rioya etmasdan yoqish holatlari uchun yuridik shaxslarga moliyaviy sanksiya qo'llanadi."],
+L:[{h:"Sanksiya qo'llanadigan holatlar (3 ta)",i:[
+["yoqish uchun mo'ljallanmagan joylarda yoki qurilmalarda yoqilg'ini, yoqilg'i sifatida ishlatiladigan moddalarni yoqish","Maxsus pech yoki qozon bo'lmagan joyda yoqilg'i yoqish."],
+["yoqilg'i bo'lmagan material va chiqindilarni ochiq alanga bilan yoqish","Maxsus qurilmasiz ochiq joyda chiqindi yoqish."],
+["issiqxonalarda, ishlab chiqarish binolarida, yondirish uskunalarida va boshqa obyektlarda shinalar, bitum, mazut, plyonka, sintetik karton, rezina, jun tola va shunga o'xshash komponentli chiqindilarni yoqish","Zaharli tutun chiqaradigan materiallarni isitish yoki yoqish uchun ishlatish."]]}],
+x:{h:"Moliyaviy sanksiya (yuridik shaxslarga)",t:"Kompensatsiya to'lovining 5 baravari",e:"Masalan, kompensatsiya to'lovi 4 mln so'm bo'lsa, jarima 5 × 4 = 20 mln so'm. Fuqarolar va mansabdor shaxslar uchun alohida ma'muriy jarima (Ma'muriy javobgarlik kodeksining 88-moddasi) — «Yangilanishlar» bo'limida."},
+g:["kompens","chiqindi","sanksiya"]},
+
+{n:"60",b:11,t:"Sanoat chiqindilarini, maishiy chiqindilarni va boshqa chiqindilarni toʻplash, tashish, joylashtirish, zararsizlantirish, saqlash, utilizatsiya qilish, qayta ishlash, realizatsiya qilish chogʻida tabiatni muhofaza qilish talablarini buzganlik",s:"Chiqindi bilan ishlashda ekologik talabni buzish",
+p:["Sanoat, maishiy va boshqa chiqindilarni to'plash, tashish, joylashtirish, zararsizlantirish, saqlash, utilizatsiya qilish, qayta ishlash va realizatsiya qilishda tabiatni muhofaza qilish talablarini buzganlik uchun yuridik shaxslarga moliyaviy sanksiya qo'llanadi."],
+L:[{h:"Chiqindi bilan bog'liq 8 ta amal (talab buzilsa sanksiya)",i:[
+["to'plash","Chiqindini yig'ish."],["tashish","Chiqindini ko'chirish."],["joylashtirish","Chiqindini poligon yoki maydonda joylashtirish."],["zararsizlantirish","Xavfini bartaraf etish."],["saqlash","Vaqtincha yoki doimiy saqlash."],["utilizatsiya qilish","Qayta foydalanish yoki zararsiz bartaraf etish."],["qayta ishlash","Ikkilamchi xom ashyoga aylantirish."],["realizatsiya qilish","Sotish yoki o'tkazish."]]}],
+x:{h:"Moliyaviy sanksiya (yuridik shaxslarga)",t:"Chiqindi joylashtirish uchun kompensatsiya to'lovining 5 baravari",e:"Masalan, chiqindi joylashtirish uchun kompensatsiya 6 mln so'm bo'lsa, jarima 5 × 6 = 30 mln so'm."},
+g:["chiqindi","chqish","kompens","sanksiya"]},
+
+{n:"61",b:11,t:"Ekologiya, atrof-muhitni muhofaza qilish va tabiatdan foydalanish sohasidagi huquqbuzarliklarni sodir etganlik uchun moliyaviy sanksiyalar qoʻllash tartibi",s:"Sanksiyani kim va qanday qo'llaydi?",
+p:["54–60-moddalarda nazarda tutilgan moliyaviy sanksiyalar <b>yuridik shaxslarga</b> nisbatan davlat ekologik nazorati doirasida o'tkaziladigan <b>nazorat tadbirlari</b> asosida qo'llaniladi."],
+L:[{h:"Qo'llash tartibi (4 qoida)",i:[
+["Yuridik shaxs aybini tan olsa, sanksiyani qonunda ko'rsatilgan ekologiya organi — Ekologiya va iqlim o'zgarishi milliy qo'mitasi qo'llaydi","Sudsiz, aybni tan olish asosida tezkor tartib."],
+["Nizo bo'lsa, masala sud tartibida hal etiladi","Yuridik shaxs rozi bo'lmasa — sud hal qiladi."],
+["Yuridik shaxs sanksiya qarori qabul qilingan kundan boshlab 1 oy ichida summani ixtiyoriy to'lamasa, masala sud tartibida hal etiladi","Ixtiyoriy to'lash muddati — 1 oy."],
+["Moliyaviy sanksiya qo'llanilgan huquqbuzarlik uchun ma'muriy jazo qo'llanilmaydi","Bir huquqbuzarlik uchun ikki marta jazo bo'lmaydi."]]}],
+d:[["1 oy","Sanksiya qarori qabul qilingan kundan boshlab ixtiyoriy to'lash muddati."]],
+x:{h:"Sanksiyani qo'llash tartibi",t:"Ayb tan olinsa — qo'mita; nizo yoki 1 oy ichida to'lanmasa — sud",e:"Moliyaviy sanksiya qo'llangan huquqbuzarlik uchun ma'muriy jazo qo'llanmaydi."},
+pr:["Moddada «Ekologiya va iqlim o'zgarishi milliy qo'mitasi» ko'rsatilgan: 11-moddadagi vazirlik o'rniga amalda shu organ ishlaydi (2025-yil 19-noyabrdan). 54–61-moddalar O'RQ-1143 bilan kiritilgan, 2026-yil 5-avgustdan kuchda."],
+g:["qomita","sanksiya","ixtiyoriy","yurshaxs"]}
+]);
+document.getElementById("cnt")&&0;
+</script>
+<script>
+function $(i){return document.getElementById(i)}
+var store;try{store=JSON.parse(localStorage.getItem("tmq2_read")||"{}")}catch(e){store={}}
+function save(){try{localStorage.setItem("tmq2_read",JSON.stringify(store))}catch(e){}}
+
+/* nav */
+var tabs=[["home","🏠 Bosh sahifa"],["art","📖 Moddalar"],["sx","⚖️ Sanksiyalar"],["vm","🏛 Vazirlar Mahkamasi"],["md","⏱ Muddat va sanalar"],["up","🔎 Yangilanishlar"],["gl","📚 Lug'at"]];
+$("nav").innerHTML=tabs.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join("");
+function show(t){document.querySelectorAll("section.tab").forEach(function(s){s.classList.toggle("on",s.id==="t-"+t)});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});window.scrollTo({top:0})}
+$("nav").addEventListener("click",function(e){var t=e.target.dataset&&e.target.dataset.t;if(t)show(t)});
+show("home");
+
+/* yordamchi renderlar */
+function listHTML(L){return (L||[]).map(function(g){return '<h4>'+g.h+'</h4><ol class="items">'+g.i.map(function(it){return '<li><span class="off">'+it[0]+'</span><span class="ex"><b>Izoh:</b> '+it[1]+'</span></li>'}).join("")+'</ol>'}).join("")}
+function pHTML(a){return (a.p||[]).map(function(x){return '<p>'+x+'</p>'}).join("")}
+function vmHTML(a){return a.vm?'<div class="box vm"><b class="h">🏛 Vazirlar Mahkamasi / vakolatli organ</b>'+a.vm.map(function(v){return '<div style="margin:4px 0"><span class="verb">'+v[0]+'</span>'+v[1]+'</div>'}).join("")+'</div>':""}
+function dHTML(a){return a.d?'<div class="box kn"><b class="h">⏱ Muddat va o\'lchamlar</b>'+a.d.map(function(v){return '<div style="margin:4px 0"><b>'+v[0]+'</b> — '+v[1]+'</div>'}).join("")+'</div>':""}
+function xHTML(a){return a.x?'<div class="box sx"><b class="h">⚖️ Sanksiya: '+a.x.h+'</b><span class="big">'+a.x.t+'</span><p>'+a.x.e+'</p></div>':""}
+function prHTML(a){return a.pr?'<div class="box pr"><b class="h">ℹ️ Tahrir va amaliyot</b>'+a.pr.map(function(x){return '<p>'+x+'</p>'}).join("")+'</div>':""}
+function gHTML(a){return (a.g&&a.g.length)?'<div class="box tm"><b class="h">📚 Qiyin atamalar</b>'+a.g.map(function(k){return G[k]?'<div style="margin:3px 0"><b>'+G[k][0]+'</b> — '+G[k][1]+'</div>':""}).join("")+'</div>':""}
+function tagHTML(a){var h="";if(a.vm)h+='<span class="tag t-vm">VM</span>';if(a.x)h+='<span class="tag t-sx">SANKSIYA</span>';if(a.d)h+='<span class="tag t-kn">MUDDAT</span>';return h?'<div class="tags">'+h+'</div>':""}
+function head(a){return '<span class="num">'+a.n+'</span><span class="ttl"><span class="s">'+a.s+'</span><span class="o">Rasmiy nomi: '+a.t+'</span>'+tagHTML(a)+'</span>'}
+
+function artHTML(a){
+ return '<details class="art" data-n="'+a.n+'" data-b="'+a.b+'"><summary>'+head(a)+'</summary><div class="body">'+pHTML(a)+listHTML(a.L)+vmHTML(a)+dHTML(a)+xHTML(a)+prHTML(a)+gHTML(a)+'<label class="rd"><input type="checkbox" data-rd="'+a.n+'"'+(store[a.n]?" checked":"")+'> O\'qidim</label></div></details>'}
+
+/* Moddalar */
+var curBob=-1,onlyVM=false,onlySX=false;
+function render(){
+ var out="",last=-1;
+ A.forEach(function(a){if(a.b!==last){last=a.b;out+='<h3 class="bob" data-bh="'+a.b+'">'+B[a.b]+'</h3>'}out+=artHTML(a)});
+ $("arts").innerHTML=out;progress()}
+render();
+$("cnt").textContent=A.length;
+$("boblist").innerHTML=B.map(function(b,i){var c=A.filter(function(a){return a.b===i}).length;return '<div style="padding:6px 0;border-bottom:1px solid var(--bd)"><a class="go" data-bob="'+i+'">'+b+'</a> <span class="note">— '+c+' modda</span></div>'}).join("");
+$("boblist").addEventListener("click",function(e){if(e.target.dataset.bob!==undefined){show("art");setBob(+e.target.dataset.bob)}});
+$("chips").innerHTML='<span class="chip on" data-c="-1">Hammasi</span>'+B.map(function(b,i){return '<span class="chip" data-c="'+i+'">'+b.split(" (")[0]+'</span>'}).join("");
+function setBob(i){curBob=i;document.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",+c.dataset.c===i)});filter()}
+$("chips").addEventListener("click",function(e){if(e.target.dataset.c!==undefined)setBob(+e.target.dataset.c)});
+function plain(a){var t=a.n+" "+a.s+" "+a.t+" "+(a.p||[]).join(" ");(a.L||[]).forEach(function(g){g.i.forEach(function(it){t+=" "+it[0]+" "+it[1]})});(a.vm||[]).forEach(function(v){t+=" "+v.join(" ")});(a.d||[]).forEach(function(v){t+=" "+v.join(" ")});if(a.x)t+=" "+a.x.h+" "+a.x.t+" "+a.x.e;return t.replace(/<[^>]+>/g,"").toLowerCase()}
+var idx=A.map(plain);
+function filter(){
+ var q=$("q").value.trim().toLowerCase(),vis={},any=false;
+ document.querySelectorAll("details.art").forEach(function(el,i){
+  var a=A[i],ok=(curBob<0||a.b===curBob)&&(!onlyVM||a.vm)&&(!onlySX||a.x)&&(!q||idx[i].indexOf(q)>-1||a.n===q);
+  el.classList.toggle("hide",!ok);if(ok){vis[a.b]=1;any=true}});
+ document.querySelectorAll("h3.bob").forEach(function(h){h.classList.toggle("hide",!vis[h.dataset.bh])});
+ $("none").classList.toggle("hide",any)}
+$("q").addEventListener("input",filter);
+$("oall").onclick=function(){document.querySelectorAll("details.art:not(.hide)").forEach(function(d){d.open=true})};
+$("call").onclick=function(){document.querySelectorAll("details.art").forEach(function(d){d.open=false})};
+$("onlyvm").onclick=function(){onlyVM=!onlyVM;this.classList.toggle("on",onlyVM);filter()};
+$("onlysx").onclick=function(){onlySX=!onlySX;this.classList.toggle("on",onlySX);filter()};
+document.body.addEventListener("change",function(e){var n=e.target.dataset&&e.target.dataset.rd;if(n){if(e.target.checked)store[n]=1;else delete store[n];save();progress();document.querySelectorAll('input[data-rd="'+n+'"]').forEach(function(c){c.checked=e.target.checked})}});
+function progress(){var r=A.filter(function(a){return store[a.n]}).length;$("pgbar").style.width=(r/A.length*100)+"%";$("pgtxt").textContent="O'qilgan: "+r+" / "+A.length+" modda"}
+
+/* ---------- Sanksiyalar bo'limi ---------- */
+function blockHTML(a,withList){
+ return '<details class="art"><summary>'+head(a)+'</summary><div class="body">'+pHTML(a)+(withList?listHTML(a.L):"")+vmHTML(a)+dHTML(a)+xHTML(a)+gHTML(a)+'</div></details>'}
+(function(){
+ var out="",last=-1;
+ A.filter(function(a){return a.x}).forEach(function(a){
+  if(a.b!==last){last=a.b;out+='<h3 class="bob">'+B[a.b]+'</h3>'}
+  out+=blockHTML(a,true)});
+ out+='<h3 class="bob">Sanksiyani qo\'llash qoidalari (qisqacha)</h3>';
+ out+='<div class="panel"><ol class="items">'+[
+  ["54–60-moddalardagi moliyaviy sanksiyalar faqat yuridik shaxslarga qo'llanadi","Fuqarolar va mansabdor shaxslar uchun Ma'muriy javobgarlik kodeksi amal qiladi."],
+  ["Sanksiya davlat ekologik nazorati doirasidagi nazorat tadbirlari asosida qo'llanadi","Tekshiruv natijasi asos bo'ladi."],
+  ["Ayb tan olinsa — ekologiya organi (Milliy qo'mita) qo'llaydi; 50¹-moddada — Ekologiya vazirligi (amalda Milliy qo'mita)","Sudsiz tezkor tartib."],
+  ["Nizo bo'lsa yoki qaror kuniga 1 oy ichida ixtiyoriy to'lanmasa — sud hal qiladi","Muddat — 1 oy."],
+  ["Moliyaviy sanksiya qo'llangan huquqbuzarlik uchun ma'muriy jazo qo'llanmaydi","Ikki marta jazolash yo'q."],
+  ["Sanksiya va to'lovlar zararni qoplash majburiyatidan ozod etmaydi (34 va 49-moddalar)","Jarima alohida, zararni qoplash alohida."]
+ ].map(function(it){return '<li><span class="off">'+it[0]+'</span><span class="ex"><b>Izoh:</b> '+it[1]+'</span></li>'}).join("")+'</ol></div>';
+ out+='<h3 class="bob">Fuqarolar va mansabdor shaxslar uchun: Ma\'muriy javobgarlik kodeksi, 88-modda (5- va 6-qismlar)</h3>';
+ out+='<div class="panel"><p>O\'RQ-1143 (04.05.2026) Ma\'muriy javobgarlik kodeksining 88-moddasiga 5- va 6-qismlarni qo\'shdi. Yoqish uchun mo\'ljallanmagan joylarda yoqilg\'i, chiqindi yoki shinalar, bitum, mazut kabi moddalarni yoqish uchun jazo nazarda tutiladi. Bu qoida <b>fuqarolar va mansabdor shaxslar</b>ga tegishli (yuridik shaxslarga esa 59-modda).</p>'+
+ '<div class="box sx"><b class="h">⚖️ Birinchi marta sodir etilsa (5-qism)</b><span class="big">Fuqarolarga 15–25 BHM; mansabdor shaxslarga 25–50 BHM</span><p>BHM = 440 000 so\'m bo\'lganda: fuqarolarga 6 600 000 – 11 000 000 so\'m; mansabdor shaxslarga 11 000 000 – 22 000 000 so\'m.</p></div>'+
+ '<div class="box sx"><b class="h">⚖️ Bir yil ichida takroran sodir etilsa (6-qism)</b><span class="big">Fuqarolarga 25–50 BHM; mansabdor shaxslarga 50–70 BHM</span><p>BHM = 440 000 so\'m bo\'lganda: fuqarolarga 11 000 000 – 22 000 000 so\'m; mansabdor shaxslarga 22 000 000 – 30 800 000 so\'m.</p></div>'+
+ '<p class="note">Manba: O\'RQ-1143 (lex.uz). Kodeksning 271-moddasiga qo\'shilgan 11¹-band yuridik shaxs manfaatida sodir etilgan huquqbuzarlikda moliyaviy sanksiya qo\'llanganda ma\'muriy jazoga oid qoidani tartibga soladi; uning to\'liq matnini lex.uz dan tekshiring.</p></div>';
+ $("sxbody").innerHTML=out})();
+
+/* ---------- Vazirlar Mahkamasi bo'limi ---------- */
+(function(){
+ var out="",last=-1;
+ A.filter(function(a){return a.vm}).forEach(function(a){
+  out+='<details class="art"><summary>'+head(a)+'</summary><div class="body">'+pHTML(a)+(a.n==="9"?listHTML(a.L):"")+vmHTML(a)+'</div></details>'});
+ out+='<h3 class="bob">Qo\'shimcha qoidalar</h3><div class="panel"><ol class="items">'+[
+  ["VM ni ko'p moddalarda uchratish mumkin, lekin ayrim vakolatlar VM ga tegishli emas","15-modda: ekologik normativlarni tasdiqlaydigan organlar — Ekologiya, Sog'liqni saqlash va Tog'-kon sanoati va geologiya vazirliklari; 42-modda: radioaktiv chiqindi va kimyoviy moddalarni ko'mish uchun hududiy Kengashlar roziligi kerak."],
+  ["O'RQ-1143 ning 5-moddasi: VM hukumat qarorlarini shu qonunga muvofiqlashtiradi","Respublika ijro etuvchi organlari unga zid normativ hujjatlarni qayta ko'rib chiqadi va bekor qiladi."],
+  ["O'RQ-1143 ning 4-moddasi: Milliy qo'mita qonunni ijro etishni ta'minlaydi","Qo'mita qonun kuchga kirgach 1 oy ichida iqtisodiy jihatdan past ta'sirga ega huquqbuzarlik hollarini belgilaydi."],
+  ["2025-yil 19-noyabrdan ekologiya tizimi Vazirlar Mahkamasi tizimidan chiqarilgan","Qonun matni (11-modda) hali «vazirlik VM ga hisobdor» deb yozadi, lekin amalda Milliy qo'mita Prezidentga hisobdor (kun.uz, 19.11.2025). «Yangilanishlar» bo'limiga qarang."]
+ ].map(function(it){return '<li><span class="off">'+it[0]+'</span><span class="ex"><b>Izoh:</b> '+it[1]+'</span></li>'}).join("")+'</ol></div>';
+ $("vmbody").innerHTML=out})();
+
+/* ---------- Muddat va sanalar ---------- */
+(function(){
+ var out='<h3 class="bob">Moddalar tartibida</h3>';
+ A.filter(function(a){return a.d}).forEach(function(a){
+  out+='<div class="panel"><h3><span class="num" style="display:inline-block">'+a.n+'</span> '+a.s+'</h3>'+a.d.map(function(v){return '<div class="step"><b class="dt">'+v[0]+'</b>'+v[1]+'</div>'}).join("")+'</div>'});
+ out+='<h3 class="bob">Qonun tarixi (xronologiya)</h3><div class="panel">'+[
+  ["09.12.1992","Qonun qabul qilingan: 754-XII-son, Toshkent shahri (I. Karimov)."],
+  ["04.01.2011","O'RQ-278: 2, 47, 48-moddalar o'zgartirilgan."],
+  ["04.09.2014","O'RQ-373: 29-modda o'zgartirilgan, 32-modda kuchini yo'qotgan."],
+  ["14.09.2017","O'RQ-446: 18, 28-moddalar o'zgartirilgan."],
+  ["18.04.2018","O'RQ-476: 3-modda o'zgartirilgan."],
+  ["14.11.2019","O'RQ-584: utilizatsiya yig'imi (34-modda, 9-qism); 16.02.2020 dan kuchda."],
+  ["21.04.2021","O'RQ-683: bir qancha moddalar (jumladan 34, 47, 49, 51, 53) tahrir qilingan."],
+  ["12.10.2021","O'RQ-721: 18-modda o'zgartirilgan."],
+  ["28.12.2023","O'RQ-891: 33-modda; 01.07.2024 dan kuchda."],
+  ["30.08.2024","O'RQ-951: 8, 9, 11, 15, 28, 30, 34-moddalar; 7-modda kuchini yo'qotgan."],
+  ["30.12.2025","O'RQ-1109: 4, 10, 11, 19, 22, 33, 48, 50-moddalar va II bob nomi."],
+  ["25.03.2026","O'RQ-1124: 28-modda (4-qism), 34, 47-moddalar, 50¹-modda; 2026-yil iyul boshidan kuchda."],
+  ["04.05.2026","O'RQ-1143: 34 (12-qism), 49 (2-qism)-moddalar, XII bob (54–61-moddalar); Ma'muriy javobgarlik kodeksiga o'zgartirishlar."],
+  ["05.08.2026","O'RQ-1143 kuchga kirgan (e'londan 3 oy o'tgach)."],
+  ["01.09.2026","BHM 440 000 so'mga oshirildi (PF-115, 23.06.2026)."]
+ ].map(function(v){return '<div class="step"><b class="dt">'+v[0]+'</b>'+v[1]+'</div>'}).join("")+'</div>';
+ $("mdbody").innerHTML=out})();
+
+/* ---------- Yangilanishlar ---------- */
+(function(){
+ var items=[
+ ["1. Matnda yo'q moddalar: 7, 26 va 32","lex.uz izohlariga ko'ra 7-modda O'RQ-951 (30.08.2024) bilan, 32-modda O'RQ-373 (04.09.2014) bilan kuchini yo'qotgan; 26-modda 2000-yilgi 125-II-son qonun bilan chiqarilgan. Shuning uchun qo'llanmada ular yo'q."],
+ ["2. Ekologiya vazirligi → Ekologiya va iqlim o'zgarishi milliy qo'mitasi","2025-yil 19-noyabrda Prezident farmoni bilan Ekologiya, atrof-muhitni muhofaza qilish va iqlim o'zgarishi vazirligi negizida Ekologiya va iqlim o'zgarishi milliy qo'mitasi tashkil etildi. Qo'mita Vazirlar Mahkamasi tizimidan chiqarilgan va bevosita Prezidentga hisobdor; raisi — A. Abduhakimov (kun.uz). Turizm qo'mitasi alohida qo'mita bo'ldi; O'rmon agentligi, O'zgidromet va Chiqindilarni boshqarish agentligi qo'mita huzurida qoldi. Tuman ekologiya bo'limlari hokimlarga bo'ysunmaydi. <b>Natija:</b> qonunning 8, 11, 15, 38, 50¹-moddalaridagi «vazirlik» amalda shu qo'mitani anglatadi; 61-modda esa allaqachon «milliy qo'mita»ni ko'rsatadi. Matnni to'liq moslashtirish qonunchilikda keyingi o'zgartirishlarni talab qilishi mumkin."],
+ ["3. O'RQ-1143 (04.05.2026): javobgarlik kuchaytirildi","Qonunchilik palatasi 27.01.2026, Senat 07.04.2026 qabul qilgan, 04.05.2026 imzolangan, 05.08.2026 dan kuchda. Mazmuni: (a) ekologik huquqbuzarliklar uchun yuridik shaxslarga moliyaviy sanksiyalar (XII bob, 54–61-moddalar); (b) 34-modda 12-qism va 49-modda 2-qism; (c) Ma'muriy javobgarlik kodeksi 88-moddasiga 5- va 6-qismlar (shina, bitum, mazut va boshqalarni yoqish); (d) 271-moddaga 11¹-band."],
+ ["4. O'RQ-1124 (25.03.2026): monitoring va to'lovlar","Matbuot ma'lumotiga ko'ra qonun 2026-yil 28-iyundan, lex.uz izohlarida 34-modda va 50¹-modda uchun 28.06.2026 / 01.07.2026 sanalari ko'rsatilgan. Unga ko'ra: monitoring ma'lumotlari real vaqt rejimida yagona geoaxborot bazasiga kiritiladi (I va II toifa); 50¹-moddada 100–300 BHM jarima; havoni ifloslantirish va tozalash uskunalari bo'yicha ma'muriy jarimalar (30–50 BHM, takroran 50–100 BHM — kun.uz); avtomatik foto-video yozuvlar ma'muriy ish dalili bo'lishi. Aniq sanani lex.uz da tekshiring."],
+ ["5. BHM qiymati","2026-yil 1-sentyabrdan BHM 440 000 so'm (avval 412 000 so'm); asos — Prezident Farmoni PF-115, 23.06.2026 (buxgalter.uz). Jarimalar sanksiya qo'llangan paytdagi BHM bo'yicha hisoblanadi."],
+ ["6. 61-moddadagi organ nomi","Qonunda 61-moddada «Ekologiya va iqlim o'zgarishi milliy qo'mitasi», 50¹-moddada esa «Ekologiya, atrof-muhitni muhofaza qilish va iqlim o'zgarishi vazirligi» yozilgan. Bu — ikki turli qonun (O'RQ-1124 va O'RQ-1143) tahrirlari orasidagi nomuvofiqlik. Amalda vakolatli organ — Milliy qo'mita."],
+ ["7. 10 ish kuni qoidasi","10-, 48- va 50-moddalarda mavjud: tadbirkorlik subyekti faoliyatini sudsiz to'xtatish 10 ish kunidan oshmasligi kerak (O'RQ-1109, 30.12.2025 tahriri)."],
+ ["8. Jinoyat javobgarligi","Ekologiya sohasidagi jinoyatlar Jinoyat kodeksida alohida bobga ajratilgan (manbalarda 193–204-moddalar ko'rsatilgan; aniq bob raqami va modda nomlari tekshirilmadi). O'RQ-1143 Jinoyat kodeksiga o'zgartirish kiritmagan. 47-moddadagi «jinoiy javobgarlik» shu kodeksga havola."],
+ ["9. Ekologiya kodeksi","Yangi Ekologiya kodeksi loyihasi ishlab chiqilmoqda (gov.uz, kun.uz); qabul qilinganligi tasdiqlanmadi. Qabul qilinsa, qonunning ko'p qoidalari kodeksga ko'chadi."],
+ ["10. Tekshirilgan manbalar","lex.uz (754-XII va O'RQ-1143 matnlari), kun.uz, gov.uz, buxgalter.uz. Qonunning 1–47-moddalari bo'yicha tahrir izohlari lex.uz sahifasining ko'ringan qismidan olindi; ko'rinmagan qismlar uchun izohlar to'liq emas."]
+ ];
+ $("upbody").innerHTML=items.map(function(v){return '<div class="panel"><h3>'+v[0]+'</h3><p>'+v[1]+'</p></div>'}).join("")})();
+
+/* Lug'at */
+var gk=Object.keys(G).sort(function(a,b){return G[a][0].localeCompare(G[b][0],"uz")});
+function glr(){var q=$("gq").value.trim().toLowerCase();$("gl").innerHTML=gk.filter(function(k){return !q||(G[k][0]+" "+G[k][1]).toLowerCase().indexOf(q)>-1}).map(function(k){return "<div><b>"+G[k][0]+"</b><br>"+G[k][1]+"</div>"}).join("")}
+$("gq").addEventListener("input",glr);glr();
+</script>
+</body>
+</html>

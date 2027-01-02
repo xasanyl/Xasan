@@ -41,8 +41,8 @@
    "id": "social",
    "label": "Tarmoqlar",
    "icon": {
-    "t": "text",
-    "v": "🌐"
+    "t": "tb",
+    "v": "users"
    }
   },
   {

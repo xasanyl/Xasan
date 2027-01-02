@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Normativ-huquqiy hujjatlar toʻgʻrisida — interaktiv qoʻllanma</title>
+<meta name="description" content="OʻRQ-682-son Qonun boʻyicha yodlash va tushunish uchun interaktiv qoʻllanma. 8 bob, 60 modda. v1.2">
+<meta name="version" content="1.2-contrast">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F3EFE6;
+  --bg-card: #FFFcf7;
+  --ink: #14181f;
+  --muted: #4a5560;
+  --teal: #1A5C52;
+  --teal-dark: #0f3d36;
+  --teal-soft: #e0eeeb;
+  --gold: #b8921f;
+  --gold-soft: #f5ecd0;
+  --green: #1a6b42;
+  --green-soft: #e0f0e8;
+  --red: #a83232;
+  --red-soft: #f5e6e6;
+  --border: #d9d1c3;
+  --shadow: 0 4px 18px rgba(20, 24, 31, 0.07);
+  --radius: 14px;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Onest", system-ui, sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+[data-theme="dark"] {
+  --bg: #0c0f14;
+  --bg-card: #1e252f;
+  --ink: #f5f1e9;
+  --muted: #c2c9d2;
+  --teal: #5ecfbf;
+  --teal-dark: #4ab5a6;
+  --teal-soft: #1a3330;
+  --gold: #e8cc5e;
+  --gold-soft: #2e2a16;
+  --green: #5ed99a;
+  --green-soft: #1a3024;
+  --red: #f58a8a;
+  --red-soft: #321e1e;
+  --border: #3a4350;
+  --shadow: 0 4px 28px rgba(0,0,0,0.45);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  line-height: 1.58;
+  color: var(--ink);
+  background: var(--bg);
+  padding-top: var(--safe-top);
+  padding-bottom: calc(80px + var(--safe-bottom));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 450;
+}
+h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-spacing: -0.02em; }
+.num { font-variant-numeric: tabular-nums; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+a { color: var(--teal); }
+
+/* Sticky nav */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+}
+.nav-inner {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 0 16px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  white-space: nowrap;
+  min-height: 40px;
+}
+.nav-btn:hover, .nav-btn.active {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+.nav-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* Layout */
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+section { padding: 28px 0 12px; }
+.sec-title {
+  font-size: 1.45rem;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+.sec-desc { color: var(--muted); font-size: 0.95rem; margin: 0 0 18px; font-weight: 500; }
+
+/* Hero */
+.hero {
+  padding: 32px 0 20px;
+  text-align: left;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.hero h1 {
+  font-size: clamp(1.7rem, 5.5vw, 2.15rem);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+.hero-lead {
+  color: var(--muted);
+  font-size: 0.98rem;
+  margin: 0 0 16px;
+  max-width: 38em;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.tag {
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+.tag.gold { background: var(--gold-soft); color: #8a6e12; }
+[data-theme="dark"] .tag.gold { color: var(--gold); }
+
+/* Cards grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 10px;
+}
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 14px 12px;
+  box-shadow: var(--shadow);
+}
+.stat-card .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.stat-card .value {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1.1;
+}
+.stat-card .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* Hierarchy */
+.hier {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hier-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+}
+.hier-rank {
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hier-item.soft .hier-rank { background: var(--muted); }
+.hier-body strong { display: block; font-size: 0.95rem; }
+.hier-body span { font-size: 13px; color: var(--muted); }
+
+/* Number chips & cards */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  min-height: 36px;
+}
+.chip.active, .chip:hover {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.chip:focus-visible { outline: 2px solid var(--teal); }
+
+.num-grid {
+  display: grid;
+  gap: 10px;
+}
+.num-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.num-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  min-height: 48px;
+  text-align: left;
+  width: 100%;
+  color: var(--ink);
+}
+.num-head:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+.num-val {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--teal);
+  white-space: nowrap;
+}
+.num-what { font-size: 0.92rem; font-weight: 500; flex: 1; }
+.num-mod { font-size: 12px; color: var(--muted); font-weight: 600; }
+.num-body {
+  display: none;
+  padding: 0 14px 14px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+.num-card.open .num-body { display: block; }
+.num-card.open .num-head { background: var(--teal-soft); }
+
+/* Process steps */
+.steps { display: flex; flex-direction: column; gap: 0; }
+.step {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 12px;
+  position: relative;
+  padding-bottom: 18px;
+}
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 36px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+.step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.step-body {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+}
+.step-body strong { display: block; margin-bottom: 4px; }
+.step-body p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+/* Article cards */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+.search {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--ink);
+  font-size: 15px;
+  min-height: 44px;
+}
+.search:focus { outline: 2px solid var(--teal); border-color: transparent; }
+.tool-btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: var(--teal-soft);
+  color: var(--teal);
+  min-height: 44px;
+}
+.tool-btn:hover { background: var(--teal); color: #fff; }
+.progress-wrap {
+  width: 100%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.progress-bar {
+  height: 100%;
+  background: var(--teal);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+.progress-txt { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+
+.mod-list { display: flex; flex-direction: column; gap: 10px; }
+.mod-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border-left: 4px solid var(--teal);
+}
+.mod-card.learned { border-left-color: var(--green); }
+.mod-card.hidden { display: none; }
+.mod-sum {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  min-height: 52px;
+  color: var(--ink);
+}
+.mod-sum:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+.mod-num {
+  flex: 0 0 auto;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1.2;
+  min-width: 2.2em;
+}
+.mod-title { flex: 1; font-weight: 600; font-size: 0.95rem; padding-top: 2px; }
+.mod-chev {
+  flex: 0 0 auto;
+  color: var(--muted);
+  transition: transform 0.2s;
+  font-size: 18px;
+  line-height: 1;
+  margin-top: 2px;
+}
+.mod-card.open .mod-chev { transform: rotate(180deg); }
+.mod-body {
+  display: none;
+  padding: 0 14px 14px 14px;
+  border-top: 1px solid var(--border);
+}
+.mod-card.open .mod-body { display: block; padding-top: 12px; }
+.mod-points { margin: 0 0 10px; padding-left: 1.15em; }
+.mod-points li { margin-bottom: 6px; font-size: 0.92rem; }
+.mod-points li strong { color: var(--teal); }
+.yodlash {
+  background: var(--gold-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  margin-bottom: 10px;
+}
+.yodlash strong { color: #8a6e12; }
+[data-theme="dark"] .yodlash strong { color: var(--gold); }
+.mod-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.mchip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+.mchip.warn { background: var(--red-soft); color: var(--red); }
+.mchip.ok { background: var(--green-soft); color: var(--green); }
+.learn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: var(--teal-soft);
+  color: var(--teal);
+  min-height: 40px;
+}
+.learn-btn.done {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.learn-btn:focus-visible { outline: 2px solid var(--teal); }
+
+/* Bob filter */
+.bob-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+  scrollbar-width: none;
+}
+.bob-bar::-webkit-scrollbar { display: none; }
+.bob-chip {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  min-height: 36px;
+}
+.bob-chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+/* Quiz */
+.quiz-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.quiz-q {
+  font-weight: 600;
+  font-size: 1.02rem;
+  margin: 0 0 14px;
+  line-height: 1.4;
+}
+.quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--ink);
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 500;
+  min-height: 48px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.quiz-opt:hover:not(:disabled) { border-color: var(--teal); }
+.quiz-opt:focus-visible { outline: 2px solid var(--teal); }
+.quiz-opt.correct { border-color: var(--green); background: var(--green-soft); }
+.quiz-opt.wrong { border-color: var(--red); background: var(--red-soft); }
+.quiz-opt:disabled { cursor: default; }
+.quiz-letter {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.quiz-opt.correct .quiz-letter { background: var(--green); color: #fff; }
+.quiz-opt.wrong .quiz-letter { background: var(--red); color: #fff; }
+.quiz-fb {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  display: none;
+}
+.quiz-fb.show { display: block; }
+.quiz-fb.ok { background: var(--green-soft); color: var(--green); }
+.quiz-fb.bad { background: var(--red-soft); color: var(--red); }
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.quiz-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--teal);
+  color: #fff;
+  min-height: 44px;
+}
+.quiz-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.quiz-btn.ghost {
+  background: var(--bg-card);
+  color: var(--teal);
+  border: 1px solid var(--border);
+}
+.quiz-score {
+  text-align: center;
+  padding: 24px 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.quiz-score .big {
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1;
+}
+.quiz-score p { color: var(--muted); margin: 8px 0 16px; }
+
+/* Theme toggle */
+.theme-btn {
+  position: fixed;
+  bottom: calc(16px + var(--safe-bottom));
+  right: 16px;
+  z-index: 90;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.theme-btn:focus-visible { outline: 2px solid var(--teal); }
+
+/* Footer */
+footer {
+  margin-top: 40px;
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+footer a { color: var(--teal); }
+
+.alert {
+  background: var(--red-soft);
+  border: 1px solid color-mix(in srgb, var(--red) 30%, transparent);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+  color: var(--red);
+}
+.note {
+  background: var(--teal-soft);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+.empty-msg {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  display: none;
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Boʻlimlar">
+  <div class="nav-inner">
+    <button type="button" class="nav-btn active" data-sec="hero">Bosh</button>
+    <button type="button" class="nav-btn" data-sec="stats">Bir qarashda</button>
+    <button type="button" class="nav-btn" data-sec="hier">Ierarxiya</button>
+    <button type="button" class="nav-btn" data-sec="nums">Raqamlar</button>
+    <button type="button" class="nav-btn" data-sec="process">Jarayon</button>
+    <button type="button" class="nav-btn" data-sec="mods">Moddalar</button>
+    <button type="button" class="nav-btn" data-sec="quiz">Test</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- HERO -->
+  <header class="hero" id="hero">
+    <div class="eyebrow">Oʻzbekiston Respublikasi Qonuni</div>
+    <h1>Normativ-huquqiy hujjatlar toʻgʻrisida</h1>
+    <p class="hero-lead">Normativ-huquqiy hujjatlar tushunchasi, turlari, yuridik kuch nisbati, ularni rejalashtirish, tayyorlash, ekspertiza, qabul qilish, eʼlon qilish va ijrosini tashkil etish tartibini belgilovchi asosiy qonun.</p>
+    <div class="tags">
+      <span class="tag">OʻRQ-682</span>
+      <span class="tag">20.04.2021</span>
+      <span class="tag gold">8 bob · 60 modda</span>
+      <span class="tag">+ 12¹-modda</span>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <section id="stats">
+    <h2 class="sec-title">Bir qarashda</h2>
+    <p class="sec-desc">Asosiy raqamlar va tuzilma</p>
+    <div class="grid">
+      <div class="stat-card">
+        <div class="label">Boblar</div>
+        <div class="value num">8</div>
+        <div class="sub">Umumiy → Yakunlovchi</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Moddalar</div>
+        <div class="value num">60</div>
+        <div class="sub">+ 12¹-modda</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Qabul</div>
+        <div class="value num">2020</div>
+        <div class="sub">24-noyabr (QP)</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Kuchga</div>
+        <div class="value num">2021</div>
+        <div class="sub">20-aprel</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Muhokama</div>
+        <div class="value num">≥15</div>
+        <div class="sub">kun (portal)</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Kuchga kirish</div>
+        <div class="value num">eʼlon</div>
+        <div class="sub">kuni (asosiy)</div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:16px">
+      <strong>Eski qonun bekor:</strong> 2000-yil 14-dekabrdagi 160-II-sonli «Normativ-huquqiy hujjatlar toʻgʻrisida»gi Qonun oʻz kuchini yoʻqotgan (57-modda).
+    </div>
+  </section>
+
+  <!-- HIERARCHY -->
+  <section id="hier">
+    <h2 class="sec-title">Hujjatlar ierarxiyasi</h2>
+    <p class="sec-desc">Yuridik kuch boʻyicha yuqoridan pastga (6–7, 18-moddalar)</p>
+    <div class="hier">
+      <div class="hier-item">
+        <div class="hier-rank">1</div>
+        <div class="hier-body">
+          <strong>Konstitutsiya</strong>
+          <span>Oliy yuridik kuch, toʻgʻridan-toʻgʻri amal qiladi</span>
+        </div>
+      </div>
+      <div class="hier-item">
+        <div class="hier-rank">2</div>
+        <div class="hier-body">
+          <strong>Qonunlar</strong>
+          <span>Konstitutsiyaviy qonunlar, kodekslar, oddiy qonunlar · Oliy Majlis yoki referendum</span>
+        </div>
+      </div>
+      <div class="hier-item">
+        <div class="hier-rank">3</div>
+        <div class="hier-body">
+          <strong>Oliy Majlis palatalari qarorlari</strong>
+          <span>Qonun hujjatlari</span>
+        </div>
+      </div>
+      <div class="hier-item">
+        <div class="hier-rank">4</div>
+        <div class="hier-body">
+          <strong>Prezident farmonlari va qarorlari</strong>
+          <span>Qonunosti · 12-modda</span>
+        </div>
+      </div>
+      <div class="hier-item">
+        <div class="hier-rank">5</div>
+        <div class="hier-body">
+          <strong>Prezident Administratsiyasi Rahbari farmoyishlari</strong>
+          <span>12¹-modda · butun hududda majburiy</span>
+        </div>
+      </div>
+      <div class="hier-item">
+        <div class="hier-rank">6</div>
+        <div class="hier-body">
+          <strong>Vazirlar Mahkamasi qarorlari</strong>
+          <span>Qonunosti</span>
+        </div>
+      </div>
+      <div class="hier-item soft">
+        <div class="hier-rank">7</div>
+        <div class="hier-body">
+          <strong>Vazirliklar va idoralar buyruqlari / qarorlari</strong>
+          <span>Vakolat doirasida · qoʻshma qaror mumkin</span>
+        </div>
+      </div>
+      <div class="hier-item soft">
+        <div class="hier-rank">8</div>
+        <div class="hier-body">
+          <strong>Mahalliy davlat hokimiyati organlari qarorlari</strong>
+          <span>Kengashlar va hokimlar · yuqori organlar asosida</span>
+        </div>
+      </div>
+    </div>
+    <div class="alert" style="margin-top:14px">
+      <strong>Muhim:</strong> Qonunosti hujjatlarida qonun darajasida tartibga solinishi lozim boʻlgan masalalar boʻyicha norma belgilashga yoʻl qoʻyilmaydi (11-modda). Tafovutda yuqoriroq kuchdagi hujjat qoʻllaniladi. Teng kuchda — keyinroq qabul qilingani.
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section id="nums">
+    <h2 class="sec-title">Raqamlar markazi</h2>
+    <p class="sec-desc">Muddatlar, sonlar — bosib oching</p>
+    <div class="chips" id="numFilters">
+      <button type="button" class="chip active" data-f="all">Hammasi</button>
+      <button type="button" class="chip" data-f="muddat">Muddatlar</button>
+      <button type="button" class="chip" data-f="kuch">Kuchga kirish</button>
+      <button type="button" class="chip" data-f="organ">Organlar</button>
+    </div>
+    <div class="num-grid" id="numGrid"></div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <h2 class="sec-title">Loyihadan qabulgacha</h2>
+    <p class="sec-desc">Asosiy bosqichlar (21–33-moddalar)</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Rejalashtirish / tashabbus</strong>
+          <p>Norma ijodkorligi rejalari. Jismoniy/yuridik shaxslar taklif kiritishi mumkin. Qonun loyihalari uchun — faqat boshqa mexanizm yoʻq boʻlsa.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Tayyorlash</strong>
+          <p>Ishchi guruh, material toʻplash, tartibga solish taʼsirini baholash, matn, tushuntirish xati. Davlat tilida. Kamida 2 oy (boshqa muddat koʻrsatilmasa).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Jamoatchilik muhokamasi</strong>
+          <p>Portalga joylashtirish. Umumiy ≥15 kun, vazirlik/idora buyruq/qarorlari ≥10 kun. Fikr-mulohazalar koʻrib chiqiladi, rad etilsa asoslanadi.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Ekspertiza</strong>
+          <p>Huquqiy + korrupsiyaga qarshi majburiy. Iqtisodiy, moliyaviy, ilmiy va boshqalar ixtiyoriy. Adliya vazirligi — asosiy huquqiy ekspertiza.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <strong>Kelishish</strong>
+          <p>Manfaatdor organlar bilan. Muddatlar buzilsa javobgarlik. Kelishmovchiliklar jadvali.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <strong>Kiritish va qabul</strong>
+          <p>Vakolatli organga kiritish. Qabul qilish. Rasmiy matn tasdiqlash. Vazirlik/idora hujjatlari — davlat roʻyxatidan oʻtkazish (Adliya).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <strong>Eʼlon va kuchga kirish</strong>
+          <p>Rasmiy manbalarda eʼlon. Asosiy qoida: eʼlon qilingan kundan eʼtiboran kuchga kiradi. Tadbirkorlikni murakkablashtiruvchi hujjatlar — kamida 3 oy keyin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section id="mods">
+    <h2 class="sec-title">Modda-modda</h2>
+    <p class="sec-desc">Qisqa mazmun + yodlash formulasi. «Yodladim» — localStorage.</p>
+    <div class="tools">
+      <input type="search" class="search" id="modSearch" placeholder="Modda raqami, soʻz..." aria-label="Qidiruv">
+      <button type="button" class="tool-btn" id="openAll">Hammasini ochish</button>
+      <button type="button" class="tool-btn" id="closeAll">Yopish</button>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progBar"></div></div>
+    <div class="progress-txt" id="progTxt">0 / 0 yodlangan</div>
+    <div class="bob-bar" id="bobBar"></div>
+    <div class="mod-list" id="modList"></div>
+    <div class="empty-msg" id="emptyMsg">Hech narsa topilmadi</div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <h2 class="sec-title">Test</h2>
+    <p class="sec-desc">Eng koʻp adashiladigan joylar. Har javobdan keyin izoh.</p>
+    <div id="quizArea"></div>
+  </section>
+
+  <footer>
+    <p><strong>Manba:</strong> Oʻzbekiston Respublikasining «Normativ-huquqiy hujjatlar toʻgʻrisida»gi Qonuni, OʻRQ-682-son, 20.04.2021.</p>
+    <p>Qabul: Qonunchilik palatasi 24.11.2020 · Senat 18.12.2020 · Kuchga: 20.04.2021</p>
+    <p style="margin-top:10px">Keyingi oʻzgartirishlar lex.uz da. <strong>Rasmiy matn bilan solishtiring.</strong></p>
+    <p style="margin-top:8px;font-size:12px">Interaktiv qoʻllanma · yodlash uchun · huquqshunoslik tayyorgarligi</p>
+  </footer>
+</main>
+
+<button type="button" class="theme-btn" id="themeBtn" aria-label="Mavzuni almashtirish" title="Yorugʻ / qorongʻi">◐</button>
+
+<script>
+"use strict";
+
+/* ========== DATA ========== */
+const NUMS = [
+  { id:1, cat:"muddat", val:"≥15 kun", what:"Jamoatchilik muhokamasi (umumiy)", mod:"24", detail:"Portalga joylashtirilgan kundan eʼtiboran kamida 15 kun. Istisno: vazirlik/idora hujjatlari." },
+  { id:2, cat:"muddat", val:"≥10 kun", what:"Vazirlik/idora loyihalari muhokamasi", mod:"24", detail:"Buyruq va qaror loyihalari. Dastlabki 5 kunda fikr kelmasa — Adliyaga ekspertiza uchun kiritish mumkin." },
+  { id:3, cat:"muddat", val:"≥2 oy", what:"Loyiha tayyorlash + kiritish muddati", mod:"21", detail:"Ishlab chiquvchidan Oliy Majlis / Prezident Administratsiyasi / VM ga. Boshqa muddat hujjatda koʻrsatilmasa." },
+  { id:4, cat:"kuch", val:"Eʼlon kuni", what:"Kuchga kirish (asosiy qoida)", mod:"40", detail:"Agar hujjatning oʻzida kechroq muddat koʻrsatilmagan boʻlsa, rasmiy eʼlon qilingan kundan eʼtiboran kuchga kiradi." },
+  { id:5, cat:"kuch", val:"≥3 oy", what:"Tadbirkorlikni murakkablashtiruvchi NHH", mod:"40", detail:"Tadbirkorlik tartib-taomilini murakkablashtiradigan, yangi majburiyat yoki javobgarlik choralari belgilaydigan hujjatlar — eʼlondan kamida 3 oy keyin kuchga kiradi." },
+  { id:11, cat:"kuch", val:"Orqaga qaytish", what:"Cheklangan", mod:"41", detail:"Odatda orqaga qaytish kuchiga ega emas. Faqat qonunda toʻgʻridan-toʻgʻri nazarda tutilgan hollarda (javobgarlikni yengillashtirish va h.k.)." },
+  { id:6, cat:"organ", val:"Adliya vazirligi", what:"Huquqiy ekspertiza + davlat roʻyxati", mod:"27,37", detail:"Manfaatdorlar bilan kelishilgandan keyin. Korrupsiya shart-sharoitlari, ortiqcha cheklovlar tekshiriladi." },
+  { id:7, cat:"organ", val:"Konstitutsiyaviy sud", what:"Konstitutsiya va qonunlarni rasmiy sharhlash", mod:"55", detail:"Qonunosti hujjatlarini qabul qilgan organlarning oʻzi sharhlaydi." },
+  { id:8, cat:"muddat", val:"Referendum", what:"Fuqarolar ham qabul qilishi mumkin", mod:"4", detail:"«Referendum toʻgʻrisida»gi Qonunda belgilangan tartibda." },
+  { id:9, cat:"organ", val:"Yuqori organ", what:"Vorislik (tugatilganda)", mod:"15", detail:"Vazirlik/idora tugatilsa yoki vakolat bermasa — oʻzgartirish/tugatish vakolati yuqori yoki boshqa vakolatli organga oʻtadi." },
+  { id:10, cat:"kuch", val:"Keyinroq qabul", what:"Teng kuchdagi tafovut", mod:"18", detail:"Teng yuridik kuchdagi hujjatlar orasida farq boʻlsa — keyinroq qabul qilingani amal qiladi (maxsus vakolat istisnosi bor)." }
+];
+
+const BOBS = [
+  { id:"all", name:"Hammasi" },
+  { id:"1", name:"1-bob Umumiy" },
+  { id:"2", name:"2-bob Tizim" },
+  { id:"3", name:"3-bob Tayyorlash" },
+  { id:"4", name:"4-bob Ekspertiza" },
+  { id:"5", name:"5-bob Qabul/eʼlon" },
+  { id:"6", name:"6-bob Amal qilish" },
+  { id:"7", name:"7-bob Ijro" },
+  { id:"8", name:"8-bob Yakun" }
+];
+
+const MOD = [
+  { n:"1", bob:"1", t:"Qonunning maqsadi", points:["Normativ-huquqiy hujjatlar tushunchasi, turlari, yuridik kuch va nisbatni belgilash.","Rejalashtirish, tashabbus, tayyorlash, ekspertiza, kelishish, qabul, eʼlon, ijroni tashkil etish munosabatlarini tartibga solish."], yod:"Maqsad = tushuncha + turlar + kuch + butun «hayot sikli»" },
+  { n:"2", bob:"1", t:"Qonunchilik tarkibi", points:["Ushbu Qonun + boshqa qonunchilik hujjatlari.","Qoraqalpogʻiston oʻz qonunchiligi bilan ham belgilaydi.","Maxsus huquqiy rejimli hududlar — Konstitutsiyaviy Qonun bilan.","Xalqaro shartnomalar — alohida Qonun."], yod:"Qoraqalpogʻiston + maxsus rejim + xalqaro = alohida tartib" },
+  { n:"3", bob:"1", t:"Tushuncha", points:["Qonunchilikka muvofiq qabul qilingan rasmiy hujjat.","Umummajburiy davlat koʻrsatmalari sifatida normalarni belgilaydi, oʻzgartiradi yoki bekor qiladi."], yod:"Belgilash · oʻzgartirish · bekor qilish = NHH" },
+  { n:"4", bob:"1", t:"Qabul qilish huquqi", points:["Oliy Majlis palatalari, Prezident, Vazirlar Mahkamasi, vazirliklar/idoralar, mahalliy organlar.","Fuqarolar — referendum orqali."], yod:"5 tur organ + referendum" },
+  { n:"5", bob:"1", t:"Asosiy prinsiplar", points:["Konstitutsiyaviylik, qonuniylik.","Jismoniy/yuridik shaxslar, jamiyat va davlat manfaatlarini himoya + ustuvorlik.","Oshkoralik, ilmiylik.","Tizimlilik, komplekslilik, barqarorlik."], yod:"7 prinsip: konstitutsiya → barqarorlik" },
+  { n:"6", bob:"2", t:"Hujjatlar turlari", points:["Konstitutsiya; qonunlar; Oliy Majlis palatalari qarorlari.","Prezident farmonlari va qarorlari; Administratsiya Rahbari farmoyishlari.","Vazirlar Mahkamasi qarorlari; vazirlik/idora buyruq va qarorlari; mahalliy organlar qarorlari."], yod:"8 tur (12¹ bilan)" },
+  { n:"7", bob:"2", t:"Qonun / qonunosti", points:["Konstitutsiya, qonunlar, Oliy Majlis qarorlari = qonun hujjatlari.","Prezident, VM, vazirlik/idora, mahalliy = qonunosti hujjatlari."], yod:"Qonun hujjati vs qonunosti — farqni bil" },
+  { n:"8", bob:"2", t:"Konstitutsiya va qonun ustuvorligi", points:["Soʻzsiz ustuvorlik tan olinadi.","Konstitutsiya — oliy kuch, toʻgʻridan-toʻgʻri amal, yagona huquqiy makon asosi.","Barcha NHH Konstitutsiya asosida va unga zid boʻlmasligi kerak."], yod:"Konstitutsiya = eng yuqori" },
+  { n:"9", bob:"2", t:"Qonunlar", points:["Eng muhim va barqaror munosabatlarni tartibga soladi.","Oliy Majlis yoki referendum.","Konstitutsiyaviy qonun yoki kodeks shaklida ham boʻlishi mumkin."], yod:"Muhim + barqaror = qonun" },
+  { n:"10", bob:"2", t:"Oliy Majlis palatalari qarorlari", points:["Konstitutsiya va qonunlar asosida hamda ularni ijro etish uchun qabul qilinadi."], yod:"Ijro uchun qaror" },
+  { n:"11", bob:"2", t:"Qonunosti doirasi", points:["Qonun darajasida tartibga solinishi lozim boʻlgan masalalar boʻyicha norma belgilashga yoʻl qoʻyilmaydi."], yod:"Qonunosti ≠ qonun darajasi", warn:true },
+  { n:"12", bob:"2", t:"Prezident farmonlari va qarorlari", points:["Konstitutsiya va qonunlar asosida hamda ularni ijro etish uchun."], yod:"Prezident = farmon + qaror" },
+  { n:"12¹", bob:"2", t:"Administratsiya Rahbari farmoyishlari", points:["Konstitutsiya, qonunlar, Prezident hujjatlari asosida.","Butun hududdagi barcha davlat organlari, korxonalar, mansabdorlar uchun majburiy."], yod:"12¹ = Rahbar farmoyishi · butun mamlakat" },
+  { n:"13", bob:"2", t:"Vazirlar Mahkamasi qarorlari", points:["Konstitutsiya, qonunlar, Oliy Majlis qarorlari, Prezident hujjatlari asosida va ijro uchun."], yod:"VM = ijro organining asosiy hujjati" },
+  { n:"14", bob:"2", t:"Vazirlik va idora hujjatlari", points:["Faqat vakolat berilgan boʻlsa.","Buyruq — yakka tartibda (rahbar); qaror — kollegial.","Qoʻshma qaror mumkin. Tarkibiy/hududiy boʻlinmalar qabul qila olmaydi."], yod:"Buyruq=yakka · Qaror=kollegial · Qoʻshma mumkin" },
+  { n:"15", bob:"2", t:"Huquqiy vorislik", points:["Qayta tashkil etilsa — vorisga oʻtadi (oʻzgartirish, toʻxtatish, tugatish ham).","Tugatilsa yoki vakolat bermasa — yuqori/boshqa organ.","Nom oʻzgarsa — eski nomdagi hujjatlar amal qiladi, keyin tuzatiladi. Maqom oʻzgarishi amalni bekor qilmaydi."], yod:"Voris = huquq + eski hujjatlar" },
+  { n:"16", bob:"2", t:"Mahalliy organlar qarorlari", points:["Xalq deputatlari Kengashlari va hokimlar — oʻz vakolati doirasida.","Yuqori organlar hujjatlari asosida va ijro uchun."], yod:"Kengash + hokim = mahalliy NHH" },
+  { n:"17", bob:"2", t:"Tasdiqlanadigan hujjatlar", points:["Nizom, qoida, yoʻriqnoma, reglament, strategiya, konsepsiya, doktrina, dastur («yoʻl xaritasi») va boshqalar NHH bilan tasdiqlanishi mumkin.","Har birining qisqa taʼrifi berilgan."], yod:"Nizom=maqom · Qoida=talab · Yoʻriqnoma=aniqlashtirish" },
+  { n:"18", bob:"2", t:"Oʻzaro nisbat (yuridik kuch)", points:["Kuch — Konstitutsiya, organ maqomi, hujjat turi, qabul sanasiga qarab.","Yuqoriroq kuchdagi hujjatga muvofiq boʻlishi shart.","Tafovutda — yuqoriroq kuch. Teng kuchda — keyinroq qabul.","Maxsus vakolatli vazirlik/idora hujjati bir xil maqomdagiga nisbatan ustun.","Inson–davlat ziddiyatlarida — inson foydasiga."], yod:"Yuqori kuch > keyinroq > maxsus vakolat · Inson foydasiga", warn:true },
+  { n:"19", bob:"3", t:"Rejalashtirish", points:["Joriy (yarim yillik/yillik) va istiqbolli rejalar.","Rejada: nom, muammo tavsifi, asos, moliyaviy hisob, tur, muddat, masʼul organ, kutilayotgan natija.","Rejalar rasmiy veb-saytda eʼlon qilinadi."], yod:"Reja = majburiy eʼlon" },
+  { n:"20", bob:"3", t:"Tashabbus", points:["Qonun, Prezident, VM loyihalari — faqat boshqa mexanizm bilan hal etib boʻlmasa.","Jismoniy va yuridik shaxslar taklif kiritishi mumkin."], yod:"Tashabbus cheklangan (qonun darajasida)" },
+  { n:"21", bob:"3", t:"Tayyorlash bosqichlari", points:["Taklifni koʻrib chiqish → tashkiliy-moliyaviy taʼminlash → material toʻplash → tartibga solish taʼsirini baholash → imtiyoz/mablagʻ asoslash → matn → ekspertiza → tushuntirish xati.","Eng muhim loyihalar — oldindan portalda axborot.","Davlat tilida. Kamida 2 oy."], yod:"8 bosqich + 2 oy minimum" },
+  { n:"22", bob:"3", t:"Tashkil etish", points:["Ishchi guruh (komissiya) tuzilishi mumkin — manfaatdor organlar, olimlar, fuqarolar (rozilik bilan).","Muqobil loyihalar, tanlov mumkin.","Vazirlik/idora va mahalliy loyihalarni muvofiqlashtirish — Adliya vazirligi."], yod:"Adliya = muvofiqlashtiruvchi" },
+  { n:"23", bob:"3", t:"Oʻrganish majburiyatlari", points:["Qonunchilik holati, amaliyot, boʻshliqlar, ehtiyoj, xatlov.","Takliflar, OAV, ilmiy maslahat, xalqaro tajriba, tadqiqotlar.","Moliyaviy-iqtisodiy ehtiyoj.","Jamoatchilik yoki mutaxassislar muhokamasi."], yod:"Xatlov + amaliyot + xalqaro" },
+  { n:"24", bob:"3", t:"Jamoatchilik muhokamasi", points:["Portalda joylashtirish (kiritishdan oldin).","≥15 kun (umumiy), ≥10 kun (vazirlik/idora).","Fikrlar inobatga olinadi yoki rad etish asoslanadi.","Natijalar Adliya va qabul qiluvchi organga kiritiladi."], yod:"15 / 10 kun · portal", warn:true },
+  { n:"25", bob:"4", t:"Ekspertiza turlari", points:["Huquqiy va korrupsiyaga qarshi — majburiy.","Iqtisodiy, moliyaviy, ilmiy, lingvistik, ekologik va boshqalar — ixtiyoriy.","Ekspertlar mustaqil, xulosa tavsiya xususiyatida."], yod:"2 majburiy ekspertiza" },
+  { n:"26", bob:"4", t:"Huquqiy ekspertiza", points:["Konstitutsiya, qonunlar, yuqori kuchdagi hujjatlar, yuridik-texnik talablar, havola normalar asosliligi tekshiriladi.","Ishlab chiquvchi yuridik xizmati, Adliya vazirligi va hududiy boʻlinmalar."], yod:"Huquqiy = moslik + texnika" },
+  { n:"27", bob:"4", t:"Adliya ekspertizasi", points:["Manfaatdorlar bilan kelishilgandan va boshqa ekspertizalardan keyin.","Korrupsiya shart-sharoitlari, ortiqcha cheklovlar, kodifikatsiya imkoniyati tekshiriladi."], yod:"Adliya = oxirgi huquqiy filtr" },
+  { n:"28", bob:"4", t:"Ekspertiza va roʻyxat muddatlari", points:["Adliya vazirligi va hududiy boʻlinmalar muddatlari qonunchilikda belgilanadi (batafsil tartib alohida)." ], yod:"Muddatlar — Adliya tartibida" },
+  { n:"29", bob:"4", t:"Korrupsiyaga qarshi ekspertiza", points:["Loyihalar va amaldagi hujjatlar.","Korrupsiyaga oid xavflarni aniqlash va bartaraf etish."], yod:"Korrupsiya ekspertizasi majburiy" },
+  { n:"30", bob:"4", t:"Kelishish", points:["Manfaatdor organlar bilan.","Birinchi rahbar (yoki birinchi oʻrinbosar) darajasida."], yod:"Kelishish = rahbar viza" },
+  { n:"31", bob:"4", t:"Kelishish muddati buzilishi", points:["Muddatlar buzilganligi uchun javobgarlik nazarda tutilgan."], yod:"Muddat = javobgarlik" },
+  { n:"32", bob:"4", t:"Organga kiritish", points:["Tayyor loyiha + materiallar qabul qilish huquqiga ega organga kiritiladi."], yod:"Kiritish = toʻliq paket" },
+  { n:"33", bob:"5", t:"Qabul qilish", points:["Vakolatli organ tomonidan qabul.","Rasmiy matn keyin tasdiqlanadi."], yod:"Qabul → rasmiy matn" },
+  { n:"34", bob:"5", t:"Huquqiy eksperiment", points:["Alohida tartibda sinov tartibida qoʻllash mumkin (batafsil shartlar qonunda)." ], yod:"Eksperiment = sinov rejimi" },
+  { n:"35", bob:"5", t:"Tartibga solish taʼsirini baholash", points:["Loyiha tayyorlashda va keyinchalik.","Iqtisodiy, ijtimoiy taʼsir tahlili."], yod:"RIA = taʼsir baholash" },
+  { n:"36", bob:"5", t:"Rasmiy matnni tasdiqlash", points:["Qabul qilingan hujjatning rasmiy matni tasdiqlanadi."], yod:"Rasmiy matn = yagona" },
+  { n:"37", bob:"5", t:"Davlat roʻyxatidan oʻtkazish", points:["Vazirlik va idora NHH lari Adliya vazirligida davlat roʻyxatidan oʻtkaziladi.","Roʻyxatdan oʻtmagan hujjatning oqibatlari qonunda belgilanadi."], yod:"Vazirlik/idora = Adliya roʻyxati", warn:true },
+  { n:"38", bob:"5", t:"Eʼlon qilish talablari", points:["Eʼlon qilinishi shart (istisnolar qonunda).","Eʼlon qilinmagan hujjat odatda huquqiy oqibat keltirmaydi."], yod:"Eʼlon = majburiy" },
+  { n:"39", bob:"5", t:"Rasmiy manbalar", points:["Qonunda belgilangan rasmiy nashrlar va elektron manbalar."], yod:"Faqat rasmiy manba" },
+  { n:"40", bob:"5", t:"Kuchga kirish", points:["Asosiy qoida: rasmiy eʼlon qilingan kundan eʼtiboran kuchga kiradi (agar kechroq muddat koʻrsatilmagan boʻlsa).","Tadbirkorlik faoliyatini murakkablashtiradigan, yangi majburiyat yoki javobgarlik belgilaydigan hujjatlar — eʼlondan kamida 3 oy keyin."], yod:"Eʼlon kuni · tadbirkorlik ≥3 oy", warn:true },
+  { n:"41", bob:"6", t:"Orqaga qaytish kuchi", points:["Umumiy qoida: oldin yuzaga kelgan munosabatlarga tatbiq etilmaydi.","Istisnolar aniq koʻrsatiladi."], yod:"Orqaga qaytish = istisno" },
+  { n:"42", bob:"6", t:"Makon boʻyicha amal", points:["Odatda butun Oʻzbekiston hududida.","Alohida hudud yoki maxsus rejim mumkin."], yod:"Makon = butun hudud (asosiy)" },
+  { n:"43", bob:"6", t:"Vaqt boʻyicha amal", points:["Kuchga kirganidan toʻxtatilguniga yoki tugatilguniga qadar.","Muddatli hujjat — muddat tugaguncha."], yod:"Vaqt = kirish → toʻxtatish/tugatish" },
+  { n:"44", bob:"6", t:"Shaxslar doirasi", points:["Umumiy yoki maxsus doira.","Kimga tatbiq etilishi hujjatda yoki turiga qarab."], yod:"Shaxslar = umumiy / maxsus" },
+  { n:"45", bob:"6", t:"Toʻxtatib turish va tugatish", points:["Amal qilish toʻxtatilishi yoki tugatilishi mumkin.","Oʻz kuchini yoʻqotgan deb topish — alohida asos."], yod:"Toʻxtatish ≠ tugatish" },
+  { n:"46", bob:"6", t:"Eski hujjatlarni qayta koʻrib chiqish", points:["Yangi NHH qabul qilinganda ilgari qabul qilinganlar qayta koʻrib chiqiladi.","Oʻzgartirish, qoʻshimcha yoki oʻz kuchini yoʻqotgan deb topish."], yod:"Yangi → eski qayta koʻriladi" },
+  { n:"47", bob:"6", t:"Matnlarni tarqatish", points:["Rasmiy matnlar tarqatilishi va ochiqligi taʼminlanadi."], yod:"Tarqatish = ochiqlik" },
+  { n:"48", bob:"7", t:"Ijroni tashkil etuvchi organlar", points:["VM, Adliya, vazirliklar/idoralar, mahalliy organlar — oʻz vakolati doirasida."], yod:"Ijro = barcha darajalar" },
+  { n:"49", bob:"7", t:"VM vakolatlari (ijro)", points:["Ijroni tashkil etish va taʼminlashga doir umumiy vakolatlar."], yod:"VM = markaziy muvofiqlashtiruvchi" },
+  { n:"50", bob:"7", t:"Adliya vakolatlari (ijro)", points:["Monitoring, nazorat, uslubiy yordam, roʻyxat, ekspertiza."], yod:"Adliya = nazorat + uslub" },
+  { n:"51", bob:"7", t:"Vazirlik/idora ijrosi", points:["Oʻz hujjatlari va yuqori organlar hujjatlarining ijrosini tashkil etish."], yod:"Tarmoq ijrosi" },
+  { n:"52", bob:"7", t:"Mahalliy ijro", points:["Mahalliy darajada ijroni tashkil etish va taʼminlash."], yod:"Mahalliy = joylarda ijro" },
+  { n:"53", bob:"7", t:"Monitoring va nazorat", points:["Ijro holati monitoringi va nazorati.","Jamoatchilik monitoringi ham mumkin."], yod:"Monitoring + nazorat" },
+  { n:"54", bob:"8", t:"Asosiy talablar", points:["Yuridik-texnik rasmiylashtirish yagona uslubiyoti (ilova) bilan belgilanadi."], yod:"Uslubiyot = ilova" },
+  { n:"55", bob:"8", t:"Rasmiy sharhlash", points:["Noaniqlik yoki notoʻgʻri qoʻllanilishda.","Konstitutsiya/qonun — Konstitutsiyaviy sud.","Oliy Majlis qarorlari — tegishli palata.","Qonunosti — qabul qilgan organ.","Sharhda norma oʻzgartirishga yoʻl qoʻyilmaydi."], yod:"Sharh ≠ oʻzgartirish" },
+  { n:"56", bob:"8", t:"Davlat hisobiga olish", points:["Markazlashtirilgan yigʻish, hisob, fondlar, nazorat holatida saqlash.","Tartib — Adliya vazirligi."], yod:"Hisob = Adliya" },
+  { n:"57", bob:"8", t:"Eski qonunlarni bekor qilish", points:["2000-yil 14-dekabrdagi 160-II-sonli Qonun va unga bogʻliq ayrim hujjatlar oʻz kuchini yoʻqotgan deb topilgan."], yod:"160-II bekor" },
+  { n:"58", bob:"8", t:"Ijro va tushuntirish", points:["Qonunning ijrosi, yetkazilishi, mohiyati va ahamiyati tushuntirilishi taʼminlanadi."], yod:"Tushuntirish majburiyati" },
+  { n:"59", bob:"8", t:"Muvofiqlashtirish", points:["Boshqa qonunchilik hujjatlari ushbu Qonunga muvofiqlashtiriladi."], yod:"Muvofiqlashtirish" },
+  { n:"60", bob:"8", t:"Kuchga kirish", points:["Ushbu Qonun 2021-yil 20-apreldan kuchga kirgan."], yod:"20.04.2021" }
+];
+
+const QUIZ = [
+  { q:"Normativ-huquqiy hujjat nima?", opts:["Faqat qonunlar","Huquqiy normalarni belgilash, oʻzgartirish yoki bekor qilishga qaratilgan rasmiy hujjat","Faqat Prezident farmonlari","Sud qarorlari"], a:1, exp:"3-modda: umummajburiy davlat koʻrsatmalari sifatida normalarni belgilaydi, oʻzgartiradi yoki bekor qiladi." },
+  { q:"Qonunosti hujjatlarida nima qilish mumkin emas?", opts:["Buyruq chiqarish","Qonun darajasida tartibga solinishi lozim boʻlgan masalalar boʻyicha norma belgilash","Mahalliy qaror qabul qilish","Eʼlon qilish"], a:1, exp:"11-modda: qonun darajasidagi masalalar boʻyicha norma belgilashga yoʻl qoʻyilmaydi." },
+  { q:"Jamoatchilik muhokamasi muddati (umumiy qoida)?", opts:["5 kun","7 kun","Kamida 15 kun","30 kun"], a:2, exp:"24-modda: portalda joylashtirilgan kundan eʼtiboran oʻn besh kundan kam boʻlmasligi kerak." },
+  { q:"Vazirlik/idora buyruq va qarorlari uchun muhokama muddati?", opts:["5 kun","Kamida 10 kun","15 kun","20 kun"], a:1, exp:"24-modda: oʻn kundan kam boʻlmasligi kerak." },
+  { q:"Odatda NHH qachon kuchga kiradi?", opts:["Qabul qilingan kuni","Rasmiy eʼlon qilingan kundan eʼtiboran","1 oy oʻtgach","Sud tasdiqlagandan keyin"], a:1, exp:"40-modda: agar hujjatning oʻzida kechroq muddat koʻrsatilmagan boʻlsa, rasmiy eʼlon qilingan kundan eʼtiboran kuchga kiradi. Tadbirkorlikni murakkablashtiruvchi hujjatlar — kamida 3 oy keyin." },
+  { q:"Teng yuridik kuchdagi hujjatlar orasida tafovut boʻlsa?", opts:["Eski hujjat","Keyinroq qabul qilingan hujjat","Adliya vazirligi qarori","Konstitutsiyaviy sud"], a:1, exp:"18-modda: keyinroq qabul qilingan normativ-huquqiy hujjat qoidalari amal qiladi." },
+  { q:"Inson bilan davlat organlari oʻrtasidagi qonunchilikdagi ziddiyatlar qanday talqin etiladi?", opts:["Davlat foydasiga","Inson foydasiga","Adliya vazirligi xulosasiga koʻra","Sud ixtiyoriga"], a:1, exp:"18-modda: barcha ziddiyatlar va noaniqliklar inson foydasiga talqin etiladi." },
+  { q:"12¹-modda nima haqida?", opts:["Vazirlar Mahkamasi","Prezident Administratsiyasi Rahbarining farmoyishlari","Mahalliy hokim qarorlari","Referendum"], a:1, exp:"12¹-modda: Rahbar farmoyishlari butun hududdagi organlar va mansabdorlar uchun majburiy." },
+  { q:"Vazirlik/idora tarkibiy boʻlinmalari NHH qabul qila oladimi?", opts:["Ha, har doim","Faqat rozilik bilan","Yoʻq","Faqat shoshilinch hollarda"], a:2, exp:"14-modda: tarkibiy boʻlinmalar va hududiy organlar normativ-huquqiy hujjatlar qabul qilishga haqli emas." },
+  { q:"Huquqiy va korrupsiyaga qarshi ekspertiza?", opts:["Ixtiyoriy","Faqat qonunlar uchun","Majburiy","Faqat Adliya soʻroviga"], a:2, exp:"25-modda: huquqiy va korrupsiyaga qarshi ekspertizalardan oʻtkazilishi shart." },
+  { q:"Qonun loyihasini tayyorlash va kiritishning minimal muddati (umumiy)?", opts:["1 oy","2 oy","3 oy","6 oy"], a:1, exp:"21-modda: ikki oydan kam etib belgilanishi mumkin emas (boshqa muddat koʻrsatilmasa)." },
+  { q:"Konstitutsiya va qonunlarni rasmiy kim sharhlaydi?", opts:["Oliy Majlis","Adliya vazirligi","Konstitutsiyaviy sud","Prezident"], a:2, exp:"55-modda: Konstitutsiya va qonunlar normalariga rasmiy sharhni Konstitutsiyaviy sud beradi." },
+  { q:"Qonunosti hujjatlarini rasmiy kim sharhlaydi?", opts:["Konstitutsiyaviy sud","Ularni qabul qilgan organlar","Oliy sud","Adliya vazirligi"], a:1, exp:"55-modda: qonunosti hujjatlari normalariga rasmiy sharhni ularni qabul qilgan organlar beradi." },
+  { q:"Rasmiy sharhlashda nima qilish mumkin emas?", opts:["Tushuntirish berish","Normalarni aniqlashtirishga qaratilgan tuzatish, oʻzgartish, qoʻshimcha kiritish","Misollar keltirish","Amalda qoʻllashni tavsiya qilish"], a:1, exp:"55-modda: sharhlash jarayonida normalarni aniqlashtirishga qaratilgan tuzatishlar, oʻzgartishlar, qoʻshimchalar kiritilishiga yoʻl qoʻyilmaydi." },
+  { q:"Qaysi hujjatlar «qonun hujjatlari» hisoblanadi?", opts:["Faqat qonunlar","Konstitutsiya, qonunlar, Oliy Majlis palatalari qarorlari","Barcha NHH","Faqat kodekslar"], a:1, exp:"7-modda: Konstitutsiya, qonunlar va Oliy Majlis palatalari qarorlari — qonun hujjatlari." },
+  { q:"Mahalliy NHH qanday asosda qabul qilinadi?", opts:["Mustaqil, hech narsaga bogʻliq emas","Yuqori organlar hujjatlari asosida va ularni ijro etish uchun","Faqat Prezident farmoni bilan","Faqat sud qarori bilan"], a:1, exp:"16-modda: Konstitutsiya, qonunlar, Prezident, VM va yuqori mahalliy organlar hujjatlari asosida." },
+  { q:"Eski 160-II-sonli Qonun nima boʻldi?", opts:["Hali amalda","Oʻz kuchini yoʻqotgan deb topildi","Faqat qisman bekor","Faqat Qoraqalpogʻistonda amalda"], a:1, exp:"57-modda: 2000-yil 14-dekabrdagi 160-II-sonli Qonun oʻz kuchini yoʻqotgan deb topilgan." },
+  { q:"Maxsus vakolatli vazirlik/idora hujjati bir xil maqomdagi boshqa organ hujjatiga nisbatan?", opts:["Pastroq kuch","Yuqoriroq yuridik kuch","Teng kuch","Amal qilmaydi"], a:1, exp:"18-modda: maxsus vakolat boʻlsa, ushbu organ hujjati bir xil maqomdagiga nisbatan yuqoriroq kuchga ega." },
+  { q:"Loyiha qaysi tilda tayyorlanadi?", opts:["Rus tilida","Davlat tilida","Ixtiyoriy","Ingliz tilida"], a:1, exp:"21-modda: normativ-huquqiy hujjat loyihasi davlat tilida tayyorlanadi." },
+  { q:"Vazirlik/idora NHH lari qayerda davlat roʻyxatidan oʻtkaziladi?", opts:["Oliy Majlisda","Prezident Administratsiyasida","Adliya vazirligida","Mahalliy hokimiyatda"], a:2, exp:"37-modda: vazirliklar va idoralarning normativ-huquqiy hujjatlari davlat roʻyxatidan oʻtkaziladi (Adliya)." },
+  { q:"Fuqarolar NHH qabul qila oladimi?", opts:["Yoʻq","Faqat sud orqali","Referendum yoʻli bilan","Faqat mahalliy darajada"], a:2, exp:"4-modda: referendum toʻgʻrisidagi Qonunda belgilangan tartibda." },
+  { q:"Qonunlar qanday shaklda qabul qilinishi mumkin?", opts:["Faqat oddiy qonun","Konstitutsiyaviy qonun va kodeks shaklida ham","Faqat farmon","Faqat qaror"], a:1, exp:"9-modda: konstitutsiyaviy qonunlar va kodekslar tarzida qabul qilinishi mumkin." },
+  { q:"Orqaga qaytish kuchi haqida asosiy qoida?", opts:["Har doim orqaga qaytadi","Odatda oldin yuzaga kelgan munosabatlarga tatbiq etilmaydi","Faqat jinoiy ishlarda","Faqat soliqda"], a:1, exp:"41-modda: umumiy qoida — orqaga qaytish kuchi cheklangan." },
+  { q:"Ishlab chiquvchi jamoatchilik fikr-mulohazasini rad etsa?", opts:["Hech narsa qilmasa boʻladi","Rad etish sababini asoslashi shart","Faqat Adliyaga xabar beradi","Faqat portalda eʼlon qiladi"], a:1, exp:"24-modda: rad etilgan taqdirda ishlab chiquvchi ularni rad etish sababini asoslashi shart." },
+  { q:"Qaysi organ vazirlik/idora va mahalliy loyihalarni muvofiqlashtiradi?", opts:["Oliy Majlis","Vazirlar Mahkamasi","Adliya vazirligi","Prezident Administratsiyasi"], a:2, exp:"22-modda: vazirliklar, idoralar va mahalliy organlar loyihalarini muvofiqlashtirish Adliya vazirligi tomonidan amalga oshiriladi." }
+];
+
+/* ========== STATE ========== */
+const LS_KEY = "nhh_yodladim_v1";
+let learned = {};
+try {
+  learned = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {};
+} catch (e) { learned = {}; }
+
+let currentBob = "all";
+let numFilter = "all";
+let quizIdx = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let quizDone = false;
+
+/* ========== RENDER NUMS ========== */
+function renderNums() {
+  const grid = document.getElementById("numGrid");
+  const list = NUMS.filter(n => numFilter === "all" || n.cat === numFilter);
+  grid.innerHTML = list.map(n => `
+    <div class="num-card" data-id="${n.id}">
+      <button type="button" class="num-head" aria-expanded="false">
+        <span class="num-val">${n.val}</span>
+        <span class="num-what">${n.what}</span>
+        <span class="num-mod">${n.mod}-m</span>
+      </button>
+      <div class="num-body">${n.detail}</div>
+    </div>
+  `).join("");
+  grid.querySelectorAll(".num-head").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".num-card");
+      const open = card.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+    });
+  });
+}
+
+document.getElementById("numFilters").addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  document.querySelectorAll("#numFilters .chip").forEach(c => c.classList.remove("active"));
+  chip.classList.add("active");
+  numFilter = chip.dataset.f;
+  renderNums();
+});
+
+/* ========== RENDER MODS ========== */
+function saveLearned() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(learned)); } catch (e) {}
+}
+
+function updateProgress() {
+  const total = MOD.length;
+  const done = Object.keys(learned).filter(k => learned[k]).length;
+  document.getElementById("progBar").style.width = (done / total * 100) + "%";
+  document.getElementById("progTxt").textContent = done + " / " + total + " yodlangan";
+}
+
+function renderBobBar() {
+  const bar = document.getElementById("bobBar");
+  bar.innerHTML = BOBS.map(b => `
+    <button type="button" class="bob-chip ${currentBob === b.id ? "active" : ""}" data-bob="${b.id}">${b.name}</button>
+  `).join("");
+}
+
+function renderMods() {
+  const q = (document.getElementById("modSearch").value || "").trim().toLowerCase();
+  const list = document.getElementById("modList");
+  const empty = document.getElementById("emptyMsg");
+  let html = "";
+  let visible = 0;
+
+  MOD.forEach(m => {
+    if (currentBob !== "all" && m.bob !== currentBob) return;
+    const hay = (m.n + " " + m.t + " " + m.points.join(" ") + " " + (m.yod || "")).toLowerCase();
+    if (q && !hay.includes(q)) return;
+    visible++;
+    const isLearned = !!learned[m.n];
+    html += `
+      <article class="mod-card ${isLearned ? "learned" : ""}" data-n="${m.n}">
+        <button type="button" class="mod-sum" aria-expanded="false">
+          <span class="mod-num">${m.n}</span>
+          <span class="mod-title">${m.t}</span>
+          <span class="mod-chev">▾</span>
+        </button>
+        <div class="mod-body">
+          <ul class="mod-points">
+            ${m.points.map(p => `<li>${p}</li>`).join("")}
+          </ul>
+          ${m.yod ? `<div class="yodlash"><strong>Yodlash:</strong> ${m.yod}</div>` : ""}
+          <div class="mod-chips">
+            <span class="mchip">${m.bob}-bob</span>
+            ${m.warn ? `<span class="mchip warn">diqqat</span>` : ""}
+            ${isLearned ? `<span class="mchip ok">yodlangan</span>` : ""}
+          </div>
+          <button type="button" class="learn-btn ${isLearned ? "done" : ""}" data-n="${m.n}">
+            ${isLearned ? "✓ Yodlangan" : "Yodladim"}
+          </button>
+        </div>
+      </article>
+    `;
+  });
+
+  list.innerHTML = html;
+  empty.style.display = visible === 0 ? "block" : "none";
+
+  list.querySelectorAll(".mod-sum").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".mod-card");
+      const open = card.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+    });
+  });
+  list.querySelectorAll(".learn-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const n = btn.dataset.n;
+      learned[n] = !learned[n];
+      if (!learned[n]) delete learned[n];
+      saveLearned();
+      updateProgress();
+      renderMods();
+    });
+  });
+}
+
+document.getElementById("bobBar").addEventListener("click", e => {
+  const chip = e.target.closest(".bob-chip");
+  if (!chip) return;
+  currentBob = chip.dataset.bob;
+  renderBobBar();
+  renderMods();
+});
+
+document.getElementById("modSearch").addEventListener("input", () => renderMods());
+document.getElementById("openAll").addEventListener("click", () => {
+  document.querySelectorAll(".mod-card").forEach(c => {
+    c.classList.add("open");
+    const b = c.querySelector(".mod-sum");
+    if (b) b.setAttribute("aria-expanded", "true");
+  });
+});
+document.getElementById("closeAll").addEventListener("click", () => {
+  document.querySelectorAll(".mod-card").forEach(c => {
+    c.classList.remove("open");
+    const b = c.querySelector(".mod-sum");
+    if (b) b.setAttribute("aria-expanded", "false");
+  });
+});
+
+/* ========== QUIZ ========== */
+function renderQuiz() {
+  const area = document.getElementById("quizArea");
+  if (quizDone) {
+    const pct = Math.round(quizScore / QUIZ.length * 100);
+    area.innerHTML = `
+      <div class="quiz-score">
+        <div class="big num">${pct}%</div>
+        <p>${quizScore} / ${QUIZ.length} toʻgʻri</p>
+        <button type="button" class="quiz-btn" id="quizRestart">Qayta ishlash</button>
+      </div>
+    `;
+    document.getElementById("quizRestart").addEventListener("click", () => {
+      quizIdx = 0; quizScore = 0; quizAnswered = false; quizDone = false;
+      renderQuiz();
+    });
+    return;
+  }
+
+  const item = QUIZ[quizIdx];
+  const letters = ["A", "B", "C", "D"];
+  area.innerHTML = `
+    <div class="quiz-card">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px">${quizIdx + 1} / ${QUIZ.length}</div>
+      <p class="quiz-q">${item.q}</p>
+      <div class="quiz-opts">
+        ${item.opts.map((o, i) => `
+          <button type="button" class="quiz-opt" data-i="${i}">
+            <span class="quiz-letter">${letters[i]}</span>
+            <span>${o}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="quiz-fb" id="quizFb"></div>
+      <div class="quiz-nav">
+        <button type="button" class="quiz-btn ghost" id="quizPrev" ${quizIdx === 0 ? "disabled" : ""}>← Oldingi</button>
+        <button type="button" class="quiz-btn" id="quizNext" disabled>Keyingi →</button>
+      </div>
+    </div>
+  `;
+
+  const opts = area.querySelectorAll(".quiz-opt");
+  const fb = document.getElementById("quizFb");
+  const nextBtn = document.getElementById("quizNext");
+
+  opts.forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const i = +btn.dataset.i;
+      opts.forEach(o => o.disabled = true);
+      if (i === item.a) {
+        btn.classList.add("correct");
+        quizScore++;
+        fb.className = "quiz-fb show ok";
+        fb.textContent = "Toʻgʻri. " + item.exp;
+      } else {
+        btn.classList.add("wrong");
+        opts[item.a].classList.add("correct");
+        fb.className = "quiz-fb show bad";
+        fb.textContent = "Notoʻgʻri. " + item.exp;
+      }
+      nextBtn.disabled = false;
+    });
+  });
+
+  document.getElementById("quizPrev").addEventListener("click", () => {
+    if (quizIdx > 0) { quizIdx--; quizAnswered = false; renderQuiz(); }
+  });
+  nextBtn.addEventListener("click", () => {
+    if (quizIdx < QUIZ.length - 1) {
+      quizIdx++; quizAnswered = false; renderQuiz();
+    } else {
+      quizDone = true; renderQuiz();
+    }
+  });
+}
+
+/* ========== NAV ========== */
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const id = btn.dataset.sec;
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+/* ========== THEME ========== */
+const themeBtn = document.getElementById("themeBtn");
+function applyTheme(t) {
+  if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  else document.documentElement.removeAttribute("data-theme");
+  try { localStorage.setItem("nhh_theme", t); } catch (e) {}
+}
+(function initTheme() {
+  let t = "light";
+  try { t = localStorage.getItem("nhh_theme") || t; } catch (e) {}
+  if (!localStorage.getItem("nhh_theme") && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+  applyTheme(t);
+})();
+themeBtn.addEventListener("click", () => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  applyTheme(isDark ? "light" : "dark");
+});
+
+/* ========== INIT ========== */
+renderNums();
+renderBobBar();
+renderMods();
+updateProgress();
+renderQuiz();
+</script>
+</body>
+</html>

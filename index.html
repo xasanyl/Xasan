@@ -716,7 +716,7 @@ async function renameManifest(name){
 }
 async function loadSettings(){
   try{const data=gh?JSON.parse(dec((await(await api('/contents/settings.json')).json()).content)):await(await ok(fetch('settings.json',{cache:'no-store'}))).json();
-    settings={...DEFAULTS,...data}}catch(e){}
+    settings={...DEFAULTS,...data};remember('settings.json',data)}catch(e){}
 }
 async function removeFile(path){
   try{const f=(await(await api('/contents/'+path.split('/')[0])).json()).find(x=>x.path===path);
@@ -746,17 +746,20 @@ async function refresh(manual){
   try{
     await loadSettings();
     items=gh?(await readManifest()).list:await(await ok(fetch('docs.json',{cache:'no-store'}))).json();
+    remember('docs.json',items);
     render();syncFace();loadStories();if(manual)toast('Yangilandi');
     precache();
     return true;
   }catch(e){
-    if(gh){const t=gh;gh=null;await refresh();gh=t;render();toast('Egasi rejimi: '+e.message);return false}
+    if(gh){const t=gh;gh=null;await refresh();gh=t;render();toast(e.status?'Egasi rejimi: '+e.message:'Internet yoʻq: saqlangan nusxa koʻrsatilyapti');return false}
     render();toast('Roʻyxatni olib boʻlmadi. Internetni tekshiring.');
     return false;
   }
 }
 /* fayllar telefonda saqlanadi: har yuklanish yangi nom oladi, shuning uchun saqlangan nusxa eskirmaydi */
 const STORE='qm-v2';
+/* oxirgi roʻyxat va sozlamalar saqlanadi: birinchi kirishdan keyin ham internetsiz ochiladi */
+const remember=(path,data)=>caches.open(STORE).then(c=>c.put(new URL(path,location.href).href,new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json; charset=utf-8'}}))).catch(()=>{});
 const fileUrl=d=>new URL(d.file,location.href).href;
 const fits=(d,b)=>!d.size||b.size===d.size;
 async function cached(d){try{const r=await(await caches.open(STORE)).match(fileUrl(d),{ignoreVary:true});if(r){const b=await r.blob();if(fits(d,b))return b}}catch(e){}return null}
@@ -1645,7 +1648,7 @@ LiquidGlass.apply($('top'),{bevel:20,strength:40,blur:4});
 LiquidGlass.apply($('add'),{bevel:14,strength:30,blur:2});
 history.replaceState(state(),'');
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-refresh().finally(fetchVault);
+refresh().finally(()=>{fetchVault()});
 </script>
 </body>
 </html>

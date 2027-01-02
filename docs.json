@@ -284,5 +284,11 @@
   "size": 96316,
   "title": "Referendum qonuni qollanmasi",
   "parent": "mydwhykgt85cm"
+ },
+ {
+  "id": "mydwnxvasfdyr",
+  "type": "folder",
+  "title": "Sudlar toʻgʻrisidagi qonun",
+  "parent": "qonunlar"
  }
 ]

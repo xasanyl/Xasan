@@ -522,5 +522,11 @@
   "size": 385948,
   "title": "Konstitutsiyaviy sud qollanmasi",
   "parent": "mydx1cqbbqkxo"
+ },
+ {
+  "id": "mydx2rie1fmzv",
+  "type": "folder",
+  "title": "Sudyalar oliy kengashi toʻgʻrisidagi qonun",
+  "parent": "qonunlar"
  }
 ]

@@ -256,5 +256,11 @@
   "size": 187569,
   "title": "Ombudsman to'g'risida qoʻllanma",
   "parent": "mydwcwhaxz2r6"
+ },
+ {
+  "id": "mydwebvk9v66b",
+  "type": "folder",
+  "title": "Prokuratura toʻgʻrisidagi qonun",
+  "parent": "qonunlar"
  }
 ]

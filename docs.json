@@ -30,12 +30,6 @@
   "parent": "kodekslar"
  },
  {
-  "id": "jk-umumiy",
-  "type": "folder",
-  "title": "Umumiy qism",
-  "parent": "jk"
- },
- {
   "id": "my1bsrjag890p",
   "file": "docs/my1bsrjag890p-my2ozauo.html",
   "type": "html",

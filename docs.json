@@ -500,5 +500,13 @@
   "type": "folder",
   "title": "Qonunchilik palatasida toʻgʻrisidagi qonun",
   "parent": "qonunlar"
+ },
+ {
+  "id": "mydx0vyby02nf",
+  "file": "docs/mydx0vyby02nf-mydx0w19.html",
+  "type": "html",
+  "size": 90239,
+  "title": "qonunchilik-palatasi-qollanma",
+  "parent": "mydx0ngbdmb6c"
  }
 ]

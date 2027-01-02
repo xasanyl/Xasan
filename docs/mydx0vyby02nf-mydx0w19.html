@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qonunchilik palatasi qoʻllanmasi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F0FBF4; --surface:#FFFFFF; --fg:#17301F; --muted:#587562; --line:#D3EEDD;
+  --accent:#5BCF85; --accent-ink:#1B8A48; --on-accent:#052E16; --accent-soft:#DDF7E7;
+  --gold:#C96A1B; --gold-soft:#FFF1DF;
+  --ok:#1B7F4B; --ok-soft:#DFF3E7; --bad:#B3261E; --bad-soft:#FBE4E2;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
+}
+
+/* rang variantlari */
+:root[data-theme="kok"]{--bg:#F0F6FE;--fg:#172A44;--muted:#566F8F;--line:#D4E3F7;--accent:#6AA7F7;--accent-ink:#1F5FBF;--on-accent:#06223F;--accent-soft:#DEEBFD;--gold:#C2780F;--gold-soft:#FFF3DC}
+:root[data-theme="binafsha"]{--bg:#F7F3FE;--fg:#2A1D4A;--muted:#6F5F93;--line:#E4DAF7;--accent:#B39BFB;--accent-ink:#6D43D6;--on-accent:#24124F;--accent-soft:#EBE3FD;--gold:#D1602A;--gold-soft:#FFEFE6}
+:root[data-theme="pushti"]{--bg:#FEF3F7;--fg:#46182E;--muted:#8F5A74;--line:#F6D6E3;--accent:#F58AB5;--accent-ink:#C2185B;--on-accent:#4A0A27;--accent-soft:#FCE0EB;--gold:#B7791F;--gold-soft:#FFF4DC}
+:root[data-theme="sariq"]{--bg:#FFF9EB;--fg:#3A2A0A;--muted:#8A7140;--line:#F3E4BF;--accent:#F7C04D;--accent-ink:#A66200;--on-accent:#3A2400;--accent-soft:#FDEFC9;--gold:#0E8573;--gold-soft:#DDF5EF}
+:root[data-theme="moviy"]{--bg:#EFFAFA;--fg:#12313A;--muted:#4F7480;--line:#CBEBEF;--accent:#45CCDA;--accent-ink:#0B7B88;--on-accent:#032E34;--accent-soft:#D9F5F8;--gold:#C96A1B;--gold-soft:#FFF1DF}
+:root[data-theme="tungi"]{color-scheme:dark;--bg:#0C1712;--surface:#13241C;--fg:#E3F2EA;--muted:#92B1A0;--line:#213B2E;--accent:#5BCF85;--accent-ink:#5BCF85;--on-accent:#052E16;--accent-soft:#153326;--gold:#F0A36E;--gold-soft:#2E1E14;--ok:#5ECB8D;--ok-soft:#14291F;--bad:#F28C84;--bad-soft:#35191A}
+.navtheme{flex:none;margin-right:2px;white-space:nowrap}
+.themebar{display:none;max-width:940px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 10px;gap:8px;flex-wrap:wrap}
+.themebar.open{display:flex}
+.chip .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.2)}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px);padding-bottom:48px}
+.wrap{max-width:940px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:1.65rem;margin-bottom:6px}
+h3{font-size:1.1rem}
+p{margin:0}
+.eyebrow{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.lead{color:var(--muted);max-width:65ch}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
+.nav-wrap{max-width:940px;margin:0 auto;display:flex;align-items:center;gap:6px;padding-right:max(16px,env(safe-area-inset-right,0px))}
+.nav-in{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;padding:10px 6px 10px max(16px,env(safe-area-inset-left,0px));scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 .85rem var(--font-body);padding:7px 13px;border-radius:999px;cursor:pointer}
+.nav button:hover{border-color:var(--accent);color:var(--accent-ink)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.hero{padding:34px 0 8px;display:grid;gap:14px}
+.hero h1{font-size:clamp(1.9rem,6vw,2.9rem)}
+.docmeta{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink)}
+.tag.gold{background:var(--gold-soft);color:var(--gold)}
+
+section{padding-top:44px}
+.sec-head{display:grid;gap:4px;margin-bottom:18px}
+
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.stat b{display:block;font:700 2rem/1.1 var(--font-head);color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.stat span{font-size:.88rem;color:var(--muted)}
+.callout{border-left:4px solid var(--gold);background:var(--gold-soft);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.95rem}
+.callout.blue{border-color:var(--accent);background:var(--accent-soft)}
+.eq{font-family:var(--font-head);font-size:1.05rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.eq .pill{padding:6px 12px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+.eq .pill.g{background:var(--gold-soft);color:var(--gold)}
+
+.org{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.org{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.org-list{display:grid;gap:8px}
+.node{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;width:100%;padding:11px 14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;font:600 .95rem var(--font-body);cursor:pointer}
+.node small{font-weight:500;color:var(--muted);font-size:.8rem}
+.node[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.node.lv2{margin-left:18px;width:calc(100% - 18px)}
+.node.lv3{margin-left:36px;width:calc(100% - 36px)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:10px}
+@media(min-width:760px){.panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px)}}
+.panel ul{margin:0;padding-left:1.15rem;display:grid;gap:5px}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 .82rem var(--font-body);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.v{font:700 1rem var(--font-head);color:var(--accent-ink);font-variant-numeric:tabular-nums}
+td.m{color:var(--muted);white-space:nowrap}
+td.cmp2{color:var(--gold);font-weight:600}
+.sub{margin:26px 0 10px}
+
+.fc{min-height:104px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:14px 16px;cursor:pointer;font:500 .95rem/1.4 var(--font-body);display:grid;align-content:center;gap:4px}
+.fc .ans{font:700 1.5rem var(--font-head);color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.fc .hint{font-size:.78rem;color:var(--muted)}
+.fc[data-open="0"] .ans{display:none}
+.fc[data-open="1"]{border-color:var(--accent);background:var(--accent-soft)}
+.fc[data-open="1"] .hint{display:none}
+
+.pw{display:grid;gap:8px}
+.pw-item{display:grid;grid-template-columns:2.1rem minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.pw-n{font:700 1rem var(--font-head);color:var(--gold);padding-top:1px;font-variant-numeric:tabular-nums}
+.pw-item p{font-size:.93rem}
+.pw-item .g{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-ink);font-weight:700;display:block}
+
+.flow{display:grid;gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.flow>li{counter-increment:s;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.flow>li::before{content:counter(s);width:2rem;height:2rem;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:700 .95rem var(--font-head)}
+.flow b{font-family:var(--font-head)}
+.flow .small{color:var(--muted);font-size:.9rem}
+.branch{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin-top:8px}
+@media(min-width:700px){.branch{grid-template-columns:1fr 1fr}}
+.br{border-radius:8px;padding:10px 12px;font-size:.92rem}
+.br.ok{background:var(--ok-soft)} .br.no{background:var(--bad-soft)}
+.br b{display:block;margin-bottom:2px}
+
+.mtools{display:grid;gap:10px;margin-bottom:12px}
+.search{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:500 1rem var(--font-body)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:.9rem;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 .85rem var(--font-body);padding:7px 13px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+details.m{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+details.m[open]{border-color:var(--accent)}
+details.m.done{border-left:4px solid var(--ok)}
+details.m>summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+details.m>summary::-webkit-details-marker{display:none}
+.mn{font:700 .95rem var(--font-head);color:var(--on-accent);background:var(--accent);padding:3px 9px;border-radius:6px;white-space:nowrap}
+.mt{font-weight:600;min-width:0}
+.chev{color:var(--muted);transition:transform .2s}
+details[open] .chev{transform:rotate(90deg)}
+.mb{padding:2px 16px 16px;display:grid;gap:12px}
+.mb ul{margin:0;padding-left:1.15rem;display:grid;gap:6px}
+.nums{display:flex;flex-wrap:wrap;gap:6px}
+.nums span{background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:6px;font-variant-numeric:tabular-nums}
+.mem{background:var(--gold-soft);border-radius:8px;padding:9px 12px;font-size:.92rem}
+.mem b{color:var(--gold)}
+.done-btn{justify-self:start}
+.empty{padding:20px;text-align:center;color:var(--muted)}
+
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:14px}
+.qtop{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;font-weight:600}
+.qq{font:600 1.15rem/1.35 var(--font-head)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:11px 14px;border-radius:10px;font:500 .98rem var(--font-body);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.why{font-size:.93rem;padding:10px 12px;border-radius:8px;background:var(--accent-soft)}
+.score{font:700 2.4rem var(--font-head);color:var(--accent-ink)}
+
+footer{margin-top:56px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">Qonunni yodlash uchun qoʻllanma</span>
+  <h1>Oʻzbekiston Respublikasining Konstitutsiyaviy qonuni «Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi toʻgʻrisida»</h1>
+  <div class="docmeta">
+    <span class="tag">434-II-son</span>
+    <span class="tag">2002-yil 12-dekabr</span>
+    <span class="tag gold">41 ta modda · 6 ta boʻlim</span>
+  </div>
+  <p class="lead">Qonunning har bir qismi oddiy tilda tushuntirilgan. Kvorum, ovoz va raqamlar alohida boʻlimga yigʻilgan. Fraksiyalar va parlamentdagi muxolifat uchun alohida boʻlim bor. Oxirida yodlash uchun kartalar va test bor.</p>
+</header>
+
+<nav class="nav" aria-label="Boʻlimlar"><div class="nav-wrap"><div class="nav-in" id="nav"></div><button class="navtheme chip" id="themeBtn" type="button" aria-expanded="false">Rang</button></div><div class="themebar" id="themeBar"></div></nav>
+
+<!-- 1 -->
+<section id="s-umumiy">
+  <div class="sec-head"><span class="eyebrow">1-boʻlim</span><h2>Bir qarashda</h2>
+  <p class="lead">Qonunchilik palatasi nima, kim saylaydi, necha yil ishlaydi. Avval shu asosni yodlang.</p></div>
+
+  <div class="grid" id="stats"></div>
+
+  <div class="sub callout blue"><b>Qonunchilik palatasi nima?</b> Oliy Majlisning quyi palatasi (2-modda). Senat — yuqori palata. Qonunchilik palatasi koʻppartiyaviylik asosida, umumiy, teng va toʻgʻridan-toʻgʻri saylov huquqi asosida, yashirin ovoz berish yoʻli bilan saylanadigan <b>150 nafar deputatdan</b> iborat.</div>
+
+  <h3 class="sub">Asosiy belgilar (2, 5, 6-moddalar)</h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+    <div class="card"><b>Kim saylaydi?</b><p style="margin-top:6px">Fuqarolar toʻgʻridan-toʻgʻri: umumiy, teng, toʻgʻridan-toʻgʻri saylov huquqi, <b>yashirin ovoz</b>, <b>koʻppartiyaviylik</b> asosida. Saylov tartibi Saylov kodeksida (4-modda).</p></div>
+    <div class="card"><b>Qanday ishlaydi?</b><p style="margin-top:6px">Barcha deputatlar <b>professional va doimiy</b> asosda ishlaydi. Senatda esa doimiy ishlovchilar faqat 25 nafargacha.</p></div>
+    <div class="card"><b>Deputat boʻlish sharti</b><p style="margin-top:6px">Saylov kuni <b>25 yosh</b> va kamida <b>5 yil</b> Oʻzbekistonda muqim yashash.</p></div>
+  </div>
+  <div class="eq sub"><span class="pill">150 deputat</span><span>×</span><span class="pill g">5 yil</span><span>=</span><span class="pill">1 chaqiriq</span></div>
+</section>
+
+<!-- 2 -->
+<section id="s-tuzilma">
+  <div class="sec-head"><span class="eyebrow">2-boʻlim</span><h2>Palataning tuzilishi, tarkibi va shtati</h2>
+  <p class="lead">Quyidagi qismlardan birini bosing. Oʻng tomonda (telefonda pastda) oddiy tushuntirish chiqadi.</p></div>
+  <div class="org">
+    <div class="org-list" id="orgList"></div>
+    <div class="panel" id="orgPanel" aria-live="polite"></div>
+  </div>
+  <div class="sub callout"><b>Shtat va boʻlimlar haqida.</b> Qonun palata apparatining aniq boʻlimlarini sanamaydi. U faqat shuni belgilaydi: <b>Qonunchilik palatasi devoni</b> palata, uning organlari va deputatlar faoliyatining tashkiliy, axborot, moddiy-texnika taʼminotini amalga oshiradi (36-modda). Devon tuzilmasi, shtatlari, xodimlar mehnat haqi miqdori va xarajatlarni <b>Spiker</b> tasdiqlaydi. Devonning tashkil etilishi va ish tartibi <b>Spiker tasdiqlaydigan Nizomda</b> belgilanadi. Senatda Nizomni Kengash tasdiqlaydi, bu yerda esa Spiker: farqni eslab qoling.</div>
+</section>
+
+<!-- 3 -->
+<section id="s-raqamlar">
+  <div class="sec-head"><span class="eyebrow">3-boʻlim</span><h2>Raqamlar markazi: kvorum, ovoz, muddat</h2>
+  <p class="lead">Barcha raqamlar bir joyda. Turkum tanlab filtrlang. Modda raqami oxirgi ustunda.</p></div>
+
+  <div class="callout"><b>Eng koʻp adashiladigan joy.</b> «Kamida 2/3» va «2/3 dan <u>koʻprogʻi</u>» farq qiladi. Spiker va uning oʻrinbosarlarini chaqirib olishda <b>2/3 dan koʻprogʻi</b> kerak (13, 15-moddalar). Konstitutsiyaviy qonunni qabul qilish, Senat rad etgan qonunni qayta maʼqullash, Prezident qaytargan qonunni avvalgi tahrirda maʼqullash va palataning oʻzini tarqatishida <b>kamida 2/3</b> kerak (29, 31, 33, 34-moddalar).</div>
+
+  <h3 class="sub">Ovoz berish va kvorum</h3>
+  <div class="tools" id="vFilters"></div>
+  <div class="tablebox"><table><thead><tr><th>Qaror yoki holat</th><th>Kerakli ovoz / kvorum</th><th>Modda</th></tr></thead><tbody id="vBody"></tbody></table></div>
+  <p class="lead" style="margin-top:8px;font-size:.9rem">Eslatma: palata yalpi majlisining kvorumi (nechta deputat hozir boʻlsa majlis vakolatli) bu Qonunda aniq yozilmagan. U Qonunchilik palatasi Reglamentida belgilanadi.</p>
+
+  <h3 class="sub">Muddatlar, yosh va sonlar</h3>
+  <div class="tools" id="nFilters"></div>
+  <div class="tablebox"><table><thead><tr><th>Nima</th><th>Raqam</th><th>Modda</th></tr></thead><tbody id="nBody"></tbody></table></div>
+
+  <h3 class="sub">Senat bilan solishtirish</h3>
+  <p class="lead" style="margin-bottom:10px">Ikkala qonun oʻxshash, lekin raqamlari farq qiladi. Imtihonda aynan shu farqlardan savol tushadi.</p>
+  <div class="tablebox"><table><thead><tr><th>Nima</th><th>Qonunchilik palatasi</th><th>Senat</th></tr></thead><tbody id="cmpBody"></tbody></table></div>
+
+  <h3 class="sub">Raqam kartalari: oʻzingizni sinang</h3>
+  <p class="lead" style="margin-bottom:10px">Savolni oʻqing, javobni oʻzingizcha ayting, keyin kartani bosib tekshiring.</p>
+  <div class="grid" id="cards"></div>
+</section>
+
+<!-- 4 -->
+<section id="s-vakolatlar">
+  <div class="sec-head"><span class="eyebrow">4-boʻlim</span><h2>Palata vakolatlari</h2>
+  <p class="lead">Ikki guruh bor. Birgalikdagi vakolat (8-modda, 21 ta) Senat bilan ulashiladi. Mutlaq vakolat (9-modda, 12 ta) faqat Qonunchilik palatasiniki.</p></div>
+  <div class="callout blue"><b>Tartib.</b> Birgalikdagi vakolatlarga kiradigan masalalar qoida boʻyicha <b>avval Qonunchilik palatasida, soʻngra Senatda</b> koʻrib chiqiladi (8-modda).</div>
+  <div class="tools sub" id="pFilters"></div>
+  <div class="pw" id="pList"></div>
+</section>
+
+<!-- 5 -->
+<section id="s-fraksiya">
+  <div class="sec-head"><span class="eyebrow">5-boʻlim</span><h2>Fraksiyalar, koʻpchilik va muxolifat</h2>
+  <p class="lead">IV boʻlim (23–26-moddalar, shuningdek 24¹ va 25¹). Senatda fraksiya yoʻq, shuning uchun bu boʻlim faqat Qonunchilik palatasiga xos.</p></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+    <div class="card"><b>Fraksiya nima? (23)</b><p style="margin-top:6px">Siyosiy partiyadan koʻrsatilgan deputatlar partiya manfaatlarini palatada ifodalash uchun tuzadigan, roʻyxatdan oʻtgan birlashma. Deputat <b>faqat bitta</b> fraksiya aʼzosi boʻladi. Partiyadan saylangan deputat faqat <b>oʻsha partiya</b> fraksiyasiga kiradi.</p></div>
+    <div class="card"><b>Tuzish (24)</b><p style="margin-top:6px">Kamida <b>5 nafar</b> deputat fraksiya tuzish huquqiga ega. Fraksiya roʻyxatdan oʻtishi shart. Fraksiya rahbari yoki vakili majlisda tuzilgani haqida axborot beradi, bu bayonnomaga yoziladi. Palata fraksiya tuzilgani haqida qaror qabul qiladi.</p></div>
+    <div class="card"><b>Fraksiya rahbari (24¹)</b><p style="margin-top:6px">Fraksiya oʻz tarkibidan saylaydi. Mehnatga haq toʻlash, tibbiy va transport taʼminoti boʻyicha <b>Spiker oʻrinbosariga tenglashtiriladi</b>. Majlisda saylanadigan oʻrinbosar(lar)i boʻladi. Muddatidan ilgari tugatish haqida qaror fraksiya majlisida.</p></div>
+  </div>
+
+  <h3 class="sub">Fraksiya rahbarining vakolatlari (24¹)</h3>
+  <div class="pw" id="frLead"></div>
+
+  <h3 class="sub">Fraksiyaning vakolatlari (25-modda, 10 ta)</h3>
+  <div class="pw" id="frPow"></div>
+
+  <h3 class="sub">Parlamentdagi koʻpchilik va muxolifat (25¹)</h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+    <div class="card"><b>Koʻpchilik</b><p style="margin-top:6px">Palatada koʻpchilik oʻrinni egallagan fraksiya parlamentdagi koʻpchilikni tashkil etadi. Dasturiy yaqin fraksiyalar <b>blok</b> tuzib, birgalikda koʻpchilik boʻlishi mumkin. Blok fraksiyalarning mustaqilligini cheklamaydi.</p></div>
+    <div class="card"><b>Muxolifat</b><p style="margin-top:6px">Yangi shakllangan hukumatning yoʻli va dasturiga yoki uning ayrim yoʻnalishlariga qoʻshilmaydigan fraksiyalar oʻzlarini muxolifat deb eʼlon qilishi mumkin. Muxolifatning qonun bilan kafolatlangan huquqlari koʻpchilik tomonidan <b>kamsitilishi mumkin emas</b>.</p></div>
+  </div>
+  <h3 class="sub">Muxolifatning qoʻshimcha 6 ta huquqi</h3>
+  <div class="pw" id="frOpp"></div>
+
+  <h3 class="sub">Fraksiya faoliyati qachon tugaydi? (26)</h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div class="card"><b>1.</b> Fraksiyaning oʻz tashabbusi bilan</div>
+    <div class="card"><b>2.</b> Palata vakolat muddati tugaganda</div>
+    <div class="card"><b>3.</b> Deputatlar soni fraksiya tuzishga zarur chegaradan (5) kamayib ketganda</div>
+    <div class="card"><b>+</b> Tegishli siyosiy partiya faoliyati tugatilsa, fraksiya ham tarqatib yuboriladi</div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="s-yol">
+  <div class="sec-head"><span class="eyebrow">6-boʻlim</span><h2>Qonun palatadan qanday oʻtadi</h2>
+  <p class="lead">27–33¹-moddalar (V boʻlim). Tartib bilan yodlang: har bir qadamda muddat va ovoz soni bor.</p></div>
+  <ol class="flow">
+    <li><div><b>Qonunchilik tashabbusi (27-modda).</b><p class="small">Huquq egalari: Prezident, Qoraqalpogʻiston Respublikasi (davlat hokimiyatining oliy organi orqali), Qonunchilik palatasi deputatlari, Vazirlar Mahkamasi. Konstitutsiyaviy sud, Oliy sud va Bosh prokuror oʻz vakolatiga kiritilgan masalalar boʻyicha. Loyiha Qonunchilik palatasiga kiritiladi. Davlat daromadini kamaytiruvchi yoki xarajatni koʻpaytiruvchi, budjet moddalarini oʻzgartiruvchi loyiha faqat <b>Vazirlar Mahkamasining ijobiy xulosasi</b> bilan kiritiladi.</p></div></li>
+    <li><div><b>Dastlabki koʻrib chiqish (28-modda).</b><p class="small">Palata Kengashi masʼul qoʻmitani belgilaydi. Fraksiyalar ishtirok etishga haqli. Qoʻmita loyihani kun tartibiga kiritish yoki kiritgan organga qaytarish haqida Kengashga masala qoʻyadi. Loyiha «Qonunlar loyihalarini tayyorlash...» qonuni, «Normativ-huquqiy hujjatlar toʻgʻrisida»gi qonun va Reglamentga mos kelmasa, Kengash uni qaytarishi mumkin.</p></div></li>
+    <li><div><b>Palatada qabul qilish (29-modda).</b><p class="small">Qoida boʻyicha bir necha oʻqishda koʻriladi. Oddiy qonun: deputatlar umumiy sonining koʻpchilik ovozi. Konstitutsiya, konstitutsiyaviy qonun va ularga oʻzgartirishlar: umumiy sonning <b>kamida 2/3</b> qismidan iborat koʻpchilik. Ovoz berish shaklini hozir boʻlgan deputatlarning koʻpchiligi ochiq ovoz bilan hal qiladi. Qabul qilingan qonun <b>10 kundan kechiktirmay</b> Senatga yuboriladi.</p></div></li>
+    <li><div><b>Senatda (32-modda).</b><p class="small">Senat qonunni <b>60 kun ichida</b> koʻrib chiqadi. Agar 60 kun ichida qaror qabul qilmasa, qonun Qonunchilik palatasi tomonidan Prezidentga yuboriladi.</p>
+      <div class="branch">
+        <div class="br ok"><b>Maʼqullandi</b>Prezidentga <b>10 kundan kechiktirmay</b> yuboriladi. Prezident <b>60 kun ichida</b> imzolaydi va eʼlon qiladi, yoki oʻz eʼtirozlari bilan Oliy Majlisga qaytaradi (32-modda).</div>
+        <div class="br no"><b>Rad etildi</b>Qonun Qonunchilik palatasiga qaytariladi (29-modda). Palata <b>kelishuv komissiyasi</b> tuzishi mumkin (30) yoki deputatlar umumiy sonining <b>kamida 2/3</b> ovozi bilan qonunni yana maʼqullasa, qonun Oliy Majlis tomonidan qabul qilingan hisoblanadi va Prezidentga yuboriladi.</div>
+      </div></div></li>
+    <li><div><b>Kelishuv komissiyasi (30-modda).</b><p class="small">Palata deputatlari va Senat aʼzolaridan <b>tenglik asosida</b> tuziladi. Har palatadan koʻrsatilgan aʼzolar oʻz tarkibidan koʻpchilik ovoz bilan <b>hamraisni</b> saylaydi. Senatning har bir eʼtirozini alohida-alohida koʻrib chiqadi, yagona matn ishlab chiqadi. Senat eʼtiroz bildirmagan ayrim moddalar tahririni ham oʻzgartira oladi (agar Senat takliflari asosidagi tahrir taqozo qilsa). Natija boʻyicha xulosa qabul qilinadi.</p></div></li>
+    <li><div><b>Komissiya xulosasini koʻrib chiqish (31-modda).</b><p class="small">Qonunchilik palatasi xulosa taqdim etilgan kundan <b>10 kun ichida</b> takliflarni koʻrib chiqadi va deputatlar umumiy sonining koʻpchilik ovozi bilan qaror qabul qiladi. Takliflar qabul qilinsa, qonun odatdagi tartibda qayta koʻriladi va Senatga yuboriladi. Palata qonunni komissiya tahririda qabul qilmasa va Senat rad etganiga rozi boʻlmasa, qonun <b>avvalgi tahririda</b> ovozga qoʻyiladi. Umumiy sonning <b>kamida 2/3</b> ovozi bilan yana maʼqullansa, qonun Prezidentga yuboriladi.</p></div></li>
+    <li><div><b>Prezident qaytargan qonun (33-modda).</b><p class="small">Qonunchilik palatasi qayta koʻrib chiqib, uch qarordan birini qabul qiladi: (1) Prezident mulohazalarini inobatga olib qabul qilish; (2) qonunni bundan buyon koʻrib chiqmaslik; (3) avvalgi tahririda maʼqullash. Avvalgi tahrirda umumiy sonning <b>kamida 2/3</b> qismi maʼqullasa, qonun <b>Senatga</b> maʼqullash uchun yuboriladi.</p></div></li>
+    <li><div><b>Qonunchilik taklifi (33¹-modda).</b><p class="small">Saylov huquqiga ega kamida <b>100 ming nafar</b> fuqaro, Senat, Inson huquqlari boʻyicha vakil (ombudsman) va Markaziy saylov komissiyasi qonunchilik takliflarini Qonunchilik palatasiga kiritishga haqli. Taklif Reglamentda belgilangan tartibda koʻriladi.</p></div></li>
+  </ol>
+  <div class="sub callout"><b>Senat bilan farq.</b> Senatda qonun Prezidentga «10 kun ichida» yuboriladi, Prezident eʼtirozi yengilsa imzo muddati <b>14 kun</b>. Qonunchilik palatasi qonunida esa Prezident eʼtirozi yengilgach qonun <b>Senatga</b> yuboriladi, 14 kunlik muddat bu qonunda yoʻq. Bu qonunda raqamlash uzluksiz: 1–38-moddalar, shuningdek 24¹, 25¹, 33¹.</div>
+</section>
+
+<!-- 7 -->
+<section id="s-moddalar">
+  <div class="sec-head"><span class="eyebrow">7-boʻlim</span><h2>Modda-modda tushuntirish</h2>
+  <p class="lead">Har moddada: oddiy tilda mazmuni, raqamlari va yodlash usuli. Oʻzlashtirganingizni «Yodladim» bilan belgilang, belgi shu qurilmada saqlanadi.</p></div>
+  <div class="mtools">
+    <input class="search" id="q" type="search" placeholder="Qidirish: masalan, 2/3, daxlsizlik, Spiker" aria-label="Moddalar ichidan qidirish">
+    <div class="bar"><i id="barI"></i></div>
+    <div class="mrow"><span id="progTxt"></span><span style="display:flex;gap:8px"><button class="btn" id="openAll">Hammasini ochish</button><button class="btn" id="closeAll">Yopish</button></span></div>
+  </div>
+  <div id="mList"></div>
+</section>
+
+<!-- 8 -->
+<section id="s-mashq">
+  <div class="sec-head"><span class="eyebrow">8-boʻlim</span><h2>Mashq: test</h2>
+  <p class="lead">30 ta savol, har biridan keyin izoh. Xato qilingan savol oxirida qayta soʻraladi.</p></div>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<footer>Manba: Oʻzbekiston Respublikasining Konstitutsiyaviy qonuni «Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi toʻgʻrisida», 2002-yil 12-dekabr, 434-II-son (keyingi oʻzgartirishlar bilan, oxirgisi 31.07.2025). Bu qoʻllanma oʻquv maqsadida tuzilgan; rasmiy matn bilan solishtirib tekshiring.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var STATS=[
+ ["5 yil","palataning vakolat muddati"],
+ ["150","deputat"],
+ ["25 yosh","deputat boʻlish yoshi"],
+ ["2/3","Konstitutsiyaviy qonun uchun"],
+ ["≥ 5","deputat fraksiya tuzadi"],
+ ["21 + 12","birgalikdagi + mutlaq vakolat"],
+ ["Sent–Iyun","sessiya davri"],
+ ["41","modda (24¹, 25¹, 33¹ bilan)"]
+];
+
+var ORG=[
+ {id:"palata",lv:0,t:"Qonunchilik palatasi (yalpi majlis)",s:"150 deputat",
+  p:["Oliy Majlisning quyi palatasi. 150 deputat, 5 yil muddatga (2, 5-moddalar).","Majlislar sessiyalar davrida oʻtkaziladi: sentabrning birinchi ish kunidan kelgusi yil iyunining oxirgi ish kunigacha (10-modda).","Qarorlar odatda deputatlar umumiy sonining koʻpchilik ovozi bilan qabul qilinadi (7-modda).","Hujjat turlari: qaror, bayonot, murojaat."]},
+ {id:"spiker",lv:1,t:"Spiker",s:"1 kishi",
+  p:["Saylovdan keyingi birinchi majlisda deputatlar orasidan, yashirin ovoz bilan, deputatlar umumiy sonining koʻpchilik ovozi bilan, palata vakolati muddatiga saylanadi (13-modda).","Surunkasiga ikki muddatdan ortiq boʻla olmaydi.","Vazifasi davrida siyosiy partiya aʼzoligini toʻxtatib turadi, fraksiyaga kira olmaydi. Qoʻmita tarkibiga saylanmaydi.","Farmoyishlar chiqaradi. Palata va Kengash majlislarini chaqiradi, palata nomidan ish koʻradi (14-modda)."]},
+ {id:"orin",lv:1,t:"Spikerning oʻrinbosarlari",s:"Birinchi oʻrinbosar bor",
+  p:["Deputatlar orasidan yashirin ovoz bilan, umumiy sonning koʻpchilik ovozi bilan, palata vakolati muddatiga saylanadi (15-modda).","Nomzod koʻrsatish va saylash tartibi qonunda hamda Reglamentda belgilanadi.","Partiya aʼzoligini toʻxtatib turadi, fraksiyaga kirmaydi, qoʻmitaga saylanmaydi.","Spiker topshirigʻi bilan uning ayrim vazifalarini bajaradi. Spiker yoʻqligida birinchi oʻrinbosar, u yoʻqligida oʻrinbosar bajaradi."]},
+ {id:"kengash",lv:1,t:"Qonunchilik palatasi Kengashi",s:"Spiker + oʻrinbosarlar + fraksiya rahbarlari + qoʻmita raislari",
+  p:["Palata majlislari oraligʻida zaruratga qarab toʻplanadi (16-modda).","Tarkibi: Spiker, uning oʻrinbosarlari, <b>fraksiyalar rahbarlari</b>, qoʻmitalar raislari. Fraksiya rahbarlari Senat Kengashida yoʻq.","Qarorlar aʼzolari umumiy sonining koʻpchilik ovozi bilan.","Qonun loyihasini dastlabki koʻrib chiqadigan masʼul qoʻmitani belgilaydi (28-modda)."]},
+ {id:"qomita",lv:1,t:"Qoʻmitalar",s:"Rais + oʻrinbosar + aʼzolar",
+  p:["Palata vakolati muddatiga deputatlar orasidan saylanadi (17-modda).","Vazifasi: qonun loyihalarini tayyorlash, masalalarni dastlab koʻrib chiqish, qonunlar va qarorlar ijrosini nazorat qilish.","Lavozimlar deputatlarning partiyaviy mansubligi va olingan oʻrinlarni inobatga olgan holda <b>yaxlit (umumiy) qaror</b> bilan belgilanadi. <b>1 ta raislik va 2 ta oʻrinbosarlik</b> muxolifat fraksiyasiga ajratiladi.","Barcha aʼzolar teng huquqli. Qoʻmitaga saylanmagan deputat maslahat ovozi huquqi bilan qatnashadi.","Majlisi vakolatli: aʼzolarning kamida yarmi hozir boʻlsa (20-modda)."]},
+ {id:"komissiya",lv:2,t:"Komissiyalar",s:"Muayyan vazifa uchun",
+  p:["Muayyan vazifani bajarish uchun palata majlisida deputatlar orasidan tuziladi (22-modda).","Tuzilayotganda maqsadi va vakolati belgilanadi.","Vazifa bajarilgach yoki palata qaroriga binoan muddatidan ilgari tugatiladi. Tartibi Reglamentda."]},
+ {id:"kelishuv",lv:2,t:"Kelishuv komissiyasi",s:"Palata + Senat",
+  p:["Senat qonunni rad etganda kelib chiqqan kelishmovchilikni bartaraf etish uchun palata deputatlari va Senat aʼzolaridan tenglik asosida tuziladi (30-modda).","Hamraisni har palatadan koʻrsatilgan aʼzolar oʻz tarkibidan koʻpchilik ovoz bilan saylaydi.","Senatning har bir eʼtirozini alohida koʻrib chiqadi.","Muxolifat fraksiyasi bu komissiyada kafolatli ishtirok etadi (25¹-modda)."]},
+ {id:"fraksiya",lv:1,t:"Fraksiyalar",s:"Kamida 5 deputat",
+  p:["Siyosiy partiyadan koʻrsatilgan deputatlar birlashmasi (23-modda).","Kamida 5 nafar deputat tuzadi (24-modda). Roʻyxatdan oʻtish shart.","Deputat faqat bitta fraksiya aʼzosi boʻladi.","Faoliyati tartibi Reglamentda."]},
+ {id:"frrahbar",lv:2,t:"Fraksiya rahbari",s:"Spiker oʻrinbosariga tenglashtiriladi",
+  p:["Fraksiya oʻz tarkibidan saylaydi (24¹-modda).","Fraksiya nomidan muzokaralar olib boradi, rasmiy bayonotlar bilan chiqadi, qarorlarni imzolaydi.","Majlisda saylanadigan oʻrinbosar(lar)i boʻladi.","Vakolatini muddatidan ilgari tugatish haqida qaror fraksiya majlisida qabul qilinadi."]},
+ {id:"muxolifat",lv:2,t:"Parlamentdagi muxolifat",s:"1 ta rais + 2 ta oʻrinbosar kafolatli",
+  p:["Hukumat yoʻli va dasturiga qoʻshilmagan fraksiya oʻzini muxolifat deb eʼlon qiladi (25¹-modda).","Kafolat: 1 ta qoʻmita raisi va 2 ta qoʻmita raisi oʻrinbosari lavozimi.","Muqobil tahrir kiritish, alohida fikrini bayonnomaga kiritish, har chorakda kamida 1 tadan «hukumat soati» va parlament soʻrovi masalasi."]},
+ {id:"devon",lv:1,t:"Qonunchilik palatasi devoni",s:"Apparat, yuridik shaxs",
+  p:["Palata, uning organlari va deputatlar faoliyatining tashkiliy, axborot, moddiy-texnika taʼminotini amalga oshiradi (36-modda).","Tuzilmasi, shtatlari, xodimlar mehnat haqi miqdori, moddiy-texnika taʼminoti va xarajatlarni <b>Spiker</b> tasdiqlaydi.","Xodimlarning mehnat munosabatlari palata vakolat muddatiga bogʻliq emas.","Yuridik shaxs hisoblanadi. Ish tartibi Spiker tasdiqlaydigan Nizomda."]},
+ {id:"matbuot",lv:1,t:"Matbuot organlari",s:"Palataning oʻz nashrlari",
+  p:["Palata oʻz matbuot organlariga ega boʻladi (38-modda).","Ustavlari, tahrir hayʼati tarkibi va xarajat smetalarini Spiker tasdiqlaydi, bosh muharrirlarni Kengash bilan kelishib tayinlaydi (14-modda)."]},
+ {id:"moliya",lv:1,t:"Moliyalashtirish",s:"Davlat budjeti",
+  p:["Palata faoliyati Davlat budjeti mablagʻlari hisobidan moliyalashtiriladi va budjetda alohida satrda nazarda tutiladi (37-modda)."]}
+];
+
+var VOTES=[
+ ["Ovoz","Palata qarori (umumiy qoida)","Deputatlar umumiy sonining koʻpchilik ovozi","7"],
+ ["Ovoz","Oddiy qonunni qabul qilish","Deputatlar umumiy sonining koʻpchilik ovozi","29"],
+ ["Ovoz","Konstitutsiya va unga oʻzgartirishlar, konstitutsiyaviy qonun va unga oʻzgartirishlar","Deputatlar umumiy sonining kamida 2/3 qismidan iborat koʻpchilik ovozi","29"],
+ ["Ovoz","Senat rad etgan qonunni qayta maʼqullash","Umumiy sonning kamida 2/3 qismidan iborat koʻpchilik; qonun Oliy Majlis qabul qilgan hisoblanadi","29, 31"],
+ ["Ovoz","Prezident qaytargan qonunni avvalgi tahrirda maʼqullash","Umumiy sonning kamida 2/3 qismidan iborat koʻpchilik; keyin Senatga yuboriladi","33"],
+ ["Ovoz","Spikerni saylash","Yashirin ovoz, deputatlar umumiy sonining koʻpchilik ovozi","13"],
+ ["Ovoz","Spikerni muddatidan ilgari chaqirib olish","Yashirin ovoz, umumiy sonning 2/3 qismidan koʻprogʻi","13"],
+ ["Ovoz","Spiker oʻrinbosarlarini saylash","Yashirin ovoz, umumiy sonning koʻpchilik ovozi","15"],
+ ["Ovoz","Spiker oʻrinbosarini chaqirib olish","Yashirin ovoz, umumiy sonning 2/3 qismidan koʻprogʻi","15"],
+ ["Ovoz","Palata Kengashi qarori","Kengash aʼzolari umumiy sonining koʻpchilik ovozi","16"],
+ ["Ovoz","Qoʻmita qarori","Qoʻmita jami aʼzolarining koʻpchilik ovozi","21"],
+ ["Ovoz","Ovoz berish shakli va usulini tanlash","Majlisda hozir boʻlgan deputatlarning koʻpchiligi, ochiq ovoz bilan","29"],
+ ["Ovoz","Kelishuv komissiyasi hamraisini saylash","Har palatadan koʻrsatilgan aʼzolar oʻz tarkibidan koʻpchilik ovoz bilan","30"],
+ ["Ovoz","Kelishuv komissiyasi takliflari boʻyicha qaror","Deputatlar umumiy sonining koʻpchilik ovozi","31"],
+ ["Ovoz","Palataning oʻzini oʻzi tarqatishi","Deputatlar umumiy sonining kamida 2/3 qismidan iborat koʻpchilik ovozi","34"],
+ ["Kvorum","Palata va Senatning qoʻshma majlisi vakolatli","Har bir palata aʼzolari umumiy sonining kamida 2/3 qismi hozir boʻlsa","11"],
+ ["Kvorum","Qoʻmita majlisi vakolatli","Qoʻmita aʼzolarining kamida yarmi hozir boʻlsa","20"],
+ ["Daxlsizlik","Deputatni jinoiy javobgarlikka tortish, ushlab turish, qamoqqa olish, sud tartibida maʼmuriy jazoga tortish","Qonunchilik palatasining roziligi bilan","6"],
+ ["Daxlsizlik","Deputatni daxlsizlikdan mahrum etish masalasi","Bosh prokuror taqdimiga binoan palata hal qiladi","9"],
+ ["Tashkil etish","Fraksiya tuzish","Kamida 5 nafar deputat; roʻyxatdan oʻtish shart","24"],
+ ["Tashkil etish","Qonunchilik taklifini kiritish (fuqarolar)","Saylov huquqiga ega kamida 100 ming nafar fuqaro","33¹"],
+ ["Tashkil etish","Moliyaviy oqibatli qonun loyihasini kiritish","Faqat Vazirlar Mahkamasining ijobiy xulosasi bilan","27"]
+];
+
+var NUMS=[
+ ["Muddat","Palataning vakolat muddati","5 yil","5"],
+ ["Muddat","Yangi chaqiriq ish boshlagunga qadar eski palata","faoliyatini davom ettiradi","5"],
+ ["Muddat","Spiker surunkasiga boʻla oladigan muddat","koʻpi bilan 2 muddat","13"],
+ ["Muddat","Saylovdan keyingi birinchi majlis chaqiriladi","saylovdan soʻng 2 oydan kechiktirmay","10"],
+ ["Muddat","Birinchi majlisni kim chaqiradi va ochadi","Markaziy saylov komissiyasi (ochadi — uning Raisi)","10"],
+ ["Muddat","Navbatdagi sessiya davri","sentabrning 1-ish kunidan kelgusi yil iyunining oxirgi ish kunigacha","10"],
+ ["Muddat","Qonun Senatga yuboriladi","qabul qilingan kundan 10 kundan kechiktirmay","29"],
+ ["Muddat","Senat qonunni koʻrib chiqadi","60 kun ichida","32"],
+ ["Muddat","Senat maʼqullagan qonun Prezidentga yuboriladi","10 kundan kechiktirmay","32"],
+ ["Muddat","Prezident qonunni imzolaydi va eʼlon qiladi","60 kun ichida","32"],
+ ["Muddat","Palata kelishuv komissiyasi xulosasini koʻradi","xulosa taqdim etilgan kundan 10 kun ichida","31"],
+ ["Muddat","Qoʻmita qaroriga javob (natija yoki choralar haqida)","uzogʻi bilan 1 oy","21"],
+ ["Muddat","Prezident tarqatib yuborgan palatadan keyingi saylov","3 oy ichida","34"],
+ ["Muddat","Oʻzini oʻzi tarqatgan palatadan keyingi saylov","2 oy ichida","34"],
+ ["Muddat","Muxolifat: hukumat soati va parlament soʻrovi masalasi","yilning har choragida kamida 1 tadan","25¹"],
+ ["Yosh va yashash","Deputat boʻlish yoshi (saylov kuni)","25 yosh","6"],
+ ["Yosh va yashash","Oʻzbekistonda muqim yashash","kamida 5 yil","6"],
+ ["Son","Deputatlar soni","150 nafar","2"],
+ ["Son","Fraksiya tuzish uchun deputatlar","kamida 5 nafar","24"],
+ ["Son","Muxolifatga kafolatli lavozimlar","1 qoʻmita raisi + 2 raisning oʻrinbosari","17, 25¹"],
+ ["Son","Fraksiya muxolifat huquqlari (qoʻshimcha)","6 ta","25¹"],
+ ["Son","Birgalikdagi vakolatlar","21 ta","8"],
+ ["Son","Mutlaq vakolatlar","12 ta","9"],
+ ["Son","Fraksiya vakolatlari","10 ta","25"],
+ ["Son","Qonunchilik taklifi uchun fuqarolar","kamida 100 ming","33¹"],
+ ["Son","Qonundagi moddalar","38 ta + 24¹, 25¹, 33¹ = 41","—"],
+ ["Kasr","Qoʻshma majlis kvorumi","2/3","11"],
+ ["Kasr","Qoʻmita majlisi kvorumi","1/2 (kamida yarmi)","20"],
+ ["Kasr","Konstitutsiyaviy qonunni qabul qilish","kamida 2/3","29"],
+ ["Kasr","Senat rad etgan qonunni qayta maʼqullash","kamida 2/3","29, 31"],
+ ["Kasr","Spiker yoki oʻrinbosarni chaqirib olish","2/3 dan koʻprogʻi","13, 15"],
+ ["Kasr","Palatani oʻzini oʻzi tarqatish","kamida 2/3","34"]
+];
+
+var CMP=[
+ ["Tarkib","150 deputat, hammasi doimiy ishlaydi","Har hududdan 4 kishi saylanadi + Prezident 9 nafar tayinlaydi; doimiy ishlovchi 25 nafargacha"],
+ ["Vakolat muddati","5 yil","5 yil"],
+ ["Yosh / yashash","25 yosh / kamida 5 yil","25 yosh / kamida 5 yil"],
+ ["Rahbar","Spiker (Prezident taqdimi talab qilinmaydi)","Rais (Prezident taqdimiga binoan)"],
+ ["Rahbarni chaqirish","2/3 dan koʻprogʻi","2/3 dan koʻprogʻi"],
+ ["Majlislar","Sessiya: sentabr — iyun","Yiliga kamida 3 marta"],
+ ["Birinchi majlis","Saylovdan soʻng 2 oydan kechiktirmay (MSK)","Tarkib topgach 1 oydan kechiktirmay (MSK)"],
+ ["Kengash tarkibi","Spiker + oʻrinbosarlar + fraksiya rahbarlari + qoʻmita raislari","Rais + oʻrinbosarlar + qoʻmita raislari"],
+ ["Fraksiyalar","Bor (kamida 5 deputat), muxolifat huquqlari bor","Yoʻq; guruh tuzish mumkin emas"],
+ ["Mutlaq vakolatlar","12 ta","18 ta"],
+ ["Birgalikdagi vakolatlar","21 ta","21 ta"],
+ ["Devon Nizomini tasdiqlaydi","Spiker","Senat Kengashi"],
+ ["Prezident tarqatsa","Saylov 3 oy ichida","Yangi tarkib 3 oy ichida"],
+ ["Oʻzini tarqatsa","Saylov 2 oy ichida","Yangi tarkib 1 oy ichida"],
+ ["Tarqatilganda","Qonun qabul qilish vakolatini Senat bajaradi (Konstitutsiya va konstitutsiyaviy qonunlardan tashqari)","Bu qoida Senat qonunida yoʻq"],
+ ["Qonunning keyingi yoʻli","Palata Senatga 10 kunda yuboradi; Senat 60 kunda koʻradi","Senat Qonunchilik palatasidan kelgan qonunni maʼqullaydi yoki rad etadi; maʼqullasa Prezidentga 10 kunda"]
+];
+
+var CARDS=[
+ ["Palataning vakolat muddati?","5 yil"],
+ ["Deputatlar soni?","150"],
+ ["Deputat boʻlish yoshi?","25"],
+ ["Muqim yashash muddati?","kamida 5 yil"],
+ ["Sessiya qachon boshlanadi?","sentabrning 1-ish kuni"],
+ ["Sessiya qachon tugaydi?","iyunning oxirgi ish kuni"],
+ ["Birinchi majlis necha oyda chaqiriladi?","2 oydan kechiktirmay"],
+ ["Fraksiya uchun kamida nechta deputat?","5"],
+ ["Konstitutsiyaviy qonunni qabul qilish?","kamida 2/3"],
+ ["Spikerni chaqirib olish?","2/3 dan koʻprogʻi, yashirin"],
+ ["Spiker ketma-ket eng koʻpi bilan?","2 muddat"],
+ ["Qoʻshma majlis kvorumi?","2/3"],
+ ["Qoʻmita majlisi kvorumi?","kamida yarmi"],
+ ["Qonun Senatga necha kunda yuboriladi?","10 kun"],
+ ["Senat qonunni necha kunda koʻradi?","60 kun"],
+ ["Prezident imzolash muddati?","60 kun"],
+ ["Kelishuv xulosasini palata necha kunda koʻradi?","10 kun"],
+ ["Qoʻmita qaroriga javob muddati?","1 oy"],
+ ["Tarqatilgach saylov?","3 oy"],
+ ["Oʻzini tarqatgach saylov?","2 oy"],
+ ["Qonunchilik taklifi uchun fuqarolar?","kamida 100 ming"],
+ ["Muxolifat kafolati?","1 rais + 2 oʻrinbosar"],
+ ["Hukumat soati muxolifatga?","har chorakda kamida 1"],
+ ["Mutlaq vakolatlar soni?","12"],
+ ["Birgalikdagi vakolatlar soni?","21"]
+];
+
+var JOINT=[
+ ["Konstitutsiyani","Oʻzbekiston Respublikasining Konstitutsiyasini qabul qilish, unga oʻzgartish va qoʻshimchalar kiritish.","Qonunlar"],
+ ["Qonunlar","Konstitutsiyaviy qonunlarni, qonunlarni qabul qilish, ularga oʻzgartish va qoʻshimchalar kiritish.","Qonunlar"],
+ ["Xalqaro","Xalqaro shartnomalarni ratifikatsiya va denonsatsiya qilish.","Xalqaro"],
+ ["Referendum","Referendum oʻtkazish toʻgʻrisida va uni oʻtkazish sanasini tayinlash haqida qaror qabul qilish.","Siyosat"],
+ ["Siyosat","Ichki va tashqi siyosatning asosiy yoʻnalishlarini belgilash hamda davlat strategik dasturlarini qabul qilish.","Siyosat"],
+ ["Hokimiyat tizimi","Qonun chiqaruvchi, ijro etuvchi hamda sud hokimiyati organlarining tizimi va vakolatlarini belgilash.","Siyosat"],
+ ["Yangi tuzilmalar","Respublika tarkibiga yangi davlat tuzilmalarini qabul qilish va ularning chiqishi haqidagi qarorlarni tasdiqlash.","Hudud"],
+ ["Bojxona, valyuta, kredit","Bojxona, valyuta va kredit ishlarini qonun yoʻli bilan tartibga solish.","Iqtisod"],
+ ["Davlat budjeti","Vazirlar Mahkamasi taqdimiga binoan Davlat budjetini qabul qilish, unga oʻzgartish va qoʻshimchalar kiritish.","Iqtisod"],
+ ["Davlat qarzi","Davlat qarzining eng yuqori miqdorini belgilash.","Iqtisod"],
+ ["Soliqlar","Soliqlar va boshqa majburiy toʻlovlarni joriy qilish.","Iqtisod"],
+ ["Maʼmuriy-hududiy tuzilish","Maʼmuriy-hududiy tuzilish masalalarini qonun yoʻli bilan tartibga solish, chegaralarni oʻzgartirish.","Hudud"],
+ ["Tuman, shahar, viloyat","Tuman, shahar va viloyatlarni tashkil etish, tugatish, nomi va chegaralarini oʻzgartirish.","Hudud"],
+ ["Mukofotlar","Davlat mukofotlari va unvonlarini taʼsis etish.","Siyosat"],
+ ["MSK","Markaziy saylov komissiyasini tuzish.","Tayinlash"],
+ ["Inson huquqlari vakili","Oliy Majlisning Inson huquqlari boʻyicha vakilini va uning oʻrinbosarini saylash.","Tayinlash"],
+ ["Urush holati","Hujum yoki tajovuz holatida urush holati eʼlon qilish haqidagi Prezident farmonini tasdiqlash.","Favqulodda"],
+ ["Safarbarlik, favqulodda holat","Umumiy yoki qisman safarbarlik eʼlon qilish, favqulodda holat joriy etish, uni uzaytirish yoki tugatish haqidagi farmonlarni tasdiqlash.","Favqulodda"],
+ ["Korrupsiya maʼruzasi","Korrupsiyaga qarshi kurashish toʻgʻrisidagi har yilgi milliy maʼruzani eshitish.","Nazorat"],
+ ["Parlament tekshiruvi","Parlament tekshiruvini oʻtkazish.","Nazorat"],
+ ["Boshqa","Konstitutsiya va qonunlarda nazarda tutilgan boshqa vakolatlar.","Boshqa"]
+];
+var EXCL=[
+ ["Budjet ijrosi ustidan nazorat","Davlat budjetining ijro etilishi ustidan nazoratni amalga oshirish.","Nazorat"],
+ ["Hisob palatasi hisoboti","Hisob palatasining hisobotini koʻrib chiqish.","Nazorat"],
+ ["Bosh vazir nomzodi","Prezident taqdimiga binoan Bosh vazir nomzodini koʻrib chiqish va maʼqullash.","Maʼqullash"],
+ ["Bosh vazir hisobotlari","Bosh vazirning mamlakatni ijtimoiy-iqtisodiy rivojlantirishning dolzarb masalalari boʻyicha, shuningdek Vazirlar Mahkamasi aʼzolarining oʻz faoliyati boʻyicha hisobotlarini eshitish.","Nazorat"],
+ ["Vazirlar Mahkamasi aʼzolari","Prezident taqdimiga binoan Vazirlar Mahkamasi aʼzoligiga nomzodlarni koʻrib chiqish va maʼqullash.","Maʼqullash"],
+ ["Vazirlar Mahkamasi maʼruzasi","Vazirlar Mahkamasining mamlakat ijtimoiy-iqtisodiy hayotining eng muhim masalalari boʻyicha har yilgi maʼruzasini eshitish.","Nazorat"],
+ ["Parlament soʻrovi","Davlat organlarining mansabdor shaxslariga parlament soʻrovini yuborish va parlament nazoratining boshqa shakllarini amalga oshirish.","Nazorat"],
+ ["Spiker va qoʻmita raislari","Spikerni, uning oʻrinbosarlarini, qoʻmitalar raislarini va ularning oʻrinbosarlarini saylash.","Ichki"],
+ ["Deputat daxlsizligi","Bosh prokuror taqdimiga binoan deputatni daxlsizlik huquqidan mahrum etish masalasini hal etish.","Ichki"],
+ ["Reglament va ichki qarorlar","Reglamentni hamda oʻz faoliyatini tashkil etish va ichki-tartib qoidalari bilan bogʻliq boshqa qarorlarni qabul qilish.","Ichki"],
+ ["Siyosiy qarorlar","Siyosiy, ijtimoiy-iqtisodiy hayot sohasidagi masalalar, shuningdek davlatning ichki va tashqi siyosati boʻyicha palata qarorlarini qabul qilish.","Ichki"],
+ ["Boshqa","Konstitutsiya va qonunlarda nazarda tutilgan boshqa vakolatlar.","Boshqa"]
+];
+var FR_LEAD=[
+ "Fraksiya faoliyatiga umumiy rahbarlikni amalga oshiradi.",
+ "Palata majlislarida koʻrib chiqilayotgan masalalar boʻyicha fraksiyaning kelishilgan nuqtai nazarini bayon etadi, rasmiy bayonotlar bilan chiqadi (fraksiya qaroriga koʻra bu vakolat boshqa aʼzolarga ham yuklanishi mumkin).",
+ "Palata, uning organlari va mansabdor shaxslari bilan fraksiya nomidan muzokaralar olib boradi.",
+ "Fraksiyaning partiya rahbar organlari bilan hamkorligini taʼminlaydi.",
+ "Davlat organlari, chet davlatlar, xalqaro va boshqa tashkilotlar bilan munosabatlarda fraksiya nomidan ish yuritadi.",
+ "Fraksiya qarorlari va boshqa hujjatlarini imzolaydi.",
+ "Fraksiya majlislari kun tartibini shakllantirish boʻyicha tavsiyalar beradi, masalalarni tayyorlashga umumiy rahbarlik qiladi.",
+ "Fraksiya majlislarini chaqiradi va ularda raislik qiladi.",
+ "Fraksiya ishida ishtirok etish uchun Vazirlar Mahkamasi aʼzolarini, boshqa davlat organlari rahbarlarini, ekspertlarni, fuqarolik jamiyati institutlari vakillarini taklif etadi.",
+ "Fraksiya aʼzolariga saylov okruglaridagi faoliyatini tashkil etishda koʻmaklashadi.",
+ "Fraksiyaning samarali faoliyati uchun zarur boʻlgan boshqa vakolatlarni amalga oshiradi."
+];
+var FR_POW=[
+ "Majlis kun tartibi, masalalarni koʻrib chiqish tartibi va mohiyati boʻyicha takliflar va fikr-mulohazalar kiritadi.",
+ "Har bir masala boʻyicha muzokaralarda fraksiya vakiliga kafolatlangan tarzda soʻz berilishi huquqidan foydalanadi.",
+ "Kelishuv komissiyasi va boshqa komissiyalar tuzish haqida masala qoʻyadi.",
+ "Majlisda davlat hokimiyati va respublika ijro etuvchi hokimiyat organlari mansabdor shaxslariga tushuntirish berish yoki nuqtai nazar bayon qilish talabi bilan murojaat etadi.",
+ "Muhokama qilinayotgan masala boʻyicha fraksiya fikrini deputatlar orasida tarqatadi.",
+ "Palata Kengashi, qoʻmitalari va komissiyalari ishida ishtirok etadi.",
+ "Qonun loyihalari, qonunchilik takliflari va boshqa qarorlar loyihalari boʻyicha oʻz takliflarini kiritadi.",
+ "Hukumat aʼzolarini faoliyati masalalari boʻyicha eshitish haqida masala qoʻyadi.",
+ "Faoliyati uchun zarur materiallar va hujjatlarni davlat organlari va mansabdor shaxslaridan talab qilib oladi.",
+ "Qonunchilikka muvofiq boshqa vakolatlarni amalga oshiradi."
+];
+var FR_OPP=[
+ "Oʻz vakillari bilan 1 nafar qoʻmita raisi va 2 nafar qoʻmita raisi oʻrinbosari lavozimlarini kafolatli egallash.",
+ "Qonun loyihasi 1-oʻqishda koʻrilgunga qadar muqobil tahrirni, 2-oʻqishda koʻrilgunga qadar ikkinchi oʻqishga tayyorlangan matn yoki tarkibiy birlik matnining muqobil tahririni, shuningdek palata qarori loyihasining muqobil tahririni kiritish.",
+ "Muhokama etilayotgan masalalar yuzasidan oʻzining alohida fikrini majlis bayonnomasiga kiritish.",
+ "«Hukumat soati» doirasida yilning har choragida kamida 1 ta masala kiritish.",
+ "Parlament soʻrovini yuborish haqida yilning har choragida kamida 1 ta masala kiritish.",
+ "Senat rad etgan qonun boʻyicha kelishuv komissiyasida oʻz vakillarining kafolatli ishtirok etishi."
+];
+
+var MOD=[
+{n:"1",t:"Ushbu Qonunning maqsadi",p:["Qonun uch narsani tartibga soladi: Qonunchilik palatasining maqomi, palata faoliyatini tashkil etish, palataning Senat va boshqa davlat organlari bilan oʻzaro hamkorligi."],k:["3 maqsad"],m:"Maqom — tashkil etish — hamkorlik."},
+{n:"2",t:"Qonunchilik palatasi",p:["Palata — quyi palata. Koʻppartiyaviylik asosida, umumiy, teng va toʻgʻridan-toʻgʻri saylov huquqi asosida yashirin ovoz berish yoʻli bilan saylanadigan 150 nafar deputatdan iborat.","Palata ishi barcha deputatlarning professional, doimiy faoliyat koʻrsatishiga asoslanadi."],k:["150 deputat","yashirin ovoz","doimiy ish"],m:"150 deputat, hammasi professional va doimiy ishlaydi (Senatda 25 nafargacha)."},
+{n:"3",t:"Faoliyatning huquqiy asoslari",p:["Faoliyat tartibi uch manba bilan belgilanadi: Konstitutsiya, ushbu Qonun va boshqa qonun hujjatlari."],k:["3 manba"],m:"Konstitutsiya — shu Qonun — boshqa hujjatlar."},
+{n:"4",t:"Qonunchilik palatasiga saylov",p:["Saylov oʻtkazish tartibi Saylov kodeksi bilan belgilanadi."],k:["Saylov kodeksi"],m:"Saylov tartibi — Saylov kodeksida."},
+{n:"5",t:"Vakolat muddati",p:["Vakolat muddati — besh yil.","Muddat tugagach, yangi chaqiriq palata ish boshlagunga qadar eski palata faoliyatini davom ettiradi."],k:["5 yil"],m:"5 yil. Yangisi boshlanmaguncha eskisi ishlaydi."},
+{n:"6",t:"Qonunchilik palatasi deputati",p:["Deputat boʻlish uchun: Oʻzbekiston fuqarosi, saylov kuni 25 yoshga toʻlgan, kamida 5 yil Oʻzbekiston hududida muqim yashagan boʻlish kerak.","Bir kishi bir vaqtda deputat va Senat aʼzosi boʻla olmaydi.","Deputat bir vaqtda Qoraqalpogʻiston Joʻqorgʻi Kengesi, viloyat, tuman, shahar vakillik organlari deputati boʻla olmaydi.","Ilmiy, ijodiy va pedagogik faoliyatdan tashqari haq toʻlanadigan boshqa faoliyat bilan shugʻullana olmaydi.","Daxlsizlik: deputatni Qonunchilik palatasining roziligisiz jinoiy javobgarlikka tortib, ushlab turib, qamoqqa olib yoki sud tomonidan beriladigan maʼmuriy jazoga tortib boʻlmaydi.","Deputatlik faoliyati bilan bogʻliq xarajatlar belgilangan tartibda qoplanadi.","Vakolat qonunda nazarda tutilgan hollarda va tartibda muddatidan ilgari tugatilishi mumkin.","Deputat maqomi qonun bilan belgilanadi."],k:["25 yosh","5 yil yashash"],m:"25 yosh va 5 yil. Daxlsizlikda rozilikni palatasi beradi (Senatda oraliqda Kengash)."},
+{n:"7",t:"Palata hujjatlari",p:["Palata oʻz vakolatidagi va ichki faoliyatni tashkil etish masalalari boʻyicha qarorlar qabul qiladi.","Umumsiyosiy, ijtimoiy-iqtisodiy va boshqa masalalar boʻyicha bayonot va murojaatlar bilan chiqishi mumkin; ular palata qarori bilan rasmiylashtiriladi.","Qarorlar, Qonunda nazarda tutilgan hollardan tashqari, deputatlar umumiy sonining koʻpchilik ovozi bilan qabul qilinadi."],k:["umumiy sonning koʻpchiligi"],m:"Uch hujjat: qaror, bayonot, murojaat. Ovoz — umumiy sonning koʻpchiligi (hozir boʻlganlarniki emas)."},
+{n:"8",t:"Palata va Senatning birgalikdagi vakolatlari",p:["Birgalikda 21 ta vakolat amalga oshiriladi (4-boʻlimga qarang).","Bunday masalalar qoida boʻyicha avval Qonunchilik palatasida, soʻngra Senatda koʻrib chiqiladi."],k:["21 ta vakolat","avval QP, keyin Senat"],m:"Birgalikdagi: 21 ta. Navbat: quyi palata, keyin yuqori palata."},
+{n:"9",t:"Qonunchilik palatasining mutlaq vakolatlari",p:["Faqat palataga tegishli 12 ta vakolat bor (4-boʻlimga qarang).","Eng muhimlari: budjet ijrosi ustidan nazorat, Bosh vazir va Vazirlar Mahkamasi aʼzolari nomzodlarini maʼqullash, hukumat hisobotlarini eshitish, parlament soʻrovi, Spiker va qoʻmita raislarini saylash, deputat daxlsizligini olib tashlash masalasi."],k:["12 ta vakolat"],m:"Mutlaq: 12 ta. Kalit soʻz — hukumat bilan bogʻliq: Bosh vazir, VM aʼzolari, budjet nazorati."},
+{n:"10",t:"Qonunchilik palatasi majlisi",p:["Faoliyatning tashkiliy shakli — sessiyalar davrida oʻtkaziladigan majlislar.","Navbatdagi sessiyalar qoida boʻyicha sentabrning birinchi ish kunidan kelgusi yil iyunining oxirgi ish kunigacha oʻtkaziladi.","Saylovdan keyingi birinchi majlisni saylovdan soʻng 2 oydan kechiktirmay Markaziy saylov komissiyasi chaqiradi. Uni MSK Raisi ochadi va Spiker saylanguncha raislik qiladi.","Majlislarda qatnashishi mumkin: Prezident, Senat Raisi, Bosh vazir, Vazirlar Mahkamasi aʼzolari, Konstitutsiyaviy sud, Oliy sud va Sudyalar oliy kengashi raislari, Bosh prokuror.","Davlat organlari, NNT, ilmiy muassasalar, mutaxassislar, olimlar va OAV vakillari ham taklif qilinishi mumkin.","Majlislar ochiq va oshkora. Zarurat boʻlsa, yopiq majlis oʻtkazish haqida qaror qabul qilinadi.","Tashkil qilish tartibi Reglamentda."],k:["sentabr — iyun","2 oy","MSK chaqiradi"],m:"Sessiya sentabr—iyun. Birinchi majlis 2 oyda, MSK chaqiradi, MSK Raisi ochadi."},
+{n:"11",t:"Palata va Senatning qoʻshma majlislari",p:["Qoʻshma majlis oʻtkaziladigan hollar: Prezident qasamyod qilganda, Prezident mamlakat hayoti va siyosatining eng muhim masalalari boʻyicha nutq soʻzlaganda, chet davlatlar rahbarlari nutq soʻzlaganda. Palatalar kelishsa, boshqa masalalar boʻyicha ham mumkin.","Ochiq va oshkora oʻtkaziladi.","Vakolatli boʻlishi uchun deputatlar va senatorlar umumiy sonining kamida 2/3 qismi hozir boʻlishi kerak.","Raislik navbatma-navbat: Spiker va Senat Raisi.","Qoʻshma qaror qabul qilinishi mumkin; ovoz berish, qoida tariqasida, alohida-alohida oʻtkaziladi."],k:["kvorum 2/3","navbatma-navbat raislik"],m:"3 holat: qasamyod, Prezident nutqi, chet el rahbari nutqi. Kvorum 2/3."},
+{n:"12",t:"Parlament soʻrovi, deputat soʻrovi",p:["Palata mansabdor shaxslarga qonunlar va davlat dasturlari ijrosi boʻyicha tushuntirish berish yoki nuqtai nazar bayon etish talabi bilan parlament soʻrovi yuboradi.","Deputat qoida boʻyicha oʻz saylov okrugi saylovchilarining huquq va manfaatlari boʻyicha deputat soʻrovi yuboradi.","Javob Reglamentda belgilangan tartib va muddatlarda beriladi. Javobni soʻrov yuborilgan mansabdor yoki vazifasini vaqtincha bajaruvchi imzolaydi.","Vazirlar Mahkamasining Oliy Majlisdagi vakolatli vakili javobning oʻz vaqtida yuborilishiga koʻmaklashadi."],k:["Reglamentda muddat"],m:"Parlament soʻrovi — palata nomidan. Deputat soʻrovi — saylov okrugi manfaati uchun."},
+{n:"13",t:"Qonunchilik palatasi Spikeri",p:["Saylovdan keyingi birinchi majlisda deputatlar orasidan, yashirin ovoz bilan, deputatlar umumiy sonining koʻpchilik ovozi bilan palata vakolati muddatiga saylanadi. Nomzod koʻrsatish va saylash tartibi Reglamentda.","Ketma-ket ikki muddatdan ortiq Spiker boʻla olmaydi.","Vazifasi davrida siyosiy partiya aʼzoligini toʻxtatib turadi va fraksiya tarkibiga kira olmaydi.","Qoʻmita tarkibiga saylana olmaydi.","Muddatidan ilgari chaqirib olish: yashirin ovoz, umumiy sonning 2/3 qismidan koʻprogʻi ovozi bilan qabul qilingan palata qarori.","Oʻz vakolatidagi masalalar boʻyicha farmoyish chiqaradi."],k:["yashirin ovoz","koʻpi bilan 2 muddat","chaqirish: 2/3 dan koʻp"],m:"Saylaydi — palata (yashirin). Chaqirish — 2/3 dan KOʻP. Partiya aʼzoligi toʻxtaydi."},
+{n:"14",t:"Spikerning vakolatlari",p:["Palata va Kengash majlislarini chaqiradi, ularda raislik qiladi.","Palata muhokamasiga kiradigan masalalarni tayyorlashga umumiy rahbarlik qiladi.","Palata qabul qilgan qonunlarni maʼqullash uchun Senatga yuboradi.","Qoʻmitalar va komissiyalar faoliyatini muvofiqlashtiradi.","Qonunlar va palata hujjatlari ijrosi ustidan nazoratni tashkil etadi.","Oʻrinbosarlar oʻrtasida vazifalarni taqsimlaydi.","Parlamentlararo aloqalarga va xalqaro parlament tashkilotlari bilan bogʻliq palata guruhlariga rahbarlik qiladi.","Matbuot organlarining ustavi, tahrir hayʼati tarkibi va xarajat smetasini tasdiqlaydi.","Kengash bilan kelishib bosh muharrirlarni tayinlaydi va ozod qiladi.","Matbuot organlari faoliyatiga rahbarlik qiladi.","Senat, boshqa davlat organlari, chet davlatlar, xalqaro va boshqa tashkilotlar bilan munosabatlarda palata nomidan ish koʻradi.","Palata va Kengash qarorlarini imzolaydi.","Devon faoliyatiga rahbarlik qiladi.","(13¹) Xarajatlar smetasini shakllantirish va bajarishga umumiy rahbarlik qiladi.","(13²) Budjet mablagʻlaridan foydalanish farmoyishlarini imzolaydi.","Konstitutsiya, Qonun va Reglamentda nazarda tutilgan boshqa vakolatlarni amalga oshiradi.","Oʻz vakolatiga taalluqli masalalarni Kengash muhokamasiga kiritishga haqli."],k:["Senatga yuboradi","Kengash bilan kelishib"],m:"Spiker: chaqiradi, rahbarlik qiladi, muvofiqlashtiradi, imzolaydi, palata nomidan ish koʻradi. Qonunni Senatga yuboradi."},
+{n:"15",t:"Spikerning oʻrinbosarlari",p:["Deputatlar orasidan yashirin ovoz bilan, umumiy sonning koʻpchilik ovozi bilan, palata vakolati muddatiga saylanadi. Nomzod koʻrsatish tartibi qonunda va Reglamentda.","Vazifasi davrida partiya aʼzoligini toʻxtatib turadi, fraksiyaga kirmaydi, qoʻmitaga saylanmaydi.","Spiker topshirigʻi bilan uning ayrim vazifalarini bajaradi.","Spiker yoʻqligida yoki vazifasini bajara olmasa — birinchi oʻrinbosar, u yoʻqligida — oʻrinbosar bajaradi.","Chaqirib olish: yashirin ovoz, umumiy sonning 2/3 qismidan koʻprogʻi."],k:["birinchi oʻrinbosar","chaqirish: 2/3 dan koʻp"],m:"Spiker yoʻq — birinchi oʻrinbosar, u yoʻq — oʻrinbosar. Chaqirish — 2/3 dan KOʻP."},
+{n:"16",t:"Qonunchilik palatasi Kengashi",p:["Palata ishini samarali tashkil etish uchun tuziladi.","Majlislar oraligʻida zaruratga qarab toʻplanadi.","Tarkibi: Spiker, oʻrinbosarlari, fraksiyalar rahbarlari, qoʻmita raislari.","Qarorlar aʼzolari umumiy sonining koʻpchilik ovozi bilan qabul qilinadi."],k:["fraksiya rahbarlari kiradi"],m:"Kengash = Spiker + oʻrinbosarlar + fraksiya rahbarlari + qoʻmita raislari."},
+{n:"17",t:"Qoʻmitalarni saylash",p:["Qoʻmitalar palata vakolati muddatiga deputatlar orasidan saylanadi: rais, uning oʻrinbosari va aʼzolar.","Vazifasi: qonun loyihalarini tayyorlash, masalalarni dastlab koʻrib chiqish va tayyorlash, qonunlar hamda qarorlar ijrosini nazorat qilish.","Lavozimlar deputatlarning partiyaviy mansubligi va olingan oʻrinlarni inobatga olgan holda yaxlit (umumiy) qaror bilan belgilanadi. 1 ta rais va 2 ta rais oʻrinbosari lavozimi muxolifat fraksiyasiga ajratiladi.","Barcha aʼzolar teng huquqli. Qoʻmitaga saylanmagan deputat maslahat ovozi huquqi bilan qatnasha oladi.","Qoʻmitalar palata oldida masʼul va hisobdor."],k:["1 rais + 2 oʻrinbosar muxolifatga","maslahat ovozi"],m:"Lavozimlar yaxlit qaror bilan. Muxolifatga: 1 rais, 2 oʻrinbosar."},
+{n:"18",t:"Qoʻmitalarning vakolatlari",p:["Oʻz tashabbusi yoki palata topshirigʻiga binoan qonunlar va boshqa qarorlar loyihalarini ishlab chiqadi.","Qonun loyihalari va qonunchilik takliflarini dastlabki koʻrib chiqadi va palatada koʻrishga tayyorlaydi.","Qonun hujjatlari loyihalari boʻyicha xulosa beradi; loyihani kun tartibiga kiritish, ustida ishlashni davom ettirish yoki asoslab rad etish haqida Kengashga taklif kiritadi.","(3¹) Qonunchilik takliflari boʻyicha xulosa beradi; taklifni kun tartibiga kiritish haqida Kengashga taklif kiritadi.","Davlat budjeti loyihasi boʻyicha xulosa va takliflar beradi.","Fraksiyalar taklifiga koʻra joylarda budjet mablagʻlarining maqsadli sarflanishi va samarali foydalanilishini oʻrganadi.","Palata topshirigʻi yoki Kengash tavsiyasiga binoan muayyan loyiha yoki masala yuzasidan masʼul boʻladi.","Qonun loyihalari va takliflarini koʻrib chiqish boʻyicha ishchi guruhlar tuzadi (davlat organlari, NNT, olimlar, xoʻjalik rahbarlari jalb etiladi).","Qonunchilik tashabbusi subyektlari vakillarining fikrini eshitadi.","(8¹) Qonunchilik taklifi tashabbuskorlari vakillarining fikrini eshitadi.","Qonun va qarorlar matniga oʻzgartish yoki qoʻshimcha kiritish takliflarini tayyorlaydi.","Davlat organlari va mansabdorlardan hujjat, ekspert xulosasi, statistika talab qilib oladi.","Davlat organlari rahbarlarining qonunlarga rioya etilishi va qarorlar bajarilishi haqidagi axborotini eshitadi.","Qonunlar va qarorlar ijrosi holatini, huquqni qoʻllash amaliyotini joylarga chiqib oʻrganadi.","Yangi qonunlar ijrosi uchun qonun osti hujjatlari oʻz vaqtida qabul qilinishi monitoringini olib boradi.","Qonun hujjatlariga muvofiq boshqa vakolatlarni ham amalga oshirishi mumkin."],k:["15 band","fraksiya taklifi: budjet"],m:"Senat qoʻmitasidan farq: budjetning joylarda sarflanishini fraksiya taklifiga koʻra oʻrganadi, tashabbuskor fikrini eshitadi."},
+{n:"19",t:"Qoʻmitalarning ishini tashkil etish",p:["Qoʻmitalar oʻz rejalariga, shuningdek palata, Spiker va Kengash topshiriq va tavsiyalariga muvofiq ishlaydi.","Faoliyat tartibi Reglamentda belgilanadi."],k:[],m:"Ish rejasi + topshiriqlar. Tartib — Reglamentda."},
+{n:"20",t:"Qoʻmitalarning majlislari",p:["Palata majlislari oraligʻida zaruratga qarab oʻtkaziladi.","Vakolatli boʻlishi uchun qoʻmita aʼzolarining kamida yarmi hozir boʻlishi kerak.","Majlislar ochiq. Zarurat boʻlsa, yopiq majlis oʻtkazish haqida qaror qabul qilinadi.","Davlat organlari, NNT, ilmiy muassasalar, mutaxassislar, olimlar va OAV vakillari taklif qilinishi mumkin.","Vazirlar Mahkamasining Oliy Majlisdagi vakolatli vakili ishtirok etishi mumkin."],k:["kvorum: kamida 1/2"],m:"Qoʻmita kvorumi — yarmi. Qoʻshma majlis kvorumi — 2/3."},
+{n:"21",t:"Qoʻmitalarning qarorlari",p:["Qaror qoʻmita jami aʼzolarining koʻpchilik ovozi bilan qabul qilinadi.","Davlat organlariga yuborilgan qoʻmita qarorlarini ular koʻrib chiqishi shart.","Natijalar yoki koʻrilgan choralar haqida, qarorda boshqacha belgilanmagan boʻlsa, uzogʻi bilan 1 oydan kechiktirmay xabar qilinishi kerak."],k:["1 oy","jami aʼzolarning koʻpchiligi"],m:"Qoʻmita xati: davlat organi 1 oy ichida javob beradi."},
+{n:"22",t:"Komissiyalar",p:["Palata muayyan vazifalarni bajarish uchun komissiyalar tuzishi mumkin.","Komissiyalar majlisda deputatlar orasidan tuziladi; maqsadi va vakolati shunda belgilanadi.","Vazifa bajarilgach yoki palata qaroriga binoan muddatidan ilgari tugatiladi.","Tashkil etish va ish tartibi Reglamentda."],k:[],m:"Qoʻmita — doimiy (muddatga). Komissiya — vaqtinchalik (vazifaga)."},
+{n:"23",t:"Fraksiyalar toʻgʻrisida",p:["Fraksiya — siyosiy partiyadan koʻrsatilgan deputatlar tomonidan partiya manfaatlarini palatada ifodalash maqsadida tuziladigan, roʻyxatdan oʻtgan birlashma.","Deputatning fraksiyaga kirishi haqidagi qaror fraksiya majlisida qabul qilinadi.","Deputat faqat bitta fraksiya aʼzosi boʻlishi mumkin.","Partiyadan koʻrsatilgan va saylangan deputat faqat shu partiya fraksiyasining aʼzosi boʻla oladi.","Tashkil etilishi va faoliyati tartibi Reglamentda."],k:["faqat 1 fraksiya"],m:"Bir deputat — bir fraksiya, va u oʻz partiyasiniki."},
+{n:"24",t:"Fraksiyalarni tuzish tartibi",p:["Kamida 5 nafar deputat fraksiya tuzish huquqiga ega.","Fraksiya roʻyxatdan oʻtishi kerak. Majlisda fraksiya rahbari yoki vakili tuzilgani haqida axborot beradi, bu bayonnomada qayd etiladi.","Palata fraksiya tuzilganligi toʻgʻrisida qaror qabul qiladi."],k:["kamida 5 deputat"],m:"5 deputat — fraksiya. Roʻyxatdan oʻtish — axborot — palata qarori."},
+{n:"24¹",t:"Fraksiya rahbari",p:["Fraksiya oʻz tarkibidan fraksiya rahbarini saylaydi.","Vakolatlari (11 ta): umumiy rahbarlik, fraksiya nuqtai nazarini bayon etish va rasmiy bayonotlar, palata va organlar bilan muzokaralar, partiya rahbar organlari bilan hamkorlik, tashqi munosabatlarda fraksiya nomidan ish yuritish, hujjatlarni imzolash, kun tartibi boʻyicha tavsiyalar, majlislarni chaqirish va raislik, mehmonlarni taklif etish, aʼzolarga okrug faoliyatida koʻmak, boshqa vakolatlar.","Mehnatga haq toʻlash, tibbiy va transport taʼminoti shartlariga koʻra Spiker oʻrinbosariga tenglashtiriladi.","Fraksiya majlisida saylanadigan oʻrinbosar(lar)i boʻladi. Rahbar yoʻqligida oʻrinbosarlardan biri vakolatini bajaradi.","Vakolatini muddatidan ilgari tugatish haqidagi qaror fraksiya majlisida qabul qilinadi."],k:["Spiker oʻrinbosariga tenglashtiriladi"],m:"Fraksiya rahbari = Spiker oʻrinbosari darajasida. Saylaydi va tugatadi — fraksiyaning oʻzi."},
+{n:"25",t:"Fraksiya vakolatlari",p:["Fraksiyaning 10 ta vakolati bor (5-boʻlimga qarang).","Eng muhimlari: kun tartibi boʻyicha takliflar, har masalada fraksiya vakiliga kafolatli soʻz, kelishuv va boshqa komissiyalar tuzish haqida masala qoʻyish, mansabdorlarga murojaat, hukumat aʼzolarini eshitish haqida masala qoʻyish, hujjatlarni talab qilib olish."],k:["10 ta vakolat"],m:"Fraksiya: taklif — soʻz — komissiya — murojaat — eshitish — talab."},
+{n:"25¹",t:"Parlamentdagi koʻpchilik va muxolifat. Fraksiyalarning blokka birlashishi",p:["Koʻpchilik oʻrinni egallagan fraksiya parlamentdagi koʻpchilikni tashkil etadi. Dasturiy maqsadi yaqin bir nechta fraksiya blok tuzib, koʻpchilik boʻlishi mumkin.","Yangi shakllangan hukumat yoʻli va dasturiga qoʻshilmaydigan fraksiyalar oʻzlarini muxolifat deb eʼlon qilishi mumkin.","Blok fraksiyalarning mustaqilligini cheklamaydi.","Muxolifatning 6 ta qoʻshimcha huquqi: 1 rais + 2 oʻrinbosar lavozimi; muqobil tahrir; alohida fikrni bayonnomaga kiritish; har chorakda kamida 1 ta «hukumat soati» masalasi; har chorakda kamida 1 ta parlament soʻrovi masalasi; kelishuv komissiyasida kafolatli ishtirok.","Muxolifatning qonun bilan kafolatlangan huquqlari koʻpchilik tomonidan kamsitilishi mumkin emas."],k:["6 ta huquq","1 + 2 lavozim","har chorakda 1"],m:"Muxolifat: lavozim, muqobil, alohida fikr, hukumat soati, soʻrov, kelishuv komissiyasi."},
+{n:"26",t:"Fraksiya faoliyatini tugatish",p:["Tugatiladi: fraksiyaning oʻz tashabbusi bilan; palata vakolat muddati tugaganda; deputatlar soni fraksiya tuzishga zarur chegaradan kamayganda.","Tegishli siyosiy partiya faoliyati tugatilsa ham fraksiya tarqatib yuboriladi."],k:["3 hol + partiya tugasa"],m:"3 hol: oʻzi xohlasa, muddat tugasa, soni kamaysa. Partiya tugasa — fraksiya ham."},
+{n:"27",t:"Qonunchilik tashabbusi",p:["Huquq egalari: Prezident, Qoraqalpogʻiston Respublikasi (davlat hokimiyatining oliy organi orqali), Qonunchilik palatasi deputatlari, Vazirlar Mahkamasi.","Konstitutsiyaviy sud, Oliy sud va Bosh prokuror ham oʻz vakolatidagi masalalar boʻyicha.","Tashabbus loyihani Qonunchilik palatasiga kiritish orqali amalga oshiriladi.","Davlat daromadini kamaytirish yoki xarajatni koʻpaytirish, budjet moddalarini oʻzgartirishni nazarda tutuvchi loyihalar faqat Vazirlar Mahkamasining ijobiy xulosasi bilan kiritiladi."],k:["VM ijobiy xulosasi"],m:"Tashabbus: Prezident, Qoraqalpogʻiston, deputatlar, VM (+ KS, OS, Bosh prokuror). Pul masalasi — VM xulosasi."},
+{n:"28",t:"Dastlabki koʻrib chiqish",p:["Loyiha kiritilgach Kengash Reglamentda belgilangan tartibda dastlabki koʻrib chiqadigan masʼul qoʻmitani belgilaydi.","Dastlabki koʻrib chiqishda fraksiyalar ishtirok etishga haqli.","Natijaga koʻra qoʻmita loyihani kun tartibiga kiritish yoki kiritgan organga (shaxsga) qaytarish haqida Kengashga masala qoʻyadi.","Loyiha «Qonunlar loyihalarini tayyorlash...» qonuni, «Normativ-huquqiy hujjatlar toʻgʻrisida»gi qonun va Reglamentga mos kelmasa, Kengash uni tashabbus subyektiga qaytarishi mumkin."],k:[],m:"Kengash — masʼul qoʻmita — kun tartibiga yoki qaytarish."},
+{n:"29",t:"Qonunning palata tomonidan qabul qilinishi",p:["Qoida boʻyicha bir necha oʻqishda koʻrib chiqiladi.","Oddiy qonun deputatlar umumiy sonining koʻpchilik ovozi bilan qabul qilinadi.","Konstitutsiya va unga oʻzgartirishlar, konstitutsiyaviy qonun va unga oʻzgartirishlar uchun umumiy sonning uchdan ikki qismidan iborat koʻpchilik ovoz kerak.","Ovoz berish ochiq yoki yashirin boʻlishi mumkin. Shakli va usuli majlisda hozir boʻlgan deputatlarning koʻpchiligi ochiq ovoz bilan hal qilinadi.","Qabul qilingan qonun qabul qilingan kundan 10 kundan kechiktirmay Senatga yuboriladi.","Senat maʼqullash yoki rad etish haqida qaror qabul qiladi. Rad etilgan qonun palataga qaytariladi.","Palata umumiy sonning kamida 2/3 qismidan iborat koʻpchilik ovozi bilan qonunni yana maʼqullasa, qonun Oliy Majlis tomonidan qabul qilingan hisoblanadi va Prezidentga imzolash uchun yuboriladi."],k:["koʻpchilik","kamida 2/3","10 kun"],m:"Oddiy — koʻpchilik. Konstitutsiya — 2/3. Senatga — 10 kun. Senat rad etsa, 2/3 bilan yengiladi."},
+{n:"30",t:"Kelishuv komissiyasi",p:["Senat rad etgan qonun boʻyicha kelishmovchilikni bartaraf etish uchun palata deputatlari va Senat aʼzolari orasidan tenglik asosida tuzilishi mumkin.","Hamraisni har palatadan koʻrsatilgan aʼzolar oʻz tarkibidan koʻpchilik ovoz bilan saylaydi.","Yagona matn ishlab chiqish uchun Senatning har bir eʼtirozini alohida koʻrib chiqadi. Senat eʼtiroz bildirmagan ayrim moddalar tahririni ham, Senat takliflari taqozo qilsa, oʻzgartira oladi.","Natija boʻyicha takliflarni oʻz ichiga olgan xulosa qabul qilinadi.","Tuzish tartibi, tarkibi va ishi Reglamentda."],k:["teng tarkib","hamrais"],m:"Teng sondagi aʼzolar, hamrais, har bir eʼtiroz alohida."},
+{n:"31",t:"Kelishuv komissiyasi takliflarini koʻrib chiqish",p:["Palata xulosa taqdim etilgan kundan 10 kun ichida takliflarni koʻrib chiqadi va qaror qabul qiladi.","Qaror deputatlar umumiy sonining koʻpchilik ovozi bilan qabul qilinadi.","Takliflar qabul qilinsa, qonun palatada qayta koʻriladi, odatdagi tartibda qabul qilinadi va maʼqullash uchun Senatga yuboriladi.","Palata qonunni komissiya tahririda qabul qilmasa va Senat rad etganiga rozi boʻlmasa, qonun avvalgi tahririda ovozga qoʻyiladi.","Umumiy sonning kamida 2/3 qismi yana maʼqullasa, qonun Oliy Majlis tomonidan qabul qilingan hisoblanadi va Prezidentga yuboriladi."],k:["10 kun","kamida 2/3"],m:"10 kun ichida koʻradi. Rozi boʻlmasa — avvalgi tahrir, 2/3 bilan."},
+{n:"32",t:"Qonunni imzolash va eʼlon qilish",p:["Qonun Senat tomonidan 60 kun ichida koʻrib chiqiladi; maʼqullansa Prezidentga 10 kundan kechiktirmay yuboriladi.","Senat qonun kelib tushgan kundan 60 kun ichida qaror qabul qilmasa, qonun palata tomonidan Prezidentga imzolash va eʼlon qilish uchun yuboriladi.","Prezident qonunni 60 kun ichida imzolaydi va eʼlon qiladi.","Prezident qonunni oʻz eʼtirozlari bilan Oliy Majlisga qaytarishga haqli."],k:["60 kun (Senat)","10 kun","60 kun (Prezident)"],m:"Senat 60 kun jim tursa — qonun baribir Prezidentga ketadi. Prezident ham 60 kun."},
+{n:"33",t:"Prezident qaytargan qonunning palatada qayta koʻrilishi",p:["Palata uch qarordan birini qabul qiladi: (1) Prezident mulohazalari va takliflarini inobatga olib qabul qilish; (2) qonunni bundan buyon koʻrib chiqmaslik; (3) avvalgi tahririda maʼqullash.","Avvalgi tahrirda umumiy sonning kamida 2/3 qismidan iborat koʻpchilik maʼqullasa, qonun Senatga maʼqullash uchun yuboriladi."],k:["3 qaror","kamida 2/3"],m:"3 yoʻl: inobatga olish, rad etish, avvalgi tahrirda 2/3. 2/3 boʻlsa — Senatga."},
+{n:"33¹",t:"Qonunchilik taklifi va uni koʻrib chiqish",p:["Qonunchilik taklifini kiritishga haqli: saylov huquqiga ega kamida 100 ming nafar fuqaro, Senat, Oliy Majlisning Inson huquqlari boʻyicha vakili (ombudsman), Markaziy saylov komissiyasi.","Taklif Qonunchilik palatasi Reglamenti toʻgʻrisidagi qonunda belgilangan tartibda koʻriladi."],k:["100 ming fuqaro"],m:"4 subyekt: 100 ming fuqaro, Senat, ombudsman, MSK."},
+{n:"34",t:"Qonunchilik palatasini tarqatib yuborish",p:["Prezident Konstitutsiyaviy sud bilan maslahatlashib, ikki holatda tarqatishi mumkin: (1) palata ichida normal ishga tahdid soladigan hal boʻlmas ixtiloflar yoki bir necha marta Konstitutsiyaga zid qarorlar qabul qilish; (2) palata va Senat oʻrtasida Oliy Majlis ishiga tahdid soladigan hal boʻlmas ixtiloflar.","Tarqatib yuborilsa, yangi saylov 3 oy mobaynida oʻtkaziladi.","Palata oʻzini oʻzi tarqatishi mumkin: deputatlar umumiy sonining kamida 2/3 qismidan iborat koʻpchilik ovozi bilan. Bunda yangi saylov 2 oy ichida oʻtkaziladi.","Favqulodda holat davrida tarqatib yuborilishi mumkin emas.","Tarqatilgan davrda qonun qabul qilish vakolatini Senat bajaradi (Konstitutsiya va konstitutsiyaviy qonunlar bundan mustasno)."],k:["3 oy","2 oy","kamida 2/3"],m:"Tashqaridan — 3 oy. Oʻzi tarqatsa — 2 oy. Favqulodda holatda — mumkin emas. Oʻrniga Senat."},
+{n:"35",t:"Qonunchilik palatasi Reglamenti",p:["Palata, uning organlari va mansabdor shaxslari, shuningdek fraksiyalari faoliyati tartibi Reglamentda belgilanadi."],k:[],m:"Tafsilotlar — Reglamentda."},
+{n:"36",t:"Qonunchilik palatasi devoni",p:["Devon palata, uning organlari va deputatlar faoliyatining tashkiliy, axborot, moddiy-texnika taʼminotini amalga oshiradi.","Tuzilmasi, shtatlari, xodimlar mehnat haqi miqdori, moddiy-texnika taʼminoti va xarajatlarni Spiker tasdiqlaydi.","Xodimlarning mehnat munosabatlari palata vakolat muddatiga bogʻliq emas.","Devon yuridik shaxs hisoblanadi.","Tashkil etilishi va ish tartibi Spiker tasdiqlaydigan Nizomda belgilanadi."],k:["yuridik shaxs","Spiker tasdiqlaydi"],m:"Tuzilma, shtat va Nizomni — Spiker tasdiqlaydi (Senatda Nizomni Kengash)."},
+{n:"37",t:"Faoliyatni moliyalashtirish",p:["Davlat budjeti mablagʻlari hisobidan, budjetda alohida satrda."],k:[],m:"Davlat budjeti, alohida satr."},
+{n:"38",t:"Matbuot organlari",p:["Palata oʻz matbuot organlariga ega boʻladi."],k:[],m:"Palataning oʻz matbuoti bor."}
+];
+
+var QUIZ=[
+ ["Qonunchilik palatasining vakolat muddati qancha?",["3 yil","5 yil","7 yil","4 yil"],1,"5-modda: besh yil. Yangi chaqiriq ish boshlagunga qadar eski palata ishlaydi."],
+ ["Qonunchilik palatasi nechta deputatdan iborat?",["100","120","150","200"],2,"2-modda: bir yuz ellik nafar deputat."],
+ ["Deputat boʻlish uchun saylov kuni eng kamida necha yosh kerak?",["21","25","30","35"],1,"6-modda: yigirma besh yosh."],
+ ["Deputat Oʻzbekiston hududida kamida necha yil muqim yashagan boʻlishi kerak?",["3","5","10","15"],1,"6-modda: kamida besh yil."],
+ ["Deputat bir vaqtda quyidagilardan qaysi birining aʼzosi boʻla olmaydi?",["Siyosiy partiya aʼzosi","Senat aʼzosi","Jamoat birlashmasi aʼzosi","Fraksiya aʼzosi"],1,"6-modda: bir shaxs bir paytda deputat va Senat aʼzosi boʻla olmaydi."],
+ ["Navbatdagi sessiyalar qoida boʻyicha qachon oʻtkaziladi?",["Yanvardan dekabrgacha","Sentabrdan iyungacha","Martdan noyabrgacha","Oktyabrdan aprelgacha"],1,"10-modda: sentabrning birinchi ish kunidan kelgusi yil iyunining oxirgi ish kuniga qadar."],
+ ["Saylovdan keyingi birinchi majlis saylovdan soʻng necha oydan kechiktirmay chaqiriladi?",["1 oy","2 oy","3 oy","6 oy"],1,"10-modda: ikki oydan kechiktirmay, MSK chaqiradi. (Senatda — 1 oy.)"],
+ ["Spiker qanday saylanadi?",["Ochiq ovoz, Prezident taqdimiga binoan","Yashirin ovoz, deputatlar orasidan, umumiy sonning koʻpchilik ovozi bilan","Fraksiyalar kelishuvi bilan","Prezident tayinlaydi"],1,"13-modda: yashirin ovoz, deputatlar orasidan, umumiy sonning koʻpchilik ovozi."],
+ ["Spikerni muddatidan ilgari chaqirib olish uchun qancha ovoz kerak?",["Oddiy koʻpchilik","Kamida 2/3","2/3 dan koʻprogʻi","Hozir boʻlganlarning yarmi"],2,"13-modda: yashirin ovoz, umumiy sonning uchdan ikki qismidan koʻprogʻi. «Kamida 2/3» emas!"],
+ ["Spiker ketma-ket eng koʻpi bilan nechta muddat boʻla oladi?",["1","2","3","Cheklov yoʻq"],1,"13-modda: surunkasiga ikki muddatdan ortiq mumkin emas."],
+ ["Palata Kengashi tarkibida Senat Kengashida YOʻQ boʻlgan aʼzo kim?",["Spiker","Oʻrinbosarlar","Fraksiya rahbarlari","Qoʻmita raislari"],2,"16-modda: Kengash tarkibiga fraksiya rahbarlari ham kiradi."],
+ ["Qoʻmita majlisi qachon vakolatli?",["Kamida yarmi hozir boʻlsa","Kamida 2/3 hozir boʻlsa","Barcha aʼzolar hozir boʻlsa","Kamida 1/3 hozir boʻlsa"],0,"20-modda: kamida yarmi."],
+ ["Qoʻshma majlis vakolatli boʻlishi uchun kvorum qancha?",["Yarmi","Kamida 2/3","Kamida 3/4","Hammasi"],1,"11-modda: har bir palata aʼzolari umumiy sonining kamida 2/3 qismi."],
+ ["Fraksiya tuzish uchun kamida nechta deputat kerak?",["3","5","10","15"],1,"24-modda: kamida besh nafar deputat."],
+ ["Fraksiya rahbari mehnatga haq toʻlash va taʼminot boʻyicha kimga tenglashtiriladi?",["Spikerga","Spiker oʻrinbosariga","Qoʻmita raisiga","Deputatga"],1,"24¹-modda: Spiker oʻrinbosariga tenglashtiriladi."],
+ ["Muxolifat fraksiyasiga qoʻmitalarda nechta lavozim kafolatlanadi?",["1 ta rais va 2 ta oʻrinbosar","2 ta rais va 1 ta oʻrinbosar","3 ta rais","Faqat 2 ta oʻrinbosar"],0,"17, 25¹-moddalar: 1 nafar qoʻmita raisi va 2 nafar raisning oʻrinbosari."],
+ ["Muxolifat «hukumat soati» boʻyicha masalani qachon kiritishi mumkin?",["Yiliga bir marta","Har oyda bir marta","Har yilning har choragida kamida bitta","Har haftada"],2,"25¹-modda: yilning har choragida kamida bitta masala."],
+ ["Palata qabul qilgan qonun Senatga necha kunda yuboriladi?",["3","7","10","30"],2,"29-modda: qabul qilingan kundan 10 kundan kechiktirmay."],
+ ["Senat qonunni necha kun ichida koʻrib chiqadi?",["10","30","45","60"],3,"32-modda: 60 kun ichida."],
+ ["Senat qonun boʻyicha 60 kun ichida qaror qabul qilmasa nima boʻladi?",["Qonun rad etilgan hisoblanadi","Qonun palata tomonidan Prezidentga yuboriladi","Qonun Senatga qayta yuboriladi","Prezident hal qiladi"],1,"32-modda: palata qonunni imzolash va eʼlon qilish uchun Prezidentga yuboradi."],
+ ["Senat rad etgan qonunni palata qanday ovoz bilan yana maʼqullasa, qonun Oliy Majlis qabul qilgan hisoblanadi?",["Umumiy sonning koʻpchiligi","Hozir boʻlganlarning yarmi","Umumiy sonning kamida 2/3 qismi","Hamma deputat"],2,"29-modda: umumiy sonning kamida uchdan ikki qismidan iborat koʻpchilik."],
+ ["Palata kelishuv komissiyasi xulosasini necha kun ichida koʻrib chiqadi?",["3 kun","10 kun","30 kun","60 kun"],1,"31-modda: xulosa taqdim etilgan kundan 10 kun ichida."],
+ ["Konstitutsiyaviy qonunni qabul qilish uchun qancha ovoz kerak?",["Umumiy sonning koʻpchiligi","Hozir boʻlganlarning yarmi","Umumiy sonning kamida 2/3 qismi","Hamma deputat"],2,"29-modda: kamida uchdan ikki qismidan iborat koʻpchilik ovoz."],
+ ["Prezident qaytargan qonun avvalgi tahrirda kamida 2/3 ovoz bilan maʼqullansa, u qayerga yuboriladi?",["Prezidentga","Senatga","Konstitutsiyaviy sudga","Vazirlar Mahkamasiga"],1,"33-modda: Senatga maʼqullash uchun yuboriladi."],
+ ["Qonunchilik taklifi kiritish uchun kamida nechta saylov huquqiga ega fuqaro kerak?",["10 ming","50 ming","100 ming","1 million"],2,"33¹-modda: yuz ming nafardan kam boʻlmagan fuqaro."],
+ ["Palata oʻzini oʻzi tarqatsa, yangi saylov qancha vaqt ichida oʻtkaziladi?",["1 oy","2 oy","3 oy","6 oy"],1,"34-modda: ikki oy. Prezident tarqatsa — 3 oy."],
+ ["Palata favqulodda holat amal qilib turgan davrda tarqatib yuborilishi mumkinmi?",["Ha, Prezident qaroriga binoan","Ha, 2/3 ovoz bilan","Faqat oʻzini oʻzi tarqatsa","Mumkin emas"],3,"34-modda: favqulodda holatda tarqatib yuborilishi mumkin emas."],
+ ["Palata tarqatilgan davrda qonun qabul qilish vakolatini kim bajaradi?",["Prezident","Vazirlar Mahkamasi","Senat","Konstitutsiyaviy sud"],2,"34-modda: Senat bajaradi (Konstitutsiya va konstitutsiyaviy qonunlar bundan mustasno)."],
+ ["Spiker yoʻqligida yoki vazifasini bajara olmasa, uning vazifalarini birinchi navbatda kim bajaradi?",["Senat Raisi","Spikerning birinchi oʻrinbosari","Eng keksa deputat","Qoʻmita raisi"],1,"15-modda: Spiker yoʻqligida birinchi oʻrinbosar, u yoʻqligida oʻrinbosar bajaradi."],
+ ["Quyidagilardan qaysi biri palataning MUTLAQ vakolati?",["Davlat budjetini qabul qilish","Soliqlarni joriy qilish","Bosh vazir nomzodini koʻrib chiqish va maʼqullash","Referendum sanasini tayinlash"],2,"9-modda: Bosh vazir nomzodi. Qolganlari 8-modda: birgalikdagi vakolat."]
+];
+
+function $(id){return document.getElementById(id)}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function store(k,v){try{if(v===undefined){var r=localStorage.getItem(k);return r?JSON.parse(r):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function setPressed(box,btn){var bs=box.querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",bs[i]===btn?"true":"false")}
+
+var SECS=[["s-umumiy","Umumiy"],["s-tuzilma","Tuzilma va shtat"],["s-raqamlar","Raqamlar"],["s-vakolatlar","Vakolatlar"],["s-fraksiya","Fraksiyalar"],["s-yol","Qonun yoʻli"],["s-moddalar","Moddalar"],["s-mashq","Test"]];
+(function(){
+  var nav=$("nav");
+  SECS.forEach(function(s){
+    var b=el("button",null,s[1]);b.type="button";
+    b.addEventListener("click",function(){var t=$(s[0]);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})});
+    nav.appendChild(b);
+  });
+})();
+
+
+(function(){
+  var TH=[["yashil","Yashil","#5BCF85"],["kok","Koʻk","#6AA7F7"],["binafsha","Binafsha","#B39BFB"],["pushti","Pushti","#F58AB5"],["sariq","Sariq","#F7C04D"],["moviy","Moviy","#45CCDA"],["tungi","Tungi","#13241C"]];
+  var bar=$("themeBar"),btn=$("themeBtn");
+  function apply(n){
+    if(n==="yashil"){document.documentElement.removeAttribute("data-theme")}else{document.documentElement.setAttribute("data-theme",n)}
+    setPressed(bar,null);
+    var bs=bar.querySelectorAll("button");
+    for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",bs[i].dataset.t===n?"true":"false");
+  }
+  TH.forEach(function(t){
+    var b=el("button","chip","<span class='dot' style='background:"+t[2]+"'></span>"+t[1]);
+    b.type="button";b.dataset.t=t[0];b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){apply(t[0]);store("qp-rang",t[0])});
+    bar.appendChild(b);
+  });
+  btn.addEventListener("click",function(){
+    var o=bar.classList.toggle("open");btn.setAttribute("aria-expanded",o?"true":"false");
+  });
+  var saved=store("qp-rang");
+  apply(saved&&TH.some(function(t){return t[0]===saved})?saved:"yashil");
+})();
+
+(function(){
+  var g=$("stats");
+  STATS.forEach(function(s){g.appendChild(el("div","card stat","<b>"+s[0]+"</b><span>"+s[1]+"</span>"))});
+})();
+
+(function(){
+  var list=$("orgList"),panel=$("orgPanel");
+  function show(o){
+    var h="<h3>"+o.t+"</h3><span class='tag gold' style='justify-self:start'>"+o.s+"</span><ul>";
+    o.p.forEach(function(x){h+="<li>"+x+"</li>"});
+    panel.innerHTML=h+"</ul>";
+    var bs=list.querySelectorAll(".node");
+    for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",bs[i].dataset.id===o.id?"true":"false");
+  }
+  ORG.forEach(function(o){
+    var b=el("button","node"+(o.lv?" lv"+(o.lv+1):""),"<span>"+o.t+"</span><small>"+o.s+"</small>");
+    b.type="button";b.dataset.id=o.id;b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){show(o)});
+    list.appendChild(b);
+  });
+  show(ORG[0]);
+})();
+
+function buildTable(rows,filtersId,bodyId){
+  var cats=["Hammasi"];rows.forEach(function(r){if(cats.indexOf(r[0])<0)cats.push(r[0])});
+  var fbox=$(filtersId),body=$(bodyId);
+  function draw(c){
+    body.innerHTML="";
+    rows.forEach(function(r){
+      if(c!=="Hammasi"&&r[0]!==c)return;
+      var tr=el("tr");
+      tr.innerHTML="<td>"+r[1]+"</td><td class='v'>"+r[2]+"</td><td class='m'>"+r[3]+"</td>";
+      body.appendChild(tr);
+    });
+  }
+  cats.forEach(function(c,i){
+    var b=el("button","chip",c);b.type="button";b.setAttribute("aria-pressed",i===0?"true":"false");
+    b.addEventListener("click",function(){setPressed(fbox,b);draw(c)});
+    fbox.appendChild(b);
+  });
+  draw("Hammasi");
+}
+buildTable(VOTES,"vFilters","vBody");
+buildTable(NUMS,"nFilters","nBody");
+
+(function(){
+  var body=$("cmpBody");
+  CMP.forEach(function(r){
+    var tr=el("tr");
+    tr.innerHTML="<td><b>"+r[0]+"</b></td><td class='v' style='font-size:.93rem'>"+r[1]+"</td><td class='cmp2'>"+r[2]+"</td>";
+    body.appendChild(tr);
+  });
+})();
+
+(function(){
+  var g=$("cards");
+  CARDS.forEach(function(c){
+    var b=el("button","fc","<span>"+c[0]+"</span><span class='ans'>"+c[1]+"</span><span class='hint'>Javobni koʻrish uchun bosing</span>");
+    b.type="button";b.dataset.open="0";
+    b.addEventListener("click",function(){b.dataset.open=b.dataset.open==="1"?"0":"1"});
+    g.appendChild(b);
+  });
+})();
+
+(function(){
+  var items=[];
+  JOINT.forEach(function(j,i){items.push({k:"Birgalikdagi (8-modda)",f:"Birgalikdagi",n:i+1,t:j[0],d:j[1],g:j[2]})});
+  var m9=EXCL;
+  m9.forEach(function(j,i){items.push({k:"Mutlaq (9-modda)",f:"Mutlaq",n:i+1,t:j[0],d:j[1],g:j[2]})});
+  var fb=$("pFilters"),box=$("pList");
+  var cats=["Hammasi","Birgalikdagi","Mutlaq"];
+  var cntJ=JOINT.length,cntM=m9.length;
+  function draw(c){
+    box.innerHTML="";
+    items.forEach(function(it){
+      if(c!=="Hammasi"&&it.f!==c)return;
+      box.appendChild(el("div","pw-item","<span class='pw-n'>"+it.n+"</span><div><span class='g'>"+it.k+" · "+it.g+"</span><p><b>"+it.t+".</b> "+it.d+"</p></div>"));
+    });
+  }
+  cats.forEach(function(c,i){
+    var b=el("button","chip",c==="Hammasi"?"Hammasi ("+(cntJ+cntM)+")":c==="Birgalikdagi"?"Birgalikdagi ("+cntJ+")":"Mutlaq ("+cntM+")");
+    b.type="button";b.setAttribute("aria-pressed",i===0?"true":"false");
+    b.addEventListener("click",function(){setPressed(fb,b);draw(c)});
+    fb.appendChild(b);
+  });
+  draw("Hammasi");
+})();
+
+(function(){
+  function fill(id,arr){
+    var box=$(id);
+    arr.forEach(function(t,i){box.appendChild(el("div","pw-item","<span class='pw-n'>"+(i+1)+"</span><div><p>"+t+"</p></div>"))});
+  }
+  fill("frLead",FR_LEAD);fill("frPow",FR_POW);fill("frOpp",FR_OPP);
+})();
+
+(function(){
+  var list=$("mList"),q=$("q"),done=store("qp-yodlandi")||{};
+  var nodes=[];
+  function prog(){
+    var c=0;MOD.forEach(function(m){if(done[m.n])c++});
+    $("progTxt").textContent="Yodlangan: "+c+" / "+MOD.length+" modda";
+    $("barI").style.width=(c/MOD.length*100)+"%";
+  }
+  MOD.forEach(function(m){
+    var d=el("details","m"+(done[m.n]?" done":""));
+    d.appendChild(el("summary",null,"<span class='mn'>"+m.n+"-modda</span><span class='mt'>"+m.t+"</span><span class='chev'>›</span>"));
+    var b=el("div","mb");
+    var h="<ul>";m.p.forEach(function(x){h+="<li>"+x+"</li>"});h+="</ul>";
+    if(m.k&&m.k.length){h+="<div class='nums'>";m.k.forEach(function(x){h+="<span>"+x+"</span>"});h+="</div>"}
+    h+="<div class='mem'><b>Yodlash:</b> "+m.m+"</div>";
+    b.innerHTML=h;
+    var bt=el("button","btn done-btn",done[m.n]?"Yodladim ✓ (bekor qilish)":"Yodladim");bt.type="button";
+    bt.addEventListener("click",function(){
+      if(done[m.n]){delete done[m.n]}else{done[m.n]=1}
+      store("qp-yodlandi",done);
+      d.classList.toggle("done",!!done[m.n]);
+      bt.textContent=done[m.n]?"Yodladim ✓ (bekor qilish)":"Yodladim";
+      prog();
+    });
+    b.appendChild(bt);d.appendChild(b);
+    list.appendChild(d);
+    nodes.push({d:d,text:(m.n+" "+m.t+" "+m.p.join(" ")+" "+m.k.join(" ")+" "+m.m).toLowerCase()});
+  });
+  var empty=el("div","empty","Hech narsa topilmadi. Boshqa soʻz bilan urinib koʻring.");empty.hidden=true;list.appendChild(empty);
+  q.addEventListener("input",function(){
+    var s=q.value.trim().toLowerCase(),n=0;
+    nodes.forEach(function(x){var ok=!s||x.text.indexOf(s)>=0;x.d.hidden=!ok;if(ok)n++});
+    empty.hidden=n>0;
+  });
+  $("openAll").addEventListener("click",function(){nodes.forEach(function(x){if(!x.d.hidden)x.d.open=true})});
+  $("closeAll").addEventListener("click",function(){nodes.forEach(function(x){x.d.open=false})});
+  prog();
+})();
+
+(function(){
+  var box=$("quiz"),order,pos,score,missed;
+  function start(list){
+    order=list.slice();pos=0;score=0;missed=[];
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}
+    ask();
+  }
+  function ask(){
+    if(pos>=order.length){return finish()}
+    var item=QUIZ[order[pos]];
+    box.innerHTML="";
+    box.appendChild(el("div","qtop","<span>Savol "+(pos+1)+" / "+order.length+"</span><span>Toʻgʻri: "+score+"</span>"));
+    box.appendChild(el("div","qq",item[0]));
+    var ob=el("div","opts");
+    var why=el("div","why");why.hidden=true;why.innerHTML="<b>Izoh.</b> "+item[3];
+    var next=el("button","btn pri",pos+1>=order.length?"Natijani koʻrish":"Keyingi savol");next.type="button";next.hidden=true;
+    next.addEventListener("click",function(){pos++;ask()});
+    item[1].forEach(function(o,i){
+      var b=el("button","opt",o);b.type="button";
+      b.addEventListener("click",function(){
+        var all=ob.querySelectorAll("button");
+        for(var k=0;k<all.length;k++){all[k].disabled=true;if(k===item[2])all[k].classList.add("right")}
+        if(i===item[2]){score++}else{b.classList.add("wrong");missed.push(order[pos])}
+        why.hidden=false;next.hidden=false;next.focus();
+      });
+      ob.appendChild(b);
+    });
+    box.appendChild(ob);box.appendChild(why);box.appendChild(next);
+  }
+  function finish(){
+    box.innerHTML="";
+    var pct=Math.round(score/order.length*100);
+    box.appendChild(el("div","qtop","<span>Natija</span>"));
+    box.appendChild(el("div","score",score+" / "+order.length+" ("+pct+"%)"));
+    box.appendChild(el("p",null,pct>=90?"Juda yaxshi. Raqamlar mustahkam.":pct>=70?"Yaxshi. Xato qilingan joylarni qayta ishlang.":"Raqamlar boʻlimi va kartalarni yana bir bor takrorlang."));
+    var row=el("div",null);row.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
+    if(missed.length){
+      var b1=el("button","btn pri","Xatolarni qayta ishlash ("+missed.length+")");b1.type="button";
+      var m2=missed.slice();b1.addEventListener("click",function(){start(m2)});row.appendChild(b1);
+    }
+    var b2=el("button","btn","Hammasini boshidan");b2.type="button";
+    b2.addEventListener("click",function(){start(QUIZ.map(function(_,i){return i}))});
+    row.appendChild(b2);box.appendChild(row);
+  }
+  start(QUIZ.map(function(_,i){return i}));
+})();
+
+})();
+</script>
+</body>
+</html>

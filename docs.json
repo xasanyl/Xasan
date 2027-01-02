@@ -234,5 +234,11 @@
   "size": 415191,
   "title": "Notariat qollanmasi main",
   "parent": "mydwb743vdzf3"
+ },
+ {
+  "id": "mydwcwhaxz2r6",
+  "type": "folder",
+  "title": "Ombudsman toʻgʻrisidagi qonun",
+  "parent": "qonunlar"
  }
 ]

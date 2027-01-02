@@ -1,0 +1,594 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mahalliy davlat hokimiyati qo'llanmasi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky qidiruv + bob chiplari, ostida moddalar kartalari, oxirida yodlash jadvallari va test */
+:root{--bg:#f6f7f4;--surface:#fff;--fg:#1d2420;--muted:#5b665f;--line:#dde2db;--accent:#1f6f54;--accent-soft:#e1f0e9;--hl:#fff1b8;--hl-fg:#4a3a00;--num:#b4411f;--num-soft:#fbe6dd;--who:#27508a;--who-soft:#e3ebf7;--font:'Inter',system-ui,sans-serif;--head:'Space Grotesk','Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--surface:#1a211e;--fg:#e6ebe7;--muted:#9aa89f;--line:#2b3631;--accent:#5fc59d;--accent-soft:#1b3329;--hl:#4a3f10;--hl-fg:#ffe9a0;--num:#ff9a78;--num-soft:#3d231a;--who:#8db4ee;--who-soft:#1c2a40;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121715;--surface:#1a211e;--fg:#e6ebe7;--muted:#9aa89f;--line:#2b3631;--accent:#5fc59d;--accent-soft:#1b3329;--hl:#4a3f10;--hl-fg:#ffe9a0;--num:#ff9a78;--num-soft:#3d231a;--who:#8db4ee;--who-soft:#1c2a40;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--font);padding-block:0 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3{font-family:var(--head);text-wrap:balance;line-height:1.2}
+header.top{padding-block:2rem 1rem}
+header.top .tag{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+header.top h1{font-size:clamp(1.6rem,5vw,2.4rem);margin:.3rem 0 .4rem}
+header.top p{color:var(--muted);margin:0;max-width:62ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:.6rem;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+#q{width:100%;padding:.65rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit}
+#q:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:.4rem;overflow-x:auto;padding-top:.5rem;scrollbar-width:thin}
+.chips a{white-space:nowrap;font-size:.8rem;padding:.25rem .65rem;border:1px solid var(--line);border-radius:99px;color:var(--fg);text-decoration:none;background:var(--surface)}
+.chips a:hover{border-color:var(--accent);color:var(--accent)}
+h2.bob{font-size:1.25rem;margin:2.5rem 0 .3rem;padding-bottom:.4rem;border-bottom:2px solid var(--accent)}
+p.note{color:var(--muted);font-size:.85rem;margin:.2rem 0 1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;margin:.9rem 0;scroll-margin-top:7rem}
+.card h3{font-size:1.02rem;margin:0 0 .5rem;display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+.card h3 .n{background:var(--accent);color:#fff;font-size:.8rem;padding:.1rem .5rem;border-radius:5px;white-space:nowrap}
+:root[data-theme="dark"] .card h3 .n{color:#0b1410}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card h3 .n{color:#0b1410}}
+.card ul{margin:.3rem 0;padding-left:1.15rem}
+.card li{margin:.25rem 0}
+.card li ul{margin-top:.2rem}
+b.num{background:var(--num-soft);color:var(--num);padding:0 .3rem;border-radius:4px;font-weight:600;white-space:nowrap}
+b.who{background:var(--who-soft);color:var(--who);padding:0 .3rem;border-radius:4px;font-weight:600}
+mark{background:var(--hl);color:var(--hl-fg);padding:0 .2rem;border-radius:3px}
+.mn{margin-top:.6rem;padding:.5rem .7rem;background:var(--accent-soft);border-radius:6px;font-size:.88rem}
+.mn::before{content:"Yodlash: ";font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:.6rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:.5rem 0 0}
+.tblbox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:.8rem 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.88rem}
+th,td{text-align:left;padding:.55rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--accent-soft);font-weight:600;position:sticky;left:0}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:500}
+.hide{display:none!important}
+#empty{display:none;padding:1rem;color:var(--muted)}
+details.fc{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:.5rem 0;padding:.6rem .9rem}
+details.fc summary{cursor:pointer;font-weight:500}
+details.fc div{margin-top:.5rem;color:var(--muted)}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:.8rem 0}
+.quiz button{display:block;width:100%;text-align:left;margin:.35rem 0;padding:.55rem .8rem;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer}
+.quiz button:hover{border-color:var(--accent)}
+.quiz button.ok{background:var(--accent-soft);border-color:var(--accent)}
+.quiz button.bad{background:var(--num-soft);border-color:var(--num)}
+.quiz .row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:.7rem}
+.quiz .next{width:auto;display:inline-block;background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .quiz .next{color:#0b1410}}
+:root[data-theme="dark"] .quiz .next{color:#0b1410}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+<div class="wrap">
+<header class="top">
+<div class="tag">913-XII · 1993-yil 2-sentabr · 41 ta modda (qayta nashr)</div>
+<h1>«Mahalliy davlat hokimiyati to'g'risida»gi Qonun</h1>
+<p>Barcha moddalar bo'yicha muddatlar, raqamlar, tartiblar, kim tasdiqlaydi, kim bekor qiladi va vakolatlar. Qidiruvdan foydalaning, oxirida yodlash jadvallari va test bor.</p>
+<div class="legend"><span><b class="num">5 yil</b> raqam / muddat</span><span><b class="who">Prezident</b> kim / organ</span><span><mark>muhim qoida</mark></span></div>
+</header>
+<div class="bar">
+<input id="q" type="search" placeholder="Qidiring: hokim, 3 oy, protest, so'rov, rayosat..." aria-label="Qidiruv">
+<nav class="chips">
+<a href="#jadval">Yodlash jadvali</a><a href="#b1">I bob (1–6)</a><a href="#b2">II–III bob (7–10)</a><a href="#b4">IV bob (16–20¹)</a><a href="#b5">V bob (21–23)</a><a href="#b6">VI bob (24–25⁹)</a><a href="#b7">VII bob (26–29)</a><a href="#test">Test</a>
+</nav>
+</div>
+<p id="empty">Hech narsa topilmadi.</p>
+<p class="note">Eslatma: qonunning mazkur nashrida 11–15, 25⁴ moddalar va III bob sarlavhasi yo'q (kuchini yo'qotgan), shuning uchun raqamlash shu tartibda.</p>
+<section id="jadval" data-sec>
+<h2 class="bob">Yodlash jadvallari (asosiy raqamlar va muddatlar)</h2>
+<div class="tblbox"><table>
+<tr><th>Nima</th><th>Raqam / muddat</th><th>Modda</th></tr>
+<tr><td>Hokimlar vakolat muddati</td><td><b class="num">5 yil</b></td><td>2</td></tr>
+<tr><td>Bir shaxs ketma-ket hokim bo'lishi</td><td>ko'pi bilan <b class="num">2 muddat</b></td><td>2</td></tr>
+<tr><td>Nomzod rad etilsa qayta taqdim etish</td><td><b class="num">1 oy</b> ichida yana <b class="num">2 marta</b></td><td>2</td></tr>
+<tr><td>3 marta rad etilsa: Kengashni tarqatish; saylov</td><td><b class="num">3 oy</b> ichida</td><td>2</td></tr>
+<tr><td>Kengash vakolat muddati</td><td><b class="num">5 yil</b></td><td>16</td></tr>
+<tr><td>Rais ketma-ket saylanishi</td><td>ko'pi bilan <b class="num">2 muddat</b></td><td>16¹</td></tr>
+<tr><td>Rais/o'rinbosarni muddatidan oldin ozod qilish</td><td>deputatlar umumiy sonining <b class="num">2/3 dan ko'pi</b>; taklif: kamida <b class="num">1/3</b></td><td>16⁴</td></tr>
+<tr><td>Sessiya chaqirilishi</td><td>kamida <b class="num">chorakda 1 marta</b></td><td>17</td></tr>
+<tr><td>Navbatdan tashqari sessiya tashabbusi</td><td>deputatlarning kamida <b class="num">2/3</b>, yoki hokim taklifi</td><td>17</td></tr>
+<tr><td>Sessiya haqida xabardor qilish</td><td>kamida <b class="num">3 kun</b> oldin</td><td>17</td></tr>
+<tr><td>Birinchi sessiya (saylovdan keyin)</td><td>kechi bilan <b class="num">3 hafta</b> ichida</td><td>17</td></tr>
+<tr><td>Kengash organlari tuziladi</td><td>1-sessiyadan boshlab <b class="num">1 oydan</b> kechiktirmay</td><td>17</td></tr>
+<tr><td>Sessiya vakolatli (kvorum)</td><td>kamida <b class="num">2/3</b> deputat ishtirok etsa</td><td>17</td></tr>
+<tr><td>Oddiy qaror</td><td>umumiy sonining <b class="num">ko'pchilik</b> ovozi</td><td>17</td></tr>
+<tr><td>Qonunda to'g'ridan-to'g'ri nazarda tutilgan masala</td><td>umumiy sonining <b class="num">2/3 dan ko'pi</b></td><td>17</td></tr>
+<tr><td>Kengash so'roviga yozma javob</td><td>so'rov olingan kundan <b class="num">10 kun</b> ichida</td><td>25⁶</td></tr>
+<tr><td>Hokim taqdimnomasini Kengash ko'rishi</td><td><b class="num">1 oy</b> ichida</td><td>26</td></tr>
+<tr><td>Hokim hisobotini eshitish (Vazirlar Mahkamasi majlisidan keyin)</td><td><b class="num">10 kun</b> kechiktirmay</td><td>25¹</td></tr>
+</table></div>
+<h3 style="margin:1.5rem 0 .3rem">Hisobotlar kimga va qancha tez-tez</h3>
+<div class="tblbox"><table>
+<tr><th>Kim hisobot beradi</th><th>Davriylik</th><th>Kimga</th><th>Modda</th></tr>
+<tr><td>Hokim (ijtimoiy-iqtisodiy rivojlanish)</td><td>har yili</td><td>Kengash</td><td>21¹, 25¹</td></tr>
+<tr><td>Yoshlar ishlari agentligi hududiy rahbarlari</td><td>har <b class="num">6 oyda</b></td><td>Kengash</td><td>24</td></tr>
+<tr><td>Prokurorlar</td><td>har yili (axborot)</td><td>Kengash</td><td>24</td></tr>
+<tr><td>Ichki ishlar hududiy boshliqlari</td><td>huquqbuzarlik profilaktikasi: har <b class="num">chorakda</b>; jamoat xavfsizligi: viloyat har <b class="num">6 oyda</b>, tuman/shahar har <b class="num">chorakda</b></td><td>Kengash</td><td>25²</td></tr>
+<tr><td>Hududiy adliya boshqarmasi boshlig'i</td><td>har yili (axborot)</td><td>viloyat Kengashi</td><td>25³</td></tr>
+<tr><td>Tuman (shahar) adliya bo'limi boshlig'i</td><td>har <b class="num">6 oyda</b></td><td>tuman (shahar) Kengashi</td><td>25³</td></tr>
+<tr><td>Sog'liqni saqlash boshqarmasi / tibbiyot birlashmasi rahbarlari</td><td>har <b class="num">yarim yilda</b></td><td>Kengash</td><td>25⁵</td></tr>
+<tr><td>Ombudsman va Bola huquqlari bo'yicha vakil mintaqaviy vakillari</td><td>har yili (ma'ruza)</td><td>Kengash</td><td>24</td></tr>
+</table></div>
+<h3 style="margin:1.5rem 0 .3rem">Kim kimni tayinlaydi va tasdiqlaydi</h3>
+<div class="tblbox"><table>
+<tr><th>Lavozim</th><th>Kim tayinlaydi</th><th>Kim tasdiqlaydi</th></tr>
+<tr><td>Viloyat va Toshkent shahar hokimi</td><td><b class="who">Prezident</b></td><td>tegishli Kengash (deputatlar umumiy sonining ko'pchilik ovozi)</td></tr>
+<tr><td>Tuman, shahar hokimi</td><td>viloyat / Toshkent shahar hokimi</td><td>tegishli tuman, shahar Kengashi</td></tr>
+<tr><td>Tumanga bo'ysunuvchi shahar hokimi</td><td>tuman hokimi</td><td>shahar Kengashi</td></tr>
+<tr><td>Viloyat, Toshkent shahar hokimining 1-o'rinbosari va o'rinbosarlari</td><td>hokim, <b class="who">Prezident</b> belgilagan tartibda</td><td>qaror Kengash tasdig'iga kiritiladi</td></tr>
+<tr><td>Tuman, shahar hokimining o'rinbosarlari</td><td>hokim (yuqori turuvchi hokim bilan kelishgan holda)</td><td>qaror Kengash tasdig'iga kiritiladi</td></tr>
+<tr><td>Kengash raisi, o'rinbosari</td><td colspan="2">Kengash deputatlari orasidan saylaydi (siyosiy partiyalar vakillari guruhi tavsiyasi asosida)</td></tr>
+<tr><td>Kotibiyat mudiri</td><td colspan="2">Kengash raisining o'rinbosari (bir vaqtda)</td></tr>
+</table></div>
+</section>
+<section id="b1">
+<h2 class="bob">I bob. Umumiy qoidalar (1–6-moddalar)</h2>
+<div class="card"><h3><span class="n">1-modda</span>Mahalliy vakillik va ijroiya hokimiyati</h3>
+<ul>
+<li><b class="who">Vakillik organlari</b>: viloyat, tuman va shaharlar (tumanga bo'ysunmaydigan shaharlardan tashqari) xalq deputatlari Kengashlari.</li>
+<li><b class="who">Ijro etuvchi hokimiyat</b>: viloyat, tuman, shahar <b class="who">hokimi</b> boshchilik qiladi.</li>
+<li>Viloyat hokimi va Toshkent shahar hokimi: <b class="who">Prezident</b> va tegishli Kengash oldida hisobdor.</li>
+<li>Tuman va shahar hokimi: <b class="who">yuqori turuvchi hokim</b> va tegishli Kengash oldida hisobdor.</li>
+<li>Kengash va hokim ijtimoiy-iqtisodiy rivojlanish vazifalari amalga oshirilishini, qonunlar, Oliy Majlis palatalari qarorlari, Prezident va Vazirlar Mahkamasi hujjatlari, yuqori turuvchi Kengash va hokim qarorlari ijrosini ta'minlaydi; fuqarolarning o'zini o'zi boshqarish organlari bilan aloqa qiladi, aholini boshqarishga jalb etadi.</li>
+<li>Vakillik organlari va hokimlar <mark>Davlat gerbi tasviri tushirilgan muhrga</mark> ega.</li>
+</ul>
+<div class="mn">Kengash = vakillik, hokim = ijro. Viloyat hokimi Prezidentga, tuman/shahar hokimi yuqori hokimga hisobdor.</div></div>
+
+<div class="card"><h3><span class="n">2-modda</span>Hokimni lavozimga tayinlash va ozod etish</h3>
+<ul>
+<li>Viloyat va Toshkent shahar hokimi <b class="who">Prezident</b> tomonidan tayinlanadi va ozod etiladi.</li>
+<li>Nomzodlarni Prezident <b class="who">siyosiy partiyalar guruhlari</b> (har biri) bilan maslahatlashgach, <mark>tasdiqlash uchun</mark> tegishli Kengashga taqdim etadi.</li>
+<li>Nomzod Kengashda <mark>hududni ijtimoiy-iqtisodiy rivojlantirish istiqbolga mo'ljallangan dasturini</mark> va <mark>korrupsiyaga qarshi kurashish rejasini</mark> taqdim etadi.</li>
+<li>Nomzod tasdiqlangan hisoblanadi: deputatlar <b class="num">umumiy sonining ko'pchilik ovozi</b> kerak.</li>
+<li>Ovoz yetmasa: Prezident partiya guruhlari bilan qo'shimcha maslahatdan so'ng <b class="num">bir oy ichida</b> yana <b class="num">ikki marta</b> nomzod taqdim etish huquqiga ega.</li>
+<li>Kengash taqdim etilgan nomzodlarni <b class="num">uch marta</b> rad etsa: Prezident <mark>hokim vazifasini bajaruvchini tayinlaydi</mark> va <mark>Kengashni tarqatib yuborish huquqiga</mark> ega.
+<ul><li>Saylov: tarqatish to'g'risida qaror qabul qilingan kundan e'tiboran <b class="num">uch oy ichida</b> o'tkaziladi (viloyat va Toshkent shahar Kengashlariga).</li></ul></li>
+<li>Prezident Kengashlarning qaroriga muvofiq hokim nomzodi bo'yicha <b class="who">farmon</b> qabul qiladi.</li>
+<li><b class="who">Tuman, shahar hokimlari</b>: viloyat / Toshkent shahar hokimi tayinlaydi va ozod etadi; <b class="who">tegishli Kengash</b> tasdiqlaydi. Nomzod Kengashda dastur va korrupsiyaga qarshi reja taqdim etadi.</li>
+<li>Hokim tegishli Kengash deputati etib saylanishi mumkin.</li>
+<li>Tumanga bo'ysunadigan shahar hokimi: <b class="who">tuman hokimi</b> tayinlaydi, <b class="who">shahar Kengashi</b> tasdiqlaydi.</li>
+<li>Viloyat hokimi Vazirlar Mahkamasi bilan kelishilgan holda <mark>shahar tarkibiga kiruvchi tumanlar</mark> bundan mustasno, tuman hokimiyatiga bo'ysunuvchi va yagona boshqaruv organlarini tuzish vakolatiga ega; qaror keyinchalik viloyat Kengashi tomonidan tasdiqlanadi.</li>
+<li><mark>Ayni bir shaxs surunkasiga ikki muddatdan ortiq</mark> bir hududda hokim bo'lolmaydi.</li>
+<li>Hokimlarning vakolatlari muddati: <b class="num">besh yil</b>.</li>
+</ul>
+<div class="mn">5 yil, 2 muddat. Rad: 1 oy ichida 2 marta qayta, 3-rad = Kengash tarqatiladi, 3 oyda saylov.</div></div>
+
+<div class="card"><h3><span class="n">3-modda</span>Qonunchilik</h3>
+<ul>
+<li>Faoliyat <b class="who">Konstitutsiya</b>, ushbu Qonun va boshqa qonunchilik hujjatlari bilan tartibga solinadi.</li>
+<li>Qoraqalpog'iston Respublikasida tuman, shahar Kengashlari va hokimlar faoliyati Konstitutsiya, ushbu Qonun va <b class="who">Qoraqalpog'iston qonunchiligi</b> bilan tartibga solinadi.</li></ul></div>
+
+<div class="card"><h3><span class="n">4-modda</span>O'zini o'zi boshqarish organlari bilan munosabat</h3>
+<ul>
+<li>Kengash va hokim fuqarolarning o'zini o'zi boshqarish organlari (mahalla) faoliyatini <mark>yo'naltirib turadi</mark>, rivojlanishiga ko'maklashadi.</li>
+<li>Hokim zarur hollarda o'z faoliyati to'g'risida fuqarolarning o'zini o'zi boshqarish organlariga <mark>hisobot taqdim etadi</mark>.</li></ul></div>
+
+<div class="card"><h3><span class="n">5-modda</span>Boshqa organlar bilan munosabat</h3>
+<ul>
+<li>Kengash va hokim o'z vakolatlari doirasida <mark>umum manfaatni ifodalovchi tadbirlar</mark> o'tkazadi, qo'shimcha korxonalar, xo'jalik tashkilotlari tuzadi.</li>
+<li>Qoraqalpog'iston, boshqa viloyatlar, shaharlar va tumanlar davlat hokimiyati va boshqaruv organlari bilan <mark>shartnomalar asosida</mark> munosabatlar o'rnatishga haqli.</li></ul></div>
+
+<div class="card"><h3><span class="n">6-modda</span>Qabul qilinadigan hujjatlar</h3>
+<ul>
+<li>Kengash: <b class="who">qarorlar</b> qabul qiladi.</li>
+<li>Hokim: <b class="who">qarorlar</b> qabul qiladi va <b class="who">farmoyishlar</b> chiqaradi.</li>
+<li>Hujjatlar <mark>Yagona elektron tizimda</mark> ishlab chiqiladi, kelishiladi, ro'yxatdan o'tkaziladi (qonunda nazarda tutilgan hollar mustasno).</li>
+<li>Qabul qilingan hujjatlar (normativ-huquqiy tusga ega bo'lmaganlari mustasno): boshqa qoida belgilanmagan bo'lsa, <mark>Yagona elektron tizimda ro'yxatdan o'tkazilgan paytdan</mark> kuchga kiradi.</li>
+<li>Normativ-huquqiy tusdagi hujjatlar, agar o'zida kechroq muddat ko'rsatilmagan bo'lsa, <mark>rasmiy e'lon qilingan kundan</mark> kuchga kiradi.</li>
+<li>Yagona elektron tizimda ro'yxatdan o'tmagan hujjatlar ijtimoiy munosabatlarni tartibga solish uchun asos bo'la olmaydi.</li>
+<li>Kengash va hokim o'z vakolatlari doirasida qabul qilgan hujjatlar hududdagi <mark>barcha tashkilotlar, mansabdor shaxslar va fuqarolar uchun majburiy</mark>.</li>
+</ul></div>
+</section>
+<section id="b2">
+<h2 class="bob">II–III bob. Iqtisodiy asos, mulk, yer (7–10-moddalar)</h2>
+<div class="card"><h3><span class="n">7-modda</span>Iqtisodiy asosni tashkil etuvchi mulk shakllari</h3>
+<ul>
+<li>Iqtisodiy asos: ma'muriy-hududiy tuzilmalarning <mark>davlat mulki (kommunal mulk)</mark> va viloyat, tuman, shaharda mavjud iqtisodiy-ijtimoiy rivojlanishga xizmat qiluvchi boshqa mulk tashkil etadi.</li>
+<li>Kengash va hokim davlat mulki obyektlariga nisbatan: ishlab chiqarish va ijtimoiy obyektlarni samarali joylashtirish, tabiiy va mehnat resurslaridan oqilona foydalanish, atrof-muhitni muhofaza etish, aholini ijtimoiy himoya qilish sohasida <b class="who">nazoratni</b> amalga oshiradi.</li>
+<li>Viloyatlar va Toshkent shahar hokimlari davlat mulki obyektlarini <mark>buzib tashlash</mark> to'g'risida: Qurilish va uy-joy kommunal xo'jaligi vazirligi huzuridagi Nazorat inspeksiyasi xulosasiga ko'ra qaror qabul qiladi.</li>
+<li>Mulkni boshqarish tartibi — ushbu Qonun va boshqa qonunchilik hujjatlari bilan.</li>
+<li>Kengash va hokim o'zlari idora qilayotgan hududdagi korxonalar uchun tadbirkorlik va xo'jalik faoliyatini erkin yuritishga to'sqinlik qiladigan <mark>cheklovlarni joriy etishga haqli emas</mark>.</li></ul></div>
+
+<div class="card"><h3><span class="n">8-modda</span>Viloyat, tuman, shahar mulki</h3>
+<ul>
+<li>Kengash davlat mulkini chegaralash natijasida o'ziga berilgan yoki qonunchilikka muvofiq sotib olingan obyektlarga nisbatan mulkdor vakolatlarini to'liq amalga oshiradi.</li>
+<li>Mulk: Kengashning mol-mulki, <b class="who">mahalliy budjetlar</b> mablag'lari, budjetdan tashqari jamg'armalar mablag'lari, ma'muriy-hududiy tuzilmaning muhandislik infratuzilmasi obyektlari, xalq ta'limi, sog'liqni saqlash, ijtimoiy ta'minot, fan va madaniyat muassasalari, mablag'lar, qimmatli qog'ozlar va moliya aktivlari.</li></ul></div>
+
+<div class="card"><h3><span class="n">8¹-modda</span>Budjetdan tashqari jamg'armalar</h3>
+<ul>
+<li>Budjetdan tashqari jamg'armalar tashkil etilishi mumkin; ularga kiradi: fuqarolar, korxonalar, muassasalar, tashkilotlarning (budjet tashkilotlari mustasno) <mark>ixtiyoriy badallari va xayriyalari</mark>; qonunchilikda taqiqlanmagan boshqa mablag'lar.</li>
+<li>Mablag'lar <b class="who">shaxsiy g'azna hisobvaraqlarida</b> turadi, olib qo'yilmaydi, tegishli Kengash va hokim qaroriga ko'ra sarflanadi.</li></ul></div>
+
+<div class="card"><h3><span class="n">9-modda</span>Mulk obyektlarini boshqarish</h3>
+<ul>
+<li>Kengash va hokim mulk obyektlarini qonunchilikda belgilangan doirada boshqaradi.</li>
+<li>Kengash va hokim viloyat, tuman, shahar mulkidagi obyektlarni <mark>vaqtincha yoki doimiy egalik qilish va foydalanish</mark> uchun berishga haqli.</li></ul></div>
+
+<div class="card"><h3><span class="n">10-modda</span>Yer munosabatlarini tartibga solish</h3>
+<ul>
+<li>Viloyat va Toshkent shahar hokimi yer uchastkalarini <mark>doimiy foydalanishga</mark> faqat qonunda nazarda tutilgan hollarda va tartibda berishga haqli.</li>
+<li>Tuman, shahar hokimi jismoniy va yuridik shaxslar bilan yer uchastkalarini <b class="who">ijaraga berish shartnomasini</b> tuzadi (qonunda nazarda tutilgan hollarda).</li>
+<li>Viloyatlar va Toshkent shahar Kengashlari yer uchastkasini yoki uning qismini <mark>jamoat ehtiyojlari uchun olib qo'yish</mark> to'g'risida qaror qabul qiladi (kompensatsiya evaziga).</li>
+<li>Kengash va hokim qonunchilikka muvofiq yer munosabatlari sohasidagi boshqa masalalarni ham hal qiladi.</li></ul></div>
+</section>
+<section id="b4">
+<h2 class="bob">IV bob. Vakillik organlari: Kengash (16–20¹-moddalar)</h2>
+<div class="card"><h3><span class="n">16-modda</span>Xalq deputatlari Kengashini saylash</h3>
+<ul>
+<li>Kengash <b class="who">Saylov kodeksiga</b> muvofiq viloyat, tuman, shahar aholisi saylaydigan deputatlardan iborat.</li>
+<li>Kengashlarning vakolatlari muddati: <b class="num">besh yil</b>.</li>
+<li>Butun hududda yoki ayrim joylarda <mark>favqulodda holat</mark> amal qilishining butun muddati ichida Kengashlarga <mark>saylovlar o'tkazilmaydi</mark>.</li></ul>
+<div class="mn">Kengash 5 yil; favqulodda holatda saylov yo'q.</div></div>
+
+<div class="card"><h3><span class="n">16¹-modda</span>Kengash raisi va uning o'rinbosari</h3>
+<ul>
+<li>Kengashga <b class="who">deputatlari orasidan saylanadigan rais</b> boshchilik qiladi.</li>
+<li>Hokim lavozimini egallab turgan shaxs bir vaqtda <mark>rais bo'la olmaydi</mark>.</li>
+<li>Ayni bir shaxs surunkasiga <b class="num">ikki muddatdan ortiq</b> rais etib saylanishi mumkin emas.</li>
+<li>Rais va o'rinbosari <b class="num">Kengash vakolatlari muddatiga</b> saylanadi, faoliyatini <mark>jamoatchilik asosida</mark> amalga oshiradi.</li>
+<li>Ular vazifalarni bajarish davrida <mark>siyosiy partiyaga a'zolikni to'xtatadi</mark>, doimiy komissiyalar va partiya guruhlari tarkibiga kirishi mumkin emas.</li></ul>
+<div class="mn">Rais: deputat, hokim emas, 2 muddatdan ortiq emas, partiya a'zoligi to'xtaydi.</div></div>
+
+<div class="card"><h3><span class="n">16²-modda</span>Kengash raisining vakolatlari</h3>
+<ul>
+<li>Kengash sessiyasiga ko'rib chiqish uchun kiritiladigan masalalarni tayyorlashga <b class="who">umumiy rahbarlik</b> qiladi.</li>
+<li>Kengash sessiyasiga va <b class="who">Rayosatga raislik</b> qiladi, ularning ishini tashkil etadi.</li>
+<li>Kengash <b class="who">Kotibiyati</b> faoliyatini muvofiqlashtiradi.</li>
+<li>Kengash va Rayosat qarorlarini hamda sessiya bayonnomalarini <mark>imzolaydi</mark>; Kengash qarorlari ijrosi ustidan nazoratni tashkil etadi.</li>
+<li>Zarur hollarda sessiyani, shu jumladan <mark>navbatdan tashqari sessiyani</mark> chaqirish to'g'risida qaror qabul qiladi.</li>
+<li>Fuqarolarni qabul qilishni tashkil etadi, jismoniy va yuridik shaxslarning murojaatlarini ko'rib chiqadi.</li>
+<li>Doimiy va muvaqqat komissiyalar ishini muvofiqlashtirib boradi; deputatlarga vakolatlarini amalga oshirishda ko'maklashadi.</li>
+<li>Kengash muhokamasiga kiritilgan masalalarni ko'rib chiqish uchun davlat organlari va tashkilotlarining mutaxassislarini hamda ekspertlarini jalb etadi.</li>
+<li>Faoliyat ochiqligi va oshkoraligini ta'minlash choralarini ko'radi; tashkiliy, axborot, moddiy-texnika ta'minotini tashkil etadi.</li>
+<li>Rais yo'qligida yoki vazifalarini bajara olmaganda vakolatlarini <b class="who">Kengash raisining o'rinbosari</b> bajarib turadi.</li></ul></div>
+
+<div class="card"><h3><span class="n">16³-modda</span>Rais va (yoki) o'rinbosarini saylash</h3>
+<ul>
+<li>Kengashning <mark>birinchi sessiyasi rais va o'rinbosarini saylashdan boshlanadi</mark>.</li>
+<li>Saylash uchun deputatlar orasidan saylovda ishtirok etgan har bir siyosiy partiya deputatlaridan iborat <b class="who">siyosiy partiyalar vakillari guruhi</b> tashkil etiladi. Tarkibi to'g'risidagi qaror deputatlar <b class="num">umumiy sonining ko'pchilik ovozi</b> bilan qabul qilinadi.</li>
+<li>Guruh majlisiga Kengashga saylovda <mark>eng ko'p deputatlik o'rinlarini olgan partiya vakili</mark> raislik qiladi.</li>
+<li>Nomzodlar siyosiy partiyalar vakillari guruhining <b class="who">tavsiyasi</b> asosida deputatlar orasidan shakllantiriladi.</li>
+<li>Ayni bir shaxs bir vaqtning o'zida boshqa viloyat, tuman, shahar Kengashining raisi va (yoki) o'rinbosari etib saylanishi mumkin emas.</li>
+<li>Nomzod ovoz berish natijasida deputatlar <b class="num">umumiy sonining ko'pchilik</b> ovozini olsa, saylangan hisoblanadi.</li>
+<li>Saylanganligi to'g'risida <b class="who">qaror</b> qabul qilinadi; uni sessiyada raislik qiluvchi imzolaydi.</li></ul></div>
+
+<div class="card"><h3><span class="n">16⁴-modda</span>Rais va o'rinbosarini muddatidan ilgari ozod qilish</h3>
+<ul>
+<li>Ovoz berish orqali: Kengash deputatlari <b class="num">umumiy sonining uchdan ikki qismidan ko'prog'ining</b> ovozi bilan qabul qilingan qarorga binoan ozod qilinishi mumkin.</li>
+<li>Masala Kengash tomonidan <b class="who">deputatlar guruhining taklifiga</b> binoan ko'rib chiqiladi; guruh deputatlar umumiy sonining kamida <b class="num">uchdan bir qismidan</b> iborat bo'lishi kerak.</li>
+<li>Raisni ozod qilish masalasi ko'rilganda sessiyada raislik: o'rinbosar, u yo'q bo'lsa, eng ko'p deputatlik o'rinlarini olgan siyosiy partiyadan ilgari surilgan deputatlar tomonidan tashkil etilgan <b class="who">partiya guruhi rahbari</b>.</li>
+<li>Qaror sessiyada raislik qiluvchi tomonidan imzolanadi.</li></ul>
+<div class="mn">Ozod qilish: 2/3 dan ko'p ovoz. Taklif: kamida 1/3 guruh.</div></div>
+
+<div class="card"><h3><span class="n">16⁵-modda</span>Kengash Rayosati</h3>
+<ul>
+<li>Faoliyatni samarali tashkil etish maqsadida tuziladi.</li>
+<li><b class="who">Tarkibi</b>: Kengash raisi, uning o'rinbosari, partiya guruhlari rahbarlari, doimiy komissiyalar raislari, shuningdek <b class="who">hokim</b>.</li>
+<li><b class="who">Vakolatlari</b>: sessiya kun tartibi loyihasini shakllantiradi; Kengash sessiyasini chaqiradi; doimiy komissiyalar ishini muvofiqlashtiradi; Kengash faoliyatini tashkil etish bilan bog'liq boshqa masalalarni hal qiladi.</li>
+<li>Rayosat qarorlari: o'z a'zolari <b class="num">umumiy sonining ko'pchilik</b> ovozi bilan.</li></ul>
+<div class="mn">Rayosat = Rais + o'rinbosar + partiya guruhi rahbarlari + komissiya raislari + hokim.</div></div>
+<div class="card"><h3><span class="n">17-modda</span>Kengash sessiyalari</h3>
+<ul>
+<li>Sessiya — Kengash faoliyatining <b class="who">tashkiliy shakli</b>.</li>
+<li>Kengash Rayosati tomonidan, zaruratga qarab, har chorakda <b class="num">kamida bir marta</b> chaqiriladi.</li>
+<li>Sessiya deputatlarning kamida <b class="num">uchdan ikki qismi</b> tashabbusi yoki <b class="who">hokim</b> taklifiga binoan ham chaqirilishi mumkin.</li>
+<li>Sessiya chaqirish haqidagi qarordan deputatlar sessiya ochilishidan kamida <b class="num">uch kun oldin</b> xabardor qilinadi.</li>
+<li><b>Birinchi sessiya</b> (yangi saylangan Kengash): hokim tomonidan saylovdan keyin kechi bilan <b class="num">uch haftalik muddat</b> ichida chaqiriladi.</li>
+<li>Birinchi sessiyani <b class="who">tegishli hududiy saylov komissiyasi raisi</b> ochadi va u Kengash raisi saylanguncha sessiyada raislik qiladi.</li>
+<li>Sessiyalarda raislik: rais; u yo'q bo'lsa — Kengash raisining o'rinbosari; u ham bo'lmasa — saylovda eng ko'p o'rin olgan partiyadan ilgari surilgan deputatlar tashkil etgan <b class="who">partiya guruhi rahbari</b>. Agar partiyalar teng o'rin olgan bo'lsa, ularning o'zaro kelishuviga ko'ra tegishli partiya rahbari raislik qiladi.</li>
+<li>Birinchi sessiya o'tkazilgan kundan boshlab <b class="num">bir oydan kechiktirmay</b> Kengash organlari tuziladi.</li>
+<li>Har bir sessiya davrida deputatlar orasidan sessiya <b class="who">kotibi</b> yoki kotibiyati saylanadi.</li>
+<li><mark>Vakolatli</mark>: sessiyada jami deputatlarning kamida <b class="num">uchdan ikki qismi</b> ishtirok etsa.</li>
+<li>Qaror: ochiq yoki yashirin ovoz orqali, deputatlar <b class="num">umumiy sonining ko'pchilik</b> ovozi bilan; qonunda to'g'ridan-to'g'ri nazarda tutilgan masalalarda — <b class="num">uchdan ikki qismidan ko'prog'i</b>.</li>
+<li>Elektron ovoz berish tizimlari bo'lsa, ochiq yoki yashirin ovoz shu tizimdan foydalanilgan holda o'tkaziladi.</li>
+<li>Deputat ovoz berish huquqini <mark>shaxsan</mark> amalga oshiradi.</li></ul>
+<div class="mn">Chorakda 1, ochilishdan 3 kun oldin xabar, 3 hafta (1-sessiya), 1 oy (organlar), 2/3 kvorum.</div></div>
+
+<div class="card"><h3><span class="n">18-modda</span>Kengashning ish tartibi</h3>
+<ul>
+<li>Quyidagi masalalar <b class="who">Kengash reglamentiga</b> muvofiq belgilanadi: sessiya muhokamasiga masalalar kiritish va ularni ko'rib chiqish; Kengash organlarini tashkil etish va saylash; faoliyati to'g'risidagi hisobotlarni eshitish; <mark>Kengash so'rovini yuborish</mark> taklifi; <mark>Kengash tekshiruvini</mark> o'tkazish; deputatlar so'rovlarini yuborish; qarorlar loyihalarini ko'rib chiqish; ovoz berish; qarorlarni o'qib eshittirish; sessiyaga taklif etilgan shaxslar sonini aniqlash tartibi; deputatlarning mas'uliyati va sessiya ishini tashkil etishga doir boshqa masalalar.</li></ul></div>
+
+<div class="card"><h3><span class="n">19-modda</span>Doimiy va muvaqqat komissiyalar</h3>
+<ul>
+<li>Vazifasi: sessiya muhokamasiga masalalarni dastlabki ko'rib chiqish va tayyorlash, Kengash qarorlari va qonun hujjatlarini ro'yobga chiqarish, nazoratni amalga oshirish.</li>
+<li>Kengash o'z vakolatlari muddatiga <b class="who">doimiy va muvaqqat komissiyalar</b> tuzadi.</li>
+<li>Kengashlarda, qoida tariqasida, quyidagi <b class="num">5 ta</b> doimiy komissiya tuziladi:
+<ul><li>1) mahalliy budjet, tadbirkorlikni rivojlantirish va iqtisodiy islohotlar bo'yicha;</li>
+<li>2) korrupsiyaga qarshi kurashish, davlat organlarida ochiqlikni ta'minlash va huquqiy masalalar bo'yicha;</li>
+<li>3) ijtimoiy soha, yoshlar siyosati, madaniyat va sport masalalari bo'yicha;</li>
+<li>4) agrar, qurilish, kommunal sohalar, ekologiya, sanoat va transport masalalari bo'yicha;</li>
+<li>5) reglament va deputatlik odob-axloqi masalalari bo'yicha.</li></ul></li>
+<li>Muvaqqat komissiyalar ham tuzilishi mumkin.</li>
+<li>Komissiyalar to'g'risidagi <b class="who">nizomlar</b> Kengash tomonidan tasdiqlanadi.</li></ul>
+<div class="mn">5 komissiya: byudjet/iqtisod, korrupsiya/huquq, ijtimoiy/yoshlar, agrar/qurilish/ekologiya, reglament/odob.</div></div>
+
+<div class="card"><h3><span class="n">19¹-modda</span>Doimiy va muvaqqat komissiyalar vakolatlari</h3>
+<ul>
+<li>O'z tashabbusi yoki Kengash topshirig'iga binoan <mark>qaror loyihalarini ishlab chiqadi</mark>.</li>
+<li>Hududiy dasturlarni ishlab chiqish va amalga oshirishda ishtirok etadi.</li>
+<li>Qarorlar loyihalarini dastlabki tarzda ko'rib chiqadi, sessiyada ko'rib chiqish uchun tayyorlaydi; loyihalar yuzasidan <mark>xulosalar</mark> beradi.</li>
+<li>Viloyat va Toshkent shahar mahalliy budjetlari, shuningdek tuman va shahar budjetlari loyihalari yuzasidan xulosalar va takliflar beradi.</li>
+<li>Kengash tavsiyasiga ko'ra budjet mablag'larining maqsadli sarflanishini va samarali foydalanilishini o'rganadi.</li>
+<li>Ishchi guruhlar tuzadi; davlat organlari, nodavlat tashkilotlar, ilmiy muassasalar vakillari, mutaxassislar va olimlarni jalb etadi.</li>
+<li>Davlat organlari va tashkilotlaridan, mansabdor shaxslardan ma'lumotlar va ekspert xulosalarini, shuningdek boshqa axborotni talab qilib oladi.</li>
+<li>Kengash qarorlarining ijro etilish holatini, huquqning qo'llanilish amaliyotini o'rganadi.</li>
+<li>Normativ-huquqiy hujjatlarni, Kengash qarorlarini targ'ib etadi.</li></ul></div>
+
+<div class="card"><h3><span class="n">20-modda</span>Kengash Kotibiyati</h3>
+<ul>
+<li>Kengash faoliyatiga tashkiliy, texnikaviy va boshqa jihatlardan xizmat ko'rsatadi.</li>
+<li>Kotibiyat — <mark>yuridik shaxs</mark>; faoliyati <b class="who">mahalliy budjet hisobidan</b> moliyalashtiriladi.</li>
+<li>Kotibiyatning <b class="who">tuzilmasi, nizomi, shtatlari</b>, xodimlari mehnatiga haq to'lash miqdori va moddiy-texnika ta'minoti, saqlash xarajatlari <b class="who">Kengash</b> tomonidan tasdiqlanadi.</li>
+<li>Kotibiyat xodimlarining mehnat munosabatlari Kengash vakolatlari muddatiga bog'liq emas; kotibiyat mudiri bundan mustasno.</li>
+<li><b class="who">Kengash raisining o'rinbosari</b> bir vaqtning o'zida Kotibiyat mudiri hisoblanadi, doimiy asosda ishlaydi.</li>
+<li>Xodimlarni lavozimga tayinlash va ozod qilish Kotibiyat mudiri tomonidan amalga oshiriladi.</li>
+<li>Mudir vakolatlari davrida ilmiy, ijodiy va pedagogik faoliyatdan tashqari haq to'lanadigan boshqa turdagi faoliyat bilan shug'ullanishi mumkin emas.</li>
+<li>Kotibiyat <mark>Davlat gerbi</mark> va o'z nomi tushirilgan muhr hamda blankalarga ega.</li>
+<li><b class="who">Namunaviy tuzilma va nizomni</b> Oliy Majlis <b class="who">Senatining Kengashi</b> tasdiqlaydi.</li></ul></div>
+
+<div class="card"><h3><span class="n">20¹-modda</span>Nodavlat notijorat tashkilotlari va fuqarolik jamiyati institutlari bilan hamkorlik</h3>
+<ul>
+<li>Kengashlar nodavlat notijorat tashkilotlari va fuqarolik jamiyatining boshqa institutlari bilan hamkorlik qiladi, ularning faoliyatini qo'llab-quvvatlaydi.</li>
+<li>Hamkorlik: hududiy dasturlar, Kengash qarorlari loyihalarini ishlab chiqish va ijrosi ustidan <mark>nazorat</mark> borasida.</li></ul></div>
+</section>
+<section id="b5">
+<h2 class="bob">V bob. Hokimlar va ijro etuvchi hokimiyat (21–23-moddalar)</h2>
+<div class="card"><h3><span class="n">21-modda</span>Mahalliy ijro etuvchi hokimiyatning rahbariyati</h3>
+<ul>
+<li>Hududdagi ijro etuvchi hokimiyatga viloyat, tuman, shahar <b class="who">hokimi</b> boshchilik qiladi.</li>
+<li>Hokim vakolatlarini <mark>yakkaboshchilik</mark> asosida amalga oshiradi, rahbarlik qilayotgan organlarning qarorlari va harakatlari uchun <b class="who">shaxsan javobgar</b>.</li>
+<li>Hokim <b class="who">Prezident</b> belgilagan miqdorda <b class="who">birinchi o'rinbosar</b> va <b class="who">o'rinbosarlarga</b> ega.</li>
+<li>Viloyat va Toshkent shahar hokimining birinchi o'rinbosari va o'rinbosarlari: hokim tomonidan <b class="who">Prezident</b> belgilagan tartibda tayinlanadi/ozod etiladi; qaror Kengash <mark>tasdig'iga kiritiladi</mark>.</li>
+<li>Tuman, shahar hokimining o'rinbosarlari: tegishli hokim tomonidan <b class="who">yuqori turuvchi hokim bilan kelishilgan holda</b> tayinlanadi/ozod etiladi; qaror Kengash tasdig'iga kiritiladi.</li>
+<li>Tumanga bo'ysunuvchi shahar hokimining o'rinbosarlari: tegishli hokim tomonidan <b class="who">yuqori turuvchi hokim bilan kelishilgan holda</b>.</li>
+<li>Hokimning o'rinbosarlari hokim belgilagan vazifalar taqsimotiga muvofiq ish bajaradi. Hokim yo'qligida yoki vazifalarni bajara olmasa, vakolatlarini <b class="who">birinchi o'rinbosar</b> yoki hokimning topshirig'iga binoan uning o'rinbosarlaridan biri bajaradi.</li>
+<li>Hokim, o'rinbosarlari, hokimlikning boshqa xodimlari va mahalliy davlat hokimiyati organlarining mansabdor shaxslari <mark>boshqa haq to'lanadigan lavozimni egallashi mumkin emas</mark>.</li></ul>
+<div class="mn">Hokim = yakkaboshchilik + shaxsiy javobgarlik. Birinchi o'rinbosar uning o'rnini bosadi.</div></div>
+
+<div class="card"><h3><span class="n">21¹-modda</span>Hokimlarning vakolatlari</h3>
+<p style="margin:.2rem 0"><b>Viloyat, tuman, shahar hokimi:</b></p>
+<ul>
+<li><b>Ijro</b>: Konstitutsiya va qonunlar, Oliy Majlis palatalari qarorlari, Prezident farmonlari, qarorlari va farmoyishlari, Vazirlar Mahkamasi, yuqori turuvchi hokimlar va Kengashlar qarorlarini ijro etadi.</li>
+<li>Hududni iqtisodiy, ijtimoiy, madaniy va ekologik rivojlantirishni ta'minlashga qaratilgan chora-tadbirlarni amalga oshiradi.</li>
+<li>Jamoat tartibi, jinoyatchilikka qarshi kurash, fuqarolar xavfsizligi, huquqlarini himoya qilish, sog'lig'ini muhofaza qilish; tabiiy ofatlar, epidemiyalar, favqulodda holatlarda ishlarni tashkil etadi.</li>
+<li><b>Budjet</b>: viloyatlar budjetidan va Toshkent shahar budjetidan tuman va shaharlar budjetlariga ajratiladigan mablag' cheklangan miqdorlarini budjet so'rovini tuzish uchun ko'rib chiqadi va tasdiqlaydi.</li>
+<li>Hududni rivojlantirishning asosiy yo'nalishlari, mahalliy budjetning tegishli loyihasi hamda uning ijrosi bo'yicha <mark>hisobotni Kengashga taqdim etadi</mark>.</li>
+<li>Kengash sessiyasida ko'rib chiqish uchun masalalar kiritadi, zarur hollarda <mark>sessiya chaqirish haqida taklif kiritadi</mark>; sessiyalarda ishtirok etadi.</li>
+<li>Tegishli Kengashga ijtimoiy-iqtisodiy rivojlanishning eng muhim masalalari yuzasidan <mark>hisobotlar</mark> taqdim etadi.</li>
+<li>O'rinbosarlarini tayinlash va ozod etish bo'yicha qarorlarni Kengash tasdig'iga taqdim etadi; hokimlik apparati bo'limlari rahbarlarini tayinlaydi va ozod etadi.</li>
+<li><mark>Quyi turuvchi hokimlarning qarorlarini bekor qiladi</mark>, agar ular Konstitutsiya, qonunlar yoki Oliy Majlis palatalari, Prezident, Vazirlar Mahkamasi, yuqori turuvchi hokim, Kengash qarorlariga zid bo'lsa (<i>istisno</i>: xususiy mulk huquqi, shuningdek yer uchastkasiga bo'lgan huquq yuzaga kelishi uchun asos bo'lgan qarorlar). Quyi turuvchi Kengashlarning hujjatlarini bekor qilish to'g'risida yuqori turuvchi Kengashga <mark>taqdimnoma</mark> kiritadi.</li>
+<li>Ijro etuvchi hokimiyat organlari tarkibiy bo'linmalarining ishini <b class="who">nazorat qiladi</b>.</li>
+<li>Kengashning qonunchilikka zid qarorlarini qayta ko'rib chiqish to'g'risida <mark>Kengashga taqdimnoma kiritadi</mark> (istisno: xususiy mulk va yer uchastkasi huquqi uchun asos bo'lgan qarorlar).</li>
+<li>Kengashning qonunchilikka zid qarorlarini bekor qilish uchun <b class="who">Oliy Majlis Senatiga yoki sudga</b> murojaat qiladi.</li>
+<li>Kengash va hokim hujjatlarini bajarmaganlik uchun mansabdor shaxslarni <mark>intizomiy javobgarlikka tortish</mark> to'g'risida taqdimnoma kiritadi.</li>
+<li>Davlat mukofotlari bilan taqdirlash bo'yicha iltimosnomalarni ko'rib chiqadi va takliflar kiritadi.</li>
+<li>Respublikada va xorijda viloyat, tuman, shaharning <mark>rasmiy vakili</mark> sifatida ish yuritadi.</li>
+<li>Fuqarolarni qabul qilishni tashkil etadi, jismoniy va yuridik shaxslarning murojaatlarini ko'rib chiqadi.</li></ul>
+<p style="margin:.6rem 0 .2rem"><b>Viloyat va Toshkent shahar hokimlari <span class="who" style="font-weight:600">Hisob palatasiga</span>:</b></p>
+<ul>
+<li>navbatdagi yil mahalliy budjet loyihalarini ko'rib chiqish hamda xulosa taqdim etish uchun;</li>
+<li>o'tgan moliya yili mahalliy budjetlar ijrosi bo'yicha yillik hisobotni tashqi <b class="who">auditdan o'tkazish</b> va baholash uchun yuboradi.</li></ul>
+<ul><li>Hokim qonunchilikda o'z vakolatlari jumlasiga kiritilgan rejalashtirish, budjet, moliya, hisobga olish, mulkchilik, tabiiy resurslar, qurilish, transport, aloqa, kommunal, savdo, ijtimoiy muhofaza, qonuniylikni, huquq-tartibotni, xavfsizlikni, fuqarolar huquq va erkinliklarini muhofaza qilish kabi boshqa masalalarni ham hal etadi.</li></ul></div>
+
+<div class="card"><h3><span class="n">22-modda</span>Ijro etuvchi hokimiyat organlarining tuzilmasi va shtatlari</h3>
+<ul>
+<li>Hokimliklar boshqarmalar, bo'limlar va boshqa bo'linmalardan iborat; <b class="who">tuzilmasi, tashkil etish tartibi va faoliyati</b> — <b class="who">Prezident</b> tomonidan belgilanadi.</li>
+<li><b>Viloyat va Toshkent shahar</b> ijro organlari tuzilmasi va shtatlari: hokim tomonidan <b class="who">Vazirlar Mahkamasi bilan kelishilgan holda</b>, Kengash tasdiqlagan <mark>budjet doirasida</mark> belgilanadi va o'zgartiriladi.</li>
+<li><b>Tuman, shahar</b> ijro organlari tuzilmasi va shtatlari: hokim tomonidan <b class="who">yuqori turuvchi hokim bilan kelishilgan holda</b>, Kengash tasdiqlagan budjet doirasida.</li>
+<li>Viloyat, tuman, shahar hokimliklari <b class="who">apparatining</b> tuzilmasi va shtatlari: tegishli hokim tomonidan Kengash tasdiqlagan budjet doirasida.</li>
+<li>Viloyat va Toshkent shahar hokimligi apparatining <b class="who">namunaviy</b> tuzilmasi va shtatlari — <b class="who">Prezident</b> tomonidan; tuman va shahar hokimligi apparatining namunaviy tuzilmasi va shtatlari — <b class="who">yuqori turuvchi hokim</b> tomonidan.</li>
+<li>Qoraqalpog'istonda tuman va shahar hokimligi apparatining namunaviy tuzilmasi va shtatlari — <b class="who">Qoraqalpog'iston Respublikasi Vazirlar Kengashi</b> tomonidan belgilanadi.</li></ul></div>
+
+<div class="card"><h3><span class="n">23-modda</span>Ijro etuvchi hokimiyat tarkibiy bo'linmalari rahbarlarini lavozimga tayinlash va ozod etish</h3>
+<ul>
+<li>Qonunchilikda boshqacha tartib bo'lmasa: tarkibiy bo'linmalar rahbarlari respublika ijro etuvchi hokimiyatining yuqori turuvchi organlari bilan <mark>kelishilgan holda</mark> <b class="who">hokim</b> tomonidan tayinlanadi va ozod etiladi.</li>
+<li>Tumanga bo'ysunuvchi shahar bo'linmalari rahbarlari: respublika ijro etuvchi hokimiyatining yuqori turuvchi organlari bilan kelishilgan holda <b class="who">tegishli hokim</b> tomonidan tayinlanadi va ozod etiladi.</li></ul></div>
+</section>
+<section id="b6">
+<h2 class="bob">VI bob. Kengashlarning vakolatlari (24–25⁹-moddalar)</h2>
+<div class="card"><h3><span class="n">24-modda</span>Kengashning vakolatlari</h3>
+<p style="margin:.2rem 0"><b>Viloyat, tuman, shahar Kengashi:</b></p>
+<ul>
+<li>Hududni ijtimoiy-iqtisodiy rivojlantirish va ijtimoiy himoya dasturlarini, tuman, shaharning <b class="who">bosh rejasini</b> va uni qurish qoidalarini <mark>tasdiqlaydi</mark>.</li>
+<li><b>Budjetlar</b>: viloyat, Toshkent shahar, tuman, shahar budjetlarini hokimlarning taqdimnomasiga binoan ko'rib chiqadi va qabul qiladi, ijrosi ustidan nazoratni amalga oshiradi; budjet daromadlari prognozlarini <mark>ma'lumot uchun</mark> qabul qiladi; o'zgartirishlar kiritish to'g'risidagi qarorlarni tasdiqlaydi; budjet mablag'larini taqsimlovchilar mablag'laridan samarali foydalanish natijalari to'g'risidagi hisobotlarni eshitadi; budjetlarning davrdagi ijrosi to'g'risidagi hisobotlarni ko'rib chiqadi va tasdiqlaydi.</li>
+<li><mark>Mahalliy soliqlar</mark> va boshqa majburiy to'lovlar stavkalarini qonunchilikda belgilangan miqdorlar doirasida belgilaydi.</li>
+<li>Hokimni va uning o'rinbosarlarini <mark>lavozimga tasdiqlaydi</mark>, ularni lavozimdan ozod etish masalasini ko'radi, faoliyatiga doir hisobotlarini, shuningdek hokimlarning ijtimoiy-iqtisodiy rivojlanishning eng muhim va dolzarb masalalari yuzasidan hisobotlarini tinglaydi.</li>
+<li>O'zbekiston Respublikasi Prezidentining tegishli Xalq qabulxonalarining tegishli hududdagi davlat organlari va tashkilotlar rahbarlari faoliyati hamda murojaatlar bilan ishlash holati to'g'risidagi axborotini <b class="num">har chorakda</b> eshitadi.</li>
+<li><b>Yoshlar ishlari agentligi</b> hududiy rahbarlarining hisobotlarini <b class="num">har olti oyda</b> eshitadi.</li>
+<li>Ushbu Qonunda nazarda tutilgan hollarda hokim qarorlarini tasdiqlaydi.</li>
+<li>Kengash <b class="who">Ish tartibini</b> (reglament), doimiy va muvaqqat komissiyalar to'g'risidagi nizomlarni tasdiqlaydi; komissiyalar va boshqa organlarini tuzadi, saylaydi va tugatadi, ularning tarkibini o'zgartiradi, ular ishiga doir hisobotlarni tinglaydi.</li>
+<li>Deputatlarning vakolatlarini <mark>e'tirof etish</mark> va muddatidan oldin <mark>to'xtatish</mark>, ularni javobgarlikka tortish uchun <mark>rozilik berish</mark> (qonunda belgilangan hollarda va tartibda).</li>
+<li>Zarur bo'lganda ijro etuvchi hokimiyat bo'limlari, boshqarmalari, boshqa tarkibiy bo'linmalari rahbarlarining hisobotlarini, shu jumladan Kengashlarning va doimiy komissiyalar tavsiyalarining bajarilishi yuzasidan eshitadi.</li>
+<li><b>Prokurorlar</b> faoliyati to'g'risidagi axborotni <b class="num">har yili</b> eshitadi.</li>
+<li><b>Ichki ishlar vazirligi</b> hududiy bo'linmalari rahbarlarining hisobotlarini eshitadi.</li>
+<li>Sog'liqni saqlashni boshqarish hududiy organlari, tuman (shahar) <b class="who">tibbiyot birlashmalari</b> rahbarlarining hisobotlarini eshitadi.</li>
+<li>Hududiy <b class="who">adliya</b> boshqarmalari va tuman (shahar) adliya bo'limlari boshliqlarining axborotini eshitadi.</li>
+<li><mark>Kengash so'rovini yuborish</mark> to'g'risida taklifni ko'rib chiqadi, Kengash tekshiruvini o'tkazadi, deputat so'rovlarini yuboradi va ular yuzasidan qarorlar qabul qiladi.</li>
+<li>Hokimning qonunchilikka zid qarorlarini qayta ko'rib chiqish to'g'risidagi taqdimnomasiga asosan Kengash qarorini <mark>o'zgartiradi yoki bekor qiladi</mark>.</li>
+<li><mark>Hokimning va quyi Kengashning</mark> Konstitutsiya va qonunchilikka muvofiq bo'lmagan qarorlarini bekor qiladi.</li>
+<li>Hokimning taqdimiga binoan hokimlik tuzilmasi, shtatlari va xodimlari mehnatiga haq to'lash fondini tasdiqlaydi.</li></ul>
+<p style="margin:.6rem 0 .2rem"><b>Viloyatlar va Toshkent shahar Kengashlari alohida:</b></p>
+<ul>
+<li>Viloyat budjetlaridan hamda Toshkent shahar shahar budjetidan tumanlar va shaharlar budjetlariga ajratiladigan, tartibga soluvchi budjetlararo transfertlarning <mark>cheklangan miqdorlarini</mark> ko'rib chiqadi va tasdiqlaydi.</li>
+<li>Jismoniy va yuridik shaxslarga <b class="who">meros qilib qoldiriladigan umrbod egalik</b>, doimiy egalik, doimiy foydalanish, muddatli (vaqtincha) foydalanish yoki ijara huquqi asosida berilgan <mark>yer uchastkalarini</mark> jamoat ehtiyojlari uchun olib qo'yish yoki ularga joylashgan ko'chmas mulk obyektlarini buzib tashlash to'g'risida qarorlar qabul qiladi.</li>
+<li>Oliy Majlisi <b class="who">Inson huquqlari bo'yicha vakili (ombudsman)</b> mintaqaviy vakilining inson huquqlari holati to'g'risidagi ma'ruzasini <b class="num">har yili</b> eshitadi.</li>
+<li>Oliy Majlisi <b class="who">Bola huquqlari bo'yicha vakili</b> mintaqaviy vakilining bola huquqlari holati to'g'risidagi ma'ruzasini <b class="num">har yili</b> eshitadi.</li>
+<li>Hududda mahalliy ahamiyatga molik <b class="who">monumental yodgorliklarni</b> o'rnatish va buzish (ko'chirish) to'g'risida qarorlar qabul qiladi.</li>
+<li>Fuqarolarning huquqlari, ijtimoiy-iqtisodiy rivojlanish, atrof-muhitni muhofaza qilish sohasidagi boshqa tashkiliy masalalarni hal etadi.</li></ul></div>
+<div class="card"><h3><span class="n">25¹-modda</span>Hokimning ijtimoiy-iqtisodiy rivojlanish masalalari bo'yicha hisobotini eshitish</h3>
+<ul>
+<li>Hokim <b class="num">har yili</b> Kengashga hududni ijtimoiy-iqtisodiy rivojlantirishning eng muhim va dolzarb masalalari yuzasidan <mark>hisobot</mark> taqdim etadi.</li>
+<li>Hisobot Kengashning o'tgan yildagi rivojlanish natijalari, joriy yilga mo'ljallangan dasturning eng muhim ustuvor yo'nalishlariga bag'ishlangan <mark>alohida sessiyada</mark> eshitiladi.</li>
+<li><b>Sessiya vaqti</b>: viloyatlarda va Toshkent shahrida — Vazirlar Mahkamasining tegishli majlisi o'tkazilganidan keyin <b class="num">o'n kun kechiktirmay</b>; tuman va shaharlarda — viloyatlar va Toshkent shahrida tegishli majlislar o'tkazilganidan keyin <b class="num">o'n kun kechiktirmay</b>.</li>
+<li><b>Viloyat va Toshkent shahar hokimi hisobotini</b> eshitishga taklif etiladi: tegishli viloyat/Toshkent shahridan saylangan Senat a'zolari, Qonunchilik palatasi deputatlari, Vazirlar Mahkamasi a'zolari, davlat boshqaruvi organlari rahbarlari, tuman va shahar hokimlari, viloyat hokimiyati organlari tarkibiy bo'linmalari rahbarlari.</li>
+<li><b>Tuman va shahar hokimi hisobotini</b> eshitishga: tegishli saylov okruglaridan saylangan Senat a'zolari, Qonunchilik palatasi deputatlari va Kengashlar deputatlari, Vazirlar Mahkamasi, davlat boshqaruvi organlari vakillari, viloyat, Toshkent shahar hokimi yoki uning o'rinbosarlari, tuman va shahar ijroiya organlari rahbarlari taklif etiladi.</li>
+<li>Hisobotni eshitishga hududdagi boshqa davlat organlari, <b class="who">fuqarolar o'zini o'zi boshqarish organlari</b>, korxonalar, nodavlat notijorat tashkilotlari, partiyalar, ommaviy axborot vositalari vakillari ham taklif etilishi mumkin.</li>
+<li><b>Muhokama</b>: viloyat/Toshkent shahar hokimi hisobotini Vazirlar Mahkamasi majlisida berilgan baholar va vazifalar hisobga olingan holda; tuman va shahar hokimi — Vazirlar Mahkamasi majlislarida, shuningdek Kengashlar sessiyalarida berilgan baholar hisobga olingan holda.</li>
+<li>Muhokama yakunlari bo'yicha <mark>Kengash qarori</mark> qabul qilinadi: hokim va ijroiya organlari ishining <b class="who">samaradorligiga kompleks baho</b> beriladi, takomillashtirish bo'yicha tavsiyalar va takliflar kiritiladi, ijro ustidan nazorat choralari belgilanadi.</li>
+<li>Qaror va hokimning hisoboti <mark>rasmiy nashrlarda hamda mahalliy davlat hokimiyati organlarining veb-saytlarida</mark> e'lon qilinishi shart.</li></ul></div>
+
+<div class="card"><h3><span class="n">25²-modda</span>Ichki ishlar vazirligi hududiy bo'linmalari rahbarlari hisobotlari</h3>
+<ul>
+<li><b>Toshkent shahar va Toshkent viloyati IIBB, viloyatlar IIB boshliqlari</b> — huquqbuzarliklarning oldini olish va profilaktikasi holati to'g'risida <b class="num">har chorakda</b>, jamoat xavfsizligi to'g'risida esa <b class="num">har olti oyda</b>, tegishincha Toshkent shahar va viloyatlar Kengashlariga hisobot taqdim etadi.</li>
+<li><b>Tuman (shahar) IIB (bo'limlari)</b> boshliqlari huquqbuzarliklarning oldini olish va profilaktikasi, shuningdek jamoat xavfsizligi to'g'risida <b class="num">har chorakda</b> tuman (shahar) Kengashlariga hisobot taqdim etadi.</li>
+<li>Hisobotni eshitishga hududdagi boshqa davlat organlari, fuqarolarning o'zini o'zi boshqarish organlari, tashkilotlar, <b class="who">nodavlat notijorat tashkilotlari</b>, siyosiy partiyalar, OAV vakillari va boshqa shaxslar taklif etilishi mumkin.</li>
+<li>Yuklatilgan vazifalarni bajarish yuzasidan ko'rilayotgan chora-tadbirlar va ishlarning natijalari hisobotni eshitish chog'ida <mark>tanqidiy jihatdan muhokama</mark> qilinadi; faoliyati samaradorligiga <b class="who">shaxsan baho</b> beriladi, shuningdek egallab turgan lavozimiga muvofiqligi yoki muvofiq emasligi to'g'risida <mark>tavsiyalar</mark> qabul qilinadi.</li></ul></div>
+
+<div class="card"><h3><span class="n">25³-modda</span>Hududiy adliya boshqarmalari va tuman (shahar) adliya bo'limlari boshliqlarining axborotini eshitish</h3>
+<ul>
+<li><b>Hududiy adliya boshqarmalari boshliqlari</b>: <b class="num">har yili</b> viloyat va Toshkent shahar Kengashlariga joylardagi norma ijodkorligi faoliyati hamda huquqni qo'llash amaliyoti, huquqiy targ'ibot va ma'rifatning holati to'g'risida axborot taqdim etadi.</li>
+<li>Axborotni eshitish yakunlari bo'yicha Kengash qarori qabul qilinadi; qaror <b class="who">Adliya vazirligiga</b> yuboriladi.</li>
+<li><b>Tuman (shahar) adliya bo'limlari boshliqlari</b>: <b class="num">har olti oyda</b> tuman (shahar) Kengashlariga hududdagi davlat organlari va tashkilotlarining norma ijodkorligi faoliyati hamda huquqni qo'llash amaliyotining holati to'g'risida axborot taqdim etadi.</li>
+<li>Natija bo'yicha Kengash qarori qabul qilinadi; qaror <b class="who">hududiy adliya boshqarmasiga</b> yuboriladi.</li></ul></div>
+
+<div class="card"><h3><span class="n">25⁵-modda</span>Sog'liqni saqlash vazirligi hududiy bo'linmalari rahbarlari hisobotlari</h3>
+<ul>
+<li>Viloyatlar sog'liqni saqlash boshqarmalari va Toshkent shahar sog'liqni saqlash bosh boshqarmasi rahbarlari <b class="num">har yarim yillik</b> yakunlari bo'yicha Kengashlarga hududda sog'liqni saqlashni rivojlantirishga oid davlat dasturlarining bajarilishi, kasalliklar profilaktikasi holati, sog'lom turmush tarzi va to'g'ri ovqatlanishni shakllantirish, shuningdek sog'liqni saqlashning asosiy ko'rsatkichlari to'g'risida hisobot beradi.</li>
+<li>Hisobotni eshitish yakunlari bo'yicha Kengash faoliyat samaradorligiga baho beradi; mavjud muammolar va kamchiliklarni hal etish, tibbiy xizmatlar sifatini oshirish, moddiy-texnika bazasini mustahkamlash, tibbiyot va farmasevtika xodimlarining malakasini oshirish hamda ularning ijtimoiy himoyasini kuchaytirish choralari belgilanadi; qaror <b class="who">Sog'liqni saqlash vazirligiga</b> yuboriladi.</li>
+<li>Tuman (shahar) tibbiyot birlashmalari rahbarlari <b class="num">har yarim yillik</b> yakunlari bo'yicha tuman (shahar) Kengashlariga shunga o'xshash hisobot beradi; qaror <b class="who">sog'liqni saqlashni boshqarish hududiy organlariga</b> yuboriladi.</li></ul></div>
+
+<div class="card"><h3><span class="n">25⁶-modda</span>Kengash so'rovi</h3>
+<ul>
+<li>Kengash tegishli hududda joylashgan <b class="who">davlat organlari va tashkilotlarining mansabdor shaxslariga</b> qonunlarning, hududni rivojlantirish dasturlarining ijrosi va vakolatlariga kiradigan boshqa masalalar yuzasidan <mark>asoslantirilgan tushuntirish berish yoki nuqtai nazarini bayon etish talabi bilan so'rov yuborishga haqli</mark>.</li>
+<li>So'rov <mark>tezkor-qidiruv, surishtiruv va tergov</mark> organlarining, sudlarning ish yurituvidagi muayyan ish va materiallarga, ijro ishi yuritish hamda notarial ish yuritishning muayyan materiallarini ko'rib chiqishga bog'liq faoliyatga taalluqli bo'lishi mumkin emas.</li>
+<li>So'rovni yuborish bo'yicha taklifni Kengash <b class="who">deputatlari, doimiy va muvaqqat komissiyalari, partiya guruhlari</b> tashabbusi asosida Kengash sessiyasida ko'rib chiqadi.</li>
+<li>So'rov loyihasini tashabbuskorlar tayyorlaydi va Kengash raisiga yuboradi (navbatdagi sessiya kun tartibiga kiritish uchun). Loyihaga asoslantiruvchi materiallar ilova qilinadi; javob berish shakli (og'zaki yoki yozma) to'g'risidagi talablar bo'lishi kerak.</li>
+<li>Qaror: Kengash deputatlari <b class="num">umumiy sonining ko'pchilik</b> ovozi bilan.</li>
+<li><b>Og'zaki javob</b>: Kengash belgilagan muddatda <mark>Kengash sessiyasida</mark> beriladi.</li>
+<li><b>Yozma javob</b>: boshqa muddat belgilanmasa, so'rov olingan kundan e'tiboran <b class="num">o'n kun kechiktirmay</b> yuborilishi kerak.</li>
+<li>Javobda so'rovda qo'yilgan har bir masala bo'yicha <mark>aniq va batafsil asoslantirilgan</mark> ma'lumot berilishi kerak.</li>
+<li>Javobni so'rov yuborilgan <b class="who">mansabdor shaxs yoki uning vazifalarini vaqtincha bajarayotgan shaxs</b> imzolaydi.</li>
+<li>Yozma javob sessiyada raislik qiluvchi tomonidan o'qib eshittiriladi; ko'chirma nusxalari sessiyada o'qib eshittirilguniga qadar deputatlarga yuboriladi.</li>
+<li>Javoblar sessiyada <mark>muhokama qilinadi</mark> va yakuni bo'yicha tegishli qaror qabul qilinadi.</li></ul>
+<div class="mn">So'rov: yozma javob 10 kun; og'zaki javob sessiyada. Tezkor-qidiruv, surishtiruv, tergov, sud ishlari so'rov obyekti emas.</div></div>
+
+<div class="card"><h3><span class="n">25⁷-modda</span>Kengash tekshiruvi</h3>
+<ul>
+<li>Tegishli hududning xavfsizligiga, barqaror rivojlanish asoslariga salbiy ta'sir ko'rsatishi mumkin bo'lgan, inson huquqlari va erkinliklariga, jamiyat va davlat manfaatlariga tahdid soladigan faktlar va voqealarni o'rganish maqsadida o'tkazilishi mumkin.</li>
+<li>Kengash tekshiruvini o'tkazish to'g'risidagi Kengash qarori deputatlar <b class="num">umumiy sonining ko'pchilik</b> ovozi bilan qabul qilinadi.</li>
+<li><mark>Obyekti bo'la olmaydi</mark>: tezkor-qidiruv, surishtiruv va tergov organlarining, sudlarning ish yurituvidagi muayyan ishlar va materiallar, shuningdek ijro ishi yuritish hamda notarial ish yuritishning muayyan materiallarini ko'rib chiqish bilan bog'liq faoliyat.</li></ul></div>
+
+<div class="card"><h3><span class="n">25⁸-modda</span>Kengash tekshiruvini o'tkazish bo'yicha komissiya</h3>
+<ul>
+<li>Kengash tekshiruvini o'tkazish uchun <b class="who">Kengash deputatlari orasidan</b> komissiya tuziladi.</li>
+<li>Komissiya huquqlari: davlat organlari va tashkilotlarining vakillarini, mutaxassislarni, ekspertlarni ishga <mark>jalb etish</mark>; davlat organlari va tashkilotlaridan, jismoniy va yuridik shaxslardan zarur ma'lumotlarni <mark>so'rab olish</mark>; nodavlat tashkilotlarning mansabdor shaxslarini, fuqarolarni <mark>tushuntirishlar berish uchun taklif qilish</mark>.</li>
+<li>Tekshiruv natijalariga ko'ra komissiyaning <b class="who">yakuniy hisoboti</b> tayyorlanadi va Kengash sessiyasida ko'rib chiqish uchun Kengashga kiritiladi.</li></ul></div>
+
+<div class="card"><h3><span class="n">25⁹-modda</span>«Kengash soati»</h3>
+<ul>
+<li>Kengash tegishli hududdagi ijro etuvchi hokimiyat organlari rahbarlarining Kengash deputatlari savollariga javoblarini eshitadi («Kengash soati»).</li>
+<li>Uni o'tkazish to'g'risidagi taklif deputatlar, doimiy komissiyalar, partiya guruhlari tashabbusi asosida <b class="who">Kengash Rayosatida</b> ko'rib chiqiladi.</li>
+<li>Tashabbuskorlar tomonidan deputatlarning tegishli hududdagi ijro etuvchi hokimiyat organlari rahbarlariga berish uchun shakllantirilgan savollari <b class="who">Kengash raisi</b> tomonidan rahbarlarga yuboriladi.</li>
+<li>Rahbarlar deputatlarning savollariga <mark>Kengash sessiyasida</mark> javob beradi.</li></ul></div>
+</section>
+<section id="b7">
+<h2 class="bob">VII bob. Qonuniylik kafolatlari: nazorat, protest (26–29-moddalar)</h2>
+<div class="card"><h3><span class="n">26-modda</span>Kengash va hokim faoliyatining qonuniyligini nazorat qilish</h3>
+<ul>
+<li>Kengashlarning qonunchilik normalariga muvofiq bo'lmagan qarorlari belgilangan tartibda <b class="who">Oliy Majlis Senati</b> tomonidan <mark>bekor qilinadi</mark>.</li>
+<li>Hokim Kengashning qonunchilikka zid qarorini qayta ko'rib chiqish to'g'risida Kengashga <mark>taqdimnoma</mark> kiritadi (xususiy mulk huquqi va yer uchastkasiga bo'lgan huquq yuzaga kelishi uchun asos bo'lgan qarorlar mustasno).</li>
+<li>Kengash hokimning taqdimnomasini <b class="num">bir oylik muddatda</b> ko'rib chiqib, Kengash qarorini <mark>o'zgartirish yoki bekor qilish</mark> to'g'risida qaror qabul qiladi.</li>
+<li>Kengash hokim taqdimnomasini qanoatlantirmasa, hokim Kengash qarorini bekor qilish to'g'risida <b class="who">yuqori turuvchi Kengashga, Oliy Majlis Senatiga yoki sudga</b> murojaat qilishga haqli.</li>
+<li>Senat qarori bilan bekor qilingan Kengash qarorlari <mark>o'zining amal qilishini tugatadi</mark>.</li>
+<li>Hokimlarning hujjatlari <b class="who">Prezident</b> tomonidan to'xtatiladi yoki bekor qilinadi.</li>
+<li>Hokimlarning qonunchilikka, shuningdek davlat manfaatlariga zid hujjatlari <b class="who">Vazirlar Mahkamasi</b> tomonidan to'xtatiladi yoki bekor qilinadi (xususiy mulk va yer uchastkasiga huquqqa asos bo'lgan hujjatlar mustasno).</li></ul>
+<div class="mn">Kengash qarori → Senat bekor qiladi. Hokim hujjati → Prezident yoki Vazirlar Mahkamasi. Taqdimnoma → Kengash 1 oyda ko'radi.</div></div>
+
+<div class="card"><h3><span class="n">26¹-modda</span>Faoliyatni cheklash</h3>
+<ul>
+<li><b class="who">Prezidentning</b> favqulodda holatni joriy etish to'g'risidagi farmonida holat joriy etilgan hududda holatning amal qilish davrida mahalliy davlat hokimiyati organlarining <mark>vakolatlarini to'liq yoki qisman to'xtatib turish</mark> nazarda tutilishi mumkin.</li></ul></div>
+
+<div class="card"><h3><span class="n">27-modda</span>Yuqori turuvchi organlar qarorlarining quyi organlar uchun majburiyligi</h3>
+<ul>
+<li>Yuqori turuvchi davlat hokimiyati organlarining o'z vakolatlari doirasida qabul qilgan qarorlari <mark>quyi organlarning ijrosi uchun majburiydir</mark>.</li></ul></div>
+
+<div class="card"><h3><span class="n">28-modda</span>Sudga shikoyat qilish va protest keltirish</h3>
+<ul>
+<li>Kengash va hokim tomonidan qabul qilingan va chiqarilgan hujjatlar ustidan <b class="who">fuqarolar, jamoat birlashmalari, korxonalar, muassasalar va tashkilotlar</b> tomonidan <mark>sud tartibida shikoyat</mark> qilinishi mumkin.</li>
+<li>Shuningdek <b class="who">prokuror</b> tomonidan <mark>protest keltirilishi</mark> mumkin.</li></ul></div>
+
+<div class="card"><h3><span class="n">29-modda</span>Hokimning prokuror protest bildirgan qarorlarini qayta ko'rib chiqilishi majburiyligi</h3>
+<ul>
+<li>Hokimning Konstitutsiya va qonunlarga, Prezident va Hukumat hujjatlariga zid, prokuror protest bildirgan qarorlari <mark>qayta ko'rib chiqiladi</mark>.</li>
+<li><b>Kim ko'radi</b>: shu hokimning <b class="who">o'zi</b>, yoki <b class="who">yuqori turuvchi hokim</b>, yoki <b class="who">Vazirlar Mahkamasi</b>; zaruratga qarab esa <b class="who">Prezident</b>.</li></ul>
+<div class="mn">Protest: prokuror keltiradi. Qayta ko'radi: hokim o'zi, yuqori hokim, Vazirlar Mahkamasi, zarurat bo'lsa Prezident.</div></div>
+</section>
+<section id="test">
+<h2 class="bob">Tez takrorlash va test</h2>
+<h3 style="margin:1rem 0 .3rem">Savol-javob kartalari (bosib oching)</h3>
+<details class="fc"><summary>Hokimlar vakolat muddati va ketma-ket muddatlar soni?</summary><div>5 yil; ketma-ket ikki muddatdan ortiq bir hududda hokim bo'lolmaydi (2-modda).</div></details>
+<details class="fc"><summary>Kengash hokim nomzodini 3 marta rad etsa nima bo'ladi?</summary><div>Prezident hokim vazifasini bajaruvchini tayinlaydi va Kengashni tarqatib yuborish huquqiga ega; saylov qaror kunidan 3 oy ichida (2-modda).</div></details>
+<details class="fc"><summary>Kengash sessiyasi qancha tez-tez chaqiriladi va kim chaqiradi?</summary><div>Rayosat, har chorakda kamida bir marta. Navbatdan tashqari: deputatlarning kamida 2/3 tashabbusi yoki hokim taklifi. 3 kun oldin xabardor qilinadi (17-modda).</div></details>
+<details class="fc"><summary>Sessiya qachon vakolatli va qaror qanday qabul qilinadi?</summary><div>Jami deputatlarning kamida 2/3 ishtirok etsa vakolatli; qaror umumiy sonning ko'pchilik ovozi bilan, qonunda to'g'ridan-to'g'ri nazarda tutilgan masalalarda 2/3 dan ko'pi (17-modda).</div></details>
+<details class="fc"><summary>Yangi saylangan Kengashning birinchi sessiyasi?</summary><div>Hokim saylovdan keyin kechi bilan 3 hafta ichida chaqiradi; saylov komissiyasi raisi ochadi va rais saylanguncha raislik qiladi; organlar 1-sessiyadan 1 oydan kechiktirmay tuziladi (17-modda).</div></details>
+<details class="fc"><summary>Rayosat tarkibi?</summary><div>Kengash raisi, o'rinbosari, partiya guruhlari rahbarlari, doimiy komissiyalar raislari va hokim (16⁵).</div></details>
+<details class="fc"><summary>Rais va o'rinbosarni muddatidan oldin ozod qilish?</summary><div>Deputatlar umumiy sonining 2/3 dan ko'pining ovozi bilan; masala kamida 1/3 dan iborat deputatlar guruhi taklifiga binoan ko'riladi (16⁴).</div></details>
+<details class="fc"><summary>Kengash so'roviga javob muddati?</summary><div>Yozma javob: so'rov olingan kundan 10 kun ichida. Og'zaki javob Kengash belgilagan muddatda sessiyada (25⁶).</div></details>
+<details class="fc"><summary>Kotibiyat yuridik shaxsmi? Mudiri kim?</summary><div>Ha, yuridik shaxs; mahalliy budjetdan moliyalashtiriladi. Mudiri — Kengash raisining o'rinbosari (20).</div></details>
+<details class="fc"><summary>Kim Kengash qarorini bekor qiladi, kim hokim hujjatini?</summary><div>Kengash qarori — Oliy Majlis Senati. Hokim hujjati — Prezident yoki Vazirlar Mahkamasi. Hokimning taqdimnomasini Kengash 1 oyda ko'radi (26).</div></details>
+<details class="fc"><summary>Prokuror protest bildirgan hokim qarorini kim qayta ko'radi?</summary><div>Hokim o'zi, yuqori turuvchi hokim yoki Vazirlar Mahkamasi; zarurat bo'lsa Prezident (29).</div></details>
+<h3 style="margin:1.5rem 0 .3rem">Test</h3>
+<div class="quiz" id="quiz"></div>
+</section>
+</div>
+<script>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.card'));
+cards.forEach(function(c){c.setAttribute('data-t',c.textContent.toLowerCase())});
+var q=document.getElementById('q'),empty=document.getElementById('empty');
+var heads=[].slice.call(document.querySelectorAll('h2.bob'));
+var jad=document.getElementById('jadval'),test=document.getElementById('test');
+q.addEventListener('input',function(){
+ var v=q.value.trim().toLowerCase(),n=0;
+ cards.forEach(function(c){var ok=!v||c.getAttribute('data-t').indexOf(v)>-1;c.classList.toggle('hide',!ok);if(ok)n++});
+ heads.forEach(function(h){h.classList.toggle('hide',!!v)});
+ jad.classList.toggle('hide',!!v);test.classList.toggle('hide',!!v);
+ empty.style.display=(v&&!n)?'block':'none';
+});
+var Q=[
+["Hokimlarning vakolatlari muddati qancha?",["3 yil","4 yil","5 yil","7 yil"],2],
+["Kengash hokim nomzodini necha marta rad etgach, Prezident Kengashni tarqatib yuborish huquqiga ega?",["1 marta","2 marta","3 marta","4 marta"],2],
+["Kengash tarqatilgach, saylov qancha muddatda o'tkaziladi?",["1 oy","2 oy","3 oy","6 oy"],2],
+["Navbatdagi sessiya chaqirilganda deputatlar kamida necha kun oldin xabardor qilinadi?",["1 kun","3 kun","5 kun","10 kun"],1],
+["Sessiya vakolatli bo'lishi uchun deputatlarning kamida qancha qismi ishtirok etishi kerak?",["1/2","3/5","2/3","3/4"],2],
+["Yangi saylangan Kengashning birinchi sessiyasini kim ochadi?",["Hokim","Hududiy saylov komissiyasi raisi","Prezident vakili","Eng keksa deputat"],1],
+["Birinchi sessiya hokim tomonidan saylovdan keyin kechi bilan qancha muddatda chaqiriladi?",["1 hafta","2 hafta","3 hafta","1 oy"],2],
+["Kengash raisi va o'rinbosarini muddatidan oldin ozod qilish uchun nechta ovoz kerak?",["Ko'pchilik","Umumiy sonning 2/3 dan ko'pi","Umumiy sonning 3/4","Barcha deputatlar"],1],
+["Doimiy komissiyalar qoida tariqasida nechta?",["3 ta","4 ta","5 ta","7 ta"],2],
+["Kengash Kotibiyati mudiri kim?",["Hokim o'rinbosari","Kengash raisining o'rinbosari","Rais","Deputatlardan biri"],1],
+["Kengash so'roviga yozma javob muddati?",["3 kun","10 kun","15 kun","1 oy"],1],
+["Hokim taqdimnomasini Kengash qancha muddatda ko'rib chiqadi?",["10 kun","15 kun","1 oy","3 oy"],2],
+["Kengashning qonunga zid qarorini kim bekor qiladi?",["Vazirlar Mahkamasi","Oliy Majlis Senati","Prezident","Hokim"],1],
+["Viloyat hokimini kim tayinlaydi?",["Vazirlar Mahkamasi","Senat","Prezident","Viloyat Kengashi"],2],
+["Hokimning yillik hisobotini eshitish sessiyasi Vazirlar Mahkamasi majlisidan keyin necha kun ichida o'tkaziladi?",["3 kun","7 kun","10 kun","30 kun"],2],
+["Yoshlar ishlari agentligi hududiy rahbarlari Kengashga qanchalik tez-tez hisobot beradi?",["Har oy","Har chorak","Har olti oy","Har yili"],2]
+];
+var box=document.getElementById('quiz'),i=0,sc=0;
+function show(){
+ if(i>=Q.length){box.innerHTML='<b>Natija: '+sc+' / '+Q.length+'</b><div class="row"><button class="next" id="rs">Qaytadan</button></div>';
+  document.getElementById('rs').onclick=function(){i=0;sc=0;show()};return}
+ var x=Q[i];
+ box.innerHTML='<div style="color:var(--muted);font-size:.8rem">Savol '+(i+1)+' / '+Q.length+'</div><p style="margin:.3rem 0 .6rem"><b>'+x[0]+'</b></p>';
+ var done=false;
+ x[1].forEach(function(t,k){
+  var b=document.createElement('button');b.textContent=t;
+  b.onclick=function(){
+   if(done)return;done=true;
+   var bs=box.querySelectorAll('button');
+   bs[x[2]].classList.add('ok');
+   if(k===x[2])sc++;else b.classList.add('bad');
+   var r=document.createElement('div');r.className='row';
+   r.innerHTML='<span>Ball: '+sc+'</span>';
+   var nx=document.createElement('button');nx.className='next';nx.textContent=(i+1<Q.length)?'Keyingisi':'Natija';
+   nx.onclick=function(){i++;show()};r.appendChild(nx);box.appendChild(r);
+  };
+  box.appendChild(b);
+ });
+}
+show();
+})();
+</script>
+
+</body></html>

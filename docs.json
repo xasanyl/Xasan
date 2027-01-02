@@ -270,5 +270,11 @@
   "size": 266307,
   "title": "Prokuratura toʻgʻrisida qollanmasi",
   "parent": "mydwebvk9v66b"
+ },
+ {
+  "id": "mydwhykgt85cm",
+  "type": "folder",
+  "title": "Oʻzbekiston Respublikasi referendumi toʻgʻrisidagi qonun",
+  "parent": "qonunlar"
  }
 ]
